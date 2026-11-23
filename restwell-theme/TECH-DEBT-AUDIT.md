@@ -100,8 +100,8 @@ Functions this long are where bugs hide and reviews get rubber-stamped. None of 
 | `restwell_output_jsonld_breadcrumb` | `inc/seo/jsonld.php:691` | **122** | 6-branch `if/elseif` page-type router, cyclomatic complexity ~8 |
 | `restwell_output_jsonld_local_business` | `inc/seo/jsonld.php:306` | **100** | Schema build + image harvesting (duplicated elsewhere) |
 | `restwell_crm_handle_save_settings` | `inc/crm/handlers.php:109` | **160** | 25+ unrelated `update_option()` calls in one handler |
-| `restwell_output_social_meta` | `inc/seo-social-meta.php:18` | **145** | Title/description/image resolution re-implemented rather than reused |
-| `restwell_seo_admin_run_checks` | `inc/seo-admin.php:421` | **140** | 8 independent SEO checks in one function |
+| `restwell_output_social_meta` | `inc/seo/seo-social-meta.php:18` | **145** | Title/description/image resolution re-implemented rather than reused |
+| `restwell_seo_admin_run_checks` | `inc/seo/seo-admin.php:421` | **140** | 8 independent SEO checks in one function |
 | `restwell_handle_faq_question_submit` | `inc/faq-question-handler.php:15` | **156** | Acceptable — well-structured validation chain, flagged for size only |
 
 **Worst offender:** `restwell_crm_dashboard_page` at 846 lines is a CRM enquiry dashboard that has quietly become the site's *general settings admin* (GA4, Mailchimp, Metricool, Bing, footer CTA copy, access-statement PDF URL, CRM role config). None of that belongs in a file called `dashboard.php` under `inc/crm/`.

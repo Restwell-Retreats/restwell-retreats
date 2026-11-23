@@ -142,7 +142,7 @@ class StockSeedMigrationGuardTest extends PHPUnit\Framework\TestCase {
 		$theme    = dirname( __DIR__ );
 		$articles = (string) file_get_contents( $theme . '/inc/seo-content-seed-blog-priority.php' );
 		$noindex  = (string) file_get_contents( $theme . '/inc/seo/canonical.php' );
-		$redirect = (string) file_get_contents( $theme . '/inc/redirects.php' );
+		$redirect = (string) file_get_contents( $theme . '/inc/seo/redirects.php' );
 		foreach ( array( 'commissioner-checklist-accessible-respite-stay' => '/optional-care/#for-professionals', 'holiday-backup-plan-care-worker-change' => '/optional-care/#faq' ) as $slug => $target ) {
 			$this->assertStringNotContainsString( "'slug'             => '" . $slug . "'", $articles, $slug . ' is no longer seeded' );
 			$this->assertMatchesRegularExpression( "#'" . preg_quote( $slug, '#' ) . "'\\s*=> '" . preg_quote( $target, '#' ) . "'#", $redirect, $slug . ' redirects' );

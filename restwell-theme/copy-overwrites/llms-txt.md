@@ -1,6 +1,6 @@
 # `llms.txt`
 
-**Layer:** `restwell-theme/llms.txt` via `inc/llms-txt.php`.
+**Layer:** `restwell-theme/llms.txt` via `inc/seo/llms-txt.php`.
 
 Each entry is written to be quoted verbatim by an answer engine, so every line is a complete, checkable statement rather than a fragment. Definite phrasing throughout: “Restwell is”, not “Restwell can offer”. Never say Restwell is CQC-regulated, never advertise care lead times, never claim occupancy.
 

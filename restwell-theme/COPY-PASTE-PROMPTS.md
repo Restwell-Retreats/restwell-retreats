@@ -472,4 +472,4 @@ brief_pre_approved: true
 ### Homepage — consolidated pipeline (2026-04)
 
 - Field/schema reference now in SSOT **§13.1 Home preset** (archived `HOMEPAGE-PIPELINE-DELIVERABLE.md`).
-- LodgingBusiness NAP sources: verify against admin options and `inc/seo.php`.
+- LodgingBusiness NAP sources: verify against admin options and `inc/seo/seo.php`.

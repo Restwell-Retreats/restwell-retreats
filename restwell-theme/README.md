@@ -132,7 +132,7 @@ WordPress resolves URLs from **page slug** (`post_name`), not the PHP filename. 
 
 **Also created by Theme Setup:** `blog` → posts index (`page_for_posts`); no `template-blog.php` (WordPress uses the posts page + `index.php` / archive templates).
 
-**Redirects (see `inc/redirects.php`):** `/contact/` → `/enquire/`, legacy blog slugs, `?page_id=3`, old beach URL, www/apex host, author archives → home. There is no Contact page or template.
+**Redirects (see `inc/seo/redirects.php`):** `/contact/` → `/enquire/`, legacy blog slugs, `?page_id=3`, old beach URL, www/apex host, author archives → home. There is no Contact page or template.
 
 ---
 
@@ -155,7 +155,7 @@ This theme does **not** use ACF. Editors use native WordPress meta boxes and the
 |---------|----------|----------------|
 | Home hero, sections, images, CTAs | Post meta on front page | **Page Content Fields** metabox (`inc/meta-fields.php` + `page-meta-definitions.php`) |
 | Template pages (property, FAQ, enquire, etc.) | Same meta keys per template | **Page Content Fields** (tabs vary by template) |
-| SEO title, description, keyphrase | `meta_title`, `meta_description`, `focus_keyphrase` | **Search & Social** metabox (`inc/seo-admin.php`) |
+| SEO title, description, keyphrase | `meta_title`, `meta_description`, `focus_keyphrase` | **Search & Social** metabox (`inc/seo/seo-admin.php`) |
 | TL;DR under hero | `tldr` meta | Search & Social / dedicated meta |
 | Homepage FAQ (5 items) | `inc/homepage-faq.php` | **Code / Git** — change file, deploy theme |
 | FAQ page + How It Works FAQs | `faq_{n}_q`, `faq_{n}_a`, `faq_{n}_cat` | FAQ template page in WP admin |

@@ -2,7 +2,7 @@
 /**
  * SEO Admin: "Search & Social" form fields and analysis helpers.
  *
- * The UI is rendered on the dedicated SEO screens (inc/seo-pages-admin.php).
+ * The UI is rendered on the dedicated SEO screens (inc/seo/seo-pages-admin.php).
  * This file holds the form markup, checks, and save helpers.
  *
  * Fields saved:
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /*
  * Search & Social UI lives under the dedicated SEO admin menu
- * (inc/seo-pages-admin.php). It is intentionally not registered as a
+ * (inc/seo/seo-pages-admin.php). It is intentionally not registered as a
  * metabox on the normal page/post editors.
  */
 

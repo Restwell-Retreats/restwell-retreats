@@ -72,7 +72,7 @@ class HotFilesSplitTest extends PHPUnit\Framework\TestCase {
 	}
 
 	public function test_seo_loads_bing_webmaster_rest_client() {
-		$php = (string) file_get_contents( $this->theme_file( 'inc/seo.php' ) );
+		$php = (string) file_get_contents( $this->theme_file( 'inc/seo/seo.php' ) );
 		$this->assertStringContainsString( "'bing-webmaster.php'", $php );
 		$client = (string) file_get_contents( $this->theme_file( 'inc/seo/bing-webmaster.php' ) );
 		$this->assertStringContainsString( 'api.svc/json/', $client );
@@ -81,10 +81,10 @@ class HotFilesSplitTest extends PHPUnit\Framework\TestCase {
 	}
 
 	public function test_seo_sitewide_render_is_split() {
-		$admin = (string) file_get_contents( $this->theme_file( 'inc/seo-sitewide-admin.php' ) );
+		$admin = (string) file_get_contents( $this->theme_file( 'inc/seo/seo-sitewide-admin.php' ) );
 		$this->assertStringContainsString( "require_once __DIR__ . '/seo-sitewide-render.php'", $admin );
 		$this->assertStringNotContainsString( 'function restwell_seo_sitewide_render_page', $admin );
-		$render = (string) file_get_contents( $this->theme_file( 'inc/seo-sitewide-render.php' ) );
+		$render = (string) file_get_contents( $this->theme_file( 'inc/seo/seo-sitewide-render.php' ) );
 		$this->assertStringContainsString( 'function restwell_seo_sitewide_render_page', $render );
 		$this->assertStringContainsString( 'function restwell_seo_sitewide_render_business_card', $render );
 	}

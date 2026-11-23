@@ -16,7 +16,7 @@
 | Cottage-plus-care Trends sheet | [`care-phrase-demand-2026-08-28.md`](care-phrase-demand-2026-08-28.md) — relative only; folded into the demand-clock canvas |
 | Forum-named tools (13 Aug 2026) | [`uk-tools-forums-2026-08-13.md`](uk-tools-forums-2026-08-13.md) |
 | Keywords Everywhere capture | [`uk-keywords-everywhere-2026-08-13.md`](uk-keywords-everywhere-2026-08-13.md) — empty |
-| Keyword map + clash audit | [`inc/seo-keyword-map.php`](../../inc/seo-keyword-map.php) |
+| Keyword map + clash audit | [`inc/seo/seo-keyword-map.php`](../../inc/seo-keyword-map.php) |
 | Seed PHP (do not ship until Ellie says) | [`inc/seo-content-seed-meta.php`](../../inc/seo-content-seed-meta.php) |
 
 ## Optional (don’t load by default)
@@ -40,7 +40,7 @@
 
 | Module | Path |
 |--------|------|
-| Bootstrap | [`inc/seo.php`](../../inc/seo.php) |
-| Admin metabox | [`inc/seo-admin.php`](../../inc/seo-admin.php) |
-| OG / Twitter | [`inc/seo-social-meta.php`](../../inc/seo-social-meta.php) |
+| Bootstrap | [`inc/seo/seo.php`](../../inc/seo.php) |
+| Admin metabox | [`inc/seo/seo-admin.php`](../../inc/seo-admin.php) |
+| OG / Twitter | [`inc/seo/seo-social-meta.php`](../../inc/seo-social-meta.php) |
 | JSON-LD helpers | [`inc/seo/jsonld.php`](../../inc/seo/jsonld.php) |

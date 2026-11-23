@@ -29,7 +29,7 @@ Fifteen guides are indexable: the five keep-guides and the Batch D, E and F rewr
 - `/commissioner-checklist-accessible-respite-stay/` → the professionals card (`#for-professionals`)
 - `/holiday-backup-plan-care-worker-change/` → the question “What if my own carer can’t come?” (`#faq`)
 
-Both addresses 301 there while no published post holds them (`restwell_folded_guide_redirects()` in `inc/redirects.php`).
+Both addresses 301 there while no published post holds them (`restwell_folded_guide_redirects()` in `inc/seo/redirects.php`).
 
 ## Noindex, follow
 

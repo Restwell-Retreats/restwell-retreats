@@ -5,7 +5,7 @@
  * @package Restwell_Retreats
  */
 
-require_once dirname( __DIR__ ) . '/inc/content-modified.php';
+require_once dirname( __DIR__ ) . '/inc/seo/content-modified.php';
 
 class ContentModifiedTest extends PHPUnit\Framework\TestCase {
 

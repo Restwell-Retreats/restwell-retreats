@@ -30,7 +30,7 @@ require_once get_template_directory() . '/inc/property-content.php';
 require_once get_template_directory() . '/inc/guest-guide.php';
 require_once get_template_directory() . '/inc/homepage-faq.php';
 require_once get_template_directory() . '/inc/homepage-content.php';
-require_once get_template_directory() . '/inc/llms-txt.php';
+require_once get_template_directory() . '/inc/seo/llms-txt.php';
 require_once get_template_directory() . '/inc/litespeed-compat.php';
 require_once get_template_directory() . '/inc/meta-fields.php';
 require_once get_template_directory() . '/inc/page-content-checklist.php';
@@ -46,23 +46,23 @@ require_once get_template_directory() . '/inc/occupancy.php';
 require_once get_template_directory() . '/inc/post-helpers.php';
 require_once get_template_directory() . '/inc/post-content.php';
 require_once get_template_directory() . '/inc/privacy-page-bootstrap.php';
-require_once get_template_directory() . '/inc/redirects.php';
+require_once get_template_directory() . '/inc/seo/redirects.php';
 require_once get_template_directory() . '/inc/security-rest.php';
 require_once get_template_directory() . '/inc/security-hardening.php';
-require_once get_template_directory() . '/inc/seo.php';
+require_once get_template_directory() . '/inc/seo/seo.php';
 require_once get_template_directory() . '/inc/cookie-consent.php';
-require_once get_template_directory() . '/inc/seo-admin.php';
-require_once get_template_directory() . '/inc/seo-checklist.php';
-require_once get_template_directory() . '/inc/seo-pages-admin.php';
-require_once get_template_directory() . '/inc/seo-sitewide-admin.php';
-require_once get_template_directory() . '/inc/seo-dashboard.php';
-require_once get_template_directory() . '/inc/seo-social-meta.php';
-require_once get_template_directory() . '/inc/sitemap-robots.php';
-require_once get_template_directory() . '/inc/content-modified.php';
+require_once get_template_directory() . '/inc/seo/seo-admin.php';
+require_once get_template_directory() . '/inc/seo/seo-checklist.php';
+require_once get_template_directory() . '/inc/seo/seo-pages-admin.php';
+require_once get_template_directory() . '/inc/seo/seo-sitewide-admin.php';
+require_once get_template_directory() . '/inc/seo/seo-dashboard.php';
+require_once get_template_directory() . '/inc/seo/seo-social-meta.php';
+require_once get_template_directory() . '/inc/seo/sitemap-robots.php';
+require_once get_template_directory() . '/inc/seo/content-modified.php';
 require_once get_template_directory() . '/inc/smtp-config.php';
 require_once get_template_directory() . '/inc/social-profiles.php';
 require_once get_template_directory() . '/inc/theme-setup.php';
-require_once get_template_directory() . '/inc/seo-keyword-map.php';
+require_once get_template_directory() . '/inc/seo/seo-keyword-map.php';
 // CRM (enquiries, FAQ inbox, mail) lives in the theme. Removing the old
 // mu-plugin does not drop rw_enquiries / related tables.
 require_once get_template_directory() . '/inc/crm.php';
@@ -154,17 +154,3 @@ function restwell_send_security_headers() {
 }
 add_action( 'send_headers', 'restwell_send_security_headers' );
 
-/**
- * Suppress WordPress users sitemap provider to avoid username exposure.
- *
- * @param WP_Sitemaps_Provider|false $provider Provider instance.
- * @param string                     $name     Provider name.
- * @return WP_Sitemaps_Provider|false
- */
-function restwell_disable_users_sitemap_provider( $provider, $name ) {
-	if ( 'users' === $name ) {
-		return false;
-	}
-	return $provider;
-}
-add_filter( 'wp_sitemaps_add_provider', 'restwell_disable_users_sitemap_provider', 10, 2 );

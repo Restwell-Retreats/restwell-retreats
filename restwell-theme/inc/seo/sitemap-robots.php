@@ -204,3 +204,18 @@ function restwell_404_empty_term_archives() {
 	}
 }
 add_action( 'template_redirect', 'restwell_404_empty_term_archives', 1 );
+
+/**
+ * Suppress WordPress users sitemap provider to avoid username exposure.
+ *
+ * @param WP_Sitemaps_Provider|false $provider Provider instance.
+ * @param string                     $name     Provider name.
+ * @return WP_Sitemaps_Provider|false
+ */
+function restwell_disable_users_sitemap_provider( $provider, $name ) {
+	if ( 'users' === $name ) {
+		return false;
+	}
+	return $provider;
+}
+add_filter( 'wp_sitemaps_add_provider', 'restwell_disable_users_sitemap_provider', 10, 2 );

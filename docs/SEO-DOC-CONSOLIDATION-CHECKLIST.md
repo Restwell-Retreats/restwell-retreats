@@ -38,7 +38,7 @@
 | 14 | `homepage-seo-cro-plan.md` | 3 | Archive | Absorbed in front-page cluster | All tasks done | — | [x] |
 | 15 | `restwell-theme/HOMEPAGE-PIPELINE-DELIVERABLE.md` | 3 | Merge → archive | §13.1 Home preset | Fields + LodgingBusiness table | SSOT | [x] |
 | 16 | `restwell-theme/docs/archive/front-page-polish.md` | 3 | Archive | Verification gates → FRONT-PAGE §6 | MFRI historical only | — | [x] |
-| 17 | `restwell-theme/seo-admin-cpt.md` | 4 | Archive | Vision only; live = `inc/seo-admin.php` | — | — | [x] |
+| 17 | `restwell-theme/seo-admin-cpt.md` | 4 | Archive | Vision only; live = `inc/seo/seo-admin.php` | — | — | [x] |
 | 18 | `restwell-theme/MEDIA-SEO-DETAILS.md` | 4 | Keep | Open tasks section merged from TODO | Hero derivatives documented | SSOT §6.1 | [x] |
 | 19 | `restwell-theme/MEDIA-OPTIMIZATION-TODO.md` | 4 | **Archived** | Folded into MEDIA-SEO-DETAILS | Reconciled with DETAILS | `prompt-stubs/` | [x] |
 | 20 | `restwell-theme/docs/archive/AUDIT.md` | 5 | Keep | PERFECT-SITE open items extracted | Items #6,14,22–25 | SSOT §16 | [x] |

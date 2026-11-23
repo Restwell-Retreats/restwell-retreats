@@ -2,7 +2,7 @@
 /**
  * Social meta output (Open Graph + Twitter Card).
  *
- * Kept in a dedicated include to reduce `inc/seo.php` file size and separate
+ * Kept in a dedicated include to reduce `inc/seo/seo.php` file size and separate
  * social graph tags from JSON-LD and canonical logic.
  *
  * @package Restwell_Retreats

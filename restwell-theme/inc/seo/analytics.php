@@ -222,7 +222,7 @@ add_action( 'wp_head', 'restwell_output_bing_verification', 1 );
 // ---------------------------------------------------------------------------
 // 2. OG + Twitter Card meta tags
 // ---------------------------------------------------------------------------
-// Moved to inc/seo-social-meta.php to keep this file focused on canonical + JSON-LD.
+// Moved to inc/seo/seo-social-meta.php to keep this file focused on canonical + JSON-LD.
 
 // ---------------------------------------------------------------------------
 // 3. JSON-LD structured data

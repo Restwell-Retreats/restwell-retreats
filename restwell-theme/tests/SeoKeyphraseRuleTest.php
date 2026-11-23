@@ -5,7 +5,7 @@
  * @package Restwell_Retreats
  */
 
-require_once dirname( __DIR__ ) . '/inc/seo-checklist.php';
+require_once dirname( __DIR__ ) . '/inc/seo/seo-checklist.php';
 
 class SeoKeyphraseRuleTest extends PHPUnit\Framework\TestCase {
 
@@ -25,7 +25,7 @@ class SeoKeyphraseRuleTest extends PHPUnit\Framework\TestCase {
 		// Brand words belong in the SEO title (Google: brand titles concisely), so the H1 check skips them.
 		$this->assertSame( array(), restwell_seo_keyphrase_missing_words( 'Prices: what a stay here costs', 'restwell retreats prices', array( 'restwell', 'retreats' ) ) );
 		$this->assertSame( array( 'prices' ), restwell_seo_keyphrase_missing_words( 'What a stay here costs', 'restwell retreats prices', array( 'restwell', 'retreats' ) ) );
-		$engine = (string) file_get_contents( dirname( __DIR__ ) . '/inc/seo-admin.php' );
+		$engine = (string) file_get_contents( dirname( __DIR__ ) . '/inc/seo/seo-admin.php' );
 		$this->assertStringContainsString( "'id'    => 'kp_h1',", $engine );
 		$this->assertStringContainsString( "restwell_seo_duplicate_meta_titles( \$post, \$field )", $engine );
 	}
@@ -36,7 +36,7 @@ class SeoKeyphraseRuleTest extends PHPUnit\Framework\TestCase {
 	}
 
 	public function test_table_and_editor_share_the_checks() {
-		$checklist = (string) file_get_contents( dirname( __DIR__ ) . '/inc/seo-checklist.php' );
+		$checklist = (string) file_get_contents( dirname( __DIR__ ) . '/inc/seo/seo-checklist.php' );
 		$this->assertStringContainsString( "restwell_seo_admin_run_checks( \$post, \$meta['focus_keyphrase'], \$meta['meta_title'], \$meta['meta_description'] )", $checklist );
 		// The editor script asks the server instead of scoring the fields itself.
 		$script = (string) file_get_contents( dirname( __DIR__ ) . '/assets/js/seo-admin.js' );
