@@ -1927,6 +1927,23 @@ body.nav-open { overflow: hidden; }
    (blocks, not <br>s: a <br> after a wrapped link left an empty line where
    the hidden "(opens in new tab)" text broke). */
 .site-footer__partner-links a { display: block; width: fit-content; min-height: 0; }
+/* "Find us on": shaped like the sister block (label on its own line, same
+   type and links), but the names run on with dots between. Each dot hangs
+   off the name before it, so a wrapped row never starts with one. The dots
+   are CSS with empty alt text: screen readers hear a plain list of links. */
+.site-footer__listings { line-height: 1.9; }
+.site-footer__listings > span:first-child { display: inline; }
+.site-footer__listings > span[aria-hidden]::after { content: "\A"; white-space: pre; }
+.site-footer__listings ul,
+.site-footer__listings li { display: inline; margin: 0; padding: 0; list-style: none; }
+.site-footer__listings li { display: inline-block; white-space: nowrap; }
+.site-footer__listings li:not(:last-child)::after {
+  content: "\00b7";
+  content: "\00b7" / "";
+  margin: 0 0.5em;
+  color: var(--footer-ink);
+}
+.site-footer__partner-line.site-footer__listings a { display: inline; min-height: 0; }
 .site-footer__col {
   display: flex;
   flex-direction: column;

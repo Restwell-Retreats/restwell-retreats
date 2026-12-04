@@ -20,6 +20,23 @@ if ( $footer_cqc_profile_url === '' ) {
 	$footer_cqc_profile_url = 'https://www.cqc.org.uk/location/1-2624556588';
 }
 
+// Listing sites that feature the bungalow ("Find us on"). Add a site here,
+// label then URL, and it joins the footer line in this order.
+$footer_listings = array(
+	array(
+		'label' => __( 'Visit Kent', 'restwell-retreats' ),
+		'url'   => 'https://www.visitkent.co.uk/',
+	),
+	array(
+		'label' => __( 'Euan’s Guide', 'restwell-retreats' ),
+		'url'   => 'https://www.euansguide.com/venues/restwell-retreats-whitstable',
+	),
+	array(
+		'label' => __( 'Accessible Holiday Escapes', 'restwell-retreats' ),
+		'url'   => 'https://accessibleholidayescapes.co.uk/escapes/restwell-retreats/',
+	),
+);
+
 $logo_url = function_exists( 'restwell_get_logo_url' ) ? restwell_get_logo_url( 'restwell_logo_long_id', 'long_logo.png' ) : '';
 $brand    = function_exists( 'restwell_site_logo_accessible_name' ) ? restwell_site_logo_accessible_name() : get_bloginfo( 'name' );
 
@@ -108,6 +125,24 @@ $footer_enquire_url = function_exists( 'restwell_nav_resolve_page_url' ) ? restw
 				</a>
 				<p class="site-footer__signoff"><?php esc_html_e( 'Rest Easy, Stay Well.', 'restwell-retreats' ); ?></p>
 				<p class="site-footer__partner-line"><?php esc_html_e( 'Accessible holidays, Whitstable, Kent', 'restwell-retreats' ); ?></p>
+				<?php if ( $footer_listings ) : ?>
+				<nav class="site-footer__partner-line site-footer__listings" aria-labelledby="footer-listings-h">
+					<span id="footer-listings-h"><?php esc_html_e( 'Find us on', 'restwell-retreats' ); ?></span><span aria-hidden="true">:</span>
+					<ul role="list">
+					<?php
+					// No whitespace between items: the CSS dot supplies the gap.
+					foreach ( $footer_listings as $footer_listing ) {
+						printf(
+							'<li><a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s<span class="sr-only"> %3$s</span></a></li>',
+							esc_url( $footer_listing['url'] ),
+							esc_html( $footer_listing['label'] ),
+							esc_html__( '(opens in new tab)', 'restwell-retreats' )
+						);
+					}
+					?>
+					</ul>
+				</nav>
+				<?php endif; ?>
 				<p class="site-footer__partner-line site-footer__partner-links">
 					<?php esc_html_e( 'Sister company:', 'restwell-retreats' ); ?>
 					<a href="<?php echo esc_url( $footer_partner_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Continuity of Care Services', 'restwell-retreats' ); ?><span class="sr-only"> <?php esc_html_e( '(opens in new tab)', 'restwell-retreats' ); ?></span></a>
