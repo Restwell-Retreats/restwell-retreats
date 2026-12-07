@@ -91,7 +91,7 @@ function restwell_get_property_facts_flat(): array {
  * @return string
  */
 function restwell_get_property_facts_glance_summary(): string {
-	return 'Step-free throughout, with a ceiling track hoist over the profiling bed, a level-access wet room, two bedrooms sleeping up to five, and driveway parking for two.';
+	return 'Step-free throughout, with a ceiling track hoist covering the accessible bedroom, a level-access wet room, two bedrooms sleeping up to five, and driveway parking for two.';
 }
 
 /**

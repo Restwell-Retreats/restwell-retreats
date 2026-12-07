@@ -75,7 +75,7 @@ H2: Home care from our sister company
 
 How you handle care on holiday is up to you, and most guests do one of two things.
 
-- **Bring your own support.** Plenty of guests bring their own carer or PA, or manage the way they do at home. The second bedroom gives a carer somewhere proper to sleep.
+- **Bring your own support.** Plenty of guests bring their own carer or PA, or manage the way they do at home. Tell us who’s coming, and we’ll help plan who sleeps where.
 - **Add care from Continuity.** Our sister company, Continuity of Care Services, can come into the bungalow while you’re here. They’re rated Good by the CQC. We share an office and a phone number, so one call covers the house and the care.
 
 How home care works → `/optional-care/`

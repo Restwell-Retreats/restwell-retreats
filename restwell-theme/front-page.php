@@ -20,8 +20,8 @@ $hero_alt = ( $home_id > 0 && function_exists( 'restwell_page_hero_image_alt' ) 
 	: restwell_theme_image_alt( 'stock/restwell-whitstable-promenade-golden-hour.jpg' );
 
 $hero_heading = function_exists( 'restwell_page_content_text' )
-	? restwell_page_content_text( $home_id, 'hero_heading', 'Accessible holiday cottage in Kent' )
-	: 'Accessible holiday cottage in Kent';
+	? restwell_page_content_text( $home_id, 'hero_heading', 'Accessible holiday cottage in Whitstable, Kent' )
+	: 'Accessible holiday cottage in Whitstable, Kent';
 $hero_intro   = function_exists( 'restwell_page_content_text' )
 	? restwell_page_content_text(
 		$home_id,
@@ -190,8 +190,8 @@ $home_care_item1_title = function_exists( 'restwell_page_content_text' )
 	? restwell_page_content_text( $home_id, 'home_care_item1_title', __( 'Bring your own support', 'restwell-retreats' ) )
 	: __( 'Bring your own support', 'restwell-retreats' );
 $home_care_item1_body  = function_exists( 'restwell_page_content_text' )
-	? restwell_page_content_text( $home_id, 'home_care_item1_body', __( 'Plenty of guests bring their own carer or PA, or manage the way they do at home. The second bedroom gives a carer somewhere proper to sleep.', 'restwell-retreats' ) )
-	: __( 'Plenty of guests bring their own carer or PA, or manage the way they do at home. The second bedroom gives a carer somewhere proper to sleep.', 'restwell-retreats' );
+	? restwell_page_content_text( $home_id, 'home_care_item1_body', __( 'Plenty of guests bring their own carer or PA, or manage the way they do at home. Tell us who’s coming, and we’ll help plan who sleeps where.', 'restwell-retreats' ) )
+	: __( 'Plenty of guests bring their own carer or PA, or manage the way they do at home. Tell us who’s coming, and we’ll help plan who sleeps where.', 'restwell-retreats' );
 $home_care_item2_title = function_exists( 'restwell_page_content_text' )
 	? restwell_page_content_text( $home_id, 'home_care_item2_title', __( 'Add care from Continuity', 'restwell-retreats' ) )
 	: __( 'Add care from Continuity', 'restwell-retreats' );
@@ -271,7 +271,7 @@ $testimonials = function_exists( 'restwell_get_homepage_testimonials' )
 		array( 'bungalow/BD1-1-LS.jpg', 2400, 1500, __( 'Two bedrooms', 'restwell-retreats' ), __( 'Sleeps five, with a conservatory sofa bed', 'restwell-retreats' ) ),
 		array( 'bungalow/FD-1-LS.jpg', 2400, 1500, __( 'Step-free entry', 'restwell-retreats' ), __( 'A 965mm front door off a level driveway', 'restwell-retreats' ) ),
 		array( 'bungalow/WR-1-LS.jpg', 2400, 1500, __( 'Wet room', 'restwell-retreats' ), __( 'Level access, a shower chair and grab rails', 'restwell-retreats' ) ),
-		array( 'bungalow/H-1-LS.jpg', 1920, 1200, __( 'Ceiling hoist', 'restwell-retreats' ), __( 'Rated to 180kg, over the profiling bed', 'restwell-retreats' ) ),
+		array( 'bungalow/H-1-LS.jpg', 1920, 1200, __( 'Ceiling hoist', 'restwell-retreats' ), __( 'Rated to 180kg, covering the whole bedroom', 'restwell-retreats' ) ),
 	);
 	?>
 	<section class="facts-strip band-subtle" id="at-a-glance" aria-label="<?php esc_attr_e( 'The bungalow at a glance', 'restwell-retreats' ); ?>">

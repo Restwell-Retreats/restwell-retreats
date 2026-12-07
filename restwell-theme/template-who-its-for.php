@@ -46,7 +46,7 @@ $wif_default_family_bullets = function_exists( 'restwell_get_property_facts_pers
 $wif_default_carers_bullets = function_exists( 'restwell_get_property_facts_persona_bullets' )
 	? restwell_get_property_facts_persona_bullets( 'carers' )
 	: array(
-		'A separate place to sleep for the support worker or carer.',
+		'Space for five guests, including a carer or support worker.',
 		'A wet room set up for assisted personal care on the same level.',
 		'You have a legal right to a Carer\'s Assessment under the Care Act 2014.',
 	);
@@ -95,11 +95,11 @@ $wif_personas = array(
 				$restwell_wif_id,
 				'wif_carers_body',
 				'wif_carers_detail_body',
-				'There’s a separate bedroom for a carer or support worker, and room to help with transfers and personal care. If you look after someone, you can ask your council for a carer’s assessment.'
+				'Your carer or support worker can stay as one of the five guests. There’s room to help with transfers and personal care. If you look after someone, you can ask your council for a carer’s assessment.'
 			)
 			: ( function_exists( 'restwell_page_content_text' )
-				? restwell_page_content_text( $restwell_wif_id, 'wif_carers_body', 'There’s a separate bedroom for a carer or support worker, and room to help with transfers and personal care. If you look after someone, you can ask your council for a carer’s assessment.' )
-				: 'There’s a separate bedroom for a carer or support worker, and room to help with transfers and personal care. If you look after someone, you can ask your council for a carer’s assessment.' ),
+				? restwell_page_content_text( $restwell_wif_id, 'wif_carers_body', 'Your carer or support worker can stay as one of the five guests. There’s room to help with transfers and personal care. If you look after someone, you can ask your council for a carer’s assessment.' )
+				: 'Your carer or support worker can stay as one of the five guests. There’s room to help with transfers and personal care. If you look after someone, you can ask your council for a carer’s assessment.' ),
 		'bullets'          => function_exists( 'restwell_wif_bullet_list' )
 			? restwell_wif_bullet_list( $restwell_wif_id, 'wif_carers_detail_bullets', $wif_default_carers_bullets )
 			: $wif_default_carers_bullets,
@@ -147,7 +147,7 @@ $wif_personas = array(
 // One photo and panel id per group for the tabs (21 Oct 2026), in $wif_personas order.
 $wif_persona_tabs = array(
 	array( 'families', 'journey/guest-harbour-beach.jpg', 1620, 1012, __( 'A guest in a powered wheelchair and a companion on Harbour Beach, Whitstable', 'restwell-retreats' ) ),
-	array( 'carers', 'bungalow/BD1-2-LS.jpg', 2400, 1500, __( 'The second double bedroom, for a carer or support worker', 'restwell-retreats' ) ),
+	array( 'carers', 'bungalow/BD1-2-LS.jpg', 2400, 1500, __( 'The second double bedroom', 'restwell-retreats' ) ),
 	array( 'ot', 'bungalow/BD2-6-LS.jpg', 2400, 1500, __( 'The ceiling track hoist over the profiling bed', 'restwell-retreats' ) ),
 	array( 'commissioners', 'bungalow/EX-1-LS.jpg', 2400, 1500, __( 'The adapted bungalow in Whitstable from the drive', 'restwell-retreats' ) ),
 );

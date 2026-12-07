@@ -88,7 +88,7 @@ function restwell_get_faq_page_default_pairs() {
 		),
 		array(
 			'q'   => 'Is there a hoist, and what’s it rated to?',
-			'a'   => 'Yes, a ceiling track hoist covers the main bedroom, and a mobile hoist works in any room. Both are rated to 180kg and examined under LOLER every six months. Please bring your own slings, because a sling needs to fit the person using it.',
+			'a'   => 'Yes, a ceiling track hoist covers the main bedroom, and a mobile hoist works in any room. Both are rated to 180kg and examined under LOLER every six months. Please bring your own slings, because a sling needs to fit the person using it. Our guide to <a href="/holiday-cottage-with-hoist/">holiday cottages with a hoist</a> explains the two types.',
 			'cat' => 'about',
 		),
 		array(
@@ -113,7 +113,7 @@ function restwell_get_faq_page_default_pairs() {
 		),
 		array(
 			'q'   => 'Can we bring our own carer or PA?',
-			'a'   => 'Of course. Plenty of guests bring their own carer or PA, and the second bedroom gives them somewhere proper to sleep. If you’d like to talk through who sleeps where, we’re happy to help.',
+			'a'   => 'Of course. Plenty of guests bring their own carer or PA, who can stay as one of the five guests. If you’d like to talk through who sleeps where, we’re happy to help.',
 			'cat' => 'care',
 		),
 		array(

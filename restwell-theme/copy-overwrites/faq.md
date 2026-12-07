@@ -32,7 +32,7 @@ Source: `restwell_get_faq_page_default_pairs()` in `inc/seo/jsonld-faq.php`. The
    The bungalow is all on one level and step-free throughout. The front door has a 965mm clear opening, and the doors inside are 926mm. Every figure is in the access statement, and we’ll measure anything that isn’t. (access statement → `/accessibility/`)
 
 4. **Is there a hoist, and what’s it rated to?**
-   Yes, a ceiling track hoist covers the main bedroom, and a mobile hoist works in any room. Both are rated to 180kg and examined under LOLER every six months. Please bring your own slings, because a sling needs to fit the person using it.
+   Yes, a ceiling track hoist covers the main bedroom, and a mobile hoist works in any room. Both are rated to 180kg and examined under LOLER every six months. Please bring your own slings, because a sling needs to fit the person using it. Our guide to [holiday cottages with a hoist](/holiday-cottage-with-hoist/) explains the two types.
 
 5. **Can we have two profiling beds?**
    Yes, we have two profiling beds. We set the accessible bedroom up with one or both, depending on who needs them. Tell us when you book and it’ll be ready when you arrive.
@@ -47,7 +47,7 @@ Source: `restwell_get_faq_page_default_pairs()` in `inc/seo/jsonld-faq.php`. The
    The sooner you ask, the more likely we can say yes. We don’t publish a lead time, because it depends on what you need and who’s free that week. We’d rather give you a real answer quickly than a number we’ve made up.
 
 9. **Can we bring our own carer or PA?**
-   Of course. Plenty of guests bring their own carer or PA, and the second bedroom gives them somewhere proper to sleep. If you’d like to talk through who sleeps where, we’re happy to help.
+   Of course. Plenty of guests bring their own carer or PA, who can stay as one of the five guests. If you’d like to talk through who sleeps where, we’re happy to help.
 
 10. **How far is the bungalow from the seafront?**
    It’s about ten minutes on foot from the driveway to the seafront. Tankerton promenade takes longer: JoJo’s is about twenty minutes, as you head down to the sea and then west. The Whitstable guide has the step-free routes. (Whitstable guide → `/whitstable-area-guide/`)

@@ -64,7 +64,7 @@ function restwell_get_theme_setup_page_templates() {
 function restwell_get_theme_setup_defaults() {
 	$defaults = array(
 		'hero_eyebrow'             => 'Restwell Retreats',
-		'hero_heading'             => 'Accessible holiday cottage in Kent',
+		'hero_heading'             => 'Accessible holiday cottage in Whitstable, Kent',
 		'hero_subheading'          => 'A private, single-storey bungalow in Kent, a short walk from the sea. The level wet room and ceiling track hoist are already fitted. Home care from our sister company is there if you’d like it.',
 		'hero_spec_heading'        => '',
 		'hero_cta_primary_label'   => 'Enquire',
@@ -167,7 +167,7 @@ function restwell_get_theme_setup_defaults() {
 		'home_care_heading'     => 'Home care from our sister company',
 		'home_care_intro'       => 'How you handle care on holiday is up to you, and most guests do one of two things.',
 		'home_care_item1_title' => 'Bring your own support',
-		'home_care_item1_body'  => 'Plenty of guests bring their own carer or PA, or manage the way they do at home. The second bedroom gives a carer somewhere proper to sleep.',
+		'home_care_item1_body'  => 'Plenty of guests bring their own carer or PA, or manage the way they do at home. Tell us who’s coming, and we’ll help plan who sleeps where.',
 		'home_care_item2_title' => 'Add care from Continuity',
 		'home_care_item2_body'  => 'Our sister company, Continuity of Care Services, can come into the bungalow while you’re here. They’re rated Good by the CQC. We share an office and a phone number, so one call covers the house and the care.',
 		'home_care_note'        => 'Ring 01622 809881 if that’s easier than a form.',
@@ -682,8 +682,8 @@ function restwell_get_who_its_for_page_defaults() {
 		'wif_family_detail_bullets'   => "A ceiling track hoist across the whole bedroom, two profiling beds and a level wet room.\nEvery door width and safe working load published before you book.\nA private, self-catering house, so you keep your own routines.",
 
 		'wif_carers_title' => 'Carers and support workers',
-		'wif_carers_body'  => 'There’s a separate bedroom for a carer or support worker, and room to help with transfers and personal care. If you look after someone, you can ask your council for a carer’s assessment.',
-		'wif_carers_detail_bullets'   => "A separate bedroom for the support worker or carer.\nA level-access wet room with space to help with personal care.\nA legal right to a carer’s assessment under the Care Act 2014.",
+		'wif_carers_body'  => 'Your carer or support worker can stay as one of the five guests. There’s room to help with transfers and personal care. If you look after someone, you can ask your council for a carer’s assessment.',
+		'wif_carers_detail_bullets'   => "Space for five guests, including a carer or support worker.\nA level-access wet room with space to help with personal care.\nA legal right to a carer’s assessment under the Care Act 2014.",
 
 		'wif_ot_title' => 'Occupational therapists',
 		'wif_ot_body'  => 'Door widths, hoist details and wet room measurements are all published. If you need one we haven’t listed, ask and we’ll go and measure it.',
@@ -785,7 +785,7 @@ function restwell_get_care_page_defaults() {
 		'care_who_lede' => 'The people who come in work for Continuity of Care Services, our sister company. Victoria Walker owns Restwell and is Continuity’s registered manager, so one call covers both.',
 
 		'care_own_heading' => 'Bringing your own carer',
-		'care_own_lede'    => 'Plenty of guests do. They can have the second double bedroom or the conservatory sofa bed. They can use the hoist and shower chair, and park on the drive.',
+		'care_own_lede'    => 'Plenty of guests do. Your carer can stay as one of the five guests. They can use the hoist and shower chair, and park on the drive.',
 
 		'care_how_heading'     => 'Asking for care',
 		'care_how_lede'        => 'Mention it on the same enquiry as the house, and nothing is booked until you say yes.',
@@ -811,7 +811,7 @@ function restwell_get_care_page_defaults() {
 		'care_faq_3_q'     => 'Do I need to book care on its own?',
 		'care_faq_3_a'     => 'No. Just mention it when you enquire about the bungalow. Restwell and Continuity share 01622 809881, so the house and the care can start in one conversation.',
 		'care_faq_4_q'     => 'Can I bring my own carers?',
-		'care_faq_4_a'     => 'Yes. A carer can have the second bedroom, and there’s space to help with transfers and personal care. Tell us who’s coming when you enquire, and we’ll set the rooms up to suit.',
+		'care_faq_4_a'     => 'Yes. Your carer can stay as one of the five guests, and there’s space to help with transfers and personal care. Tell us who’s coming when you enquire, and we’ll set the rooms up to suit.',
 		'care_faq_5_q'     => 'Where do I see guide rates?',
 		'care_faq_5_a'     => 'You’ll find them on the Pricing page. Continuity will give you a quote once the hours and tasks are agreed.',
 		'care_faq_6_q'     => 'What if my own carer can’t come?',

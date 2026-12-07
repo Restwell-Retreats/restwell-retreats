@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * Bump when adding new restwell_migrate_* callbacks that must run on existing sites.
  */
-const RESTWELL_SCHEMA_VERSION = 130;
+const RESTWELL_SCHEMA_VERSION = 131;
 
 
 /**
@@ -6281,6 +6281,92 @@ function restwell_migrate_media_alt_text_v130() {
 }
 
 /**
+ * v131 (7 Dec 2026): the second bedroom isn't kept for a carer, so the pages
+ * and guides that promised it now say a carer can stay as one of the five
+ * guests. The FAQ's hoist answer links to the hoist guide, and the Home
+ * heading names Whitstable. Ellie approved all three. Each field or sentence
+ * changes only while it still holds our own wording, so wp-admin edits are
+ * kept.
+ */
+function restwell_migrate_carer_bedroom_wording_v131() {
+	$flag = 'restwell_carer_bedroom_wording_v131';
+	if ( get_option( $flag, '' ) === '1' ) {
+		return;
+	}
+	update_option( $flag, '1', false );
+
+	// Swap one sentence inside a text, in its curly or straight apostrophe form.
+	$swap = static function ( $text, $old, $new ) {
+		$text = str_replace( array( "\r\n", "\r" ), "\n", (string) $text );
+		foreach ( array( array( $old, $new ), array( str_replace( '’', "'", $old ), str_replace( '’', "'", $new ) ) ) as $pair ) {
+			if ( 1 === substr_count( $text, $pair[0] ) ) {
+				return str_replace( $pair[0], $pair[1], $text );
+			}
+		}
+		return $text;
+	};
+	$meta = static function ( $page_id, $key, $old, $new ) use ( $swap ) {
+		$was = (string) get_post_meta( $page_id, $key, true );
+		$now = $swap( $was, $old, $new );
+		if ( $now !== str_replace( array( "\r\n", "\r" ), "\n", $was ) ) {
+			update_post_meta( $page_id, $key, wp_slash( $now ) );
+		}
+	};
+
+	$home_id = (int) get_option( 'page_on_front', 0 );
+	if ( $home_id > 0 ) {
+		$meta( $home_id, 'home_care_item1_body', 'The second bedroom gives a carer somewhere proper to sleep.', 'Tell us who’s coming, and we’ll help plan who sleeps where.' );
+		if ( 'Accessible holiday cottage in Kent' === trim( (string) get_post_meta( $home_id, 'hero_heading', true ) ) ) {
+			update_post_meta( $home_id, 'hero_heading', 'Accessible holiday cottage in Whitstable, Kent' );
+		}
+	}
+
+	$faq_id = function_exists( 'restwell_get_faq_page_id' ) ? (int) restwell_get_faq_page_id() : 0;
+	if ( $faq_id > 0 ) {
+		for ( $i = 1; $i <= 15; $i++ ) {
+			$meta( $faq_id, "faq_{$i}_a", 'Plenty of guests bring their own carer or PA, and the second bedroom gives them somewhere proper to sleep.', 'Plenty of guests bring their own carer or PA, who can stay as one of the five guests.' );
+			$answer = (string) get_post_meta( $faq_id, "faq_{$i}_a", true );
+			if ( false !== strpos( $answer, 'examined under LOLER every six months' ) && false === strpos( $answer, '/holiday-cottage-with-hoist/' ) ) {
+				$meta( $faq_id, "faq_{$i}_a", 'because a sling needs to fit the person using it.', 'because a sling needs to fit the person using it. Our guide to <a href="/holiday-cottage-with-hoist/">holiday cottages with a hoist</a> explains the two types.' );
+			}
+		}
+	}
+
+	$wif = get_page_by_path( 'who-its-for', OBJECT, 'page' );
+	if ( $wif instanceof WP_Post ) {
+		$meta( $wif->ID, 'wif_carers_body', 'There’s a separate bedroom for a carer or support worker, and room to help with transfers and personal care.', 'Your carer or support worker can stay as one of the five guests. There’s room to help with transfers and personal care.' );
+		$meta( $wif->ID, 'wif_carers_detail_bullets', 'A separate bedroom for the support worker or carer.', 'Space for five guests, including a carer or support worker.' );
+	}
+
+	$care = get_page_by_path( 'optional-care', OBJECT, 'page' );
+	if ( $care instanceof WP_Post ) {
+		$meta( $care->ID, 'care_own_lede', 'They can have the second double bedroom or the conservatory sofa bed.', 'Your carer can stay as one of the five guests.' );
+		$meta( $care->ID, 'care_faq_4_a', 'A carer can have the second bedroom, and there’s space', 'Your carer can stay as one of the five guests, and there’s space' );
+	}
+
+	$guides = array(
+		'chc-respite-holiday-accommodation-uk' => array( 'Plenty of guests bring their own PAs or agency staff, and a carer can have the second double bedroom.', 'Plenty of guests bring their own PAs or agency staff, who can stay as one of the five guests.' ),
+		'carers-respite-holiday-guide'         => array( 'Some families bring their own PA, who can have the second double bedroom or the sofa bed.', 'Some families bring their own PA, who can stay as one of the five guests.' ),
+	);
+	foreach ( $guides as $slug => $pair ) {
+		$post = get_page_by_path( $slug, OBJECT, 'post' );
+		if ( ! $post instanceof WP_Post ) {
+			continue;
+		}
+		$was = str_replace( array( "\r\n", "\r" ), "\n", (string) $post->post_content );
+		$now = $swap( $was, $pair[0], $pair[1] );
+		if ( $now !== $was ) {
+			wp_update_post(
+				array(
+					'ID'           => (int) $post->ID,
+					'post_content' => wp_slash( $now ),
+				)
+			);
+		}
+	}
+}
+
+/**
  * Migration option flags that must be complete before the schema gate closes.
  *
  * @return string[]
@@ -6446,6 +6532,7 @@ function restwell_content_migration_flag_keys(): array {
 		'restwell_hoist_guide_v128',
 		'restwell_hoist_guide_share_image_v129',
 		'restwell_media_alt_text_v130',
+		'restwell_carer_bedroom_wording_v131',
 	);
 }
 
@@ -6749,6 +6836,8 @@ function restwell_register_content_migrations(): void {
 	add_action( 'after_switch_theme', 'restwell_migrate_hoist_guide_share_image_v129', 167 );
 	add_action( 'init', 'restwell_migrate_media_alt_text_v130', 173 );
 	add_action( 'after_switch_theme', 'restwell_migrate_media_alt_text_v130', 168 );
+	add_action( 'init', 'restwell_migrate_carer_bedroom_wording_v131', 174 );
+	add_action( 'after_switch_theme', 'restwell_migrate_carer_bedroom_wording_v131', 169 );
 
 	add_action( 'init', 'restwell_maybe_mark_schema_current', 100 );
 	add_action( 'admin_init', 'restwell_maybe_mark_schema_current', 100 );

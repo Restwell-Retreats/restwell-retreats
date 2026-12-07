@@ -42,7 +42,7 @@ $care_cqc_link_label = $care_txt( 'care_cqc_link_label', 'Read the CQC inspectio
 $care_how_heading = $care_txt( 'care_how_heading', 'Asking for care' );
 $care_how_lede = $care_txt( 'care_how_lede', 'Mention it on the same enquiry as the house, and nothing is booked until you say yes.' );
 $care_own_heading = $care_txt( 'care_own_heading', 'Bringing your own carer' );
-$care_own_lede = $care_txt( 'care_own_lede', 'Plenty of guests do. They can have the second double bedroom or the conservatory sofa bed. They can use the hoist and shower chair, and park on the drive.' );
+$care_own_lede = $care_txt( 'care_own_lede', 'Plenty of guests do. Your carer can stay as one of the five guests. They can use the hoist and shower chair, and park on the drive.' );
 $care_pro_heading = $care_txt( 'care_pro_heading', 'For OTs, case managers and commissioners' );
 $care_pro_lede = $care_txt( 'care_pro_lede', 'Door widths, bed heights, hoist weight limits and LOLER checks are all published. We can send a written quote for the stay, ready for a funding panel. Continuity confirm the care plan and the cost once the hours and tasks are agreed.' );
 $care_day = array();
@@ -78,7 +78,7 @@ $care_faq_live    = array(
 	),
 	4 => array(
 		'q' => 'Can I bring my own carers?',
-		'a' => 'Yes. A carer can have the second bedroom, and there’s space to help with transfers and personal care. Tell us who’s coming when you enquire, and we’ll set the rooms up to suit.',
+		'a' => 'Yes. Your carer can stay as one of the five guests, and there’s space to help with transfers and personal care. Tell us who’s coming when you enquire, and we’ll set the rooms up to suit.',
 	),
 	5 => array(
 		'q' => 'Where do I see guide rates?',

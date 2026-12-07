@@ -9,6 +9,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * The organisation's description for JSON-LD: the site tagline, unless it is
+ * empty or still the legal-owner line ("from Homely Housing"), which says
+ * nothing about the business to a search engine.
+ *
+ * @return string
+ */
+function restwell_organization_schema_description(): string {
+	$tagline = trim( (string) get_bloginfo( 'description' ) );
+	if ( '' === $tagline || preg_match( '/homely\s+housing/i', $tagline ) ) {
+		return 'A private, adapted holiday bungalow in Whitstable, Kent, with optional home care from our sister company, Continuity of Care Services.';
+	}
+	return $tagline;
+}
+
 function restwell_get_organization_schema_id() {
 	$base = trailingslashit( home_url( '/' ) );
 	return apply_filters( 'restwell_organization_schema_id', $base . '#organization' );
@@ -117,7 +132,7 @@ function restwell_build_jsonld_organization() {
 			'name'        => $site_name,
 			'url'         => $site_url,
 			'telephone'   => restwell_get_public_phone_tel(),
-			'description' => get_bloginfo( 'description' ),
+			'description' => restwell_organization_schema_description(),
 			'founder'     => restwell_get_host_person_schema(),
 			'address'     => array_merge(
 				array( '@type' => 'PostalAddress' ),

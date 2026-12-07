@@ -55,7 +55,7 @@ function restwell_accessibility_equipment() {
 		array(
 			'group'         => 'transfers',
 			'name'          => __( 'Amico GoLift 400: ceiling track hoist', 'restwell-retreats' ),
-			'where'         => __( 'Main bedroom, over the profiling bed', 'restwell-retreats' ),
+			'where'         => __( 'Covers the whole accessible bedroom', 'restwell-retreats' ),
 			'lead'          => true,
 			'image'         => 'bungalow/BD2-3-LS.jpg',
 			'image_alt'     => __( 'Accessible bedroom with ceiling track hoist over the profiling bed', 'restwell-retreats' ),

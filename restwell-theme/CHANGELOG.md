@@ -5,6 +5,15 @@ This file is left out of the release zip (tools/build-release-zips.sh strips `.m
 
 ## 1.1.8 (7 Dec 2026)
 
+- **Carer wording.** Home, the FAQ, Who It's For, Optional care and two
+  guides no longer promise the second bedroom to a carer: a carer "can stay
+  as one of the five guests". Migration v131 applies it to live content,
+  keeping wp-admin edits.
+- Home heading is now "Accessible holiday cottage in Whitstable, Kent", and
+  the hoist fact reads "covering the whole bedroom". The FAQ's hoist answer
+  links to the hoist guide (v131).
+- Schema: the organisation's description no longer copies the "from Homely
+  Housing" tagline.
 - **Enquiry form fix.** The page cache keeps the enquiry, pricing and FAQ
   pages for a week, but the hidden security code in their forms only lasts
   about a day. A visitor on a cached page got "Security check failed" and

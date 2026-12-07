@@ -48,7 +48,7 @@ Restwell isn’t a registered care provider and doesn’t pretend to be one. We�
 
 You’re very welcome to. Just tell us who’s coming.
 
-A support worker can use the second bedroom, or we can think about the sleeping arrangements with you if that’s easier. Just tell us who’s coming.
+A support worker can stay as one of the five guests. Just tell us who’s coming, and we’ll plan the sleeping arrangements with you.
 
 ## For OTs, case managers and commissioners (`care_pro_lede`)
 

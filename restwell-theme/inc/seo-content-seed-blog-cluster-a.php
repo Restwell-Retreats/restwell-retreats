@@ -99,7 +99,7 @@ function restwell_get_blog_post_chc_respite_holiday_accommodation_html() {
 <p>Beacon gives free, independent advice on NHS Continuing Healthcare. You can call them on 0345 548 0300.</p>
 
 <h2>Using CHC funding at Restwell</h2>
-<p>Restwell is a private, adapted bungalow in Whitstable, and some of our guests have their care paid for through CHC. Plenty of guests bring their own PAs or agency staff, and a carer can have the second double bedroom.</p>
+<p>Restwell is a private, adapted bungalow in Whitstable, and some of our guests have their care paid for through CHC. Plenty of guests bring their own PAs or agency staff, who can stay as one of the five guests.</p>
 <p>Your care team can check the <a href=\"{$access}\">the bungalow's door widths, bed heights and hoist limits</a> before you book. If you'd like care from our sister company, Continuity of Care Services, they'll talk through what's needed.</p>
 <p>Continuity will then give you a quote to show your ICB. Read more about <a href=\"{$care}\">how care from Continuity works</a>.</p>
 

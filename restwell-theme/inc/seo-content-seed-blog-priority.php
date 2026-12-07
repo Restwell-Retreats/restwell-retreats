@@ -782,7 +782,7 @@ function restwell_get_blog_post_carers_respite_html() {
 <p>Yes. A carer's assessment must look at whether you want to work, and how caring affects that. A regular break or extra help at home can make it easier to keep your job.</p>
 
 <h2>How carers use Restwell</h2>
-<p>Restwell is a private, single-storey holiday bungalow in Whitstable. It has a ceiling track hoist, two profiling beds and a level wet room. Some families bring their own PA, who can have the second double bedroom or the sofa bed.</p>
+<p>Restwell is a private, single-storey holiday bungalow in Whitstable. It has a ceiling track hoist, two profiling beds and a level wet room. Some families bring their own PA, who can stay as one of the five guests.</p>
 <p>Others ask our sister company, Continuity of Care Services, to come in while they're here. That way, the family carer gets time off without anyone going home.</p>
 <p>Continuity is rated Good by the Care Quality Commission, and it gives you a quote once the hours are agreed. Read more about <a href=\"{$care}\">care from our sister company during your stay</a>.</p>
 
