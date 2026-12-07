@@ -2,7 +2,7 @@
 /**
  * Template Name: The Property
  *
- * Concept port from mockups — The Property.
+ * The Property template.
  *
  * @package Restwell_Retreats
  */
@@ -100,7 +100,7 @@ $prop_garden_paras   = $prop_paras(
 	)
 );
 
-// Dogs (7 Dec 2026): its own tab, for "dog friendly cottage Kent" searches.
+// Dogs: its own tab, for "dog friendly cottage Kent" searches.
 $prop_dogs_heading = $prop_heading( 'prop_dogs_heading', 'Dog-friendly, with an enclosed garden' );
 $prop_dogs_paras   = $prop_paras(
 	$prop_txt(
@@ -117,7 +117,7 @@ $prop_care_body    = $prop_txt(
 	'prop_care_body',
 	'If someone in your group needs help with personal care, our sister company, Continuity, can come into the bungalow. They’ll give you a quote once you’ve talked through what’s needed. Plenty of guests bring their own carer.'
 );
-// Pages seeded before the 9 Oct 2026 wording pass still hold the old line in meta.
+// Pages seeded before the current wording still hold the old line in meta.
 if ( 'Home care from Continuity can be added on the same enquiry, and they’ll quote for it. Bring your own carer if you prefer.' === $prop_care_body ) {
 	$prop_care_body = 'If someone in your group needs help with personal care, our sister company, Continuity, can come into the bungalow. They’ll give you a quote once you’ve talked through what’s needed. Plenty of guests bring their own carer.';
 }
@@ -168,9 +168,8 @@ get_template_part(
 	</nav>
 
 	<?php
-	// Room by room (20 Oct 2026): one section with the rooms as tabs, a large
-	// photo and a white card over its corner, in place of six identical
-	// photo-and-text rows. Uses the [data-tabs] script in shared.js: without
+	// Room by room: one section with the rooms as tabs, a large photo and a
+	// white card over its corner. Uses the [data-tabs] script in shared.js: without
 	// it every room is shown in turn. Each panel keeps its old id, so links to
 	// #wetroom or #garden still open that room.
 	$prop_wetroom_link = static function ( $para ) {
@@ -244,7 +243,7 @@ get_template_part(
 		  <?php endif; ?>
 		  <h2><?php echo esc_html( $prop_gallery_heading ); ?></h2>
 		</header>
-		<?php // A mosaic (20 Oct 2026): the garden leads large, the rest sit round it. ?>
+		<?php // A mosaic: the garden leads large, the rest sit round it. ?>
 		<ul class="gallery-grid gallery-grid--mosaic" role="list" aria-label="Property photos">
 		  <li>
 			<button type="button" class="gallery__open" data-gallery-open data-gallery-index="0" aria-label="View full size: Enclosed garden and level patio">
@@ -298,7 +297,6 @@ get_template_part(
 
 	<section class="section-y band-white" id="location" aria-labelledby="location-h">
 	  <div class="container">
-		<?php // Home's overlapping panel (20 Oct 2026), mirrored: the seafront photo on the right. ?>
 		<div class="property__layout property__layout--flip">
 		  <div class="property__copy">
 			<h2 id="location-h"><?php echo esc_html( $prop_location_heading ); ?></h2>
@@ -313,8 +311,7 @@ get_template_part(
 	</section>
 
 	<?php
-	// Optional care (20 Oct 2026): Home's teal card with Keelie and Nikki, laid
-	// out wide, in place of two small round faces. Photos published with consent.
+	// Optional care: Keelie and Nikki's photos are published with consent.
 	$prop_care_team = array(
 		array( 'journey/keelie-varney.webp', 1500, 'Keelie Varney' ),
 		array( 'journey/nikki-mackay.webp', 1429, 'Nikki Mackay' ),

@@ -1,6 +1,6 @@
 <?php
 /**
- * Concept port from mockups — Default page (dynamic title + content).
+ * Default page template (dynamic title + content).
  *
  * @package Restwell_Retreats
  */

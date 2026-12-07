@@ -42,8 +42,8 @@ if ( empty( $guide_posts ) && empty( $siblings ) && empty( $conversion ) ) {
 		</header>
 
 		<?php
-		// The first guide as Home's photo card, the rest listed beside it with a
-		// thumbnail each (22 Oct 2026). It was a two-column list of links.
+		// The first guide as a photo card, the rest listed beside it with a
+		// thumbnail each.
 		$guide_items = array();
 		foreach ( $guide_posts as $guide_post ) {
 			if ( ! $guide_post instanceof WP_Post ) {

@@ -136,7 +136,7 @@ function restwell_email_wrap( string $content, string $preview = '' ): string {
 	$year       = gmdate( 'Y' );
 	$phone      = esc_html( (string) get_option( 'restwell_phone_number', '01622 809881' ) );
 	// No hidden preview text: spam filters score invisible text against the
-	// message (mail-tester, 7 Dec 2026). The inbox shows the first line instead.
+	// message (mail-tester). The inbox shows the first line instead.
 	$pre_header = '';
 
 	return '<!DOCTYPE html>
@@ -182,36 +182,30 @@ function restwell_email_wrap( string $content, string $preview = '' ): string {
 <body style="margin:0;padding:0;background-color:#EFEFEF;font-family:Arial,Helvetica,sans-serif;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
 ' . $pre_header . '
 
-<!-- Email wrapper -->
 <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" bgcolor="#EFEFEF" style="background-color:#EFEFEF;' . restwell_email_table_reset_style() . '">
 <tr><td align="center" style="padding:24px 12px;">
 ' . restwell_email_mso_width_open( 600 ) . '
 
-  <!-- 600px card -->
   <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" align="center" bgcolor="#FFFFFF" style="max-width:600px;width:100%;background-color:#FFFFFF;' . restwell_email_table_reset_style() . '">
 
-    <!-- ─── HEADER ────────────────────────────────────────────── -->
     <tr>
       <td bgcolor="#1B4D5C" style="background-color:#1B4D5C;padding:36px 40px 0 40px;text-align:center;">
         <a href="' . $home . '" style="text-decoration:none;">
           <p style="margin:0;font-family:Georgia,\'Times New Roman\',serif;font-size:26px;font-weight:normal;letter-spacing:0.04em;color:#FFFFFF;line-height:1.2;">' . esc_html( $site ) . '</p>
           <p style="margin:6px 0 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#E8DFD0;">Accessible holidays &middot; Whitstable, Kent</p>
         </a>
-        <!-- gold rule -->
         <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin-top:28px;' . restwell_email_table_reset_style() . '">
           <tr><td height="3" bgcolor="#D4A853" style="background-color:#D4A853;font-size:0;line-height:0;">&nbsp;</td></tr>
         </table>
       </td>
     </tr>
 
-    <!-- ─── BODY ──────────────────────────────────────────────── -->
     <tr>
       <td style="padding:40px 40px 36px 40px;background-color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;">
 ' . $content . '
       </td>
     </tr>
 
-    <!-- ─── FOOTER ────────────────────────────────────────────── -->
     <tr>
       <td bgcolor="#F5EDE0" style="background-color:#F5EDE0;padding:24px 40px;text-align:center;border-top:1px solid #E8DFD0;">
         <p style="margin:0 0 6px 0;font-family:Georgia,\'Times New Roman\',serif;font-size:14px;color:#1B4D5C;font-weight:normal;">' . esc_html( $site ) . '</p>
@@ -225,12 +219,10 @@ function restwell_email_wrap( string $content, string $preview = '' ): string {
     </tr>
 
   </table>
-  <!-- /600px card -->
 ' . restwell_email_mso_width_close() . '
 
 </td></tr>
 </table>
-<!-- /Email wrapper -->
 
 </body>
 </html>';
@@ -257,7 +249,7 @@ function restwell_email_wrap_welcome( string $content, string $preview = '', boo
 	$logo_url   = esc_url( $logo );
 	$reset      = restwell_email_table_reset_style();
 	// No hidden preview text: spam filters score invisible text against the
-	// message (mail-tester, 7 Dec 2026). The inbox shows the first line instead.
+	// message (mail-tester). The inbox shows the first line instead.
 	$pre_header = '';
 
 	return '<!DOCTYPE html>

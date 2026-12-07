@@ -1,6 +1,6 @@
 <?php
 /**
- * Primary navigation: mockup chrome classes, URL resolution, fallback + mobile sheet.
+ * Primary navigation: site chrome classes, URL resolution, fallback + mobile sheet.
  *
  * @package Restwell_Retreats
  */
@@ -99,7 +99,7 @@ function restwell_nav_url_is_current( $url ) {
 }
 
 /**
- * Primary navigation tree matching mockup IA.
+ * Primary navigation tree for the site IA.
  *
  * @return array<int, array<string, mixed>>
  */
@@ -234,7 +234,7 @@ function restwell_get_primary_nav_links() {
 }
 
 /**
- * Desktop fallback nav (mockup classes). Used when no Primary menu is assigned.
+ * Desktop fallback nav (site chrome classes). Used when no Primary menu is assigned.
  */
 function restwell_render_primary_nav_fallback() {
 	$structure = restwell_get_primary_nav_structure();
@@ -277,7 +277,7 @@ function restwell_render_primary_nav_fallback() {
 }
 
 /**
- * Desktop primary nav: Appearance → Menus when assigned, else mockup fallback.
+ * Desktop primary nav: Appearance → Menus when assigned, else the built-in fallback.
  */
 function restwell_render_primary_nav() {
 	if ( has_nav_menu( 'primary' ) ) {
@@ -297,7 +297,7 @@ function restwell_render_primary_nav() {
 }
 
 /**
- * Mobile sheet fallback markup matching mockup groups.
+ * Mobile sheet fallback markup matching the desktop groups.
  */
 function restwell_render_mobile_nav_fallback() {
 	$structure   = restwell_get_primary_nav_structure();
@@ -331,7 +331,7 @@ function restwell_render_mobile_nav_fallback() {
 }
 
 /**
- * Mobile sheet: same Primary menu as desktop when assigned; else mockup fallback.
+ * Mobile sheet: same Primary menu as desktop when assigned; else the built-in fallback.
  *
  * Choice: generate from the WP menu (flattened group labels + links) so desktop and
  * mobile stay in sync. Nested depth > 1 is not supported by the sheet markup.
@@ -362,7 +362,7 @@ function restwell_render_mobile_nav() {
 }
 
 /**
- * Walker: Primary menu → mockup .nav / .nav__dropdown markup.
+ * Walker: Primary menu → .nav / .nav__dropdown markup.
  */
 class Restwell_Concept_Nav_Walker extends Walker_Nav_Menu {
 
@@ -500,7 +500,7 @@ class Restwell_Concept_Mobile_Nav_Walker extends Walker_Nav_Menu {
 	}
 
 	/**
-	 * After a top-level group's children, emit the mockup rule separator.
+	 * After a top-level group's children, emit the rule separator.
 	 *
 	 * @param string   $output Output.
 	 * @param int      $depth  Depth.
@@ -573,7 +573,7 @@ class Restwell_Concept_Mobile_Nav_Walker extends Walker_Nav_Menu {
 }
 
 /**
- * Align Primary menu CSS classes with mockup nav.
+ * Align Primary menu CSS classes with the theme nav.
  *
  * @param string[] $classes Classes.
  * @param WP_Post  $item    Item.

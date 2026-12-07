@@ -156,7 +156,7 @@ function restwell_output_jsonld_local_business( $page_id = 0 ) {
 		? restwell_get_submission_notify_email()
 		: 'hello@restwellretreats.co.uk';
 
-	// Locality only (owner decision, 1 Oct 2026, audit I02): the bungalow's
+	// Locality only: the bungalow's
 	// street is sent with the booking confirmation, never published. The
 	// postcode is cut to its outward code (CT5), whatever the site-wide field holds.
 	$address = array(
@@ -392,7 +392,7 @@ function restwell_output_jsonld_accommodation_service() {
 
 	restwell_print_jsonld( $schema );
 
-	// The bungalow itself (SEO blueprint, 23 Oct 2026). Bedrooms, guest numbers
+	// The bungalow itself. Bedrooms, guest numbers
 	// and amenities belong on an Accommodation, not on the Service above.
 	$house = array(
 		'@context'         => 'https://schema.org',

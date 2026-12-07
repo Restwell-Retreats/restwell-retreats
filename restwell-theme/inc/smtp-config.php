@@ -182,7 +182,7 @@ add_filter( 'wp_mail_content_type', 'restwell_mail_force_html_content_type' );
 /**
  * Mark HTML mail as HTML + base64 so Outlook / Exchange render it.
  *
- * WordPress defaults PHPMailer to 8bit. Enquiry templates used to emit long
+ * WordPress defaults PHPMailer to 8bit, and enquiry templates can emit long
  * single lines. RFC 5322 caps lines at 998 characters; Exchange then rewrites
  * the part as text/plain and Outlook shows the tags. Base64 wraps at 76
  * characters and avoids Outlook’s quoted-printable decoding bugs.

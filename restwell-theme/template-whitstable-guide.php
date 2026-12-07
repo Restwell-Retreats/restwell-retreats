@@ -2,7 +2,7 @@
 /**
  * Template Name: Whitstable Guide
  *
- * Concept port from mockups — Whitstable Guide.
+ * Whitstable Guide template.
  *
  * @package Restwell_Retreats
  */
@@ -38,7 +38,7 @@ $wg_spot_src = static function ( $n, $fallback_path ) use ( $restwell_wg_id ) {
 };
 
 $restwell_wg_heading = $wg_txt( 'wg_heading', 'Is Whitstable wheelchair friendly?' );
-// Pages seeded before the 9 Oct 2026 rewrite still hold the old H1 in meta.
+// Pages seeded before the current wording still hold the old H1 in meta.
 if ( 'What a day out from the bungalow is actually like' === $restwell_wg_heading ) {
 	$restwell_wg_heading = 'Is Whitstable wheelchair friendly?';
 }
@@ -121,7 +121,6 @@ get_template_part(
 	  </div>
 	</nav>
 
-	<?php // Travel times (22 Oct 2026, owner's pick from three Dribbble-led options): the times as rows in the teal card, beside the promenade at sunset. ?>
 	<section class="section-y section-y--compact band-white" aria-label="Travel times">
 	  <div class="container travel-card">
 		<dl class="travel-card__times">
@@ -154,10 +153,8 @@ get_template_part(
 	</section>
 
 	<?php
-	// Getting around (22 Oct 2026, owner's pick from "too much text"): parking,
-	// toilets and getting about without a car as three short cards over the
-	// beach path. The detail lives in the three local guides each card links
-	// to. It was three long text sections. The cards keep the old anchors.
+	// Getting around: the detail lives in the three local guides each card
+	// links to. The cards keep the old section anchors so existing links land.
 	$wg_guide_urls = array();
 	foreach ( array( 'accessible-parking-whitstable-tankerton', 'changing-places-toilets-kent-coast-days-out', 'accessible-train-travel-whitstable-kent' ) as $wg_guide_slug ) {
 		$wg_guide_post                   = get_page_by_path( $wg_guide_slug, OBJECT, 'post' );
@@ -266,8 +263,6 @@ get_template_part(
 	</section>
 
 	<?php
-	// Pubs and restaurants (22 Oct 2026): the harbour photo beside three short
-	// rows, a name, what it is and one line each. It was long notes in columns.
 	$wg_pubs = array(
 		array( 'The Plough Inn', 'https://maps.google.com/?q=The+Plough+St+Johns+Road+Whitstable', __( 'Nearest pub', 'restwell-retreats' ), __( 'Round the corner. Step-free, but no accessible loo.', 'restwell-retreats' ) ),
 		array( 'JoJo’s, Tankerton', 'https://jojosrestaurant.co.uk/', __( '20 min walk', 'restwell-retreats' ), __( 'Step-free, with an accessible loo. Book ahead.', 'restwell-retreats' ) ),
@@ -299,7 +294,7 @@ get_template_part(
 		  <p class="lede"><?php echo esc_html( $wg_towns_body ); ?></p>
 		</header>
 		<ul class="card-grid card-grid--2" role="list">
-		  <?php // Herne Bay (28 Oct 2026): the printed Welcome Guide's coast QR (page 15) promises routes "along to Tankerton and Herne Bay". Facts researched 28 Oct 2026; no parking prices or bus frequencies, as both can change. ?>
+		  <?php // Herne Bay is here because the printed Welcome Guide's coast QR (page 15) promises routes "along to Tankerton and Herne Bay". No parking prices or bus frequencies, as both can change. ?>
 		  <li id="herne-bay"><article class="media-card">
 					   <img src="<?php echo esc_url( restwell_theme_image_url( 'stock/restwell-whitstable-beach-huts-pier-view.jpg' ) ); ?>" alt="Painted beach huts on a grassy slope above the sea, with a pier in the distance" width="640" height="480" loading="lazy" />
 			<h3>Herne Bay</h3>
@@ -335,7 +330,7 @@ get_template_part(
 	</section>
 
 	<?php
-	// What's on (29 Oct 2026): up to six events from the eight slots in this
+	// What's on: up to six events from the eight slots in this
 	// page's "What’s on" tab, soonest first, then the listings for planning
 	// further ahead, which always show. An event hides itself the day after it
 	// ends (inc/whats-on.php), so with every slot empty or past only the links
@@ -399,7 +394,6 @@ get_template_part(
 	  </div>
 	</section>
 
-	<?php // The FAQ and Further reading swapped bands on 29 Oct 2026 when What's on (white) arrived above them. ?>
 	<section class="faq section-y band-subtle" id="faq" aria-labelledby="faq-h">
 	  <div class="container">
 		<div class="faq__layout">

@@ -162,14 +162,12 @@ function restwell_crm_enquiry_detail( int $id ) {
 
 		<div class="rw-detail-layout">
 
-			<!-- ── Left: enquiry details ─────────────────────────────────── -->
 			<?php restwell_crm_render_enquiry_main( $row, $promote_url ); ?>
 
-			<!-- ── Right: status, notes, actions ────────────────────────── -->
 			<?php restwell_crm_render_enquiry_sidebar( $row, $notes, $statuses, $follow_up_value, $mailto, $promote_url ); ?>
 
-		</div><!-- grid -->
-	</div><!-- .wrap -->
+		</div>
+	</div>
 	<?php
 }
 
@@ -251,7 +249,7 @@ function restwell_crm_render_enquiry_main( $row, string $promote_url ) {
 								$contact_fields[ __( 'Health-data consent', 'restwell-retreats' ) ] = esc_html__( 'Yes — care/accessibility notes', 'restwell-retreats' );
 							}
 						}
-						// Preferred dates moved out of this read-only block — they get
+						// Preferred dates aren't in this read-only block — they get
 						// their own editable panel below so staff can update them without
 						// needing a separate edit screen. Guests and funding stay read-only:
 						// guest count edits are rare and would warrant their own UX, and
@@ -513,8 +511,8 @@ function restwell_crm_render_enquiry_main( $row, string $promote_url ) {
 							?>
 						</p>
 
-					</div><!-- .inside -->
-				</div><!-- .postbox -->
+					</div>
+				</div>
 
 				<?php restwell_crm_render_enquiry_delete( $row ); ?>
 			</div>
@@ -535,7 +533,6 @@ function restwell_crm_render_enquiry_main( $row, string $promote_url ) {
 function restwell_crm_render_enquiry_sidebar( $row, array $notes, array $statuses, string $follow_up_value, string $mailto, string $promote_url ) {
 	?>
 			<div class="rw-detail-layout__sidebar">
-				<!-- Status + follow-up form -->
 				<form method="post" action="">
 					<?php wp_nonce_field( 'restwell_crm_action', 'rw_crm_nonce' ); ?>
 					<input type="hidden" name="rw_enquiry_id" value="<?php echo esc_attr( $row->id ); ?>">
@@ -554,7 +551,6 @@ function restwell_crm_render_enquiry_sidebar( $row, array $notes, array $statuse
 								<?php endforeach; ?>
 							</select>
 
-							<!-- Status timestamps -->
 							<?php
 							$ts_fields = array(
 								'contacted_at'  => __( 'Contacted', 'restwell-retreats' ),
@@ -633,7 +629,6 @@ function restwell_crm_render_enquiry_sidebar( $row, array $notes, array $statuse
 					<?php endif; ?>
 				</section>
 
-				<!-- Activity log (append-only notes) -->
 				<div class="postbox">
 					<div class="postbox-header">
 						<h2 class="hndle"><span><?php esc_html_e( 'Activity Log', 'restwell-retreats' ); ?></span></h2>
@@ -666,7 +661,6 @@ function restwell_crm_render_enquiry_sidebar( $row, array $notes, array $statuse
 							</div>
 						<?php endif; ?>
 
-						<!-- Add note form -->
 						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="rw-add-note-form">
 							<?php wp_nonce_field( 'restwell_crm_add_note' ); ?>
 							<input type="hidden" name="action" value="restwell_crm_add_note" />
@@ -686,7 +680,7 @@ function restwell_crm_render_enquiry_sidebar( $row, array $notes, array $statuse
 						</form>
 
 					</div>
-				</div><!-- .postbox activity log -->
+				</div>
 
 				<?php
 				$can_resend    = empty( $row->anonymised_at ) && function_exists( 'restwell_email_enquiry_notification' );
@@ -735,7 +729,7 @@ function restwell_crm_render_enquiry_sidebar( $row, array $notes, array $statuse
 					</div>
 				<?php endif; ?>
 
-			</div><!-- right column -->
+			</div>
 	<?php
 }
 

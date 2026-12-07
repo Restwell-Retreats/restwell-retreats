@@ -428,7 +428,7 @@ function restwell_crm_handle_save_settings() {
 
 	// RESTWELL_MAILCHIMP_API_KEY in wp-config still wins when it is defined. Otherwise
 	// the key is saved here, not autoloaded, so the owner can manage it from admin
-	// (24 Oct 2026: production refused to store it, and wp-config is out of reach).
+	// (wp-config is out of reach on the live host).
 	if ( '' !== $mailchimp_api_key ) {
 		update_option( 'restwell_mailchimp_api_key', $mailchimp_api_key, false );
 	} elseif ( ! empty( $_POST['restwell_mailchimp_api_key_clear'] ) ) {

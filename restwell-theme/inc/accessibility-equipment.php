@@ -246,8 +246,8 @@ function restwell_accessibility_equipment_groups() {
 		'wet-room'   => array(
 			'title' => __( 'Wet room', 'restwell-retreats' ),
 			'lede'  => __( 'The wet room is level from the door to the shower, with no lip at the entrance. It was designed with Care Spaces. Inside there’s a tilting shower chair, a toilet that washes and dries, and a basin you can raise or lower.', 'restwell-retreats' ),
-			// The shower chair's two figures (22 Oct 2026, owner's pick): the
-			// thermostatic valve and the stool's rating read as the chair's.
+			// The shower chair's own two figures: the thermostatic valve's and the
+			// stool's rating would read as the chair's.
 			'facts' => array(
 				array(
 					'value' => '40°',

@@ -2,7 +2,7 @@
 /**
  * Template Name: Resources
  *
- * Concept port from mockups — Resources.
+ * Resources template.
  *
  * @package Restwell_Retreats
  */
@@ -89,9 +89,9 @@ get_template_part(
 			),
 		),
 		'post_id'    => (int) get_queried_object_id(),
-		/* Force a coastal hero (a seeded woodland attachment must not override). A
-		   daylight seafront since 13 Oct 2026: the sunset huts went near-black
-		   under the scrim. */
+		/* Force a coastal hero (a seeded woodland attachment must not override).
+		   A daylight seafront, because a sunset photo goes near-black under the
+		   scrim. */
 		'image_url'  => function_exists( 'restwell_theme_image_url' )
 			? restwell_theme_image_url( 'bungalow/WHIT-SEAFRONT-4-LS.jpg' )
 			: '',
@@ -119,7 +119,6 @@ get_template_part(
 		  <p class="lede">This is the usual pattern for each route, but your own coordinator has the last word.</p>
 		</header>
 
-		<?php // M-Design's tabs over a deep-teal card (22 Oct 2026): each route's words in white, its photo on the right. It was open text on the white band. ?>
 		<div class="funding-tabs" data-tabs>
 		<div class="funding-tabs__list" role="tablist" aria-label="<?php esc_attr_e( 'Funding routes', 'restwell-retreats' ); ?>" hidden>
 		  <button type="button" role="tab" id="route-tab-1" aria-controls="local-authority" aria-selected="true"><?php esc_html_e( 'Care Act', 'restwell-retreats' ); ?></button>
@@ -283,8 +282,6 @@ get_template_part(
 	<section class="section-y band-white" id="help" aria-labelledby="help-h">
 	  <div class="container">
 		<?php
-		// What we send (22 Oct 2026): Pricing's payment panel, mirrored, the three
-		// documents on a white panel over the bedroom. It was text rows with icons.
 		$res_send_docs = array(
 			array(
 				'title' => __( 'Written quote at published rates', 'restwell-retreats' ),

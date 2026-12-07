@@ -2,7 +2,7 @@
 /**
  * Template Name: How It Works
  *
- * Concept port from mockups — How It Works.
+ * How It Works template.
  *
  * @package Restwell_Retreats
  */
@@ -325,11 +325,9 @@ get_template_part(
 	  </div>
 	</nav>
 
-	<?php // One composition: heading, intro and the three steps in one column, the photo beside them (was a photo row with the steps bolted on underneath). ?>
 	<?php
-	// Enquire, confirm, arrive (21 Oct 2026): a photo per step, three across on
-	// the page grid. The house for the enquiry, the bedroom set up for you,
-	// the front door for arrival.
+	// Enquire, confirm, arrive: a photo per step. The house for the enquiry,
+	// the bedroom set up for you, the front door for arrival.
 	$hiw_step_photos = array(
 		array( 'bungalow/EX-1-LS.jpg', 1920, 1200 ),
 		array( 'bungalow/BD2-2-LS.jpg', 2400, 1500 ),
@@ -408,8 +406,8 @@ get_template_part(
 	</section>
 
 	<?php
-	// Adding care (21 Oct 2026): the teal card The Property uses, Keelie and
-	// Nikki named under their photos (no role claim: others answer care calls).
+	// Adding care: Keelie and Nikki are named under their photos, with no role
+	// claim, because others answer care calls.
 	$hiw_care_team = array(
 		array( 'journey/keelie-varney.webp', 1500, 'Keelie Varney' ),
 		array( 'journey/nikki-mackay.webp', 1429, 'Nikki Mackay' ),

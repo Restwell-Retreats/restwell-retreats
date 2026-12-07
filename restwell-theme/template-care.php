@@ -2,7 +2,7 @@
 /**
  * Template Name: Optional Care
  *
- * Concept port from mockups — Optional care.
+ * Optional care template.
  *
  * @package Restwell_Retreats
  */
@@ -84,7 +84,7 @@ $care_faq_live    = array(
 		'q' => 'Where do I see guide rates?',
 		'a' => 'You’ll find them on the Pricing page. Continuity will give you a quote once the hours and tasks are agreed.',
 	),
-	// Folded in from the holiday backup plan guide (26 Oct 2026).
+	// From the holiday backup plan guide, which redirects here.
 	6 => array(
 		'q' => 'What if my own carer can’t come?',
 		'a' => 'Call us on 01622 809881 as soon as you know, even mid-stay. We’ll check whether anyone from Continuity is free to cover, and they’ll give you a quote. A written note of your daily routine helps anyone stepping in.',
@@ -127,8 +127,8 @@ $care_link_phrase = static function ( $escaped, $phrase, $url ) {
 
 <main id="main-content">
 <?php
-// Built only from sections the rest of the site already uses (14 Oct 2026,
-// after bespoke layouts read as a different site): the interior photo hero,
+// Built only from sections the rest of the site already uses, so the page
+// doesn't read as a different site: the interior photo hero,
 // the subnav, Who It's For's photo cards and pull quote, How It Works' split
 // with facts and its route of steps. Large photos come from the professional
 // shoot only.
@@ -182,7 +182,6 @@ $care_day_photos = array(
 		  <p class="lede"><?php echo esc_html( $care_day_lede ); ?></p>
 		  <?php endif; ?>
 		</header>
-		<?php // Who It's For's kit cards (22 Oct 2026): morning large, the day and the night beside it. It was three cards in a row. ?>
 		<ul class="kit-cards" role="list">
 		  <?php foreach ( $care_day as $care_day_i => $care_moment ) : ?>
 				<?php
@@ -252,7 +251,6 @@ $care_day_photos = array(
 
 	<section class="section-y band-subtle" id="how-care-works" aria-labelledby="how-care-works-h">
 	  <div class="container">
-		<?php // Asking for care (22 Oct 2026): Pricing's payment panel, the three steps on a white panel over the patio. It was a list beside a photo. ?>
 		<div class="property__layout">
 		  <div class="property__copy">
 			<h2 id="how-care-works-h"><?php echo esc_html( $care_how_heading ); ?></h2>
@@ -282,7 +280,6 @@ $care_day_photos = array(
 
 	<section class="section-y band-white" id="bring-your-own-carer" aria-labelledby="own-carer-h">
 	  <div class="container">
-		<?php // Bringing your own carer (22 Oct 2026): Home's photo card beside the teal card, both cards' words at the foot. It was a photo beside text. ?>
 		<ul class="care-choices care-choices--foot" role="list">
 		  <li class="care-choice care-choice--own">
 			<img class="care-choice__photo" src="<?php echo esc_url( restwell_theme_image_url( 'bungalow/SB-1-LS.jpg' ) ); ?>" alt="<?php esc_attr_e( 'The conservatory, with the sofa bed made up as a sofa', 'restwell-retreats' ); ?>" width="2400" height="1500" sizes="(min-width: 960px) 660px, 100vw" loading="lazy" decoding="async" />

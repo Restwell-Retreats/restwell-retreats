@@ -124,8 +124,8 @@ function restwell_sitemap_exclude_demo_and_noindex_pages( $args, $post_type ) {
 		$args['post__not_in'] = $exclude_ids;
 	}
 
-	// Exclude meta_noindex=1 without a posts_per_page cap (a 51st noindex URL
-	// used to leak into wp-sitemap). NOT EXISTS keeps ordinary posts in.
+	// Exclude meta_noindex=1 without a posts_per_page cap (with a cap, a 51st
+	// noindex URL leaks into wp-sitemap). NOT EXISTS keeps ordinary posts in.
 	$noindex_clause = array(
 		'relation' => 'OR',
 		array(

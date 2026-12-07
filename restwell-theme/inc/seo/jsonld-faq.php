@@ -154,7 +154,7 @@ function restwell_get_faq_page_default_pairs() {
  *
  * FAQPage schema is built from the finished HTML, so it always matches the
  * visible questions and answers: parity by construction, whichever template
- * printed the accordion (decided 1 Oct 2026, audit I16). Duplicate questions
+ * printed the accordion. Duplicate questions
  * are listed once. Pure PHP, so tests/FaqSchemaParityTest.php can exercise it.
  *
  * @param string $html Page HTML.

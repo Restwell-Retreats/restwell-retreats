@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * The supporting "mill" posts that stay noindex, follow.
  *
  * Source of truth: copy-overwrites/mill-posts.md. The five kept guides and the
- * Batch D, E and F rewrites (26 Oct 2026) are indexable. The posts below are
+ * Batch D, E and F rewrites are indexable. The posts below are
  * waiting to be folded into a page, or already were. Enforced in code so a
  * re-seed or a fresh database cannot quietly make them indexable.
  *
@@ -81,8 +81,7 @@ function restwell_count_indexable_posts_in_term( $term ) {
 }
 
 /**
- * Category archives need at least this many indexable posts to be indexed
- * (decided 1 Oct 2026, audit I31).
+ * Category archives need at least this many indexable posts to be indexed.
  */
 const RESTWELL_MIN_INDEXABLE_TERM_POSTS = 3;
 
@@ -236,8 +235,8 @@ remove_action( 'wp_head', 'rel_canonical' );
  * @return array
  */
 function restwell_robots_noindex_utility_views( $robots ) {
-	// Category archives repeat the blog index, so they're never indexed (7 Dec
-	// 2026); follow lets Google reach the posts through them.
+	// Category archives repeat the blog index, so they're never indexed;
+	// follow lets Google reach the posts through them.
 	$thin_term = is_tag() && restwell_count_indexable_posts_in_term( get_queried_object() ) < RESTWELL_MIN_INDEXABLE_TERM_POSTS;
 	if ( is_search() || is_404() || is_category() || $thin_term || restwell_is_noindex_singular_request() ) {
 		$robots['noindex'] = true;

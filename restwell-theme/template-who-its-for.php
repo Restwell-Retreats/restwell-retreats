@@ -2,7 +2,7 @@
 /**
  * Template Name: Who It's For
  *
- * Concept port from mockups — Who It's For.
+ * Who It's For template.
  *
  * @package Restwell_Retreats
  */
@@ -144,7 +144,7 @@ $wif_personas = array(
 	),
 );
 
-// One photo and panel id per group for the tabs (21 Oct 2026), in $wif_personas order.
+// One photo and panel id per group for the tabs, in $wif_personas order.
 $wif_persona_tabs = array(
 	array( 'families', 'journey/guest-harbour-beach.jpg', 1620, 1012, __( 'A guest in a powered wheelchair and a companion on Harbour Beach, Whitstable', 'restwell-retreats' ) ),
 	array( 'carers', 'bungalow/BD1-2-LS.jpg', 2400, 1500, __( 'The second double bedroom', 'restwell-retreats' ) ),
@@ -216,7 +216,7 @@ $wif_fund_la_bullets = function_exists( 'restwell_wif_bullet_list' )
 		)
 	)
 	: array();
-// Pages seeded before the 9 Oct 2026 pass still hold last year's figure line in meta.
+// Pages seeded before the current wording still hold last year's figure line in meta.
 $wif_fund_la_bullets = array_map(
 	static function ( $bullet ) {
 		return 0 === strpos( (string) $bullet, 'Capital limits 2024/25' )
@@ -315,7 +315,6 @@ get_template_part(
 			<h2 id="situations-h"><?php echo esc_html( $wif_audience_heading ); ?></h2>
 			<p class="lede"><?php echo esc_html( $wif_audience_intro ); ?></p>
 		  </header>
-		  <?php // The Property's room tabs (21 Oct 2026): one group per tab, a photo each. It was four long text rows. ?>
 		  <div class="room-tour room-tour--groups" data-tabs>
 			<div class="room-tour__nav">
 			  <div class="room-tour__tabs" role="tablist" aria-label="<?php esc_attr_e( 'Who it’s for', 'restwell-retreats' ); ?>" hidden>
@@ -360,7 +359,6 @@ get_template_part(
 		  <h2 id="access-h">Wet room, hoist and kitchen already fitted</h2>
 		  <p class="lede"><?php echo esc_html( $wif_visual_intro ); ?></p>
 		</header>
-		<?php // Home's photo cards (21 Oct 2026): the wet room large, the hoist and kitchen beside it. It was three cards in a row. ?>
 		<ul class="kit-cards" role="list">
 		  <?php foreach ( $wif_kit_cards as $kit_card ) : ?>
 				<?php
@@ -407,8 +405,7 @@ get_template_part(
 	</section>
 
 	<?php
-	// Optional home care (21 Oct 2026): the teal card The Property and How It
-	// Works use, Keelie and Nikki by name only. It was small round faces.
+	// Optional home care: Keelie and Nikki by name only.
 	$wif_care_team = array(
 		array( 'journey/keelie-varney.webp', 1500, 'Keelie Varney' ),
 		array( 'journey/nikki-mackay.webp', 1429, 'Nikki Mackay' ),
@@ -461,7 +458,6 @@ get_template_part(
 	  </div>
 	</section>
 
-	<?php // What happens when you get in touch? (21 Oct 2026): How It Works' photo per step. ?>
 	<section class="section-y band-subtle" id="next" aria-labelledby="next-h">
 	  <div class="container">
 		<header class="section-head">

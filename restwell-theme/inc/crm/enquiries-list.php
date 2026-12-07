@@ -255,7 +255,7 @@ function restwell_crm_render_enquiries_panel( array $list ) {
 					<?php endif; ?>
 				</div>
 			</form>
-		</div><!-- .rw-enquiries-controls -->
+		</div>
 
 		<?php if ( $banner_text ) : ?>
 			<div class="rw-list-filter-banner">
@@ -355,10 +355,10 @@ function restwell_crm_render_enquiries_panel( array $list ) {
 						<?php endforeach; ?>
 					</tbody>
 				</table>
-			</div><!-- .rw-table-shell--enquiries -->
+			</div>
 		</form>
 
 		<?php endif; ?>
-	</div><!-- .rw-enquiries-panel -->
+	</div>
 	<?php
 }

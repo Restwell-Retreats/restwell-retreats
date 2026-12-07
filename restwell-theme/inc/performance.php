@@ -174,11 +174,11 @@ function restwell_preload_front_page_hero_image() {
 add_action( 'wp_head', 'restwell_preload_front_page_hero_image', 1 );
 
 /**
- * Keep LiteSpeed Cache's lazy loading off the hero photos (7 Dec 2026).
+ * Keep LiteSpeed Cache's lazy loading off the hero photos.
  *
  * LiteSpeed swaps every <img> for a placeholder and loads the real photo
  * from JavaScript. On the hero, which is the largest thing on the first
- * screen, that held back the main photo until the script ran. Heroes carry
+ * screen, that holds back the main photo until the script runs. Heroes carry
  * data-no-lazy="1"; these filters add the class as well, in case the
  * attribute is not honoured by the installed version.
  *
@@ -194,11 +194,11 @@ add_filter( 'litespeed_media_lazy_img_cls_excludes', 'restwell_litespeed_skip_he
 
 /**
  * Home: hold Chrome's first paint until the hero and the start of the
- * at-a-glance strip have arrived (7 Dec 2026).
+ * at-a-glance strip have arrived.
  *
  * The hero text sits at the foot of the hero. On a slow connection Chrome
- * painted it part-way through the HTML, then the buttons and the strip
- * arrived and pushed it up. That jump was most of the site's layout shift
+ * paints it part-way through the HTML, then the buttons and the strip
+ * arrive and push it up, and that jump is most of the site's layout shift
  * score. Browsers without rel="expect" ignore the tag, and Chrome stops
  * waiting after a short limit, so it can't hold the page blank.
  */
@@ -211,8 +211,8 @@ function restwell_expect_front_page_glance() {
 add_action( 'wp_head', 'restwell_expect_front_page_glance', 1 );
 
 /**
- * Small tab icon plus a touch icon; the 512px original cost 63 KB on every
- * first visit when it was the only icon offered.
+ * Small tab icon plus a touch icon, so first visits don't download the
+ * 512px original (63 KB) as the only icon offered.
  */
 function restwell_output_media_site_icon() {
 	$base = get_template_directory_uri() . '/assets/';

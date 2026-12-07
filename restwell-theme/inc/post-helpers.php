@@ -144,9 +144,9 @@ function restwell_get_blog_fallback_pool() {
  * @return array{0:string,1:string} URL and alt text.
  */
 /**
- * One distinct image per seeded guide (audit I20): every post used to share
- * the coastline panorama as its social image, and the rotating pool repeated
- * on the blog grid. Real bungalow photos where the topic is the house.
+ * One distinct image per seeded guide (audit I20), so posts don't all share
+ * the coastline panorama as their social image or repeat the rotating pool on
+ * the blog grid. Real bungalow photos where the topic is the house.
  *
  * @return array<string, string> post slug => theme image path
  */
@@ -232,7 +232,7 @@ function restwell_first_nonempty_string( $value, $fallback ) {
 add_filter( 'get_the_archive_title_prefix', '__return_empty_string' );
 
 /**
- * Post byline: who wrote the guides (decided 1 Oct 2026, audit I19).
+ * Post byline: who wrote the guides.
  * The visible byline and the BlogPosting author Person both read from here.
  *
  * @return array{name:string,url:string}

@@ -357,7 +357,7 @@ function restwell_ensure_registered_theme_pages() {
 		return;
 	}
 
-	// Concurrent first requests used to each insert the same page (two
+	// Concurrent first requests can each insert the same page (two
 	// /accessibility/ pages, terms-and-conditions-2, /home/ twice, /blog-2/).
 	// Only the request holding the lock creates pages; the others carry on.
 	if ( ! restwell_take_page_creation_lock() ) {

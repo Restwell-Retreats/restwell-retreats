@@ -1,5 +1,5 @@
 /**
- * Shared mockup behaviours: mobile nav, desktop nav dropdowns, FAQ accordion,
+ * Shared behaviours: mobile nav, desktop nav dropdowns, FAQ accordion,
  * gallery lightbox, interior/home header solidify.
  */
 (function () {
@@ -978,7 +978,7 @@
       msSyncHealthConsentRequired();
       msSyncDateOrder();
       // Every constrained field, not only [required]: min/max on guests and the
-      // date order used to pass step 2 unchecked (audit I21).
+      // date order would otherwise pass step 2 unchecked (audit I21).
       var fields = Array.prototype.slice.call(panel.querySelectorAll('input, select, textarea')).filter(function (input) {
         return input.willValidate && input.type !== 'hidden';
       });

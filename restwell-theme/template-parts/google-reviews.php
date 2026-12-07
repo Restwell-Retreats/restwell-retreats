@@ -73,7 +73,7 @@ if ( empty( $review_cards ) ) {
 			<h2 id="testimonials-h"><?php echo esc_html( $reviews_heading ); ?></h2>
 		</header>
 		<?php
-		// A wall, not a row (19 Oct 2026): the first review large on a gold
+		// A wall, not a row: the first review large on a gold
 		// card, the rest on white cards, with two real photos set among them.
 		// Three or more reviews fill the grid; fewer stack without photos.
 		$review_cards  = array_values(

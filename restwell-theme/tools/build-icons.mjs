@@ -1,6 +1,6 @@
 // Generate inc/icons.php: the Lucide icons the theme uses, as PHP strings, so
 // every pictogram on the site comes from one set on one 24px grid with one
-// stroke weight (13 Oct 2026; the hand-drawn icons were all slightly different).
+// stroke weight.
 //
 // Source: lucide-react in the repo's node_modules (ISC licence; the notice is
 // copied into the generated file). Add a name to ICONS and re-run:

@@ -333,8 +333,8 @@ function restwell_page_content_meta_box_callback( WP_Post $post ) {
 			$index++;
 		}
 		?>
-			</div><!-- .restwell-meta-fields__panels -->
-		</div><!-- .restwell-meta-fields__layout -->
+			</div>
+		</div>
 	</div>
 	<?php
 }

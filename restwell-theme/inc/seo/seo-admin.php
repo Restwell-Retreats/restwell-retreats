@@ -77,7 +77,6 @@ function restwell_seo_admin_meta_box_callback( $post ) {
 		data-seo-default-desc="<?php echo esc_attr( $seo_defs['meta_description'] ?? '' ); ?>"
 	>
 
-		<!-- Focus keyphrase -->
 		<div class="rw-seo__field">
 			<label class="rw-seo__label" for="rw_focus_keyphrase">
 				<?php esc_html_e( 'Focus keyphrase', 'restwell-retreats' ); ?>
@@ -93,7 +92,6 @@ function restwell_seo_admin_meta_box_callback( $post ) {
 			/>
 		</div>
 
-		<!-- ── SERP preview ─────────────────────────────────────────────── -->
 		<div class="rw-seo__section rw-seo__serp-preview" aria-label="<?php esc_attr_e( 'SERP preview', 'restwell-retreats' ); ?>">
 			<p class="rw-seo__section-label"><?php esc_html_e( 'Search result preview', 'restwell-retreats' ); ?></p>
 			<div class="rw-seo__serp-box">
@@ -103,7 +101,6 @@ function restwell_seo_admin_meta_box_callback( $post ) {
 			</div>
 		</div>
 
-		<!-- Meta title -->
 		<div class="rw-seo__field">
 			<label class="rw-seo__label" for="rw_meta_title">
 				<?php esc_html_e( 'SEO title', 'restwell-retreats' ); ?>
@@ -122,7 +119,6 @@ function restwell_seo_admin_meta_box_callback( $post ) {
 			</p>
 		</div>
 
-		<!-- Meta description -->
 		<div class="rw-seo__field">
 			<label class="rw-seo__label" for="rw_meta_description">
 				<?php esc_html_e( 'Meta description', 'restwell-retreats' ); ?>
@@ -139,7 +135,6 @@ function restwell_seo_admin_meta_box_callback( $post ) {
 			</p>
 		</div>
 
-		<!-- ── Social preview ───────────────────────────────────────────── -->
 		<div class="rw-seo__section" aria-label="<?php esc_attr_e( 'Social preview', 'restwell-retreats' ); ?>">
 			<p class="rw-seo__section-label"><?php esc_html_e( 'Social card preview', 'restwell-retreats' ); ?></p>
 
@@ -179,7 +174,6 @@ function restwell_seo_admin_meta_box_callback( $post ) {
 			</div>
 		</div>
 
-		<!-- OG image -->
 		<div class="rw-seo__field rw-seo__og-image-row">
 			<label class="rw-seo__label" for="rw_og_image_id"><?php esc_html_e( 'OG / social image', 'restwell-retreats' ); ?></label>
 			<input type="hidden" id="rw_og_image_id" name="og_image_id" value="<?php echo esc_attr( (string) $og_image_id ); ?>" />
@@ -200,7 +194,6 @@ function restwell_seo_admin_meta_box_callback( $post ) {
 			</div>
 		</div>
 
-		<!-- OG type -->
 		<div class="rw-seo__field rw-seo__field--half">
 			<label class="rw-seo__label" for="rw_meta_og_type">
 				<?php esc_html_e( 'OG type', 'restwell-retreats' ); ?>
@@ -211,7 +204,6 @@ function restwell_seo_admin_meta_box_callback( $post ) {
 			</select>
 		</div>
 
-		<!-- Canonical -->
 		<div class="rw-seo__field">
 			<label class="rw-seo__label" for="rw_meta_canonical">
 				<?php esc_html_e( 'Canonical URL', 'restwell-retreats' ); ?>
@@ -229,7 +221,6 @@ function restwell_seo_admin_meta_box_callback( $post ) {
 			/>
 		</div>
 
-		<!-- No-index -->
 		<div class="rw-seo__field rw-seo__field--checkbox">
 			<label for="rw_meta_noindex" class="rw-seo__checkbox-label">
 				<input type="hidden" name="meta_noindex" value="0" />
@@ -244,7 +235,6 @@ function restwell_seo_admin_meta_box_callback( $post ) {
 			</label>
 		</div>
 
-		<!-- ── SEO analysis panel ───────────────────────────────────────── -->
 		<div class="rw-seo__section" aria-label="<?php esc_attr_e( 'SEO analysis', 'restwell-retreats' ); ?>">
 			<p class="rw-seo__section-label"><?php esc_html_e( 'SEO analysis', 'restwell-retreats' ); ?></p>
 			<ul class="rw-seo__checks" id="rw-seo-checks" aria-live="polite">
@@ -252,7 +242,6 @@ function restwell_seo_admin_meta_box_callback( $post ) {
 			</ul>
 		</div>
 
-		<!-- ── Schema on the live page (read from its JSON-LD by seo-admin.js) ── -->
 		<div class="rw-seo__section rw-seo__schema-panel" aria-label="<?php esc_attr_e( 'Schema on this page', 'restwell-retreats' ); ?>">
 			<p class="rw-seo__section-label"><?php esc_html_e( 'Schema on this page', 'restwell-retreats' ); ?></p>
 			<ul class="rw-seo__schema-list" id="rw-seo-schema" aria-live="polite">
@@ -260,7 +249,7 @@ function restwell_seo_admin_meta_box_callback( $post ) {
 			</ul>
 		</div>
 
-	</div><!-- /.rw-seo -->
+	</div>
 	<?php
 }
 
@@ -672,8 +661,8 @@ function restwell_seo_admin_render_checks( array $checks ) {
 /**
  * Re-run the checks while someone types in the SEO fields.
  *
- * The browser used to score the fields itself with different rules, so the
- * editor and the SEO table disagreed (24 Oct 2026). Now it asks the server.
+ * The browser asks the server rather than scoring the fields itself, so the
+ * editor and the SEO table always use the same rules.
  */
 function restwell_seo_admin_ajax_live_checks() {
 	$post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;

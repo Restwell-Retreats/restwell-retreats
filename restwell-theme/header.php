@@ -1,6 +1,6 @@
 <?php
 /**
- * Header template — mockup chrome (shared.css / shared.js).
+ * Header template — site chrome (shared.css / shared.js).
  *
  * @package Restwell_Retreats
  */

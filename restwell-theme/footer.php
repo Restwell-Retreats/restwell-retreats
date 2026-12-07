@@ -1,6 +1,6 @@
 <?php
 /**
- * Footer template — mockup chrome (partner + legal; mid-cta lives on pages).
+ * Footer template — site chrome (partner + legal; mid-cta lives on pages).
  *
  * @package Restwell_Retreats
  */

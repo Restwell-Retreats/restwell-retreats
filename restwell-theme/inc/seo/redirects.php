@@ -52,7 +52,7 @@ function restwell_redirect_legacy_carers_guide_slug() {
 add_action( 'template_redirect', 'restwell_redirect_legacy_carers_guide_slug', 21 );
 
 /**
- * Guides folded into Optional Care (Batch D, 26 Oct 2026): their addresses
+ * Guides folded into Optional Care (Batch D): their addresses
  * point at the section that now holds the advice. Only on a 404, so a guide
  * someone republishes in wp-admin still shows.
  *

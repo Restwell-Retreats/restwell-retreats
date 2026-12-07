@@ -2,7 +2,7 @@
 /**
  * Template Name: Accessibility
  *
- * Concept port from mockups — Accessibility.
+ * Accessibility template.
  *
  * @package Restwell_Retreats
  */
@@ -226,11 +226,9 @@ get_template_part( 'template-parts/concept/photo-hero', null, $acc_hero_args );
 	<section class="section-y band-subtle" id="statement" aria-labelledby="statement-h">
 	  <div class="container">
 		<?php
-		// The house in numbers (20 Oct 2026): a typed index after a luxury
-		// listing site on Dribbble, each item's name on the left and a large
-		// light number on the right, with the front door beside it. Each label
-		// splits at its comma into a name and a note ("Front door" / "clear
-		// opening"), so the copy stays one editable field.
+		// The house in numbers: each label splits at its comma into a name and
+		// a note ("Front door" / "clear opening"), so the copy stays one
+		// editable field.
 		$acc_figure_kses = array(
 			'span' => array(
 				'class' => true,
@@ -346,7 +344,7 @@ get_template_part( 'template-parts/concept/photo-hero', null, $acc_hero_args );
 	 * and models, safe working loads and clearances — no marketing adjectives.
 	 * Figures come from the manufacturers' own spec sheets. Each room is a
 	 * chapter (photo, headline numbers), then one spec card per piece of kit
-	 * with its figures in a two-column key grid (5 Oct 2026 redesign). The
+	 * with its figures in a two-column key grid. The
 	 * property page remains the full room tour.
 	 */
 	$acc_equipment    = restwell_accessibility_equipment();
@@ -504,10 +502,8 @@ get_template_part( 'template-parts/concept/photo-hero', null, $acc_hero_args );
 				  <div class="acc-room__body">
 					<?php
 					/*
-					 * The kit as tabs (22 Oct 2026, owner's pick from three
-					 * Dribbble-led options): the room photo beside one item's
-					 * spec sheet, a tab per item. The tab list ships hidden, so
-					 * without script every sheet shows in turn. One item, no tabs.
+					 * The kit as tabs, one per item. The tab list ships hidden,
+					 * so without script every sheet shows in turn. One item, no tabs.
 					 */
 					$acc_kit_tabbed = count( $acc_group_items ) > 1;
 					?>
@@ -592,7 +588,7 @@ get_template_part( 'template-parts/concept/photo-hero', null, $acc_hero_args );
 		</details>
 
 		<?php
-		// Off for now (24 Oct 2026): no PDF ships, so this box stays hidden until
+		// Off for now: no PDF ships, so this box stays hidden until
 		// tools/build-access-statement.mjs builds one again.
 		$acc_pdf_url  = function_exists( 'restwell_access_statement_pdf_url' ) ? restwell_access_statement_pdf_url() : '';
 		$acc_pdf_size = function_exists( 'restwell_access_statement_pdf_size' ) ? restwell_access_statement_pdf_size() : '';
@@ -616,7 +612,7 @@ get_template_part( 'template-parts/concept/photo-hero', null, $acc_hero_args );
 	  </div>
 	</section>
 
-	<?php // Its own section (11 Oct 2026): it closed the equipment band as a sixth block and read as part of the kit list. ?>
+	<?php // Its own section, so the limits don't read as part of the kit list. ?>
 	<section class="section-y section-y--slim band-white acc-limits" id="acc-limits" aria-labelledby="acc-limits-h">
 	  <div class="container acc-limits__layout">
 		<header class="section-head">
@@ -651,8 +647,7 @@ get_template_part( 'template-parts/concept/photo-hero', null, $acc_hero_args );
 	  <div class="container">
 		<?php
 		/*
-		 * Getting around (20 Oct 2026): Home's overlapping panel, mirrored, over
-		 * a guest on Harbour Beach. The good and the challenges are a pair, so
+		 * Getting around. The good and the challenges are a pair, so
 		 * they sit as two tabs in the panel ([data-tabs] in shared.js; without
 		 * it both lists show). The reality is the conclusion, a line under them
 		 * with the guide linked, not a third box of equal weight.

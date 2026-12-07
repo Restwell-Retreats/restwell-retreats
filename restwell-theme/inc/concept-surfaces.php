@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Page templates / surfaces ported to the mockup system (no Tailwind).
+ * Page templates / surfaces on the theme's own CSS system (no Tailwind).
  *
  * @return string[]
  */
@@ -95,7 +95,7 @@ function restwell_is_concept_surface() {
 }
 
 /**
- * Body classes for interior density (mockup shared.css) and concept surfaces.
+ * Body classes for interior density (shared.css) and concept surfaces.
  *
  * @param string[] $classes Body classes.
  * @return string[]

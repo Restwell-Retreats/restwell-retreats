@@ -65,9 +65,9 @@ function restwell_crm_reminder_clamp_hours( int $hours ): int {
 /**
  * Whether stale-enquiry reminder mail is switched on.
  *
- * Off unless ticked in Restwell → Dashboard → Settings (24 Oct 2026): the
- * team answers enquiries from the shared inbox and rarely moves them out of
- * New in the CRM, so a reminder per enquiry every day was just noise.
+ * Off unless ticked in Restwell → Dashboard → Settings: the team answers
+ * enquiries from the shared inbox and rarely moves them out of New in the
+ * CRM, so a reminder per enquiry every day is just noise.
  *
  * @return bool
  */

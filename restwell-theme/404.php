@@ -1,6 +1,6 @@
 <?php
 /**
- * Concept port from mockups — 404.
+ * 404 template.
  *
  * @package Restwell_Retreats
  */

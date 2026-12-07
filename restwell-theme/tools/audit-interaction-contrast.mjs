@@ -1,7 +1,7 @@
-// Hover and focus contrast audit (23 Oct 2026).
+// Hover and focus contrast audit.
 //
 // axe-core only checks resting colours, so a dark-gold hover on a teal card
-// (1.15:1) and teal focus rings on teal panels (1:1) went unnoticed. This
+// (1.15:1) or teal focus rings on teal panels (1:1) go unnoticed. This
 // forces :hover and :focus-visible on every link and button, then measures:
 //   - text colour against what is painted behind it (4.5:1, or 3:1 for large text)
 //   - the focus outline against what is just outside the element (3:1)

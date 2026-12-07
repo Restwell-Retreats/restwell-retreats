@@ -84,7 +84,6 @@ function restwell_gg_admin_render_email_preview( $preview_mail, $preview_ctx, $p
  */
 function restwell_gg_admin_render_add_guest_form( $admin_post, $prefill_name, $prefill_email, $prefill_enquiry_id ) {
 	?>
-		<!-- Add guest form -->
 		<h3 class="rw-subsection-title">
 			<?php
 			echo $prefill_name
@@ -152,9 +151,6 @@ function restwell_gg_admin_render_cc_form( $admin_post, $raw_cc ) {
 	?>
 		<hr class="rw-section-rule" />
 
-		<!-- ================================================================ -->
-		<!-- CC email addresses                                                -->
-		<!-- ================================================================ -->
 		<h2><?php esc_html_e( 'Invitation email: CC addresses', 'restwell-retreats' ); ?></h2>
 		<p class="description rw-lead">
 			<?php esc_html_e( 'Every invitation email will CC these addresses. One address per line.', 'restwell-retreats' ); ?>

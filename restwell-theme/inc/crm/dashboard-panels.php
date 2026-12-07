@@ -129,7 +129,6 @@ function restwell_crm_dashboard_render_quicklinks( string $enquiries_url ) {
  */
 function restwell_crm_dashboard_render_follow_ups( $follow_up_rows, string $enquiries_url ) {
 	?>
-			<!-- Follow-ups due -->
 			<section class="rw-dash-panel">
 				<h2 class="rw-dash-panel__title"><?php esc_html_e( 'Follow-ups due', 'restwell-retreats' ); ?></h2>
 				<div class="rw-dash-panel__body">
@@ -189,7 +188,6 @@ function restwell_crm_dashboard_render_follow_ups( $follow_up_rows, string $enqu
  */
 function restwell_crm_dashboard_render_booked_without_guide( $booked_without_guide ) {
 	?>
-			<!-- Booked without guide -->
 			<section class="rw-dash-panel">
 				<h2 class="rw-dash-panel__title"><?php esc_html_e( 'Booked; guide not sent', 'restwell-retreats' ); ?></h2>
 				<div class="rw-dash-panel__body">

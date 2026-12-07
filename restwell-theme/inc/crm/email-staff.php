@@ -2,11 +2,11 @@
 /**
  * Staff notification email templates, and the plain-text alternative for all HTML mail.
  *
- * Staff notifications previously went out as ad-hoc plain text built with bare
- * "\n" and box-drawing rules, which quoted-printable mangled into "=0A" and
- * "=E2=80=94" escapes in the inbox. They now use a denser Outlook-safe table
- * layout (Arial, MSO ghost table, no webfonts): details table up top, a CRM
- * link, and no warm sign-off. Guest marketing mail stays in emails.php.
+ * Staff notifications use a dense Outlook-safe table layout (Arial, MSO ghost
+ * table, no webfonts): details table up top, a CRM link, and no warm sign-off.
+ * They are not plain text built with bare "\n" and box-drawing rules, because
+ * quoted-printable mangles those into "=0A" and "=E2=80=94" escapes in the
+ * inbox. Guest marketing mail stays in emails.php.
  *
  * @package Restwell_Retreats
  */
@@ -30,7 +30,7 @@ function restwell_email_guide_wrap( string $content, string $preview = '' ): str
 	$phone = esc_html( (string) get_option( 'restwell_phone_number', '01622 809881' ) );
 
 	// No hidden preview text: spam filters score invisible text against the
-	// message (mail-tester, 7 Dec 2026). The inbox shows the first line instead.
+	// message (mail-tester). The inbox shows the first line instead.
 	$pre_header = '';
 
 	$table_reset = function_exists( 'restwell_email_table_reset_style' )

@@ -8,8 +8,8 @@
 #   ./restwell-theme/tools/generate-opt-webp.sh bungalow stock
 #   RESTWELL_OPT_FORCE=1 ./restwell-theme/tools/generate-opt-webp.sh   # re-encode everything
 #
-# Quality (13 Oct 2026): q88, method 6, sharp YUV, Lanczos resize. Against a
-# lossless resize that is +3 to +5 dB PSNR over the old q78 / libwebp-rescaler
+# Quality: q88, method 6, sharp YUV, Lanczos resize. Against a lossless
+# resize that is +3 to +5 dB PSNR over q78 / libwebp-rescaler
 # output (about half the distortion) for 1.5-1.8x the bytes. Sharp YUV keeps
 # thin coloured edges (beach-hut stripes, grab rails) from bleeding.
 set -euo pipefail

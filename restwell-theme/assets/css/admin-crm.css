@@ -904,7 +904,7 @@
 	vertical-align: middle;
 }
 
-/* Enquiries list: card shell + auto layout (drop WP `fixed` - was crushing columns) */
+/* Enquiries list: card shell + auto layout (overrides WP `fixed`, which crushes columns) */
 .restwell-admin-enquiries .rw-table-shell--enquiries {
 	border: 1px solid var(--rw-border);
 	border-radius: var(--rw-radius-md);
@@ -2331,7 +2331,7 @@
  */
 
 /* Phone: one panel surface. Do not nest a second radius (sticky + overflow:visible
- * previously left a grey well of rounded row-cards inside the panel corner). */
+ * leaves a grey well of rounded row-cards inside the panel corner). */
 
 .restwell-admin .rw-stat-tile {
 	min-height: 64px;

@@ -34,7 +34,7 @@ function restwell_site_brand_lockup() {
 }
 
 /**
- * Accessible name for the logo home link (decided 1 Oct 2026, audit I36).
+ * Accessible name for the logo home link.
  *
  * The artwork's visible word is “Restwell”, so this name still contains the
  * visible label (WCAG 2.5.3), and it keeps Restwell from reading as a

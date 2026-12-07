@@ -54,7 +54,7 @@ function restwell_seo_dashboard_widget_render() {
 }
 
 /*
- * Off-site SEO tip used to print via admin_notices on the CRM dashboard, which
- * caused a layout flash (notice above the title, then CRM CSS restyled it).
- * That checklist now lives under SEO → Site-wide only.
+ * The off-site SEO checklist lives under SEO → Site-wide only. As an
+ * admin_notice on the CRM dashboard it causes a layout flash (notice above
+ * the title, then CRM CSS restyles it).
  */

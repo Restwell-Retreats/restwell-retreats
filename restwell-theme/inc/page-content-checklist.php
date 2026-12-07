@@ -190,9 +190,8 @@ function restwell_page_content_run_checks( WP_Post $post ): array {
 	}
 
 	// SEO findings are the SEO screen's own checks (restwell_seo_admin_run_checks),
-	// so this panel, SEO → Edit SEO and the SEO table always agree (24 Oct 2026:
-	// this panel had its own exact-phrase rules and flagged nearly every page).
-	// The H1 is not checked for the keyphrase: the approved SEO plan keeps page
+	// so this panel, SEO → Edit SEO and the SEO table always agree.
+	// The H1 is not checked for the keyphrase: the SEO plan keeps page
 	// headings in plain words and carries the keyphrase in the SEO title, the
 	// meta description and the opening lines (docs/seo-blueprint-2026-10-22.md, §4).
 	if ( function_exists( 'restwell_seo_admin_run_checks' ) && function_exists( 'restwell_seo_checklist_effective_meta' ) ) {

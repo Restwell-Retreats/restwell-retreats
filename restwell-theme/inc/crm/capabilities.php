@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// 3.11 (Nov 2026): enquiry source columns (UTMs, click-ID flags, landing path,
+// 3.11: enquiry source columns (UTMs, click-ID flags, landing path,
 // referrer domain, source_label). Older rows keep '' and show as "Unknown".
 define( 'RESTWELL_CRM_DB_VERSION', '3.11' );
 define( 'RESTWELL_CRM_TABLE', 'rw_enquiries' );

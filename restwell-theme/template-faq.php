@@ -2,7 +2,7 @@
 /**
  * Template Name: FAQ
  *
- * Concept port from mockups — FAQ.
+ * FAQ template.
  *
  * @package Restwell_Retreats
  */
@@ -48,7 +48,7 @@ get_template_part(
 			),
 		),
 		'post_id'    => (int) get_queried_object_id(),
-		// A photo like the other inside pages (21 Oct 2026); it was the one plain band.
+		// A photo hero like the other inside pages.
 		'image_url'  => restwell_theme_image_url( 'bungalow/WHIT-SEAFRONT-4-LS.jpg' ),
 		'image_alt'  => __( 'Beach huts along the green Tankerton slopes above the sea', 'restwell-retreats' ),
 	)

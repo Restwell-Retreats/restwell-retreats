@@ -1,6 +1,6 @@
 <?php
 /**
- * Concept port from mockups — Blog single (dynamic post fields).
+ * Blog single template (dynamic post fields).
  *
  * @package Restwell_Retreats
  */

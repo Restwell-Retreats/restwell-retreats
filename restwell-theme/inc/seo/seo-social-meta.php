@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Kent/Whitstable stock JPGs; most product pages use inviting bungalow photos
  * (garden, lounge, bedroom). The access statement uses the wet-room lead so
  * social shares show the kit, not a generic sunset. Our Story shows the
- * finished bungalow itself (15 Oct 2026; it was a generic Kent brick house).
+ * finished bungalow itself.
  *
  * @return array<string, string> Slug => path relative to assets/images/.
  */

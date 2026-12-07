@@ -1,10 +1,10 @@
 <?php
 /**
- * Site hardening the theme carries itself (26 Oct 2026 review of live):
- * the admin login name was public through author pages and oEmbed data,
- * XML-RPC still listed its methods, the feed named the WordPress version,
- * and nothing limited failed logins. The file-editor lock also lived only in
- * a must-use plugin outside the theme zip.
+ * Site hardening the theme carries itself: it keeps the admin login name out
+ * of author pages and oEmbed data, stops XML-RPC listing its methods, drops
+ * the WordPress version from feeds, limits failed logins, and locks the file
+ * editor here too, so the lock doesn't depend on a must-use plugin outside
+ * the theme zip.
  *
  * @package Restwell_Retreats
  */

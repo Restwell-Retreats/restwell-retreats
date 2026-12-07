@@ -14,7 +14,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function restwell_crm_dashboard_render_orientation() {
 	?>
-	<!-- Where-to-edit-what orientation panel (collapsed by default) -->
 	<details class="rw-orientation-details">
 		<summary class="rw-orientation-details__summary"><?php esc_html_e( 'Where to edit what', 'restwell-retreats' ); ?></summary>
 		<div class="rw-orientation-details__body">
@@ -102,7 +101,6 @@ function restwell_crm_dashboard_render_orientation() {
  */
 function restwell_crm_dashboard_render_settings() {
 	?>
-	<!-- CRM settings (enquiry notify / Mailchimp / roles only) -->
 		<div id="rw-crm-settings" class="rw-settings-wrap rw-settings-wrap--demoted">
 			<div class="rw-dash-panel">
 				<h2 class="rw-dash-panel__title"><?php esc_html_e( 'Settings', 'restwell-retreats' ); ?></h2>
@@ -381,7 +379,6 @@ function restwell_crm_dashboard_render_settings() {
  */
 function restwell_crm_dashboard_render_export_log() {
 	?>
-	<!-- Export audit log -->
 	<div class="rw-settings-wrap rw-settings-wrap--demoted">
 		<section class="rw-dash-panel">
 			<h2 class="rw-dash-panel__title"><?php esc_html_e( 'Export audit log', 'restwell-retreats' ); ?></h2>

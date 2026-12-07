@@ -275,7 +275,7 @@ function restwell_media_import_add_photo( $file, $rel ) {
  * - Every photo, logo and partner mark is added to the library, but only when
  *   no library item has its name, so a second upload makes no duplicates.
  *   The zip's width variants (name-480w.webp) are left out: WordPress makes
- *   its own sizes, and those variants were the clutter in the library.
+ *   its own sizes, and those variants only clutter the library.
  * - library-extras/ holds photos and videos no page uses; they are added to
  *   the library so the owner has the full set there.
  * - Logos, partner marks and media-metadata.csv are also copied into the

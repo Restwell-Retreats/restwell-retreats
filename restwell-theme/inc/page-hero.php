@@ -40,7 +40,7 @@ function restwell_page_has_photo_hero() {
 		return true;
 	}
 
-	// The FAQ uses the light plain hero (5 Oct 2026), so its header stays solid.
+	// The FAQ uses the light plain hero, so its header stays solid.
 	$photo = array(
 		'template-accessibility.php',
 		'template-who-its-for.php',
@@ -257,9 +257,9 @@ function restwell_page_hero_image_url( $post_id = 0 ) {
 /**
  * Default hero eyebrow for interior pages that don't set their own label.
  *
- * Decided 2 Oct 2026 (audit I25): every interior hero carries an eyebrow, the
- * page's short name, matching the pages that already had one (“Accessibility”,
- * “How it works”, “Our story”). A page's own *_label meta still wins.
+ * Every interior hero carries an eyebrow, the page's short name
+ * (“Accessibility”, “How it works”, “Our story”). A page's own *_label meta
+ * still wins.
  *
  * @param int $post_id Page ID (0 for archives, search and 404).
  * @return string

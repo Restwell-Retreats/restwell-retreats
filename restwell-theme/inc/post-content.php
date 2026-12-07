@@ -1,6 +1,6 @@
 <?php
 /**
- * Blog post body enhancement (3 Oct 2026 redesign).
+ * Blog post body enhancement.
  *
  * The seeded guides share one plain skeleton: TL;DR blockquote, H2 sections,
  * one-line H3s, bare bullet lists, a FAQ of H3s and a "Closing" heading. This

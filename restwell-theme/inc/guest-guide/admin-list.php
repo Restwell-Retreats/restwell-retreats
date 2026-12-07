@@ -17,9 +17,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function restwell_gg_admin_render_guest_list( $guests, $admin_post ) {
 	?>
-		<!-- ================================================================ -->
-		<!-- Guest list                                                        -->
-		<!-- ================================================================ -->
 		<h2><?php esc_html_e( 'Scheduled guest emails', 'restwell-retreats' ); ?></h2>
 		<p class="description rw-lead">
 			<?php esc_html_e( 'Add each confirmed guest. The invitation email is sent automatically at the scheduled date and time, or you can send it manually at any time. Only guests in this table can access the arrival guide.', 'restwell-retreats' ); ?>
@@ -142,7 +139,6 @@ function restwell_gg_admin_render_guest_list( $guests, $admin_post ) {
 					</td>
 					<td class="column-actions rw-action-cell" data-label="<?php echo esc_attr__( 'Actions', 'restwell-retreats' ); ?>">
 						<div class="rw-action-cell-inner">
-						<!-- Send now / Resend -->
 						<form method="post" action="<?php echo esc_url( $admin_post ); ?>">
 							<?php wp_nonce_field( 'restwell_gg_send_now' ); ?>
 							<input type="hidden" name="action" value="restwell_gg_send_now" />
@@ -169,7 +165,6 @@ function restwell_gg_admin_render_guest_list( $guests, $admin_post ) {
 						>
 							<?php esc_html_e( 'View email', 'restwell-retreats' ); ?>
 						</a>
-						<!-- Delete -->
 						<form method="post" action="<?php echo esc_url( $admin_post ); ?>"
 							  onsubmit="return confirm('<?php echo esc_js( __( 'Remove this guest?', 'restwell-retreats' ) ); ?>')">
 							<?php wp_nonce_field( 'restwell_gg_delete_guest' ); ?>

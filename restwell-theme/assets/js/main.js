@@ -485,7 +485,7 @@
 			}
 		}
 
-		// Chrome (header solidify, dropdowns, mobile sheet, mockup FAQ, mockup lightbox)
+		// Chrome (header solidify, dropdowns, mobile sheet, FAQ, lightbox)
 		// lives in shared.js. Do not re-bind here — dual handlers fight the concept markup.
 		safeInit('initExploreFilter', initExploreFilter);
 		// Legacy FAQ markup (details / .faq-filter-pill) until every template is concept-ported.

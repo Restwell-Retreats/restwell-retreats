@@ -96,8 +96,7 @@ function restwell_seo_checklist_build_summary_from_checks( array $checks, WP_Pos
  * The keyphrase counts as present when each of its main words appears, in any
  * order. Small words ("a", "for", "with", "how"…) are ignored, and singular and
  * plural count as the same word ("hoist" / "hoists", "beach" / "beaches"). The
- * SEO table and the page editor both use this, so they always agree (24 Oct
- * 2026: the table matched any two words, the editor only the exact phrase).
+ * SEO table and the page editor both use this, so they always agree.
  *
  * @param string   $text   Title, description or heading.
  * @param string   $kp     Focus keyphrase.

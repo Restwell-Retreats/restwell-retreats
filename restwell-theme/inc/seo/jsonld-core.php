@@ -464,7 +464,7 @@ function restwell_output_jsonld_article() {
 		'datePublished'    => $date_pub,
 		'dateModified'     => $date_mod,
 		'description'      => $excerpt,
-		// Named author, matching the visible byline (decided 1 Oct 2026, audit I19).
+		// Named author, matching the visible byline.
 		'author'           => ! empty( $byline['name'] )
 			? array_filter(
 				array(

@@ -2,7 +2,7 @@
 /**
  * Template Name: Pricing
  *
- * Concept port from mockups — Pricing.
+ * Pricing template.
  *
  * @package Restwell_Retreats
  */
@@ -142,9 +142,8 @@ get_template_part(
 		  <?php endif; ?>
 		</header>
 		<?php
-		// Rates (22 Oct 2026, owner's pick after eight rounds): the living room
-		// wide across the page, then off-peak and peak as two columns under it.
-		// Example stays and the peak dates sit behind one tap, like the care rates.
+		// Rates: off-peak and peak as two columns. Example stays and the peak
+		// dates sit behind one tap, like the care rates.
 		$rate_seasons = array(
 			'off_peak' => array( __( 'Off-peak', 'restwell-retreats' ), __( 'Most of the year', 'restwell-retreats' ) ),
 			'peak'     => array( __( 'Peak', 'restwell-retreats' ), __( 'School holidays', 'restwell-retreats' ) ),
@@ -168,9 +167,8 @@ get_template_part(
 		  <?php endforeach; ?>
 		</div>
 		<?php
-		// Peak dates (22 Oct 2026, owner's pick): grouped by the year they start,
-		// one year under each season column so the section stays balanced.
-		// The example stays were dropped.
+		// Peak dates: grouped by the year they start, one year under each season
+		// column so the section stays balanced.
 		$peak_by_year = array();
 		foreach ( restwell_get_peak_ranges_display() as $peak_range ) {
 			$peak_by_year[ $peak_range['year'] ][] = $peak_range;
@@ -207,7 +205,6 @@ get_template_part(
 
 	<section class="section-y band-white" id="payment" aria-labelledby="payment-h">
 	  <div class="container">
-		<?php // How payment works (21 Oct 2026): Home's overlapping panel, the three steps on a white panel over a photo of the house. ?>
 		<div class="property__layout">
 		  <div class="property__copy">
 			<?php if ( '' !== $pricing_payment_label ) : ?>
@@ -255,10 +252,9 @@ $care_from_hour  = empty( $care_hourly ) ? 0 : min( wp_list_pluck( $care_hourly,
 $care_from_night = empty( $care_nights ) ? 0 : min( wp_list_pluck( $care_nights, 'weekday_from' ) );
 ?>
 		<?php
-		// Care guide rates (21 Oct 2026): two headline prices as a typed index
-		// (like the Accessibility numbers), one line on what costs more, and
-		// every rate and note behind "See every rate". The full list was a
-		// 1,750px wall of figures. The hoist photo sits beside it.
+		// Care guide rates: two headline prices, one line on what costs more,
+		// and every rate and note behind "See every rate", because the full
+		// list is a very long wall of figures.
 		?>
 		<div class="care-index">
 		  <div class="care-index__copy">
