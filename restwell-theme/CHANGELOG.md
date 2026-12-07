@@ -10,6 +10,10 @@ This file is left out of the release zip (tools/build-release-zips.sh strips `.m
   about a day. A visitor on a cached page got "Security check failed" and
   the enquiry was lost. Signed-out visitors are now let through; the
   honeypot, timing and rate-limit checks still stop bots.
+- **Update fix.** Two visits landing at the same moment after a theme
+  upload could both run the same content update. On the test site that
+  published the hoist guide twice, giving the page two main headings and
+  two sitemap entries. Only one visit at a time now runs updates.
 - The Property: new "Dogs" tab in the room-by-room tour, headed
   "Dog-friendly, with an enclosed garden", for dog-friendly Kent searches.
   No charge for dogs, risk assessment on booking, assistance dogs on the

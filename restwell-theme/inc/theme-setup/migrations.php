@@ -6477,10 +6477,67 @@ function restwell_maybe_mark_schema_current(): void {
 }
 
 /**
+ * Let one request at a time run content migrations.
+ *
+ * The lock is a row in the options table written with INSERT IGNORE, so the
+ * database decides the winner. It is released at the end of the request, and
+ * a lock older than five minutes (a request that died) can be taken over.
+ *
+ * @return bool Whether this request holds the lock.
+ */
+function restwell_claim_content_migration_lock(): bool {
+	global $wpdb;
+	$name = 'restwell_content_migration_lock';
+	$now  = time();
+
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the options API cannot claim a row atomically.
+	$claimed = $wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'no')", $name, (string) $now ) );
+
+	if ( ! $claimed ) {
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- must read the live row, not the cache.
+		$since = (string) $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", $name ) );
+		if ( (int) $since > $now - 300 ) {
+			return false;
+		}
+		// Stale lock: only the request whose UPDATE matches the old value wins.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- as above.
+		$taken = $wpdb->update(
+			$wpdb->options,
+			array( 'option_value' => (string) $now ),
+			array(
+				'option_name'  => $name,
+				'option_value' => $since,
+			)
+		);
+		if ( ! $taken ) {
+			return false;
+		}
+	}
+
+	add_action( 'shutdown', 'restwell_release_content_migration_lock' );
+	return true;
+}
+
+/**
+ * Release the content-migration lock at the end of the request.
+ */
+function restwell_release_content_migration_lock(): void {
+	global $wpdb;
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- pairs with the direct INSERT above.
+	$wpdb->delete( $wpdb->options, array( 'option_name' => 'restwell_content_migration_lock' ) );
+}
+
+/**
  * Register content-migration hooks only when the schema is behind.
  */
 function restwell_register_content_migrations(): void {
 	if ( (int) get_option( 'restwell_schema_version', 0 ) >= RESTWELL_SCHEMA_VERSION ) {
+		return;
+	}
+	// Two requests at once would both run a migration and, as v128 did on
+	// 7 Dec 2026, publish the same guide twice. The loser waits for the next
+	// request.
+	if ( ! restwell_claim_content_migration_lock() ) {
 		return;
 	}
 
