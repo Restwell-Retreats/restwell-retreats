@@ -174,6 +174,24 @@ function restwell_preload_front_page_hero_image() {
 add_action( 'wp_head', 'restwell_preload_front_page_hero_image', 1 );
 
 /**
+ * Home: hold Chrome's first paint until the hero and the start of the
+ * at-a-glance strip have arrived (7 Dec 2026).
+ *
+ * The hero text sits at the foot of the hero. On a slow connection Chrome
+ * painted it part-way through the HTML, then the buttons and the strip
+ * arrived and pushed it up. That jump was most of the site's layout shift
+ * score. Browsers without rel="expect" ignore the tag, and Chrome stops
+ * waiting after a short limit, so it can't hold the page blank.
+ */
+function restwell_expect_front_page_glance() {
+	if ( ! is_front_page() ) {
+		return;
+	}
+	echo '<link rel="expect" href="#at-a-glance" blocking="render" />' . "\n";
+}
+add_action( 'wp_head', 'restwell_expect_front_page_glance', 1 );
+
+/**
  * Small tab icon plus a touch icon; the 512px original cost 63 KB on every
  * first visit when it was the only icon offered.
  */

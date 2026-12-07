@@ -3,6 +3,21 @@
 Theme versions from 1.1.5 on. Earlier changes are in the git history.
 This file is left out of the release zip (tools/build-release-zips.sh strips `.md`).
 
+## 1.1.7 (7 Dec 2026)
+
+- Home: stopped the hero text jumping on slow connections. Real-visitor
+  layout shift (CLS) was 0.10 on desktop, and a throttled live run put Home
+  at 0.104, almost all of it one jump of the hero text; every other page was
+  under 0.012. Two causes: Chrome drew the hero before the rest of it and the
+  at-a-glance strip had downloaded, and the hero's foot padding came from
+  `.hero:has(+ .facts-strip)`, which only matches once the strip exists.
+  The hero now carries `.hero--glance` in the HTML, and Home's head asks
+  Chrome to wait for `#at-a-glance` before first paint
+  (`<link rel="expect" blocking="render">`, inc/performance.php; other
+  browsers ignore it). With the HTML stalled mid-hero, Home went from 0.059
+  to 0.0004 on 9410.
+- Critical CSS rebuilt.
+
 ## 1.1.6 (7 Dec 2026)
 
 - In-text links to five guides Search Console showed with no referring page:

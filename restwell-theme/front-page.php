@@ -233,7 +233,7 @@ $testimonials = function_exists( 'restwell_get_homepage_testimonials' )
 
 
 <main id="main-content">
-<section class="hero hero--overlay-heavy" aria-labelledby="hero-h">
+<section class="hero hero--overlay-heavy hero--glance" aria-labelledby="hero-h">
 	  <div class="hero__media">
 		<img
 		  class="hero__media-img"
@@ -274,7 +274,7 @@ $testimonials = function_exists( 'restwell_get_homepage_testimonials' )
 		array( 'bungalow/H-1-LS.jpg', 1920, 1200, __( 'Ceiling hoist', 'restwell-retreats' ), __( 'Rated to 180kg, over the profiling bed', 'restwell-retreats' ) ),
 	);
 	?>
-	<section class="facts-strip band-subtle" aria-label="<?php esc_attr_e( 'The bungalow at a glance', 'restwell-retreats' ); ?>">
+	<section class="facts-strip band-subtle" id="at-a-glance" aria-label="<?php esc_attr_e( 'The bungalow at a glance', 'restwell-retreats' ); ?>">
 	  <div class="container">
 		<ul class="facts-strip__list" role="list">
 		  <?php foreach ( $home_glance as $glance ) : ?>

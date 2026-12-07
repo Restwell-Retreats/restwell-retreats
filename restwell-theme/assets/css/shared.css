@@ -8895,14 +8895,17 @@ label .text-link {
    rising over the bottom of the hero like a hotel's amenity tiles. They
    replaced icons in circles. The section's top is see-through so the tiles
    sit on the hero photo, and the hero gains the same room at its foot.
-   Two across on phones, four from 900px. */
-.hero:has(+ .facts-strip),
+   Two across on phones, four from 900px.
+   The hero is marked .hero--glance in the HTML rather than found with
+   :has(+ .facts-strip): on a slow connection the hero is drawn before the
+   strip arrives, and the late padding made the hero text jump (CLS, 7 Dec). */
+.hero--glance,
 .facts-strip { --glance-rise: 2.5rem; }
 @media (min-width: 900px) {
-  .hero:has(+ .facts-strip),
+  .hero--glance,
   .facts-strip { --glance-rise: 4.5rem; }
 }
-.hero:has(+ .facts-strip) .hero__content { padding-bottom: calc(var(--hero-pad-bottom) + var(--glance-rise)); }
+.hero--glance .hero__content { padding-bottom: calc(var(--hero-pad-bottom) + var(--glance-rise)); }
 .facts-strip {
   position: relative;
   z-index: 3;
