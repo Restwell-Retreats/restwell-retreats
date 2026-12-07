@@ -395,15 +395,15 @@ function restwell_media_import_photo_zip( $zip ) {
  * @return string
  */
 function restwell_media_zip_result_message( array $result ) {
-	return sprintf(
+	$added   = (int) ( $result['added'] ?? 0 );
+	$present = (int) ( $result['present'] ?? 0 );
+	$left    = (int) ( $result['left'] ?? 0 );
+	if ( $left > 0 ) {
 		/* translators: 1: photos added to the library, 2: photos already there, 3: photos still to add. */
-		empty( $result['left'] )
-			? __( 'Done. Photos added to Media → Library: %1$d. Already there and left alone: %2$d.', 'restwell-retreats' )
-			: __( 'Part done. Photos added to Media → Library: %1$d. Already there: %2$d. Still to add: %3$d. Upload the same zip again to carry on.', 'restwell-retreats' ),
-		(int) $result['added'],
-		(int) $result['present'],
-		(int) $result['left']
-	);
+		return sprintf( __( 'Part done. Photos added to Media → Library: %1$d. Already there: %2$d. Still to add: %3$d. Upload the same zip again to carry on.', 'restwell-retreats' ), $added, $present, $left );
+	}
+	/* translators: 1: photos added to the library, 2: photos already there. */
+	return sprintf( __( 'Done. Photos added to Media → Library: %1$d. Already there and left alone: %2$d.', 'restwell-retreats' ), $added, $present );
 }
 
 /**
