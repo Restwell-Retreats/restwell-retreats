@@ -54,6 +54,27 @@ function restwell_form_client_ip(): string {
  * @param int    $window Seconds.
  * @return bool True if limit exceeded (block).
  */
+/**
+ * Whether a public form's nonce lets the submission through.
+ *
+ * A signed-out visitor's nonce is the same for everyone and lasts about a
+ * day, while the page cache keeps the form's HTML for a week. So a real
+ * visitor on a cached page would fail the check ("Security check failed")
+ * and the enquiry would be lost. Signed-out visitors are therefore let
+ * through; the honeypot, timing and rate-limit checks still apply. A
+ * signed-in user's nonce is personal, so theirs must verify.
+ *
+ * @param string $nonce  Posted nonce value.
+ * @param string $action Nonce action.
+ * @return bool
+ */
+function restwell_public_form_nonce_ok( string $nonce, string $action ): bool {
+	if ( wp_verify_nonce( $nonce, $action ) ) {
+		return true;
+	}
+	return ! is_user_logged_in();
+}
+
 function restwell_form_rate_limit_exceeded( string $bucket, int $max = 12, int $window = 3600 ): bool {
 	$ip = restwell_form_client_ip();
 	$key  = 'rw_rl_' . sanitize_key( $bucket ) . '_' . md5( $ip );

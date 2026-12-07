@@ -18,7 +18,7 @@ function restwell_handle_faq_question_submit(): void {
 	}
 
 	$nonce = isset( $_POST['restwell_faq_question_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['restwell_faq_question_nonce'] ) ) : '';
-	if ( ! wp_verify_nonce( $nonce, 'restwell_faq_question' ) ) {
+	if ( ! restwell_public_form_nonce_ok( $nonce, 'restwell_faq_question' ) ) {
 		$pid_fail = isset( $_POST['restwell_faq_page_id'] ) ? absint( $_POST['restwell_faq_page_id'] ) : 0;
 		$url_fail = $pid_fail ? get_permalink( $pid_fail ) : home_url( '/' );
 		restwell_faq_question_redirect_flash(

@@ -32,6 +32,17 @@
 	</rule>
 	<rule ref="PHPCompatibilityWP"/>
 
+	<!-- Public forms verify their nonce through restwell_public_form_nonce_ok()
+	     (inc/crm/form-notify.php), which lets a signed-out visitor on a cached
+	     page through; see that function for why. -->
+	<rule ref="WordPress.Security.NonceVerification">
+		<properties>
+			<property name="customNonceVerificationFunctions" type="array">
+				<element value="restwell_public_form_nonce_ok"/>
+			</property>
+		</properties>
+	</rule>
+
 	<!-- Walker lives in nav.php; CRM gateway class lives in services/bootstrap.php. -->
 	<rule ref="WordPress.Files.FileName.InvalidClassFileName">
 		<exclude-pattern>*/inc/nav.php</exclude-pattern>

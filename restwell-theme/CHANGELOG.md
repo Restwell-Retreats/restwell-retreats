@@ -5,6 +5,11 @@ This file is left out of the release zip (tools/build-release-zips.sh strips `.m
 
 ## 1.1.8 (7 Dec 2026)
 
+- **Enquiry form fix.** The page cache keeps the enquiry, pricing and FAQ
+  pages for a week, but the hidden security code in their forms only lasts
+  about a day. A visitor on a cached page got "Security check failed" and
+  the enquiry was lost. Signed-out visitors are now let through; the
+  honeypot, timing and rate-limit checks still stop bots.
 - The Property: new "Dogs" tab in the room-by-room tour, headed
   "Dog-friendly, with an enclosed garden", for dog-friendly Kent searches.
   No charge for dogs, risk assessment on booking, assistance dogs on the

@@ -375,7 +375,7 @@ function restwell_handle_enquire_submit(): void {
 		}
 	}
 
-	if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ RESTWELL_ENQUIRE_NONCE_NAME ] ) ), RESTWELL_ENQUIRE_NONCE_ACTION ) ) {
+	if ( ! restwell_public_form_nonce_ok( sanitize_text_field( wp_unslash( $_POST[ RESTWELL_ENQUIRE_NONCE_NAME ] ) ), RESTWELL_ENQUIRE_NONCE_ACTION ) ) {
 		restwell_enquire_redirect_flash(
 			$redirect,
 			array( __( 'Security check failed. Please try again.', 'restwell-retreats' ) ),
