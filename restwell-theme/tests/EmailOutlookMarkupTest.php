@@ -78,7 +78,10 @@ class EmailOutlookMarkupTest extends PHPUnit\Framework\TestCase {
 	public function test_enquiry_acknowledgement_is_outlook_safe() {
 		$mail = restwell_email_enquiry_ack( 'Jane Hartley', 'jane@example.com', true );
 		$this->assert_outlook_safe( $mail['body'] );
-		$this->assertStringContainsString( 'flagged as urgent', $mail['body'] );
+		$this->assertStringContainsString( 'You marked this as urgent', $mail['body'] );
+		$this->assertStringNotContainsString( 'border-left', $mail['body'] );
+		// No hidden preview text: spam filters score invisible text.
+		$this->assertStringNotContainsString( 'display:none', $mail['body'] );
 		$this->assertStringContainsString( 'bgcolor="#FEF3C7"', $mail['body'] );
 		$this->assertStringContainsString( 'Content-Type: text/html', $mail['headers'][0] );
 	}

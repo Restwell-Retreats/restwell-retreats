@@ -10,6 +10,13 @@ This file is left out of the release zip (tools/build-release-zips.sh strips `.m
 - The "Send post-stay email" button now shows on Booked enquiries as well
   as Closed ones, so a review can be asked for without closing the booking.
   The confirm box says to send it only once the guest has stayed.
+- **Guest emails, spam score.** A mail-tester check scored the enquiry
+  email 4.2/10. The hidden inbox-preview text in every site email is gone
+  (spam filters count invisible text against a message, -2.5).
+- **Plainer words.** The "We've got your enquiry" and post-stay emails are
+  rewritten in short, everyday sentences. Gone: "There's no such thing as
+  a silly question", "one conversation rather than two", "Rest Easy, Stay
+  Well." The urgent note loses its coloured left edge.
 
 ## 1.1.10 (7 Dec 2026)
 

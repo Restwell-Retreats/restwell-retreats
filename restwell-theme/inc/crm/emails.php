@@ -135,9 +135,9 @@ function restwell_email_wrap( string $content, string $preview = '' ): string {
 	$home       = esc_url( home_url( '/' ) );
 	$year       = gmdate( 'Y' );
 	$phone      = esc_html( (string) get_option( 'restwell_phone_number', '01622 809881' ) );
-	$pre_header = $preview
-		? '<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;color:#F5EDE0;line-height:1px;">' . esc_html( $preview ) . '&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>'
-		: '';
+	// No hidden preview text: spam filters score invisible text against the
+	// message (mail-tester, 7 Dec 2026). The inbox shows the first line instead.
+	$pre_header = '';
 
 	return '<!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
@@ -256,9 +256,9 @@ function restwell_email_wrap_welcome( string $content, string $preview = '', boo
 	$logo  = get_template_directory_uri() . '/assets/images/long_logo.png';
 	$logo_url   = esc_url( $logo );
 	$reset      = restwell_email_table_reset_style();
-	$pre_header = $preview
-		? '<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;color:#F5EDE0;line-height:1px;">' . esc_html( $preview ) . '&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>'
-		: '';
+	// No hidden preview text: spam filters score invisible text against the
+	// message (mail-tester, 7 Dec 2026). The inbox shows the first line instead.
+	$pre_header = '';
 
 	return '<!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
@@ -439,16 +439,15 @@ function restwell_email_enquiry_ack( string $name, string $email, bool $urgent =
 	$first_name = explode( ' ', trim( $name ) )[0];
 
 	$subject = $site . ' | ' . __( "We've got your enquiry", 'restwell-retreats' );
-	$preview = __( 'There’s nothing to pay at this stage. We’ll reply properly, usually within 48 hours.', 'restwell-retreats' );
+	$preview = '';
 
 	$urgent_note = $urgent
 		? restwell_email_panel(
 			'<p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#92400E;line-height:1.6;">
-			<strong>Your enquiry has been flagged as urgent.</strong> A member of our team will aim to contact you as a priority. If you need to speak with us sooner, please call <strong>' . esc_html( (string) get_option( 'restwell_phone_number', '01622 809881' ) ) . '</strong> and quote your name.
+			<strong>You marked this as urgent,</strong> so we’ll get back to you first. If it can’t wait, call us on <strong>' . esc_html( (string) get_option( 'restwell_phone_number', '01622 809881' ) ) . '</strong>.
             </p>',
 			'#FEF3C7',
-			'left',
-			'border-left:4px solid #D4A853;'
+			'left'
 		)
 		: '';
 
@@ -456,26 +455,26 @@ function restwell_email_enquiry_ack( string $name, string $email, bool $urgent =
 
 	$content = restwell_email_banner( 'We’ve got your enquiry', 'Thank you, ' . $first_name . '.' )
 		. '<p style="margin:0 0 16px 0;font-family:Georgia,\'Times New Roman\',serif;font-size:16px;color:#1B4D5C;line-height:1.7;">
-    Your enquiry about the bungalow in Whitstable has reached us, and one of us will reply properly, usually within 48 hours, and sooner if we can.
+    Thanks for getting in touch about the bungalow in Whitstable. We’ll reply within 48 hours, and sooner if we can.
   </p>'
 		. $urgent_note
 		. '<p style="margin:0 0 16px 0;font-family:Georgia,\'Times New Roman\',serif;font-size:16px;color:#1B4D5C;line-height:1.7;">
-    There’s nothing to pay at this stage and nothing to commit to. When we write back we’ll confirm whether your dates are free and answer whatever you’ve asked.
+    We’ll let you know if your dates are free and answer any questions you asked. There’s nothing to pay yet.
   </p>
   <p style="margin:0 0 16px 0;font-family:Georgia,\'Times New Roman\',serif;font-size:16px;color:#1B4D5C;line-height:1.7;">
-    If you mentioned care, that’s in hand too. Continuity of Care Services is our sister company, in the same office on the same phone, so it’s one conversation rather than two. And if you’re bringing your own carer or PA, they’re very welcome. It doesn’t change anything.
+    If you asked about care, our sister company, Continuity of Care Services, will talk it through with you and give you a quote.
   </p>
   <p style="margin:0 0 20px 0;font-family:Georgia,\'Times New Roman\',serif;font-size:16px;color:#1B4D5C;line-height:1.7;">
-    If your plans shift in the meantime, or you think of something you forgot to mention, just reply to this email. There’s no such thing as a silly question.
+    If anything changes, or you think of something else, just reply to this email.
   </p>'
 		. restwell_email_panel(
-			'<p style="margin:0 0 4px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#3A5A63;">Questions? Reach us directly</p>
+			'<p style="margin:0 0 4px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#3A5A63;">Or call us</p>
         <p style="margin:0 0 6px 0;font-family:Georgia,\'Times New Roman\',serif;font-size:20px;color:#1B4D5C;">' . $phone . '</p>
         <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#2d4a52;"><a href="mailto:hello@restwellretreats.co.uk" style="color:#1B4D5C;text-decoration:underline;">hello@restwellretreats.co.uk</a></p>',
 			'#F5EDE0',
 			'center'
 		)
-		. '<p style="margin:28px 0 0 0;font-family:Georgia,\'Times New Roman\',serif;font-size:16px;color:#1B4D5C;line-height:1.7;">Rest Easy, Stay Well.</p>';
+		. restwell_email_signoff();
 
 	return array(
 		'subject' => $subject,
@@ -863,7 +862,7 @@ function restwell_email_post_stay( string $email, string $name, string $stay_dat
 	$euans_url    = 'https://www.euansguide.com/venues/restwell-retreats-whitstable/reviews/write-a-review';
 	$first_name = $name ? explode( ' ', trim( $name ) )[0] : 'guest';
 	$subject    = $site . ' | ' . __( 'Thank you for staying with us', 'restwell-retreats' );
-	$preview    = __( 'It was a pleasure having you. We hope you felt truly at home.', 'restwell-retreats' );
+	$preview    = '';
 
 	$dates_row = $stay_dates
 		? restwell_email_info_table( array( __( 'Stay', 'restwell-retreats' ) => esc_html( $stay_dates ) ) )
@@ -872,7 +871,7 @@ function restwell_email_post_stay( string $email, string $name, string $stay_dat
 	// One focal point: the review request in a sand panel. Coming back is an inline link.
 	$review_panel = restwell_email_panel(
 		'<p style="margin:0 0 6px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#3A5A63;">How was your stay?</p>
-        <p style="margin:0;font-family:Georgia,\'Times New Roman\',serif;font-size:20px;color:#1B4D5C;line-height:1.4;">Even a sentence or two helps others decide whether Restwell is right for them.</p>'
+        <p style="margin:0;font-family:Georgia,\'Times New Roman\',serif;font-size:20px;color:#1B4D5C;line-height:1.4;">A sentence or two helps other guests decide if the bungalow suits them.</p>'
 		. restwell_email_button( $google_url, __( 'Review us on Google', 'restwell-retreats' ), '#1B4D5C', false )
 		. '<p style="margin:12px 0 0 0;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#3A5A63;">Or <a href="' . esc_url( $facebook_url ) . '" target="_blank" style="color:#1B4D5C;text-decoration:underline;">review us on Facebook</a>, or on <a href="' . esc_url( $euans_url ) . '" target="_blank" style="color:#1B4D5C;text-decoration:underline;">Euan’s Guide</a> if you’d like to describe the access.</p>',
 		'#F5EDE0',
@@ -883,15 +882,15 @@ function restwell_email_post_stay( string $email, string $name, string $stay_dat
 	$content = restwell_email_heading( __( 'Thank you for staying with us.', 'restwell-retreats' ) )
 		. '<p style="margin:0 0 12px 0;font-family:Georgia,\'Times New Roman\',serif;font-size:17px;color:#1B4D5C;line-height:1.6;">Dear ' . esc_html( $first_name ) . ',</p>
   <p style="margin:0 0 28px 0;font-family:Georgia,\'Times New Roman\',serif;font-size:16px;color:#1B4D5C;line-height:1.7;">
-    We hope you are settling back in. It was our pleasure to have you, and we hope the stay gave you the break you needed.
+    Thank you for staying at Restwell. We hope you had a good break.
   </p>'
 		. $dates_row
 		. $review_panel
 		. '<p style="margin:24px 0 0 0;font-family:Georgia,\'Times New Roman\',serif;font-size:16px;color:#1B4D5C;line-height:1.7;">
-    We would love to welcome you back, whether for yourself or for someone close to you. <a href="' . $enquire . '" target="_blank" style="color:#1B4D5C;text-decoration:underline;">Send us your dates</a> whenever you are ready.
+    If you’d like to come back, <a href="' . $enquire . '" target="_blank" style="color:#1B4D5C;text-decoration:underline;">send us your dates</a>.
   </p>
   <p style="margin:36px 0 0 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#3A5A63;line-height:1.7;border-top:1px solid #E8DFD0;padding-top:20px;">
-    If there is anything we could do better, please reply to this email. Honest feedback helps us improve for every guest who follows.
+    If anything could have been better, just reply to this email and tell us.
   </p>'
 		. restwell_email_signoff();
 

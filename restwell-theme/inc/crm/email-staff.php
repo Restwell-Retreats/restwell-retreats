@@ -29,9 +29,9 @@ function restwell_email_guide_wrap( string $content, string $preview = '' ): str
 	$site  = wp_strip_all_tags( (string) get_bloginfo( 'name' ) );
 	$phone = esc_html( (string) get_option( 'restwell_phone_number', '01622 809881' ) );
 
-	$pre_header = '' !== $preview
-		? '<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#F4F4F2;">' . esc_html( $preview ) . '</div>'
-		: '';
+	// No hidden preview text: spam filters score invisible text against the
+	// message (mail-tester, 7 Dec 2026). The inbox shows the first line instead.
+	$pre_header = '';
 
 	$table_reset = function_exists( 'restwell_email_table_reset_style' )
 		? restwell_email_table_reset_style()
