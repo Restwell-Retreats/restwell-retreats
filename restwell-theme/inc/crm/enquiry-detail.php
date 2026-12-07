@@ -691,7 +691,8 @@ function restwell_crm_render_enquiry_sidebar( $row, array $notes, array $statuse
 				<?php
 				$can_resend    = empty( $row->anonymised_at ) && function_exists( 'restwell_email_enquiry_notification' );
 				$can_promote   = 'booked' === $row->status;
-				$can_post_stay = ( 'closed' === $row->status && function_exists( 'restwell_email_post_stay' ) );
+				// Booked or closed: a guest who has stayed can be asked for a review without closing the booking.
+				$can_post_stay = ( in_array( $row->status, array( 'booked', 'closed' ), true ) && empty( $row->anonymised_at ) && function_exists( 'restwell_email_post_stay' ) );
 				if ( $can_resend || $can_promote || $can_post_stay ) :
 					?>
 					<div class="rw-sidebar-workflow">
@@ -725,7 +726,7 @@ function restwell_crm_render_enquiry_sidebar( $row, array $notes, array $statuse
 								<button
 									type="submit"
 									class="button button-secondary button-large rw-btn-block"
-									onclick="return confirm('<?php echo esc_js( __( 'Send post-stay email to this guest?', 'restwell-retreats' ) ); ?>');"
+									onclick="return confirm('<?php echo esc_js( __( 'Send the post-stay email to this guest? It asks for a review, so only send it once they have stayed.', 'restwell-retreats' ) ); ?>');"
 								>
 									<?php esc_html_e( 'Send post-stay email', 'restwell-retreats' ); ?>
 								</button>

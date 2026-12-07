@@ -3,6 +3,14 @@
 Theme versions from 1.1.5 on. Earlier changes are in the git history.
 This file is left out of the release zip (tools/build-release-zips.sh strips `.md`).
 
+## 1.1.11 (7 Dec 2026)
+
+- Post-stay email: links to Euan's Guide as well as Google and Facebook,
+  for guests who want to describe the access.
+- The "Send post-stay email" button now shows on Booked enquiries as well
+  as Closed ones, so a review can be asked for without closing the booking.
+  The confirm box says to send it only once the guest has stayed.
+
 ## 1.1.10 (7 Dec 2026)
 
 - **Media Library gets the full set.** The media zip now also adds the

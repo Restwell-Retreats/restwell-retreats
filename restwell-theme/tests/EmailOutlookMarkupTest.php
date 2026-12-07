@@ -206,6 +206,7 @@ class EmailOutlookMarkupTest extends PHPUnit\Framework\TestCase {
 		$this->assertStringContainsString( 'Dear Jane,', $body );
 		$this->assertStringContainsString( 'g.page/r/CcRcJZcgLeuSEBM/review', $body );
 		$this->assertStringContainsString( 'review us on Facebook', $body );
+		$this->assertStringContainsString( 'euansguide.com/venues/restwell-retreats-whitstable/reviews/write-a-review', $body );
 		$this->assertStringContainsString( '/enquire/', $body );
 		$this->assertStringNotContainsString( 'Or copy this link', $body );
 		$this->assertStringNotContainsString( ' - ', wp_strip_all_tags( $body ), 'No spaced hyphens used as dashes.' );

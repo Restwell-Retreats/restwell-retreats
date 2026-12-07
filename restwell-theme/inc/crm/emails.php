@@ -860,6 +860,7 @@ function restwell_email_post_stay( string $email, string $name, string $stay_dat
 	$enquire    = esc_url( home_url( '/enquire/' ) );
 	$google_url = 'https://g.page/r/CcRcJZcgLeuSEBM/review';
 	$facebook_url = 'https://www.facebook.com/restwellretreats/reviews';
+	$euans_url    = 'https://www.euansguide.com/venues/restwell-retreats-whitstable/reviews/write-a-review';
 	$first_name = $name ? explode( ' ', trim( $name ) )[0] : 'guest';
 	$subject    = $site . ' | ' . __( 'Thank you for staying with us', 'restwell-retreats' );
 	$preview    = __( 'It was a pleasure having you. We hope you felt truly at home.', 'restwell-retreats' );
@@ -873,7 +874,7 @@ function restwell_email_post_stay( string $email, string $name, string $stay_dat
 		'<p style="margin:0 0 6px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#3A5A63;">How was your stay?</p>
         <p style="margin:0;font-family:Georgia,\'Times New Roman\',serif;font-size:20px;color:#1B4D5C;line-height:1.4;">Even a sentence or two helps others decide whether Restwell is right for them.</p>'
 		. restwell_email_button( $google_url, __( 'Review us on Google', 'restwell-retreats' ), '#1B4D5C', false )
-		. '<p style="margin:12px 0 0 0;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#3A5A63;">Or <a href="' . esc_url( $facebook_url ) . '" target="_blank" style="color:#1B4D5C;text-decoration:underline;">review us on Facebook</a></p>',
+		. '<p style="margin:12px 0 0 0;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#3A5A63;">Or <a href="' . esc_url( $facebook_url ) . '" target="_blank" style="color:#1B4D5C;text-decoration:underline;">review us on Facebook</a>, or on <a href="' . esc_url( $euans_url ) . '" target="_blank" style="color:#1B4D5C;text-decoration:underline;">Euan’s Guide</a> if you’d like to describe the access.</p>',
 		'#F5EDE0',
 		'center',
 		'padding:28px 16px;'

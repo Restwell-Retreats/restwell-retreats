@@ -263,7 +263,7 @@ function restwell_crm_handle_send_test_mail(): void {
 add_action( 'admin_post_restwell_crm_send_test_mail', 'restwell_crm_handle_send_test_mail' );
 
 /**
- * Send the post-stay follow-up email for a closed enquiry.
+ * Send the post-stay follow-up email for a booked or closed enquiry.
  */
 function restwell_crm_handle_send_post_stay() {
 	if ( ! restwell_crm_can_manage() ) {
@@ -277,7 +277,7 @@ function restwell_crm_handle_send_post_stay() {
 	$table = $wpdb->prefix . RESTWELL_CRM_TABLE;
 	$row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id = %d', $table, $id ) );
 
-	if ( $row && function_exists( 'restwell_email_post_stay' ) ) {
+	if ( $row && in_array( $row->status, array( 'booked', 'closed' ), true ) && empty( $row->anonymised_at ) && function_exists( 'restwell_email_post_stay' ) ) {
 		$email_data = restwell_email_post_stay( $row->email, $row->name );
 		$sent       = function_exists( 'restwell_wp_mail_with_retry' )
 			? restwell_wp_mail_with_retry( $row->email, $email_data['subject'], $email_data['body'], $email_data['headers'] )
