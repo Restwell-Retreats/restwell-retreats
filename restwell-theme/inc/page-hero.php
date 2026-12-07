@@ -362,33 +362,51 @@ function restwell_theme_image_alt_map() {
  * @return array<string, string>
  */
 function restwell_theme_image_csv_alts() {
-	static $alts = null;
-	if ( null !== $alts ) {
-		return $alts;
-	}
 	$alts = array();
+	foreach ( restwell_theme_image_csv_rows() as $stem => $row ) {
+		if ( '' !== $row['alt_text'] ) {
+			$alts[ $stem ] = $row['alt_text'];
+		}
+	}
+	return $alts;
+}
+
+/**
+ * Rows of assets/images/media-metadata.csv, keyed by lower-case file stem.
+ *
+ * @return array<string, array{alt_text:string, title:string, caption:string, description:string}>
+ */
+function restwell_theme_image_csv_rows() {
+	static $rows = null;
+	if ( null !== $rows ) {
+		return $rows;
+	}
+	$rows = array();
 	$file = get_template_directory() . '/assets/images/media-metadata.csv';
 	if ( ! is_readable( $file ) ) {
-		return $alts;
+		return $rows;
 	}
 	$handle = fopen( $file, 'r' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- read-only theme file.
 	if ( false === $handle ) {
-		return $alts;
+		return $rows;
 	}
 	$header = fgetcsv( $handle );
-	$name   = is_array( $header ) ? array_search( 'filename', $header, true ) : false;
-	$alt    = is_array( $header ) ? array_search( 'alt_text', $header, true ) : false;
-	if ( false !== $name && false !== $alt ) {
-		while ( false !== ( $row = fgetcsv( $handle ) ) ) { // phpcs:ignore Generic.CodeAnalysis.AssignmentInCondition.FoundInWhileCondition
-			$stem = strtolower( pathinfo( (string) ( $row[ $name ] ?? '' ), PATHINFO_FILENAME ) );
-			$text = trim( (string) ( $row[ $alt ] ?? '' ) );
-			if ( '' !== $stem && '' !== $text && ! isset( $alts[ $stem ] ) ) {
-				$alts[ $stem ] = $text;
+	$cols   = is_array( $header ) ? array_flip( $header ) : array();
+	if ( isset( $cols['filename'] ) ) {
+		while ( false !== ( $line = fgetcsv( $handle ) ) ) { // phpcs:ignore Generic.CodeAnalysis.AssignmentInCondition.FoundInWhileCondition
+			$stem = strtolower( pathinfo( (string) ( $line[ $cols['filename'] ] ?? '' ), PATHINFO_FILENAME ) );
+			if ( '' === $stem || isset( $rows[ $stem ] ) ) {
+				continue;
 			}
+			$row = array();
+			foreach ( array( 'alt_text', 'title', 'caption', 'description' ) as $key ) {
+				$row[ $key ] = isset( $cols[ $key ] ) ? trim( (string) ( $line[ $cols[ $key ] ] ?? '' ) ) : '';
+			}
+			$rows[ $stem ] = $row;
 		}
 	}
 	fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- read-only theme file.
-	return $alts;
+	return $rows;
 }
 
 /**
@@ -444,31 +462,66 @@ function restwell_image_alt_lookup_stems( $rel ) {
 }
 
 /**
- * Give Media Library photos with no alt text the alt from media-metadata.csv
- * or the theme map. Alt text already set in wp-admin is kept.
+ * Give Media Library items their details from media-metadata.csv: alt text
+ * (or the theme map's), title, caption and description. Only empty fields
+ * are filled, plus a title that is still the upload's file name, so anything
+ * set in wp-admin is kept.
  *
- * @return int Photos given alt text.
+ * @return int Items changed.
  */
 function restwell_fill_media_library_alts() {
 	$ids = get_posts(
 		array(
 			'post_type'      => 'attachment',
 			'post_status'    => 'inherit',
-			'post_mime_type' => 'image',
 			'posts_per_page' => -1,
 			'fields'         => 'ids',
 			'no_found_rows'  => true,
 		)
 	);
 	update_meta_cache( 'post', $ids );
+	$rows = restwell_theme_image_csv_rows();
 	$done = 0;
 	foreach ( $ids as $id ) {
-		if ( '' !== trim( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) ) ) {
-			continue;
+		$file    = (string) get_post_meta( $id, '_wp_attached_file', true );
+		$changed = false;
+		if ( wp_attachment_is_image( $id ) && '' === trim( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) ) ) {
+			$alt = restwell_theme_image_alt( $file, false );
+			if ( '' !== $alt ) {
+				update_post_meta( $id, '_wp_attachment_image_alt', wp_slash( $alt ) );
+				$changed = true;
+			}
 		}
-		$alt = restwell_theme_image_alt( (string) get_post_meta( $id, '_wp_attached_file', true ), false );
-		if ( '' !== $alt ) {
-			update_post_meta( $id, '_wp_attachment_image_alt', wp_slash( $alt ) );
+
+		// Title, caption and description: only while still empty, or while the
+		// title is still the file name WordPress gave it on upload.
+		$row = array();
+		foreach ( restwell_image_alt_lookup_stems( $file ) as $key ) {
+			if ( isset( $rows[ $key ] ) ) {
+				$row = $rows[ $key ];
+				break;
+			}
+		}
+		$post = $row ? get_post( $id ) : null;
+		if ( $post instanceof WP_Post ) {
+			$update = array();
+			$stem   = pathinfo( $file, PATHINFO_FILENAME );
+			if ( '' !== $row['title'] && ( '' === trim( $post->post_title ) || sanitize_title( $post->post_title ) === sanitize_title( $stem ) ) ) {
+				$update['post_title'] = $row['title'];
+			}
+			if ( '' !== $row['caption'] && '' === trim( $post->post_excerpt ) ) {
+				$update['post_excerpt'] = $row['caption'];
+			}
+			if ( '' !== $row['description'] && '' === trim( $post->post_content ) ) {
+				$update['post_content'] = $row['description'];
+			}
+			if ( $update ) {
+				$update['ID'] = (int) $id;
+				wp_update_post( wp_slash( $update ) );
+				$changed = true;
+			}
+		}
+		if ( $changed ) {
 			++$done;
 		}
 	}

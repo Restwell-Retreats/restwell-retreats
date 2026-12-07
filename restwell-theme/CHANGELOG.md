@@ -3,6 +3,20 @@
 Theme versions from 1.1.5 on. Earlier changes are in the git history.
 This file is left out of the release zip (tools/build-release-zips.sh strips `.md`).
 
+## 1.1.10 (7 Dec 2026)
+
+- **Media Library gets the full set.** The media zip now also adds the
+  logos and partner marks to Media → Library, plus 20 photos and 4 videos
+  from the photo list that no page uses (kept in
+  `assets/images/library-extras/`). Still one of each, however often the
+  zip is uploaded.
+- **Titles, captions and descriptions.** Library items now get these from
+  `media-metadata.csv` as well as alt text. Only empty fields are filled,
+  plus a title that is still the file name. Migration v132 fills the items
+  already in the library, so no re-upload is needed for those.
+- The filler sentence "Useful for Restwell accessible holiday information"
+  is gone from the descriptions.
+
 ## 1.1.9 (7 Dec 2026)
 
 - **Media Import puts photos in the Media Library.** Uploading the media

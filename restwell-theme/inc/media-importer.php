@@ -48,7 +48,7 @@ function restwell_render_media_importer_page() {
 		<?php if ( current_user_can( 'install_themes' ) ) : ?>
 			<h2><?php esc_html_e( 'Photos from a theme release', 'restwell-retreats' ); ?></h2>
 			<p><?php esc_html_e( 'After uploading the theme zip, upload the media zip (restwell-theme-media-…zip) here. Its photos go into Media → Library, where the website’s pages use them. A photo that is already in the library is left alone, so uploading the zip again never makes duplicates.', 'restwell-retreats' ); ?></p>
-			<p><?php esc_html_e( 'Each new photo gets its alt text from the list that comes in the zip. Alt text you have set yourself in Media → Library is kept.', 'restwell-retreats' ); ?></p>
+			<p><?php esc_html_e( 'Each item gets its alt text, title, caption and description from the list that comes in the zip. Anything you have set yourself in Media → Library is kept.', 'restwell-retreats' ); ?></p>
 			<?php if ( is_wp_error( $zip_result ) ) : ?>
 				<div class="notice notice-error"><p><?php echo esc_html( $zip_result->get_error_message() ); ?></p></div>
 			<?php elseif ( is_array( $zip_result ) ) : ?>
@@ -215,7 +215,6 @@ function restwell_media_library_photo_stems() {
 		array(
 			'post_type'      => 'attachment',
 			'post_status'    => 'inherit',
-			'post_mime_type' => 'image',
 			'posts_per_page' => -1,
 			'fields'         => 'ids',
 			'no_found_rows'  => true,
@@ -273,13 +272,16 @@ function restwell_media_import_add_photo( $file, $rel ) {
  * Unpack a release media zip: photos go into the Media Library, the logos
  * and the alt-text list into the theme's assets/images folder.
  *
- * - A photo (bungalow/, stock/, journey/) is added to the library only when
- *   no library image has its name, so a second upload makes no duplicates.
+ * - Every photo, logo and partner mark is added to the library, but only when
+ *   no library item has its name, so a second upload makes no duplicates.
  *   The zip's width variants (name-480w.webp) are left out: WordPress makes
  *   its own sizes, and those variants were the clutter in the library.
- * - Logos, partner marks and media-metadata.csv are copied into the theme,
- *   where emails and the printable access statement load them by name.
- * - Only image files and that CSV are read, so a zip cannot add code.
+ * - library-extras/ holds photos and videos no page uses; they are added to
+ *   the library so the owner has the full set there.
+ * - Logos, partner marks and media-metadata.csv are also copied into the
+ *   theme, where emails and the printable access statement load them by name.
+ * - Only image files, that CSV and library-extras videos are read, so a zip
+ *   cannot add code.
  *
  * Adding a photo makes its sizes, which is slow, so one run stops after
  * about 20 seconds and reports what is left; uploading the zip again
@@ -331,22 +333,28 @@ function restwell_media_import_photo_zip( $zip ) {
 		}
 		$rel = ltrim( str_replace( '\\', '/', substr( $file->getPathname(), strlen( $src ) ) ), '/' );
 		$is_alt_csv = 'media-metadata.csv' === $rel;
-		if ( false !== strpos( $rel, '..' ) || ( ! $is_alt_csv && ! in_array( strtolower( pathinfo( $rel, PATHINFO_EXTENSION ) ), $allowed, true ) ) ) {
+		$ext        = strtolower( pathinfo( $rel, PATHINFO_EXTENSION ) );
+		// Videos are only read from library-extras/, the folder of library-only items.
+		$is_extra_video = 'mp4' === $ext && 0 === strpos( $rel, 'library-extras/' );
+		if ( false !== strpos( $rel, '..' ) || ( ! $is_alt_csv && ! $is_extra_video && ! in_array( $ext, $allowed, true ) ) ) {
 			++$result['skipped'];
 			continue;
 		}
-		if ( preg_match( '#^(?:bungalow|stock|journey)/#', $rel ) ) {
-			$stem = strtolower( pathinfo( $rel, PATHINFO_FILENAME ) );
+		$stem = strtolower( pathinfo( $rel, PATHINFO_FILENAME ) );
+		if ( ! $is_alt_csv ) {
 			if ( preg_match( '/-\d+w$/', $stem ) ) {
-				++$result['skipped']; // A width variant of a photo.
+				++$result['skipped']; // A width variant of a photo or logo.
 				continue;
 			}
 			// The Opt WebP stands for its master when the zip has both.
-			if ( ! isset( $photos[ $stem ] ) || false !== strpos( $rel, '/opt/' ) ) {
+			if ( ! isset( $photos[ $stem ] ) || preg_match( '#(?:^|/)opt/#', $rel ) ) {
 				$photos[ $stem ] = array( $file->getPathname(), $rel );
 			}
-			continue;
 		}
+		if ( preg_match( '#^(?:bungalow|stock|journey|library-extras)/#', $rel ) ) {
+			continue; // Library only: a copy in the theme folder would replace the library photo on pages.
+		}
+		// Logos, partner marks and the CSV also go into the theme folder.
 		$target = $dest . '/' . $rel;
 		wp_mkdir_p( dirname( $target ) );
 		if ( $wp_filesystem->copy( $file->getPathname(), $target, true, FS_CHMOD_FILE ) ) {
@@ -377,7 +385,7 @@ function restwell_media_import_photo_zip( $zip ) {
 	$wp_filesystem->delete( $tmp, true );
 	clearstatcache();
 
-	// The zip carries media-metadata.csv: give Media Library photos their alt text.
+	// The zip carries media-metadata.csv: give library items their alt text, title, caption and description.
 	if ( function_exists( 'restwell_fill_media_library_alts' ) ) {
 		restwell_fill_media_library_alts();
 	}

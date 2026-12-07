@@ -27,9 +27,11 @@ class MediaImportGuardTest extends PHPUnit\Framework\TestCase {
 		$this->assertStringContainsString( "++\$result['present'];", $source );
 		// The zip's width variants (name-480w.webp) never reach the library.
 		$this->assertStringContainsString( "if ( preg_match( '/-\\d+w$/', \$stem ) ) {", $source );
+		// Videos only come from the library-extras folder.
+		$this->assertStringContainsString( "'mp4' === \$ext && 0 === strpos( \$rel, 'library-extras/' )", $source );
 		// Photos are not copied into the theme folder, which would switch the
 		// site away from its Media Library copies.
-		$this->assertStringContainsString( "preg_match( '#^(?:bungalow|stock|journey)/#', \$rel )", $source );
+		$this->assertStringContainsString( "preg_match( '#^(?:bungalow|stock|journey|library-extras)/#', \$rel )", $source );
 		$this->assertStringContainsString( 'media_handle_sideload(', $source );
 	}
 

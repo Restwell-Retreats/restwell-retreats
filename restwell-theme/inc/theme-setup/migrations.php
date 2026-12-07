@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * Bump when adding new restwell_migrate_* callbacks that must run on existing sites.
  */
-const RESTWELL_SCHEMA_VERSION = 131;
+const RESTWELL_SCHEMA_VERSION = 132;
 
 
 /**
@@ -6367,6 +6367,22 @@ function restwell_migrate_carer_bedroom_wording_v131() {
 }
 
 /**
+ * v132 (7 Dec 2026): Media Library items get their title, caption and
+ * description from media-metadata.csv (v130 only filled alt text). Only empty
+ * fields are filled, plus a title that is still the file name.
+ */
+function restwell_migrate_media_details_v132() {
+	$flag = 'restwell_media_details_v132';
+	if ( get_option( $flag, '' ) === '1' ) {
+		return;
+	}
+	update_option( $flag, '1', false );
+	if ( function_exists( 'restwell_fill_media_library_alts' ) ) {
+		restwell_fill_media_library_alts();
+	}
+}
+
+/**
  * Migration option flags that must be complete before the schema gate closes.
  *
  * @return string[]
@@ -6533,6 +6549,7 @@ function restwell_content_migration_flag_keys(): array {
 		'restwell_hoist_guide_share_image_v129',
 		'restwell_media_alt_text_v130',
 		'restwell_carer_bedroom_wording_v131',
+		'restwell_media_details_v132',
 	);
 }
 
@@ -6838,6 +6855,8 @@ function restwell_register_content_migrations(): void {
 	add_action( 'after_switch_theme', 'restwell_migrate_media_alt_text_v130', 168 );
 	add_action( 'init', 'restwell_migrate_carer_bedroom_wording_v131', 174 );
 	add_action( 'after_switch_theme', 'restwell_migrate_carer_bedroom_wording_v131', 169 );
+	add_action( 'init', 'restwell_migrate_media_details_v132', 175 );
+	add_action( 'after_switch_theme', 'restwell_migrate_media_details_v132', 170 );
 
 	add_action( 'init', 'restwell_maybe_mark_schema_current', 100 );
 	add_action( 'admin_init', 'restwell_maybe_mark_schema_current', 100 );
