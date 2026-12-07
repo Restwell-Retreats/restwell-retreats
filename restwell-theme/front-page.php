@@ -279,7 +279,7 @@ $testimonials = function_exists( 'restwell_get_homepage_testimonials' )
 		<ul class="facts-strip__list" role="list">
 		  <?php foreach ( $home_glance as $glance ) : ?>
 		  <li class="facts-strip__item">
-			<img class="facts-strip__photo" src="<?php echo esc_url( restwell_theme_image_url( $glance[0] ) ); ?>" alt="" width="<?php echo (int) $glance[1]; ?>" height="<?php echo (int) $glance[2]; ?>" sizes="(min-width: 900px) 280px, 50vw" decoding="async" />
+			<img class="facts-strip__photo" src="<?php echo esc_url( restwell_theme_image_url( $glance[0] ) ); ?>" alt="<?php echo esc_attr( restwell_theme_image_alt( $glance[0] ) ); ?>" width="<?php echo (int) $glance[1]; ?>" height="<?php echo (int) $glance[2]; ?>" sizes="(min-width: 900px) 280px, 50vw" decoding="async" />
 			<p class="facts-strip__text">
 			  <span class="facts-strip__title"><?php echo esc_html( $glance[3] ); ?></span>
 			  <span class="facts-strip__sub"><?php echo esc_html( $glance[4] ); ?></span>
@@ -392,7 +392,7 @@ $testimonials = function_exists( 'restwell_get_homepage_testimonials' )
 		<ul class="care-choices" role="list">
 		  <?php if ( '' !== trim( $home_care_item1_title ) ) : ?>
 		  <li class="care-choice care-choice--own">
-			<img class="care-choice__photo" src="<?php echo esc_url( restwell_theme_image_url( 'bungalow/BD1-1-LS.jpg' ) ); ?>" alt="" width="2400" height="1500" sizes="(min-width: 900px) 660px, 100vw" loading="lazy" decoding="async" />
+			<img class="care-choice__photo" src="<?php echo esc_url( restwell_theme_image_url( 'bungalow/BD1-1-LS.jpg' ) ); ?>" alt="<?php echo esc_attr( restwell_theme_image_alt( 'bungalow/BD1-1-LS.jpg' ) ); ?>" width="2400" height="1500" sizes="(min-width: 900px) 660px, 100vw" loading="lazy" decoding="async" />
 			<div class="care-choice__text">
 			  <h3><?php echo esc_html( $home_care_item1_title ); ?></h3>
 			  <p><?php echo esc_html( $home_care_item1_body ); ?></p>

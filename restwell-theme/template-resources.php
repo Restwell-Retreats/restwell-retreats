@@ -146,7 +146,7 @@ get_template_part(
 				  <?php endif; ?>
 				</div>
 			</div>
-			<img class="funding-route__photo" src="<?php echo esc_url( restwell_theme_image_url( 'bungalow/BD2-6-LS.jpg' ) ); ?>" alt="" width="2400" height="1500" sizes="(min-width: 900px) 460px, 100vw" loading="lazy" decoding="async" />
+			<img class="funding-route__photo" src="<?php echo esc_url( restwell_theme_image_url( 'bungalow/BD2-6-LS.jpg' ) ); ?>" alt="<?php echo esc_attr( restwell_theme_image_alt( 'bungalow/BD2-6-LS.jpg' ) ); ?>" width="2400" height="1500" sizes="(min-width: 900px) 460px, 100vw" loading="lazy" decoding="async" />
 		  </article>
 
 		  <article class="funding-route" id="nhs">
@@ -166,7 +166,7 @@ get_template_part(
 				  <a class="text-link" href="<?php echo esc_url( restwell_nav_resolve_page_url( 'optional-care' ) ); ?>"><?php esc_html_e( 'How Continuity care is arranged', 'restwell-retreats' ); ?></a>
 				</div>
 			</div>
-			<img class="funding-route__photo" src="<?php echo esc_url( restwell_theme_image_url( 'bungalow/WR-2-LS.jpg' ) ); ?>" alt="" width="2400" height="1500" sizes="(min-width: 900px) 460px, 100vw" loading="lazy" decoding="async" />
+			<img class="funding-route__photo" src="<?php echo esc_url( restwell_theme_image_url( 'bungalow/WR-2-LS.jpg' ) ); ?>" alt="<?php echo esc_attr( restwell_theme_image_alt( 'bungalow/WR-2-LS.jpg' ) ); ?>" width="2400" height="1500" sizes="(min-width: 900px) 460px, 100vw" loading="lazy" decoding="async" />
 		  </article>
 
 		  <article class="funding-route" id="private">
@@ -188,7 +188,7 @@ get_template_part(
 				  <?php endif; ?>
 				</div>
 			</div>
-			<img class="funding-route__photo" src="<?php echo esc_url( restwell_theme_image_url( 'bungalow/WHIT-SEAFRONT-1-LS.jpg' ) ); ?>" alt="" width="2400" height="1500" sizes="(min-width: 900px) 460px, 100vw" loading="lazy" decoding="async" />
+			<img class="funding-route__photo" src="<?php echo esc_url( restwell_theme_image_url( 'bungalow/WHIT-SEAFRONT-1-LS.jpg' ) ); ?>" alt="<?php echo esc_attr( restwell_theme_image_alt( 'bungalow/WHIT-SEAFRONT-1-LS.jpg' ) ); ?>" width="2400" height="1500" sizes="(min-width: 900px) 460px, 100vw" loading="lazy" decoding="async" />
 		  </article>
 		</div>
 		</div>
@@ -316,7 +316,7 @@ get_template_part(
 			<p class="pay-note">Dates, access needs, and who to invoice. We’ll wait until the stay is agreed before anyone pays a deposit.</p>
 			<p class="property__action"><a class="btn btn-gold" href="<?php echo esc_url( restwell_nav_resolve_page_url( 'enquire' ) ); ?>"><?php esc_html_e( 'Ask for the paperwork', 'restwell-retreats' ); ?></a></p>
 		  </div>
-		  <img class="property__photo" src="<?php echo esc_url( restwell_theme_image_url( 'bungalow/BD2-2-LS.jpg' ) ); ?>" alt="" width="2400" height="1500" sizes="(min-width: 960px) 760px, 100vw" loading="lazy" decoding="async" />
+		  <img class="property__photo" src="<?php echo esc_url( restwell_theme_image_url( 'bungalow/BD2-2-LS.jpg' ) ); ?>" alt="<?php echo esc_attr( restwell_theme_image_alt( 'bungalow/BD2-2-LS.jpg' ) ); ?>" width="2400" height="1500" sizes="(min-width: 960px) 760px, 100vw" loading="lazy" decoding="async" />
 		</div>
 	  </div>
 	</section>

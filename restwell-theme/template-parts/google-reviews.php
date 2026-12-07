@@ -113,7 +113,7 @@ if ( empty( $review_cards ) ) {
 				if ( $review_photo_i >= 0 && isset( $review_photos[ $review_photo_i ] ) ) :
 					$review_photo = $review_photos[ $review_photo_i ];
 					?>
-				<img class="testimonials__photo testimonials__photo--<?php echo (int) $review_photo_i + 1; ?>" src="<?php echo esc_url( restwell_theme_image_url( (string) $review_photo[0] ) ); ?>" alt="" width="<?php echo (int) $review_photo[1]; ?>" height="<?php echo (int) $review_photo[2]; ?>" sizes="(min-width: 900px) 340px, 100vw" loading="lazy" decoding="async" />
+				<img class="testimonials__photo testimonials__photo--<?php echo (int) $review_photo_i + 1; ?>" src="<?php echo esc_url( restwell_theme_image_url( (string) $review_photo[0] ) ); ?>" alt="<?php echo esc_attr( restwell_theme_image_alt( (string) $review_photo[0] ) ); ?>" width="<?php echo (int) $review_photo[1]; ?>" height="<?php echo (int) $review_photo[2]; ?>" sizes="(min-width: 900px) 340px, 100vw" loading="lazy" decoding="async" />
 				<?php endif; ?>
 			<?php endforeach; ?>
 		</div>

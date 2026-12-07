@@ -17,6 +17,20 @@ This file is left out of the release zip (tools/build-release-zips.sh strips `.m
   longer adds "and the second bedroom is there for them" (it isn't kept for
   a carer, and with five guests there may be no spare bed).
 - Migration v127 applies all three to live content, keeping wp-admin edits.
+- New guide: "Holiday cottages with a hoist: what to check before you
+  book" (ceiling or mobile hoist, track coverage, weight limits, slings,
+  LOLER checks, questions to ask). The packing list's sling line links to
+  it. Migrations v128 (publish and link) and v129 (share photo).
+- Photo alt text: 17 photos that printed an empty alt now describe the
+  photo. Alt text set in Media → Library wins, then
+  `assets/images/media-metadata.csv`, then the theme's own list. The CSV
+  moved into the theme and ships in both release zips; uploading the media
+  zip, and migration v130, fill Media Library photos that have no alt text
+  and keep any set in wp-admin. Team photos keep an empty alt because the
+  name is in the caption beside them.
+- Schema: guides with no featured image give Google their share photo, and
+  the business entry falls back to the bungalow's photos. The hoist feature
+  now reads "covering the whole accessible bedroom".
 
 ## 1.1.7 (7 Dec 2026)
 

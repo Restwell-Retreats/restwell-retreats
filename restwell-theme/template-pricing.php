@@ -233,7 +233,7 @@ get_template_part(
 			</ol>
 			<p class="pay-note">If your plans change, our <a class="text-link" href="<?php echo esc_url( restwell_nav_resolve_page_url( 'terms-and-conditions' ) ); ?>">terms and cancellation policy</a> explain what happens next. Our guide to <a class="text-link" href="/travel-insurance-disability-uk-self-catering/">travel insurance for a UK holiday</a> explains how to cover your booking if you need to cancel.</p>
 		  </div>
-		  <img class="property__photo" src="<?php echo esc_url( restwell_theme_image_url( 'bungalow/EX-1-LS.jpg' ) ); ?>" alt="" width="1920" height="1200" sizes="(min-width: 960px) 760px, 100vw" loading="lazy" decoding="async" />
+		  <img class="property__photo" src="<?php echo esc_url( restwell_theme_image_url( 'bungalow/EX-1-LS.jpg' ) ); ?>" alt="<?php echo esc_attr( restwell_theme_image_alt( 'bungalow/EX-1-LS.jpg' ) ); ?>" width="1920" height="1200" sizes="(min-width: 960px) 760px, 100vw" loading="lazy" decoding="async" />
 		</div>
 	  </div>
 	</section>

@@ -15,6 +15,9 @@
 # The PNG logos and partners/ ship as they are: emails, the printable access
 # statement and Theme Setup's Seed media use those files by name.
 #
+# assets/images/media-metadata.csv (the photos' alt text) ships in both zips,
+# so the alt text is there whichever zip is uploaded first.
+#
 # The theme zip leaves out everything the site doesn't run: internal notes and
 # audits (the server would serve those .md files to anyone), docs, briefs,
 # tests, build tools, mockups and the unused Phosphor icon font. It keeps
@@ -58,6 +61,7 @@ THEME_ZIP="$OUT_DIR/restwell-theme-$VERSION.zip"
 MEDIA_ZIP="$OUT_DIR/restwell-theme-media-$VERSION.zip"
 rm -f "$THEME_ZIP" "$MEDIA_ZIP"
 (cd "$STAGE" && zip -rqX "$THEME_ZIP" restwell-theme -x 'restwell-theme/assets/images/*')
+(cd "$STAGE" && zip -qX "$THEME_ZIP" restwell-theme/assets/images/media-metadata.csv)
 (cd "$STAGE" && zip -rqX "$MEDIA_ZIP" restwell-theme/assets/images)
 
 echo "Version $VERSION: left out $dropped photo masters; the media zip holds their Opt WebPs."

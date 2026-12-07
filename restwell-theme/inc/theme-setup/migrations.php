@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * Bump when adding new restwell_migrate_* callbacks that must run on existing sites.
  */
-const RESTWELL_SCHEMA_VERSION = 127;
+const RESTWELL_SCHEMA_VERSION = 130;
 
 
 /**
@@ -6206,6 +6206,81 @@ function restwell_migrate_taxi_checklist_dogs_tab_v127() {
 }
 
 /**
+ * v128 (7 Dec 2026): publish the guide to holiday cottages with a hoist, and
+ * link to it from the packing list's sling line. Ellie approved both. The
+ * packing list changes only while it still holds that line, so wp-admin edits
+ * are kept.
+ */
+function restwell_migrate_hoist_guide_v128() {
+	$flag = 'restwell_hoist_guide_v128';
+	if ( get_option( $flag, '' ) === '1' ) {
+		return;
+	}
+	update_option( $flag, '1', false );
+
+	$made = restwell_publish_rewritten_guides(
+		array(
+			'holiday-cottage-with-hoist' => array(
+				'text'             => array(),
+				'title'            => array(),
+				'excerpt'          => array(),
+				'meta_title'       => array(),
+				'meta_description' => array(),
+				'focus_keyphrase'  => array(),
+			),
+		)
+	);
+	if ( $made ) {
+		// The guide published just now needs its share photo; let v129 look again.
+		delete_option( 'restwell_hoist_guide_share_image_v129' );
+	}
+
+	$post = get_page_by_path( 'what-to-pack-accessible-self-catering-uk', OBJECT, 'post' );
+	if ( $post instanceof WP_Post ) {
+		$html = str_replace( array( "\r\n", "\r" ), "\n", (string) $post->post_content );
+		$old  = "so holiday homes can't safely supply one.</li>";
+		$new  = "so holiday homes can't safely supply one. Our guide to <a href=\"/holiday-cottage-with-hoist/\">holiday cottages with a hoist</a> covers what else to check.</li>";
+		// Stored copy may hold straight or curly apostrophes.
+		foreach ( array( $old, str_replace( "'", '’', $old ) ) as $find ) {
+			if ( 1 === substr_count( $html, $find ) && false === strpos( $html, '/holiday-cottage-with-hoist/' ) ) {
+				wp_update_post(
+					array(
+						'ID'           => (int) $post->ID,
+						'post_content' => wp_slash( str_replace( $find, $find === $old ? $new : str_replace( "'", '’', $new ), $html ) ),
+					)
+				);
+				break;
+			}
+		}
+	}
+}
+
+/**
+ * v129 (7 Dec 2026): share photo for the hoist guide, the same photo its blog
+ * card uses.
+ */
+function restwell_migrate_hoist_guide_share_image_v129() {
+	$flag = 'restwell_hoist_guide_share_image_v129';
+	restwell_set_guide_share_photos( $flag, array( 'holiday-cottage-with-hoist' => 'bungalow/BD2-3-LS.jpg' ) );
+}
+
+/**
+ * v130 (7 Dec 2026): Media Library photos with no alt text get the alt from
+ * media-metadata.csv, which now ships with the theme. Alt text set in
+ * wp-admin is kept.
+ */
+function restwell_migrate_media_alt_text_v130() {
+	$flag = 'restwell_media_alt_text_v130';
+	if ( get_option( $flag, '' ) === '1' ) {
+		return;
+	}
+	update_option( $flag, '1', false );
+	if ( function_exists( 'restwell_fill_media_library_alts' ) ) {
+		restwell_fill_media_library_alts();
+	}
+}
+
+/**
  * Migration option flags that must be complete before the schema gate closes.
  *
  * @return string[]
@@ -6368,6 +6443,9 @@ function restwell_content_migration_flag_keys(): array {
 		'restwell_privacy_enquiry_source_v125',
 		'restwell_guide_in_text_links_v126',
 		'restwell_taxi_checklist_dogs_tab_v127',
+		'restwell_hoist_guide_v128',
+		'restwell_hoist_guide_share_image_v129',
+		'restwell_media_alt_text_v130',
 	);
 }
 
@@ -6608,6 +6686,12 @@ function restwell_register_content_migrations(): void {
 	add_action( 'after_switch_theme', 'restwell_migrate_guide_in_text_links_v126', 164 );
 	add_action( 'init', 'restwell_migrate_taxi_checklist_dogs_tab_v127', 170 );
 	add_action( 'after_switch_theme', 'restwell_migrate_taxi_checklist_dogs_tab_v127', 165 );
+	add_action( 'init', 'restwell_migrate_hoist_guide_v128', 171 );
+	add_action( 'after_switch_theme', 'restwell_migrate_hoist_guide_v128', 166 );
+	add_action( 'init', 'restwell_migrate_hoist_guide_share_image_v129', 172 );
+	add_action( 'after_switch_theme', 'restwell_migrate_hoist_guide_share_image_v129', 167 );
+	add_action( 'init', 'restwell_migrate_media_alt_text_v130', 173 );
+	add_action( 'after_switch_theme', 'restwell_migrate_media_alt_text_v130', 168 );
 
 	add_action( 'init', 'restwell_maybe_mark_schema_current', 100 );
 	add_action( 'admin_init', 'restwell_maybe_mark_schema_current', 100 );

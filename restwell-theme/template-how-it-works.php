@@ -351,7 +351,7 @@ get_template_part(
 		  <?php foreach ( $hiw_steps as $step_i => $step ) : ?>
 		  <li>
 				<?php if ( isset( $hiw_step_photos[ $step_i ] ) ) : ?>
-			<img src="<?php echo esc_url( restwell_theme_image_url( $hiw_step_photos[ $step_i ][0] ) ); ?>" alt="" width="<?php echo (int) $hiw_step_photos[ $step_i ][1]; ?>" height="<?php echo (int) $hiw_step_photos[ $step_i ][2]; ?>" sizes="(min-width: 768px) 360px, 100vw" loading="lazy" decoding="async" />
+			<img src="<?php echo esc_url( restwell_theme_image_url( $hiw_step_photos[ $step_i ][0] ) ); ?>" alt="<?php echo esc_attr( restwell_theme_image_alt( $hiw_step_photos[ $step_i ][0] ) ); ?>" width="<?php echo (int) $hiw_step_photos[ $step_i ][1]; ?>" height="<?php echo (int) $hiw_step_photos[ $step_i ][2]; ?>" sizes="(min-width: 768px) 360px, 100vw" loading="lazy" decoding="async" />
 			<?php endif; ?>
 				<?php if ( '' !== $step['title'] ) : ?>
 			<h3><?php echo esc_html( $step['title'] ); ?></h3>

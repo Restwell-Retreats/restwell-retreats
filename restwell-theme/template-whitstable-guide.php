@@ -129,7 +129,7 @@ get_template_part(
 		  <div><dt>By direct train</dt><dd>75–90 min</dd></div>
 		  <div><dt>Walk to the sea</dt><dd>10 min</dd></div>
 		</dl>
-		<img class="travel-card__photo" src="<?php echo esc_url( restwell_theme_image_url( 'stock/restwell-whitstable-promenade-golden-hour.jpg' ) ); ?>" alt="" width="1600" height="1200" sizes="(min-width: 768px) 460px, 100vw" loading="lazy" decoding="async" />
+		<img class="travel-card__photo" src="<?php echo esc_url( restwell_theme_image_url( 'stock/restwell-whitstable-promenade-golden-hour.jpg' ) ); ?>" alt="<?php echo esc_attr( restwell_theme_image_alt( 'stock/restwell-whitstable-promenade-golden-hour.jpg' ) ); ?>" width="1600" height="1200" sizes="(min-width: 768px) 460px, 100vw" loading="lazy" decoding="async" />
 	  </div>
 	</section>
 
@@ -207,7 +207,7 @@ get_template_part(
 		  <p class="lede"><?php esc_html_e( 'The short version. Each card links to the full guide.', 'restwell-retreats' ); ?></p>
 		</header>
 		<div class="around">
-		  <img class="around__photo" src="<?php echo esc_url( restwell_theme_image_url( 'stock/restwell-whitstable-public-beach-path.webp' ) ); ?>" alt="" width="1600" height="1067" sizes="(min-width: 1200px) 1120px, 100vw" loading="lazy" decoding="async" />
+		  <img class="around__photo" src="<?php echo esc_url( restwell_theme_image_url( 'stock/restwell-whitstable-public-beach-path.webp' ) ); ?>" alt="<?php echo esc_attr( restwell_theme_image_alt( 'stock/restwell-whitstable-public-beach-path.webp' ) ); ?>" width="1600" height="1067" sizes="(min-width: 1200px) 1120px, 100vw" loading="lazy" decoding="async" />
 		  <ul class="around__cards" role="list">
 			<?php foreach ( $wg_around as $wg_card ) : ?>
 			<li id="<?php echo esc_attr( $wg_card['id'] ); ?>">

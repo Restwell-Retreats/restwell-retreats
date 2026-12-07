@@ -115,6 +115,11 @@ function restwell_get_seo_meta_defaults_by_slug() {
 			'meta_description' => 'Respite for carers means someone else helps while you take a break. Here’s how to ask your council, what a carer’s assessment covers and who pays.',
 			'focus_keyphrase'  => 'respite for carers',
 		),
+		'holiday-cottage-with-hoist' => array(
+			'meta_title'       => 'Holiday cottages with a hoist: what to check' . $name,
+			'meta_description' => 'Ceiling hoist or mobile hoist? How to check weight limits, slings, space and safety checks before you book a holiday cottage with a hoist.',
+			'focus_keyphrase'  => 'holiday cottage with a hoist',
+		),
 		'what-to-pack-accessible-self-catering-uk' => array(
 			'meta_title'       => 'A self-catering packing list for an accessible UK holiday' . $name,
 			'meta_description' => 'A self-catering packing list for a UK holiday, with the extras for access needs: medicines, your sling, chargers and supplies, plus what Restwell provides.',

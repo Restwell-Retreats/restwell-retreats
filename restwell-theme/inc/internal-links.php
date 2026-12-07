@@ -1060,6 +1060,7 @@ function restwell_get_guide_hub_fallbacks() {
 			'how-to-read-holiday-cottage-access-statement',
 			'what-to-pack-accessible-self-catering-uk',
 			'hire-mobility-scooter-equipment-uk-holiday',
+			'holiday-cottage-with-hoist',
 		),
 		'who-its-for'           => array( 'revitalise-alternatives-accessible-holidays' ),
 		'optional-care'         => array( 'commissioner-checklist-accessible-respite-stay', 'holiday-backup-plan-care-worker-change' ),

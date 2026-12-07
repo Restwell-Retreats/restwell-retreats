@@ -33,7 +33,7 @@ function restwell_get_property_facts(): array {
 			'Front doorway 965mm clear',
 			'Internal doorways 926mm clear',
 			'Level-access wet room with shower seat and grab rails',
-			'Ceiling track hoist over the profiling bed',
+			'Ceiling track hoist covering the whole accessible bedroom',
 			'Threshold ramp to a level patio and garden',
 		),
 		'sleeping'  => array(

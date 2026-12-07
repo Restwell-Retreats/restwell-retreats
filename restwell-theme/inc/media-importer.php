@@ -207,8 +207,9 @@ function restwell_media_zip_chunk_bytes() {
 /**
  * Unpack a release media zip into the theme's assets/images folder.
  *
- * Only image files under restwell-theme/assets/images/ are copied, so a zip
- * cannot add code to the theme.
+ * Only image files under restwell-theme/assets/images/, and the photos' alt
+ * text in media-metadata.csv, are copied, so a zip cannot add code to the
+ * theme.
  *
  * @param string $zip Path to the zip.
  * @return array{copied:int, skipped:int}|WP_Error
@@ -249,7 +250,8 @@ function restwell_media_import_photo_zip( $zip ) {
 			continue;
 		}
 		$rel = ltrim( str_replace( '\\', '/', substr( $file->getPathname(), strlen( $src ) ) ), '/' );
-		if ( false !== strpos( $rel, '..' ) || ! in_array( strtolower( pathinfo( $rel, PATHINFO_EXTENSION ) ), $allowed, true ) ) {
+		$is_alt_csv = 'media-metadata.csv' === $rel;
+		if ( false !== strpos( $rel, '..' ) || ( ! $is_alt_csv && ! in_array( strtolower( pathinfo( $rel, PATHINFO_EXTENSION ) ), $allowed, true ) ) ) {
 			++$skipped;
 			continue;
 		}
@@ -263,6 +265,11 @@ function restwell_media_import_photo_zip( $zip ) {
 	}
 	$wp_filesystem->delete( $tmp, true );
 	clearstatcache();
+
+	// The zip carries media-metadata.csv: give Media Library photos their alt text.
+	if ( function_exists( 'restwell_fill_media_library_alts' ) ) {
+		restwell_fill_media_library_alts();
+	}
 
 	// Pages cached without photos must be rebuilt now the photos are back.
 	do_action( 'litespeed_purge_all' );

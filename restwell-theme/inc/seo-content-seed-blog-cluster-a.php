@@ -425,3 +425,73 @@ function restwell_get_blog_post_personal_budget_short_break_html() {
 <h2>Closing</h2>
 <p>We can also send a written quote for the bungalow. <a href=\"{$enquire}\">Tell us your dates and who the quote is for</a>, and we'll get it to you.</p>";
 }
+
+/**
+ * Holiday cottages with a hoist (7 Dec 2026): ceiling or mobile hoist, track
+ * coverage, weight limits, slings, LOLER checks and the questions to ask
+ * before booking. Ellie approved the copy.
+ *
+ * @return string
+ */
+function restwell_get_blog_post_holiday_cottage_hoist_html() {
+	$access    = esc_url( home_url( '/accessibility/' ) );
+	$statement = esc_url( home_url( '/how-to-read-holiday-cottage-access-statement/' ) );
+	$care      = esc_url( home_url( '/optional-care/' ) );
+	$enquire   = esc_url( home_url( '/enquire/' ) );
+
+	return "<blockquote><p><strong>TL;DR:</strong> Before you book a holiday cottage with a hoist, check the type of hoist and what the ceiling track covers. Ask for every weight limit, bring your own sling, and ask when the hoist was last examined.</p></blockquote>
+
+<p>A hoist at home is set up around one person. On holiday, you're relying on someone else's equipment. This guide covers what to check before you book, so the first transfer goes smoothly.</p>
+
+<h2>Ceiling hoist or mobile hoist: what's the difference?</h2>
+<p>A ceiling track hoist runs along a rail fixed to the ceiling. The person sits in a sling, and the motor lifts and moves them along the track. It takes up no floor space, so there's more room around the bed.</p>
+<p>A mobile hoist stands on the floor and rolls on wheels. It can move between rooms, but it needs space to turn. Its legs also need to fit under the bed or chair.</p>
+<p>Many families find a ceiling hoist easier in a strange room. A mobile hoist gives you a backup, and it can reach places the track doesn't cover.</p>
+
+<h2>Check what the ceiling track covers</h2>
+<p>Some tracks run only from the bed to one chair. Others cover the whole room. Ask the owner to describe the track, or send a photo of it.</p>
+<p>If the track only covers the bed, think about every transfer you make in a day. The commode, the wheelchair and the armchair all need to be within reach.</p>
+
+<h2>Check the weight limit on everything</h2>
+<p>Every hoist has a safe working load, which is the most it can lift safely. Ask for the exact figure, and check it against the person's weight.</p>
+<p>The hoist isn't the only limit, though. The sling, the bed and the mattress each have their own rating. The lowest one is the limit that counts, so ask for all of them.</p>
+
+<h2>Bring your own sling</h2>
+<p>Most holiday cottages won't supply a sling, and that's for a good reason. A sling is chosen and fitted for one person, so a borrowed one may not be safe.</p>
+<p>Slings fix to the hoist in two main ways: loops or clips. Ask which kind the hoist takes. Also ask whether it has a two-point or four-point spreader bar. Your sling needs to match both.</p>
+
+<h2>Ask when the hoist was last checked</h2>
+<p>Hoists that carers use at work must have a thorough examination at least every six months. This is a legal check under the LOLER regulations. Ask the owner for the date of the last one.</p>
+<p>A clear answer is a good sign. If the owner isn't sure, ask who services the hoist.</p>
+
+<h2>Check the space around the bed</h2>
+<p>For a mobile hoist, the bed needs enough clearance underneath for the hoist's legs. A profiling bed that lowers close to the floor helps. A divan bed with a solid base often won't work at all.</p>
+<p>Check the turning space and the door widths too. Our guide to <a href=\"{$statement}\">reading an access statement</a> explains which measurements matter most.</p>
+
+<h2>Bringing or hiring your own hoist</h2>
+<p>Some families bring a portable hoist, so the routine stays the same. If you do, check its size against the room before you travel. Tell the owner, so they can clear space around the bed.</p>
+<p>You can also hire a hoist from a mobility company near where you're staying. Book it early, and ask them to deliver it before you arrive.</p>
+
+<h2>Can one person use a ceiling hoist?</h2>
+<p>That depends on the person being moved, not on the hoist. Their care plan or risk assessment says whether one or two carers are needed. On holiday, keep to the same plan as at home.</p>
+<p>If you need help with transfers during your stay, ask about care when you book. Some holiday cottages can put you in touch with a local care provider.</p>
+
+<h2>Questions to ask before you book</h2>
+<ul>
+<li>Is the hoist on a ceiling track, or is it a mobile hoist?</li>
+<li>What does the ceiling track cover?</li>
+<li>What is the safe working load of the hoist, the bed and the mattress?</li>
+<li>Does the hoist take loop or clip slings, and how many points has the spreader bar?</li>
+<li>When was the hoist last examined under LOLER?</li>
+<li>How low does the bed go, and is there room for a mobile hoist?</li>
+<li>Can you send photos of the bedroom and the track?</li>
+</ul>
+
+<h2>The hoists at Restwell</h2>
+<p>Restwell is a single-storey holiday bungalow in Whitstable, on the Kent coast. The ceiling track hoist covers the whole accessible bedroom, and it takes up to 180kg. There's also a mobile hoist rated to 180kg. Both hoists take loop slings on a two-point spreader bar. Each one has a LOLER examination every six months.</p>
+<p>The profiling beds lower to 220mm, which leaves room for most mobile hoists. Every model and measurement is on our <a href=\"{$access}\">Accessibility page</a>.</p>
+<p>Care is optional. Our sister company, Continuity of Care Services, can help with hoisting and other personal care during your stay. They'll talk through what you need and <a href=\"{$care}\">give you a quote</a>.</p>
+
+<h2>Closing</h2>
+<p>Got a question about the hoists or the bedroom? <a href=\"{$enquire}\">Ask us</a>, and we'll give you a clear answer.</p>";
+}

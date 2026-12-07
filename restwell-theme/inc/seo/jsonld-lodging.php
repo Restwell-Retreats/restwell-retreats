@@ -76,7 +76,16 @@ function restwell_get_accommodation_image_urls( $page_id = 0 ) {
 		}
 	}
 
-	return array_values( array_unique( array_filter( $image_urls ) ) );
+	$image_urls = array_values( array_unique( array_filter( $image_urls ) ) );
+	if ( ! $image_urls && function_exists( 'restwell_theme_image_url' ) ) {
+		// No photos picked in wp-admin: use the bungalow's own photos.
+		foreach ( array( 'bungalow/EX-1-LS.jpg', 'bungalow/BD2-2-LS.jpg', 'bungalow/WR-1-LS.jpg' ) as $rel ) {
+			$image_urls[] = restwell_theme_image_url( $rel );
+		}
+		$image_urls = array_values( array_unique( array_filter( $image_urls ) ) );
+	}
+
+	return $image_urls;
 }
 
 /**

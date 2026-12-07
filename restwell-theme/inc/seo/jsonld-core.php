@@ -416,6 +416,16 @@ function restwell_output_jsonld_article() {
 	if ( $thumb_id ) {
 		$image_url = wp_get_attachment_image_url( $thumb_id, 'full' );
 	}
+	if ( ! $image_url ) {
+		// No featured image: the share photo, then the photo on the blog card.
+		$share_id = absint( get_post_meta( $pid, 'og_image_id', true ) );
+		if ( $share_id ) {
+			$image_url = wp_get_attachment_image_url( $share_id, 'full' );
+		}
+	}
+	if ( ! $image_url && function_exists( 'restwell_get_post_card_thumb' ) ) {
+		list( $image_url ) = restwell_get_post_card_thumb( $pid, 'full' );
+	}
 
 	// Primary category for articleSection.
 	$category = '';

@@ -268,7 +268,7 @@ get_template_part(
 		</header>
 		<ul class="company-cards" role="list">
 		  <li class="care-choice care-choice--own">
-			<img class="care-choice__photo" src="<?php echo esc_url( restwell_theme_image_url( 'bungalow/GRDEN-1-LS.jpg' ) ); ?>" alt="" width="2400" height="1500" sizes="(min-width: 960px) 640px, 100vw" loading="lazy" decoding="async" />
+			<img class="care-choice__photo" src="<?php echo esc_url( restwell_theme_image_url( 'bungalow/GRDEN-1-LS.jpg' ) ); ?>" alt="<?php echo esc_attr( restwell_theme_image_alt( 'bungalow/GRDEN-1-LS.jpg' ) ); ?>" width="2400" height="1500" sizes="(min-width: 960px) 640px, 100vw" loading="lazy" decoding="async" />
 			<div class="care-choice__text">
 			  <h3><?php echo esc_html( $story_co_restwell['title'] ); ?></h3>
 			  <p><?php echo esc_html( $story_co_restwell['body'] ); ?></p>

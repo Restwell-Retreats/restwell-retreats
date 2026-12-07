@@ -319,7 +319,7 @@ function restwell_theme_image_alt_map() {
 		'stock/restwell-whitstable-beach-huts.webp'                => __( 'Colourful beach huts along the Whitstable seafront', 'restwell-retreats' ),
 		'stock/restwell-whitstable-sunset-pier.webp'               => __( 'Whitstable harbour area at sunset', 'restwell-retreats' ),
 		'stock/restwell-whitstable-coastal-walk.webp'              => __( 'Coastal walk near the Whitstable seafront', 'restwell-retreats' ),
-		'stock/whitstable-days-out.webp'                           => __( 'Woodland day out near the Kent coast', 'restwell-retreats' ),
+		'stock/whitstable-days-out.webp'                           => __( 'Wheelers Oyster Bar and painted shopfronts on Whitstable High Street', 'restwell-retreats' ),
 		'stock/row-of-colorful-beach-homes-2026-03-25-01-44-35-utc.webp' => __( 'Colourful seaside buildings on the Kent coast', 'restwell-retreats' ),
 		'stock/st-augustines-abbey-in-caterbury-city-england-2026-03-20-01-00-24-utc.webp' => __( 'Historic stone ruins in Canterbury', 'restwell-retreats' ),
 		'stock/restwell-whitstable-beach-relaxation.webp'          => __( 'Guest relaxing on the Whitstable seafront', 'restwell-retreats' ),
@@ -354,15 +354,150 @@ function restwell_theme_image_alt_map() {
 }
 
 /**
+ * Alt text from assets/images/media-metadata.csv, keyed by lower-case file stem.
+ *
+ * The CSV ships in the media zip with the photos, so alt text arrives with
+ * the photos it describes.
+ *
+ * @return array<string, string>
+ */
+function restwell_theme_image_csv_alts() {
+	static $alts = null;
+	if ( null !== $alts ) {
+		return $alts;
+	}
+	$alts = array();
+	$file = get_template_directory() . '/assets/images/media-metadata.csv';
+	if ( ! is_readable( $file ) ) {
+		return $alts;
+	}
+	$handle = fopen( $file, 'r' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- read-only theme file.
+	if ( false === $handle ) {
+		return $alts;
+	}
+	$header = fgetcsv( $handle );
+	$name   = is_array( $header ) ? array_search( 'filename', $header, true ) : false;
+	$alt    = is_array( $header ) ? array_search( 'alt_text', $header, true ) : false;
+	if ( false !== $name && false !== $alt ) {
+		while ( false !== ( $row = fgetcsv( $handle ) ) ) { // phpcs:ignore Generic.CodeAnalysis.AssignmentInCondition.FoundInWhileCondition
+			$stem = strtolower( pathinfo( (string) ( $row[ $name ] ?? '' ), PATHINFO_FILENAME ) );
+			$text = trim( (string) ( $row[ $alt ] ?? '' ) );
+			if ( '' !== $stem && '' !== $text && ! isset( $alts[ $stem ] ) ) {
+				$alts[ $stem ] = $text;
+			}
+		}
+	}
+	fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- read-only theme file.
+	return $alts;
+}
+
+/**
+ * Alt text set in Media → Library, keyed by lower-case file stem.
+ *
+ * @return array<string, string>
+ */
+function restwell_media_library_alts() {
+	static $alts = null;
+	if ( null !== $alts ) {
+		return $alts;
+	}
+	$alts = array();
+	$ids  = get_posts(
+		array(
+			'post_type'      => 'attachment',
+			'post_status'    => 'inherit',
+			'post_mime_type' => 'image',
+			'posts_per_page' => -1,
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+			'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- one cached lookup per request.
+				array(
+					'key'     => '_wp_attachment_image_alt',
+					'value'   => '',
+					'compare' => '!=',
+				),
+			),
+		)
+	);
+	update_meta_cache( 'post', $ids );
+	foreach ( $ids as $id ) {
+		$stem = strtolower( pathinfo( (string) get_post_meta( $id, '_wp_attached_file', true ), PATHINFO_FILENAME ) );
+		$alt  = trim( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) );
+		if ( '' !== $stem && '' !== $alt && ! isset( $alts[ $stem ] ) ) {
+			$alts[ $stem ] = $alt;
+		}
+	}
+	return $alts;
+}
+
+/**
+ * File stems to look a photo up by: as given, then without a size suffix
+ * (-1024x640, -2400w) and without WordPress's duplicate number (-1).
+ *
+ * @param string $rel Path, basename or URL.
+ * @return string[]
+ */
+function restwell_image_alt_lookup_stems( $rel ) {
+	$stem = strtolower( pathinfo( (string) wp_parse_url( (string) $rel, PHP_URL_PATH ), PATHINFO_FILENAME ) );
+	$bare = (string) preg_replace( '/-(?:\d+x\d+|\d+w)$/', '', $stem );
+	return array_values( array_filter( array_unique( array( $stem, $bare, (string) preg_replace( '/-\d$/', '', $bare ) ) ) ) );
+}
+
+/**
+ * Give Media Library photos with no alt text the alt from media-metadata.csv
+ * or the theme map. Alt text already set in wp-admin is kept.
+ *
+ * @return int Photos given alt text.
+ */
+function restwell_fill_media_library_alts() {
+	$ids = get_posts(
+		array(
+			'post_type'      => 'attachment',
+			'post_status'    => 'inherit',
+			'post_mime_type' => 'image',
+			'posts_per_page' => -1,
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+		)
+	);
+	update_meta_cache( 'post', $ids );
+	$done = 0;
+	foreach ( $ids as $id ) {
+		if ( '' !== trim( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) ) ) {
+			continue;
+		}
+		$alt = restwell_theme_image_alt( (string) get_post_meta( $id, '_wp_attached_file', true ), false );
+		if ( '' !== $alt ) {
+			update_post_meta( $id, '_wp_attachment_image_alt', wp_slash( $alt ) );
+			++$done;
+		}
+	}
+	return $done;
+}
+
+/**
  * Visitor-facing alt for a theme image path.
  *
- * @param string $rel Path relative to assets/images/, or a basename.
+ * Alt text set in Media → Library wins, then media-metadata.csv, then the map
+ * above. A Media Library URL works too.
+ *
+ * @param string $rel     Path relative to assets/images/, a basename or a URL.
+ * @param bool   $library Whether to look in the Media Library first.
  * @return string
  */
-function restwell_theme_image_alt( $rel ) {
+function restwell_theme_image_alt( $rel, $library = true ) {
 	$rel = ltrim( str_replace( '\\', '/', (string) $rel ), '/' );
 	if ( $rel === '' ) {
 		return '';
+	}
+
+	$stems = restwell_image_alt_lookup_stems( $rel );
+	foreach ( $library ? array( restwell_media_library_alts(), restwell_theme_image_csv_alts() ) : array( restwell_theme_image_csv_alts() ) as $source ) {
+		foreach ( $stems as $key ) {
+			if ( isset( $source[ $key ] ) ) {
+				return $source[ $key ];
+			}
+		}
 	}
 
 	$map = restwell_theme_image_alt_map();

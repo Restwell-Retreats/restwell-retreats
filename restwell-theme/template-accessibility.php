@@ -261,7 +261,7 @@ get_template_part( 'template-parts/concept/photo-hero', null, $acc_hero_args );
 			  <?php endforeach; ?>
 			</dl>
 		  </div>
-		  <img class="acc-index__photo" src="<?php echo esc_url( restwell_theme_image_url( 'bungalow/FD-1-LS.jpg' ) ); ?>" alt="" width="2400" height="1500" sizes="(min-width: 960px) 460px, 100vw" loading="lazy" decoding="async" />
+		  <img class="acc-index__photo" src="<?php echo esc_url( restwell_theme_image_url( 'bungalow/FD-1-LS.jpg' ) ); ?>" alt="<?php echo esc_attr( restwell_theme_image_alt( 'bungalow/FD-1-LS.jpg' ) ); ?>" width="2400" height="1500" sizes="(min-width: 960px) 460px, 100vw" loading="lazy" decoding="async" />
 		</div>
 	  </div>
 	</section>

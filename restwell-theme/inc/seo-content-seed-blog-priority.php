@@ -170,6 +170,15 @@ function restwell_get_priority_blog_post_articles(): array {
 			'content'          => restwell_get_blog_post_fatigue_friendly_coastal_day_html(),
 			'category_slug'    => 'kent-coast',
 		),
+		array(
+			'slug'             => 'holiday-cottage-with-hoist',
+			'title'            => 'Holiday cottages with a hoist: what to check before you book',
+			'excerpt'          => 'Ceiling hoist or mobile hoist, what the track covers and every weight limit. It also covers slings, safety checks and the questions to ask the owner.',
+			'meta_title'       => 'Holiday cottages with a hoist: what to check',
+			'meta_description' => 'Ceiling hoist or mobile hoist? How to check weight limits, slings, space and safety checks before you book a holiday cottage with a hoist.',
+			'content'          => restwell_get_blog_post_holiday_cottage_hoist_html(),
+			'category_slug'    => 'accessible-holidays',
+		),
 	);
 }
 
@@ -812,7 +821,7 @@ function restwell_get_blog_post_pack_accessible_self_catering_html() {
 <h2>Extras to pack if you have access or care needs</h2>
 <ul>
 <li><strong>Medicines:</strong> enough for the stay plus a few spare days, in their boxes, with a list of what you take.</li>
-<li><strong>Your hoist sling:</strong> a sling has to fit the person using it, so holiday homes can't safely supply one.</li>
+<li><strong>Your hoist sling:</strong> a sling has to fit the person using it, so holiday homes can't safely supply one. Our guide to <a href=\"/holiday-cottage-with-hoist/\">holiday cottages with a hoist</a> covers what else to check.</li>
 <li><strong>Continence and skin care supplies:</strong> pack a few days' extra, in case your plans change.</li>
 <li><strong>Feeding supplies:</strong> bring enough for the stay if you use them, plus spares.</li>
 <li><strong>Chargers:</strong> for your powerchair, scooter, phone and any medical devices, with labels.</li>

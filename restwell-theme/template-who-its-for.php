@@ -471,17 +471,17 @@ get_template_part(
 		</header>
 		<ol class="step-photos">
 		  <li>
-			<img src="<?php echo esc_url( restwell_theme_image_url( 'bungalow/LR-1-LS.jpg' ) ); ?>" alt="" width="2400" height="1500" sizes="(min-width: 768px) 360px, 100vw" loading="lazy" decoding="async" />
+			<img src="<?php echo esc_url( restwell_theme_image_url( 'bungalow/LR-1-LS.jpg' ) ); ?>" alt="<?php echo esc_attr( restwell_theme_image_alt( 'bungalow/LR-1-LS.jpg' ) ); ?>" width="2400" height="1500" sizes="(min-width: 768px) 360px, 100vw" loading="lazy" decoding="async" />
 			<h3>Tell us what you need</h3>
 			<p>Tell us your dates, who’s coming and the chair or hoist you use. Say who’s paying, and whether you’d like care from Continuity. There’s no deposit to pay and no sales call.</p>
 		  </li>
 		  <li>
-			<img src="<?php echo esc_url( restwell_theme_image_url( 'bungalow/EQU-2-LS.jpg' ) ); ?>" alt="" width="2400" height="1500" sizes="(min-width: 768px) 360px, 100vw" loading="lazy" decoding="async" />
+			<img src="<?php echo esc_url( restwell_theme_image_url( 'bungalow/EQU-2-LS.jpg' ) ); ?>" alt="<?php echo esc_attr( restwell_theme_image_alt( 'bungalow/EQU-2-LS.jpg' ) ); ?>" width="2400" height="1500" sizes="(min-width: 768px) 360px, 100vw" loading="lazy" decoding="async" />
 			<h3>We check it fits</h3>
 			<p>We compare what you’ve told us with our door widths and kit. If Restwell isn’t the right house, we’ll say so plainly.</p>
 		  </li>
 		  <li>
-			<img src="<?php echo esc_url( restwell_theme_image_url( 'bungalow/GRDEN-2-LS.jpg' ) ); ?>" alt="" width="2400" height="1500" sizes="(min-width: 768px) 360px, 100vw" loading="lazy" decoding="async" />
+			<img src="<?php echo esc_url( restwell_theme_image_url( 'bungalow/GRDEN-2-LS.jpg' ) ); ?>" alt="<?php echo esc_attr( restwell_theme_image_alt( 'bungalow/GRDEN-2-LS.jpg' ) ); ?>" width="2400" height="1500" sizes="(min-width: 768px) 360px, 100vw" loading="lazy" decoding="async" />
 			<h3>Reserve your dates</h3>
 			<p>Once we’ve agreed the bungalow fits, a 50% deposit holds your dates. <a class="text-link" href="<?php echo esc_url( restwell_nav_resolve_page_url( 'how-it-works' ) ); ?>">How booking works</a> covers the rest, from the balance to arrival day.</p>
 		  </li>
