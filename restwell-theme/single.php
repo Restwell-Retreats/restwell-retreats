@@ -36,7 +36,7 @@ while ( have_posts() ) :
 <section class="hero hero--interior hero--place hero--overlay-heavy" aria-labelledby="page-h">
 	<div class="hero__media" aria-hidden="true">
 		<?php if ( $hero_image !== '' ) : ?>
-			<img class="hero__media-img" src="<?php echo esc_url( $hero_image ); ?>" alt="<?php echo esc_attr( $hero_image_alt ); ?>" width="1600" height="900" decoding="async" fetchpriority="high" />
+			<img class="hero__media-img" src="<?php echo esc_url( $hero_image ); ?>" alt="<?php echo esc_attr( $hero_image_alt ); ?>" width="1600" height="900" decoding="async" fetchpriority="high" data-no-lazy="1" />
 		<?php endif; ?>
 	</div>
 	<div class="container">

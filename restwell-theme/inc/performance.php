@@ -174,6 +174,25 @@ function restwell_preload_front_page_hero_image() {
 add_action( 'wp_head', 'restwell_preload_front_page_hero_image', 1 );
 
 /**
+ * Keep LiteSpeed Cache's lazy loading off the hero photos (7 Dec 2026).
+ *
+ * LiteSpeed swaps every <img> for a placeholder and loads the real photo
+ * from JavaScript. On the hero, which is the largest thing on the first
+ * screen, that held back the main photo until the script ran. Heroes carry
+ * data-no-lazy="1"; these filters add the class as well, in case the
+ * attribute is not honoured by the installed version.
+ *
+ * @param array $excludes Class names or URL fragments LiteSpeed skips.
+ * @return array
+ */
+function restwell_litespeed_skip_hero_lazyload( $excludes ) {
+	$excludes   = is_array( $excludes ) ? $excludes : array();
+	$excludes[] = 'hero__media-img';
+	return $excludes;
+}
+add_filter( 'litespeed_media_lazy_img_cls_excludes', 'restwell_litespeed_skip_hero_lazyload' );
+
+/**
  * Home: hold Chrome's first paint until the hero and the start of the
  * at-a-glance strip have arrived (7 Dec 2026).
  *

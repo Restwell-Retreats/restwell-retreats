@@ -17,6 +17,10 @@ This file is left out of the release zip (tools/build-release-zips.sh strips `.m
   rewritten in short, everyday sentences. Gone: "There's no such thing as
   a silly question", "one conversation rather than two", "Rest Easy, Stay
   Well." The urgent note loses its coloured left edge.
+- **Faster hero photos.** LiteSpeed Cache was lazy-loading the hero photo
+  on every page, so the largest thing on the first screen waited for a
+  script. Hero images now carry data-no-lazy="1", and the theme tells
+  LiteSpeed to skip the hero class.
 
 ## 1.1.10 (7 Dec 2026)
 

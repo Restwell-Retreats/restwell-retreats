@@ -128,6 +128,7 @@ if ( 'none' !== $overlay && 'plain' !== $variant ) {
 				height="1080"
 				decoding="async"
 				fetchpriority="high"
+				data-no-lazy="1"
 			/>
 		<?php endif; ?>
 	</div>

@@ -243,6 +243,7 @@ $testimonials = function_exists( 'restwell_get_homepage_testimonials' )
 		  height="1080"
 		  decoding="async"
 		  fetchpriority="high"
+		  data-no-lazy="1"
 		/>
 	  </div>
 	  <div class="container">
