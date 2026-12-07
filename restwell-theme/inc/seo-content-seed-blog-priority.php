@@ -369,7 +369,7 @@ function restwell_get_blog_post_beaches_kent_html() {
 <li>Check the tide times, because at high tide some bays have little or no sand left.</li>
 <li>Book a beach wheelchair a few days ahead, especially for a summer weekend.</li>
 <li>Get a RADAR key if you don't have one. Margate's visitor information centre sells them.</li>
-<li>Check each council's Blue Badge rules, because they differ from town to town.</li>
+<li>Check <a href=\"/accessible-parking-whitstable-tankerton/\">each council's Blue Badge rules</a>, because they differ from town to town.</li>
 <li>Check that the lifts and toilets are open, especially outside the summer season.</li>
 </ul>
 
@@ -529,7 +529,7 @@ function restwell_get_blog_post_revitalise_html() {
 
 <h2>How is a self-catering break different?</h2>
 <p>A self-catering break is your own holiday, in your own space. There's no timetable, no shared dining room and nobody else's routine to fit around. The trade-off is that you do more of the planning, from the equipment to the care.</p>
-<p>That's why it's worth checking the details before you book. Look for exact door widths, the type of hoist and bed, and how the bathroom works. If you need care, ask early how it's arranged and what it costs.</p>
+<p>That's why it's worth checking the details before you book. Look for <a href=\"/how-to-read-holiday-cottage-access-statement/\">exact door widths, the type of hoist and bed</a>, and how the bathroom works. If you need care, ask early how it's arranged and what it costs.</p>
 
 <h2>How can you pay for a break now?</h2>
 <p>Most people combine a few sources, such as a Revitalise grant or help from another charity like the 3H Foundation. If the council pays for your care, a direct payment may cover that care while you're away. It rarely pays for the stay itself.</p>
@@ -631,7 +631,7 @@ function restwell_get_blog_post_self_catering_checklist_html() {
 <p>If you're booking an agency, ask how much notice it needs and what it will cost. Agencies in holiday areas can be busy in summer, so ask early.</p>
 
 <h2>Booking terms and paperwork</h2>
-<p>Read the cancellation terms with your health in mind. Plans can change at short notice, so check what happens to your deposit if you have to cancel. It's also worth finding travel insurance that covers your condition and your equipment.</p>
+<p>Read the cancellation terms with your health in mind. Plans can change at short notice, so check what happens to your deposit if you have to cancel. It's also worth finding <a href=\"/travel-insurance-disability-uk-self-catering/\">travel insurance that covers your condition and your equipment</a>.</p>
 <p>If someone else is paying, such as a council or the NHS, ask the owner for a written quote. Most funders want one before they agree to anything.</p>
 
 <h2>Practical steps before you pay</h2>
@@ -885,7 +885,7 @@ function restwell_get_blog_post_accessible_parking_whitstable_html() {
 
 <h2>Where should you park for Tankerton seafront?</h2>
 <p>There's free parking along Marine Parade, at the top of Tankerton Slopes. The grassy slopes down to the promenade are steep, so use the paved paths to get down. The promenade itself is long, level and surfaced.</p>
-<p>The seafront is at its busiest on sunny weekends and in the school holidays. If you need a space close to a path down, it helps to arrive in the morning.</p>
+<p>The seafront is <a href=\"/quieter-times-whitstable-low-crowd-access/\">at its busiest on sunny weekends and in the school holidays</a>. If you need a space close to a path down, it helps to arrive in the morning.</p>
 
 <h2>Can you park free at Whitstable station?</h2>
 <p>Southeastern lets Blue Badge holders park free in its station car parks. It's free all day if you're catching a train, and for up to three hours otherwise. Whitstable's car park has 43 spaces, and 9 are accessible.</p>

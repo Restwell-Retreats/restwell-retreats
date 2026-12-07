@@ -73,8 +73,8 @@ function restwell_get_blog_post_chc_respite_holiday_accommodation_html() {
 <ul>
 <li>Tell your ICB your dates early, and say whether your PA is coming with you.</li>
 <li>Check with your GP or nurse that the trip suits you.</li>
-<li>Get travel insurance that covers your health, and any PA who travels with you.</li>
-<li>Send the holiday home's access details to whoever plans your care, so the equipment matches.</li>
+<li>Get <a href=\"/travel-insurance-disability-uk-self-catering/\">travel insurance that covers your health</a>, and any PA who travels with you.</li>
+<li>Send <a href=\"/how-to-read-holiday-cottage-access-statement/\">the holiday home's access details</a> to whoever plans your care, so the equipment matches.</li>
 <li>Get written quotes for the stay and for any care you book there.</li>
 </ul>
 
@@ -179,7 +179,7 @@ function restwell_get_blog_post_hire_mobility_equipment_uk_html() {
 <p>Restwell is a private, single-storey bungalow in Whitstable, with a step-free front door. The private drive is level, which makes it easier to get a scooter in and out of a car. If you're bringing one, ask us where it can be charged.</p>
 
 <h2>Closing</h2>
-<p>Not sure what to bring? <a href=\"{$enquire}\">Ask us about the equipment at the bungalow</a>, and we'll tell you what's here.</p>";
+<p>Not sure <a href=\"/what-to-pack-accessible-self-catering-uk/\">what to bring</a>? <a href=\"{$enquire}\">Ask us about the equipment at the bungalow</a>, and we'll tell you what's here.</p>";
 }
 
 /**

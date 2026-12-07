@@ -504,7 +504,7 @@ get_template_part(
 				<span class="faq-item__icon" aria-hidden="true"></span>
 			  </button>
 			  <div class="faq-item__panel" id="wif-q1-a" role="region" aria-labelledby="wif-q1">
-				<p>Start by checking our measurements against the person’s equipment. Then plan staffing for the day and night, with a backup if someone falls ill. After that, sort out who pays for the stay and the care, and fix your dates.</p>
+				<p>Start by <a class="text-link" href="/how-to-read-holiday-cottage-access-statement/">checking our measurements against the person’s equipment</a>. Then plan staffing for the day and night, with a backup if someone falls ill. After that, sort out who pays for the stay and the care, and fix your dates.</p>
 			  </div>
 			</div>
 			<div class="faq-item">

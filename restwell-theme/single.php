@@ -129,25 +129,68 @@ while ( have_posts() ) :
 	<?php
 endwhile;
 
-$related_args = array(
+// Three related posts: same category first, then the most recent, never the
+// current post or a noindex post.
+$related_exclude = array( get_queried_object_id() );
+if ( function_exists( 'restwell_get_noindex_post_slugs' ) ) {
+	foreach ( restwell_get_noindex_post_slugs() as $noindex_slug ) {
+		$noindex_post = get_page_by_path( $noindex_slug, OBJECT, 'post' );
+		if ( $noindex_post instanceof WP_Post ) {
+			$related_exclude[] = (int) $noindex_post->ID;
+		}
+	}
+}
+$related_args   = array(
 	'post_type'           => 'post',
 	'post_status'         => 'publish',
 	'posts_per_page'      => 3,
-	'post__not_in'        => array( get_queried_object_id() ),
 	'ignore_sticky_posts' => true,
 	'no_found_rows'       => true,
+	'fields'              => 'ids',
 );
 $primary_cat_id = function_exists( 'restwell_get_primary_category_id' )
 	? restwell_get_primary_category_id( get_queried_object_id() )
 	: 0;
+$related_ids    = array();
 if ( $primary_cat_id > 0 ) {
-	$related_args['category__in'] = array( $primary_cat_id );
+	$related_ids = get_posts(
+		array_merge(
+			$related_args,
+			array(
+				'category__in' => array( $primary_cat_id ),
+				'post__not_in' => $related_exclude,
+			)
+		)
+	);
 }
-$related = new WP_Query( $related_args );
+if ( count( $related_ids ) < 3 ) {
+	$related_ids = array_merge(
+		$related_ids,
+		get_posts(
+			array_merge(
+				$related_args,
+				array(
+					'posts_per_page' => 3 - count( $related_ids ),
+					'post__not_in'   => array_merge( $related_exclude, $related_ids ),
+				)
+			)
+		)
+	);
+}
+$related = new WP_Query(
+	array(
+		'post_type'           => 'post',
+		'post__in'            => $related_ids ? $related_ids : array( 0 ),
+		'orderby'             => 'post__in',
+		'posts_per_page'      => 3,
+		'ignore_sticky_posts' => true,
+		'no_found_rows'       => true,
+	)
+);
 ?>
 <section class="section-y band-subtle">
 	<div class="container">
-		<header class="section-head"><h2><?php esc_html_e( 'Related reading', 'restwell-retreats' ); ?></h2></header>
+		<header class="section-head"><h2><?php esc_html_e( 'You might also find useful', 'restwell-retreats' ); ?></h2></header>
 		<?php if ( $related->have_posts() ) : ?>
 			<ul class="card-grid card-grid--3" role="list">
 				<?php

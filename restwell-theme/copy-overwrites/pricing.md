@@ -42,7 +42,7 @@ You can pay by bank transfer or card. If a council, the NHS or a charity is payi
 2. **Balance before arrival.** You pay the rest no later than one week before you arrive.
 3. **No extras.** There’s no damage deposit and no cleaning fee to pay at the end of your stay.
 
-If your plans change, our terms and cancellation policy explain what happens next.
+If your plans change, our terms and cancellation policy explain what happens next. Our guide to travel insurance for a UK holiday explains how to cover your booking if you need to cancel.
 
 ## Optional care
 

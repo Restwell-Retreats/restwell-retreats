@@ -236,8 +236,10 @@ remove_action( 'wp_head', 'rel_canonical' );
  * @return array
  */
 function restwell_robots_noindex_utility_views( $robots ) {
-	$thin_term = ( is_category() || is_tag() ) && restwell_count_indexable_posts_in_term( get_queried_object() ) < RESTWELL_MIN_INDEXABLE_TERM_POSTS;
-	if ( is_search() || is_404() || $thin_term || restwell_is_noindex_singular_request() ) {
+	// Category archives repeat the blog index, so they're never indexed (7 Dec
+	// 2026); follow lets Google reach the posts through them.
+	$thin_term = is_tag() && restwell_count_indexable_posts_in_term( get_queried_object() ) < RESTWELL_MIN_INDEXABLE_TERM_POSTS;
+	if ( is_search() || is_404() || is_category() || $thin_term || restwell_is_noindex_singular_request() ) {
 		$robots['noindex'] = true;
 		$robots['follow']  = true;
 		unset( $robots['index'], $robots['nofollow'] );

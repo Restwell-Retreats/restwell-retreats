@@ -188,6 +188,19 @@ function restwell_sitemap_exclude_thin_terms( $args, $taxonomy ) {
 add_filter( 'wp_sitemaps_taxonomies_query_args', 'restwell_sitemap_exclude_thin_terms', 10, 2 );
 
 /**
+ * Category archives are noindex (inc/seo/canonical.php), so keep them out of
+ * the sitemap altogether.
+ *
+ * @param array<string, WP_Taxonomy> $taxonomies Taxonomies in the sitemap.
+ * @return array<string, WP_Taxonomy>
+ */
+function restwell_sitemap_exclude_categories( $taxonomies ) {
+	unset( $taxonomies['category'] );
+	return $taxonomies;
+}
+add_filter( 'wp_sitemaps_taxonomies', 'restwell_sitemap_exclude_categories' );
+
+/**
  * Empty category archives (e.g. Uncategorized with no posts) return a real 404
  * rather than a 200 page with nothing on it (audit I31).
  */

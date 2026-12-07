@@ -269,7 +269,7 @@ function restwell_get_blog_post_read_access_statement_html() {
 <h2>How do I check a hoist will work for me?</h2>
 <p>Start with the safe working load, which needs to be higher than your weight. Then check where the hoist reaches, because a ceiling hoist only works under its track. A mobile hoist can move between rooms if the floors and doors allow it.</p>
 <p>With a mobile hoist, the legs need to fit under the bed. Compare the height of the hoist's legs with the space under the bed at its lowest setting. Check that the hoist can turn in the room, too.</p>
-<p>Ask when the hoist was last examined. Under the LOLER rules, hoists used at work to lift people need a thorough examination every six months. You should also plan to bring your own sling, because it has to fit you.</p>
+<p>Ask when the hoist was last examined. Under the LOLER rules, hoists used at work to lift people need a thorough examination every six months. You should also <a href=\"/what-to-pack-accessible-self-catering-uk/\">plan to bring your own sling</a>, because it has to fit you.</p>
 
 <h2>Our own figures, as an example</h2>
 <p>Here's how our bungalow in Whitstable measures up against that list. The front door has a clear opening of 965mm, and the inside doors have 926mm. There are no steps inside the bungalow.</p>

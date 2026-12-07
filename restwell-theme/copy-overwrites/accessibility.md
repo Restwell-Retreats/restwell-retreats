@@ -70,7 +70,7 @@ There’s a bin in the wet room for continence products, and it’s emptied betw
 
 **Standing aid.** An AAL RS4 non-powered sit-to-stand transfer aid, **rated to 185kg**, with a knee pad, reinforced grab bar, footplate and dual rear-locking brakes. Seat height adjusts between 620mm and 670mm. It suits someone who can weight-bear and rise actively.
 
-**Slings.** Slings are prescribed for each person and fitted to them and to the hoist, so we can’t safely supply them. Both hoists here take loop-style slings on a two-point spreader bar, so please bring the sling the person already uses.
+**Slings.** Slings are prescribed for each person and fitted to them and to the hoist, so we can’t safely supply them. Both hoists here take loop-style slings on a two-point spreader bar, so please bring the sling the person already uses. Our packing list for an accessible self-catering break covers the rest.
 
 **Bringing your own hoist.** The bed lowers to 220mm. The Oxford Midi’s legs stand 100mm high with 25mm of ground clearance, and it turns in 1235mm. Check your own hoist against those figures, and tell us you’re bringing it so we can set the room up.
 

@@ -469,7 +469,7 @@ get_template_part(
 				<span class="faq-item__icon" aria-hidden="true"></span>
 			  </button>
 			  <div class="faq-item__panel" id="whit-q7-a" role="region" aria-labelledby="whit-q7" hidden>
-				<p>Look for a private adapted base and level routes you know about. Pick quieter times if crowds are hard, and have an indoor plan for bad weather. Restwell is that kind of base, with optional care from Continuity if you need it.</p>
+				<p>Look for a private adapted base and level routes you know about. Pick <a class="text-link" href="/quieter-times-whitstable-low-crowd-access/">quieter times</a> if crowds are hard, and have an indoor plan for bad weather. Restwell is that kind of base, with optional care from Continuity if you need it.</p>
 			  </div>
 			</div>
 			</div>

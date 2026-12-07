@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * Bump when adding new restwell_migrate_* callbacks that must run on existing sites.
  */
-const RESTWELL_SCHEMA_VERSION = 125;
+const RESTWELL_SCHEMA_VERSION = 126;
 
 
 /**
@@ -6087,6 +6087,74 @@ function restwell_migrate_privacy_enquiry_source_v125() {
 }
 
 /**
+ * v126 (7 Dec 2026): in-text links to five guides Google hadn't crawled yet.
+ * Ellie approved the sentences and anchors. Each post changes only while it
+ * still holds the sentence the link sits in, so edits made in wp-admin are
+ * kept. Pages get their links in the templates, so they need nothing here.
+ */
+function restwell_migrate_guide_in_text_links_v126() {
+	$flag = 'restwell_guide_in_text_links_v126';
+	if ( get_option( $flag, '' ) === '1' ) {
+		return;
+	}
+	update_option( $flag, '1', false );
+
+	$link = static function ( $slug, $text ) {
+		return '<a href="/' . $slug . '/">' . $text . '</a>';
+	};
+	$edits = array(
+		'revitalise-alternatives-accessible-holidays' => array(
+			'Look for exact door widths, the type of hoist and bed, and' => 'Look for ' . $link( 'how-to-read-holiday-cottage-access-statement', 'exact door widths, the type of hoist and bed' ) . ', and',
+		),
+		'chc-respite-holiday-accommodation-uk'        => array(
+			"<li>Send the holiday home's access details to" => '<li>Send ' . $link( 'how-to-read-holiday-cottage-access-statement', "the holiday home's access details" ) . ' to',
+			'<li>Get travel insurance that covers your health, and' => '<li>Get ' . $link( 'travel-insurance-disability-uk-self-catering', 'travel insurance that covers your health' ) . ', and',
+		),
+		'how-to-choose-accessible-self-catering-holiday' => array(
+			"It's also worth finding travel insurance that covers your condition and your equipment." => "It's also worth finding " . $link( 'travel-insurance-disability-uk-self-catering', 'travel insurance that covers your condition and your equipment' ) . '.',
+		),
+		'how-to-read-holiday-cottage-access-statement' => array(
+			'You should also plan to bring your own sling, because' => 'You should also ' . $link( 'what-to-pack-accessible-self-catering-uk', 'plan to bring your own sling' ) . ', because',
+		),
+		'hire-mobility-scooter-equipment-uk-holiday'  => array(
+			'<p>Not sure what to bring? <a' => '<p>Not sure ' . $link( 'what-to-pack-accessible-self-catering-uk', 'what to bring' ) . '? <a',
+		),
+		'accessible-parking-whitstable-tankerton'     => array(
+			'<p>The seafront is at its busiest on sunny weekends and in the school holidays.' => '<p>The seafront is ' . $link( 'quieter-times-whitstable-low-crowd-access', 'at its busiest on sunny weekends and in the school holidays' ) . '.',
+		),
+		'accessible-beaches-coastal-walks-kent'       => array(
+			"<li>Check each council's Blue Badge rules, because" => '<li>Check ' . $link( 'accessible-parking-whitstable-tankerton', "each council's Blue Badge rules" ) . ', because',
+		),
+	);
+
+	foreach ( $edits as $slug => $swaps ) {
+		$post = get_page_by_path( $slug, OBJECT, 'post' );
+		if ( ! $post instanceof WP_Post ) {
+			continue;
+		}
+		$html = str_replace( array( "\r\n", "\r" ), "\n", (string) $post->post_content );
+		$was  = $html;
+		foreach ( $swaps as $old => $new ) {
+			// Stored copy may hold straight or curly apostrophes.
+			foreach ( array( $old, str_replace( "'", '’', $old ) ) as $find ) {
+				if ( 1 === substr_count( $html, $find ) ) {
+					$html = str_replace( $find, $find === $old ? $new : str_replace( "'", '’', $new ), $html );
+					break;
+				}
+			}
+		}
+		if ( $html !== $was ) {
+			wp_update_post(
+				array(
+					'ID'           => (int) $post->ID,
+					'post_content' => wp_slash( $html ),
+				)
+			);
+		}
+	}
+}
+
+/**
  * Migration option flags that must be complete before the schema gate closes.
  *
  * @return string[]
@@ -6247,6 +6315,7 @@ function restwell_content_migration_flag_keys(): array {
 		'restwell_keyphrase_intros_v123',
 		'restwell_content_modified_backfill_v124',
 		'restwell_privacy_enquiry_source_v125',
+		'restwell_guide_in_text_links_v126',
 	);
 }
 
@@ -6483,6 +6552,8 @@ function restwell_register_content_migrations(): void {
 	add_action( 'after_switch_theme', 'restwell_migrate_content_modified_backfill_v124', 162 );
 	add_action( 'init', 'restwell_migrate_privacy_enquiry_source_v125', 168 );
 	add_action( 'after_switch_theme', 'restwell_migrate_privacy_enquiry_source_v125', 163 );
+	add_action( 'init', 'restwell_migrate_guide_in_text_links_v126', 169 );
+	add_action( 'after_switch_theme', 'restwell_migrate_guide_in_text_links_v126', 164 );
 
 	add_action( 'init', 'restwell_maybe_mark_schema_current', 100 );
 	add_action( 'admin_init', 'restwell_maybe_mark_schema_current', 100 );

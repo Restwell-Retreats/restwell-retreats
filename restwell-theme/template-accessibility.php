@@ -431,7 +431,14 @@ get_template_part( 'template-parts/concept/photo-hero', null, $acc_hero_args );
 			  <span class="acc-callout__icon" aria-hidden="true"><?php restwell_the_icon( 'triangle-alert' ); ?></span>
 			  <div>
 				<p class="acc-callout__title"><?php esc_html_e( 'Please bring your own slings', 'restwell-retreats' ); ?></p>
-				<p><?php esc_html_e( 'Slings are prescribed for each person and fitted to them and to the hoist, so we can’t safely supply them. Both hoists here take loop-style slings on a two-point spreader bar, so please bring the sling the person already uses.', 'restwell-retreats' ); ?></p>
+				<p>
+				<?php
+				esc_html_e( 'Slings are prescribed for each person and fitted to them and to the hoist, so we can’t safely supply them. Both hoists here take loop-style slings on a two-point spreader bar, so please bring the sling the person already uses.', 'restwell-retreats' );
+				echo ' ';
+				/* translators: %s: link to the packing list guide. */
+				echo wp_kses_post( sprintf( __( 'Our %s covers the rest.', 'restwell-retreats' ), '<a class="text-link" href="/what-to-pack-accessible-self-catering-uk/">' . esc_html__( 'packing list for an accessible self-catering break', 'restwell-retreats' ) . '</a>' ) );
+				?>
+				</p>
 			  </div>
 			</aside>
 
@@ -667,6 +674,11 @@ get_template_part( 'template-parts/concept/photo-hero', null, $acc_hero_args );
 			<div class="acc-dest__panels">
 			<?php foreach ( $acc_dest_pair as $acc_dest_i => $acc_dest_item ) : ?>
 				<?php
+				// In-text links to the longer guides. A phrase that's been reworded in wp-admin simply loses its link.
+				$acc_dest_links = array(
+					'free Blue Badge parking along Marine Parade' => '/accessible-parking-whitstable-tankerton/',
+					'get crowded at weekends and in summer'       => '/quieter-times-whitstable-low-crowd-access/',
+				);
 				// Short lines read faster than a paragraph; the copy is unchanged, just split at sentence ends.
 				$acc_dest_lines = preg_split( '/(?<=[.!?])\s+/', trim( (string) $acc_dest_item['dd'] ), -1, PREG_SPLIT_NO_EMPTY );
 				?>
@@ -674,7 +686,7 @@ get_template_part( 'template-parts/concept/photo-hero', null, $acc_hero_args );
 			  <h3 class="acc-dest__panel-title"><?php echo esc_html( $acc_dest_item['dt'] ); ?></h3>
 			  <ul class="acc-dest__lines" role="list">
 				<?php foreach ( $acc_dest_lines as $acc_dest_line ) : ?>
-				<li><?php echo esc_html( $acc_dest_line ); ?></li>
+				<li><?php echo wp_kses_post( function_exists( 'restwell_link_phrases' ) ? restwell_link_phrases( esc_html( $acc_dest_line ), $acc_dest_links ) : esc_html( $acc_dest_line ) ); ?></li>
 				<?php endforeach; ?>
 			  </ul>
 			</div>

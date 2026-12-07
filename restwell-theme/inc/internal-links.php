@@ -1123,6 +1123,30 @@ add_filter( 'restwell_front_html', 'restwell_reroute_unpublished_guide_links' );
 
 
 /**
+ * Link known phrases inside text that has already been escaped.
+ *
+ * Page fields hold plain text, so in-text links to the guides are added when
+ * the page is drawn. Each phrase is linked once, and a phrase that has been
+ * reworded in wp-admin is left as plain text.
+ *
+ * @param string                $escaped_html Text already passed through esc_html().
+ * @param array<string, string> $links        Phrase => relative URL.
+ * @return string
+ */
+function restwell_link_phrases( $escaped_html, array $links ) {
+	foreach ( $links as $phrase => $url ) {
+		$needle = esc_html( $phrase );
+		$at     = strpos( $escaped_html, $needle );
+		if ( false === $at ) {
+			continue;
+		}
+		$link         = '<a class="text-link" href="' . esc_url( $url ) . '">' . $needle . '</a>';
+		$escaped_html = substr_replace( $escaped_html, $link, $at, strlen( $needle ) );
+	}
+	return $escaped_html;
+}
+
+/**
  * Retired paths that 301 elsewhere. Links in stored content (post bodies seeded
  * before the rename) are rewritten to the final URL so no internal link goes
  * through a redirect (audit I12). The 301s themselves stay for old inbound links.

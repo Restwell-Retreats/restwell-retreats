@@ -3,6 +3,20 @@
 Theme versions from 1.1.5 on. Earlier changes are in the git history.
 This file is left out of the release zip (tools/build-release-zips.sh strips `.md`).
 
+## 1.1.6 (7 Dec 2026)
+
+- In-text links to five guides Search Console showed with no referring page:
+  access statement, quieter times, travel insurance, packing list and Blue
+  Badge parking. Five sit on pages (Accessibility x3, Pricing, Who it's for,
+  Whitstable guide) and are drawn by the templates; Accessibility's two
+  "around town" links use `restwell_link_phrases()` and drop quietly if the
+  phrase is reworded in wp-admin. Nine sit in posts: the seed files carry them
+  and migration v126 adds them to live posts that still hold the old sentence.
+- Single posts: the related block is now "You might also find useful". Same
+  category first, topped up with the most recent posts, never a noindex post.
+- Category archives are `noindex, follow` and no longer in the sitemap.
+- functions.php: removed a stray blank line at the end (phpcs).
+
 ## 1.1.5 (4 Dec 2026)
 
 - Footer: new "Find us on" line above "Sister company", linking to Visit Kent,

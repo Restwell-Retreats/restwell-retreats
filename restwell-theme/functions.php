@@ -153,4 +153,3 @@ function restwell_send_security_headers() {
 	}
 }
 add_action( 'send_headers', 'restwell_send_security_headers' );
-
