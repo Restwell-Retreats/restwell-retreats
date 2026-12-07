@@ -47,6 +47,9 @@ rm -rf "$THEME/docs" "$THEME/seo-briefs" "$THEME/tests" "$THEME/tools" "$THEME/s
 find "$THEME" -maxdepth 1 -type f \( -name '*.md' -o -name '.cursorrules' -o -name 'package.json' -o -name 'package-lock.json' -o -name 'phpunit.xml*' \) -delete
 # Internal notes anywhere else (inc/*.md); the copy briefs stay, behind their .htaccess.
 find "$THEME" -type f -name '*.md' ! -path "$THEME/copy-overwrites/*" -delete
+# Copy briefs no PHP reads: records for people, not the site.
+rm -f "$THEME/copy-overwrites/emails-enquiry-ack.md" "$THEME/copy-overwrites/seo-seed.md"
+find "$THEME" -type f -name '.gitkeep' -delete
 
 dropped=0
 while IFS= read -r -d '' master; do
