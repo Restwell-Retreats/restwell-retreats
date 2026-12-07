@@ -6159,7 +6159,8 @@ function restwell_migrate_guide_in_text_links_v126() {
  * and the dog line moves out of the property page's "Outside" tab into its
  * own "Dogs" tab. Ellie approved both. The guide changes only while it still
  * holds the paragraph the checklist follows, and the garden text only while
- * it still holds one of our own dog lines, so wp-admin edits are kept.
+ * it still holds one of our own dog lines, so wp-admin edits are kept. The
+ * Property care line also drops "the second bedroom is there for them".
  */
 function restwell_migrate_taxi_checklist_dogs_tab_v127() {
 	$flag = 'restwell_taxi_checklist_dogs_tab_v127';
@@ -6185,6 +6186,12 @@ function restwell_migrate_taxi_checklist_dogs_tab_v127() {
 
 	$page = get_page_by_path( 'the-property', OBJECT, 'page' );
 	if ( $page instanceof WP_Post ) {
+		// The second bedroom isn't kept for a carer, and with five guests there may be no spare bed.
+		$care = (string) get_post_meta( $page->ID, 'prop_care_body', true );
+		$bed  = ', and the second bedroom is there for them.';
+		if ( 1 === substr_count( $care, $bed ) ) {
+			update_post_meta( $page->ID, 'prop_care_body', wp_slash( str_replace( $bed, '.', $care ) ) );
+		}
 		$garden = str_replace( array( "\r\n", "\r" ), "\n", (string) get_post_meta( $page->ID, 'prop_garden_body', true ) );
 		foreach ( array(
 			"\n\nDogs are welcome. Please let us know before you arrive, so we can do a quick risk assessment.",

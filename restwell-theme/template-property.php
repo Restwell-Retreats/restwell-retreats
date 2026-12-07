@@ -115,11 +115,11 @@ $prop_gallery_heading = $prop_heading( 'prop_gallery_heading', 'More photos of t
 $prop_care_heading = $prop_heading( 'prop_care_heading', 'Care in the bungalow, if you need it' );
 $prop_care_body    = $prop_txt(
 	'prop_care_body',
-	'If someone in your group needs help with personal care, our sister company, Continuity, can come into the bungalow. They’ll give you a quote once you’ve talked through what’s needed. Plenty of guests bring their own carer, and the second bedroom is there for them.'
+	'If someone in your group needs help with personal care, our sister company, Continuity, can come into the bungalow. They’ll give you a quote once you’ve talked through what’s needed. Plenty of guests bring their own carer.'
 );
 // Pages seeded before the 9 Oct 2026 wording pass still hold the old line in meta.
 if ( 'Home care from Continuity can be added on the same enquiry, and they’ll quote for it. Bring your own carer if you prefer.' === $prop_care_body ) {
-	$prop_care_body = 'If someone in your group needs help with personal care, our sister company, Continuity, can come into the bungalow. They’ll give you a quote once you’ve talked through what’s needed. Plenty of guests bring their own carer, and the second bedroom is there for them.';
+	$prop_care_body = 'If someone in your group needs help with personal care, our sister company, Continuity, can come into the bungalow. They’ll give you a quote once you’ve talked through what’s needed. Plenty of guests bring their own carer.';
 }
 
 $prop_location_heading = $prop_heading( 'prop_location_heading', 'On a quiet street, ten minutes from the seafront' );

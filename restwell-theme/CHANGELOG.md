@@ -13,7 +13,10 @@ This file is left out of the release zip (tools/build-release-zips.sh strips `.m
 - Train travel guide: one line recommending Abacus Cars for accessible
   taxis, under getting from the station (a five-question checklist was cut
   before release as off-topic).
-- Migration v127 applies both to live content, keeping wp-admin edits.
+- The Property care section: "Plenty of guests bring their own carer" no
+  longer adds "and the second bedroom is there for them" (it isn't kept for
+  a carer, and with five guests there may be no spare bed).
+- Migration v127 applies all three to live content, keeping wp-admin edits.
 
 ## 1.1.7 (7 Dec 2026)
 

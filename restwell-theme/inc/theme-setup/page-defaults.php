@@ -243,7 +243,7 @@ function restwell_get_property_page_defaults() {
 		'prop_throughout_body'    => 'The bungalow is on one level with wide doorways (926 mm and 965 mm clear widths) and step-free routes from the porch through to the patio. Full door and transfer measurements are on the accessibility page if you need them before booking.',
 
 		'prop_care_heading' => 'Care in the bungalow, if you need it',
-		'prop_care_body'    => 'If someone in your group needs help with personal care, our sister company, Continuity, can come into the bungalow. They’ll give you a quote once you’ve talked through what’s needed. Plenty of guests bring their own carer, and the second bedroom is there for them.',
+		'prop_care_body'    => 'If someone in your group needs help with personal care, our sister company, Continuity, can come into the bungalow. They’ll give you a quote once you’ve talked through what’s needed. Plenty of guests bring their own carer.',
 
 		'prop_location_heading' => 'On a quiet street, ten minutes from the seafront',
 		'prop_location_body'    => "The bungalow is on a quiet residential street, a short walk from The Plough pub. The seafront is about ten minutes away on foot.\n\nThe beach there is shingle, but the wide, paved promenade gives you a step-free route along the coast.",

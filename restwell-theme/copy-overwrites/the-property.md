@@ -94,7 +94,7 @@ The beach there is shingle, but the wide, paved promenade gives you a step-free 
 
 H2: Care in the bungalow, if you need it
 
-If someone in your group needs help with personal care, our sister company, Continuity, can come into the bungalow. They’ll give you a quote once you’ve talked through what’s needed. Plenty of guests bring their own carer, and the second bedroom is there for them.
+If someone in your group needs help with personal care, our sister company, Continuity, can come into the bungalow. They’ll give you a quote once you’ve talked through what’s needed. Plenty of guests bring their own carer.
 
 What home care here looks like → `/optional-care/`
 
