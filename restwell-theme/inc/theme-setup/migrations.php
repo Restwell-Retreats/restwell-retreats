@@ -6155,7 +6155,7 @@ function restwell_migrate_guide_in_text_links_v126() {
 }
 
 /**
- * v127 (7 Dec 2026): a wheelchair taxi checklist in the train travel guide,
+ * v127 (7 Dec 2026): one line on booking an accessible taxi in the train guide,
  * and the dog line moves out of the property page's "Outside" tab into its
  * own "Dogs" tab. Ellie approved both. The guide changes only while it still
  * holds the paragraph the checklist follows, and the garden text only while
@@ -6172,16 +6172,8 @@ function restwell_migrate_taxi_checklist_dogs_tab_v127() {
 	if ( $post instanceof WP_Post ) {
 		$html   = str_replace( array( "\r\n", "\r" ), "\n", (string) $post->post_content );
 		$anchor = 'covers the rest of the town.</p>';
-		if ( 1 === substr_count( $html, $anchor ) && false === strpos( $html, 'Booking a wheelchair-accessible taxi' ) ) {
-			$block = $anchor . "\n<h3>Booking a wheelchair-accessible taxi</h3>\n"
-				. "<p>Abacus Cars, on 01227 277745, is the local firm we recommend for accessible taxis. Book ahead, because adapted cars get busy at school-run times. When you call, it helps to ask these questions.</p>\n"
-				. "<ul>\n"
-				. "<li>Does the car have a ramp or a lift, and how much weight can it take?</li>\n"
-				. "<li>Will my wheelchair fit? Give its width and length, and your height when you're sitting in it.</li>\n"
-				. "<li>Can I stay in my wheelchair for the trip, with the chair strapped down?</li>\n"
-				. "<li>How many other people can come, and is there room for bags?</li>\n"
-				. "<li>What will the fare be, and do you charge for waiting?</li>\n"
-				. '</ul>';
+		if ( 1 === substr_count( $html, $anchor ) && false === strpos( $html, 'For an accessible taxi, we recommend Abacus Cars' ) ) {
+			$block = $anchor . "\n<p>For an accessible taxi, we recommend Abacus Cars on 01227 277745, and it's best to book ahead around school-run times.</p>";
 			wp_update_post(
 				array(
 					'ID'           => (int) $post->ID,

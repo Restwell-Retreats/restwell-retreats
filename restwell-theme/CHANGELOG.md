@@ -10,8 +10,9 @@ This file is left out of the release zip (tools/build-release-zips.sh strips `.m
   No charge for dogs, risk assessment on booking, assistance dogs on the
   same terms. Editable in wp-admin (Dogs heading and body). The one-line dog
   mention left the "Outside" tab.
-- Train travel guide: a "Booking a wheelchair-accessible taxi" checklist
-  under getting from the station (Abacus Cars, five questions to ask).
+- Train travel guide: one line recommending Abacus Cars for accessible
+  taxis, under getting from the station (a five-question checklist was cut
+  before release as off-topic).
 - Migration v127 applies both to live content, keeping wp-admin edits.
 
 ## 1.1.7 (7 Dec 2026)

@@ -227,15 +227,7 @@ function restwell_get_blog_post_accessible_train_whitstable_kent_html() {
 <p>There's a drop-off point by the station, and a taxi office right by the exit. When you book a taxi, ask for a wheelchair-accessible car if you need one, because not every car is adapted.</p>
 <p>The station car park has 43 spaces, and 9 of them are accessible. Southeastern lets Blue Badge holders park free in its station car parks, all day if you're catching a train.</p>
 <p>Our guide to <a href=\"{$parking}\">Blue Badge parking in Whitstable</a> covers the rest of the town.</p>
-<h3>Booking a wheelchair-accessible taxi</h3>
-<p>Abacus Cars, on 01227 277745, is the local firm we recommend for accessible taxis. Book ahead, because adapted cars get busy at school-run times. When you call, it helps to ask these questions.</p>
-<ul>
-<li>Does the car have a ramp or a lift, and how much weight can it take?</li>
-<li>Will my wheelchair fit? Give its width and length, and your height when you're sitting in it.</li>
-<li>Can I stay in my wheelchair for the trip, with the chair strapped down?</li>
-<li>How many other people can come, and is there room for bags?</li>
-<li>What will the fare be, and do you charge for waiting?</li>
-</ul>
+<p>For an accessible taxi, we recommend Abacus Cars on 01227 277745, and it's best to book ahead around school-run times.</p>
 
 <h2>Practical steps before you travel</h2>
 <ul>
