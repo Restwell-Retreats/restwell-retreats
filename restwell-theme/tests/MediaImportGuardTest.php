@@ -20,6 +20,19 @@ class MediaImportGuardTest extends PHPUnit\Framework\TestCase {
 		$this->assertStringContainsString( "array( 'restwell-theme/assets/images', 'assets/images' )", $source );
 	}
 
+	public function test_photos_go_to_the_library_once_and_variants_are_left_out() {
+		$source = $this->importer();
+		// A photo already in the library is counted, not added again.
+		$this->assertStringContainsString( 'if ( isset( $have[ $stem ] ) ) {', $source );
+		$this->assertStringContainsString( "++\$result['present'];", $source );
+		// The zip's width variants (name-480w.webp) never reach the library.
+		$this->assertStringContainsString( "if ( preg_match( '/-\\d+w$/', \$stem ) ) {", $source );
+		// Photos are not copied into the theme folder, which would switch the
+		// site away from its Media Library copies.
+		$this->assertStringContainsString( "preg_match( '#^(?:bungalow|stock|journey)/#', \$rel )", $source );
+		$this->assertStringContainsString( 'media_handle_sideload(', $source );
+	}
+
 	public function test_uploads_need_theme_rights_and_a_nonce() {
 		$source = $this->importer();
 		$this->assertStringContainsString( "check_ajax_referer( 'restwell_media_zip', 'nonce' );", $source );

@@ -3,6 +3,19 @@
 Theme versions from 1.1.5 on. Earlier changes are in the git history.
 This file is left out of the release zip (tools/build-release-zips.sh strips `.md`).
 
+## 1.1.9 (7 Dec 2026)
+
+- **Media Import puts photos in the Media Library.** Uploading the media
+  zip (Media → Restwell Media Import) now adds each photo to Media →
+  Library, where the live site already loads its photos from. A photo
+  whose name is already in the library is left alone, so uploading the zip
+  again makes no duplicates. The zip's width variants (name-480w.webp and
+  so on) are left out, because WordPress makes its own sizes. Logos,
+  partner marks and the alt-text list still go into the theme folder,
+  where emails and the access statement load them by name. A long import
+  stops after about 20 seconds and says how many photos are left; upload
+  the same zip again to carry on.
+
 ## 1.1.8 (7 Dec 2026)
 
 - **Carer wording.** Home, the FAQ, Who It's For, Optional care and two

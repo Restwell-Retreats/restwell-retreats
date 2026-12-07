@@ -47,8 +47,8 @@ function restwell_render_media_importer_page() {
 		<h1><?php esc_html_e( 'Restwell Media Import', 'restwell-retreats' ); ?></h1>
 		<?php if ( current_user_can( 'install_themes' ) ) : ?>
 			<h2><?php esc_html_e( 'Photos from a theme release', 'restwell-retreats' ); ?></h2>
-			<p><?php esc_html_e( 'After uploading the theme zip, upload the media zip (restwell-theme-media-…zip) here. Its photos go into the theme folder, where the website’s pages use them, and the page photos update on the next page load.', 'restwell-retreats' ); ?></p>
-			<p><?php esc_html_e( 'They won’t appear in Media → Library. The library only holds photos you upload yourself, plus the few the site copies in for page headers and share images.', 'restwell-retreats' ); ?></p>
+			<p><?php esc_html_e( 'After uploading the theme zip, upload the media zip (restwell-theme-media-…zip) here. Its photos go into Media → Library, where the website’s pages use them. A photo that is already in the library is left alone, so uploading the zip again never makes duplicates.', 'restwell-retreats' ); ?></p>
+			<p><?php esc_html_e( 'Each new photo gets its alt text from the list that comes in the zip. Alt text you have set yourself in Media → Library is kept.', 'restwell-retreats' ); ?></p>
 			<?php if ( is_wp_error( $zip_result ) ) : ?>
 				<div class="notice notice-error"><p><?php echo esc_html( $zip_result->get_error_message() ); ?></p></div>
 			<?php elseif ( is_array( $zip_result ) ) : ?>
@@ -205,19 +205,93 @@ function restwell_media_zip_chunk_bytes() {
 }
 
 /**
- * Unpack a release media zip into the theme's assets/images folder.
+ * Lower-case file stems already in the Media Library, without WordPress's
+ * size, "-scaled", "-hero" or duplicate-number suffixes.
  *
- * Only image files under restwell-theme/assets/images/, and the photos' alt
- * text in media-metadata.csv, are copied, so a zip cannot add code to the
- * theme.
+ * @return array<string, true>
+ */
+function restwell_media_library_photo_stems() {
+	$ids = get_posts(
+		array(
+			'post_type'      => 'attachment',
+			'post_status'    => 'inherit',
+			'post_mime_type' => 'image',
+			'posts_per_page' => -1,
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+		)
+	);
+	update_meta_cache( 'post', $ids );
+	$stems = array();
+	foreach ( $ids as $id ) {
+		$stem = strtolower( pathinfo( (string) get_post_meta( $id, '_wp_attached_file', true ), PATHINFO_FILENAME ) );
+		if ( '' === $stem ) {
+			continue;
+		}
+		$stems[ $stem ] = true;
+		$stems[ (string) preg_replace( '/(?:-scaled|-hero)?(?:-\d)?$/', '', $stem ) ] = true;
+	}
+	return $stems;
+}
+
+/**
+ * Add one photo from an unpacked release zip to the Media Library.
+ *
+ * @param string $file Absolute path of the photo in the unpacked zip.
+ * @param string $rel  Its path under assets/images/, e.g. bungalow/opt/WR-1-LS.webp.
+ * @return int Attachment ID, or 0 on failure.
+ */
+function restwell_media_import_add_photo( $file, $rel ) {
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	require_once ABSPATH . 'wp-admin/includes/media.php';
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+
+	// media_handle_sideload() moves the file, so hand it a copy.
+	$tmp = wp_tempnam( basename( $file ) );
+	if ( ! $tmp || ! copy( $file, $tmp ) ) {
+		return 0;
+	}
+	$id = media_handle_sideload(
+		array(
+			'name'     => basename( $file ),
+			'tmp_name' => $tmp,
+		),
+		0
+	);
+	if ( is_wp_error( $id ) || ! $id ) {
+		if ( file_exists( $tmp ) ) {
+			wp_delete_file( $tmp );
+		}
+		return 0;
+	}
+	// The path of the theme photo this one stands for (drops the opt/ folder).
+	update_post_meta( $id, '_restwell_stock_source', str_replace( '/opt/', '/', $rel ) );
+	return (int) $id;
+}
+
+/**
+ * Unpack a release media zip: photos go into the Media Library, the logos
+ * and the alt-text list into the theme's assets/images folder.
+ *
+ * - A photo (bungalow/, stock/, journey/) is added to the library only when
+ *   no library image has its name, so a second upload makes no duplicates.
+ *   The zip's width variants (name-480w.webp) are left out: WordPress makes
+ *   its own sizes, and those variants were the clutter in the library.
+ * - Logos, partner marks and media-metadata.csv are copied into the theme,
+ *   where emails and the printable access statement load them by name.
+ * - Only image files and that CSV are read, so a zip cannot add code.
+ *
+ * Adding a photo makes its sizes, which is slow, so one run stops after
+ * about 20 seconds and reports what is left; uploading the zip again
+ * carries on from there.
  *
  * @param string $zip Path to the zip.
- * @return array{copied:int, skipped:int}|WP_Error
+ * @return array{added:int, present:int, left:int, copied:int, skipped:int}|WP_Error
  */
 function restwell_media_import_photo_zip( $zip ) {
 	require_once ABSPATH . 'wp-admin/includes/file.php';
 	if ( 'direct' !== get_filesystem_method() || ! WP_Filesystem() ) {
-		return new WP_Error( 'restwell_media_fs', __( 'WordPress can’t write to the theme folder on this server. Unzip the media zip into wp-content/themes/ with the host’s file manager instead.', 'restwell-retreats' ) );
+		return new WP_Error( 'restwell_media_fs', __( 'WordPress can’t write files on this server. Ask whoever looks after the hosting to check the file permissions.', 'restwell-retreats' ) );
 	}
 	global $wp_filesystem;
 
@@ -242,8 +316,14 @@ function restwell_media_import_photo_zip( $zip ) {
 
 	$dest    = get_template_directory() . '/assets/images';
 	$allowed = array( 'webp', 'png', 'jpg', 'jpeg', 'gif' );
-	$copied  = 0;
-	$skipped = 0;
+	$result  = array(
+		'added'   => 0,
+		'present' => 0,
+		'left'    => 0,
+		'copied'  => 0,
+		'skipped' => 0,
+	);
+	$photos  = array();
 	$files   = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $src, FilesystemIterator::SKIP_DOTS ) );
 	foreach ( $files as $file ) {
 		if ( ! $file->isFile() ) {
@@ -252,15 +332,46 @@ function restwell_media_import_photo_zip( $zip ) {
 		$rel = ltrim( str_replace( '\\', '/', substr( $file->getPathname(), strlen( $src ) ) ), '/' );
 		$is_alt_csv = 'media-metadata.csv' === $rel;
 		if ( false !== strpos( $rel, '..' ) || ( ! $is_alt_csv && ! in_array( strtolower( pathinfo( $rel, PATHINFO_EXTENSION ) ), $allowed, true ) ) ) {
-			++$skipped;
+			++$result['skipped'];
+			continue;
+		}
+		if ( preg_match( '#^(?:bungalow|stock|journey)/#', $rel ) ) {
+			$stem = strtolower( pathinfo( $rel, PATHINFO_FILENAME ) );
+			if ( preg_match( '/-\d+w$/', $stem ) ) {
+				++$result['skipped']; // A width variant of a photo.
+				continue;
+			}
+			// The Opt WebP stands for its master when the zip has both.
+			if ( ! isset( $photos[ $stem ] ) || false !== strpos( $rel, '/opt/' ) ) {
+				$photos[ $stem ] = array( $file->getPathname(), $rel );
+			}
 			continue;
 		}
 		$target = $dest . '/' . $rel;
 		wp_mkdir_p( dirname( $target ) );
 		if ( $wp_filesystem->copy( $file->getPathname(), $target, true, FS_CHMOD_FILE ) ) {
-			++$copied;
+			++$result['copied'];
 		} else {
-			++$skipped;
+			++$result['skipped'];
+		}
+	}
+
+	$have    = restwell_media_library_photo_stems();
+	$started = time();
+	ksort( $photos );
+	foreach ( $photos as $stem => $photo ) {
+		if ( isset( $have[ $stem ] ) ) {
+			++$result['present'];
+			continue;
+		}
+		if ( time() - $started > 20 ) {
+			++$result['left'];
+			continue;
+		}
+		if ( restwell_media_import_add_photo( $photo[0], $photo[1] ) > 0 ) {
+			++$result['added'];
+		} else {
+			++$result['skipped'];
 		}
 	}
 	$wp_filesystem->delete( $tmp, true );
@@ -274,10 +385,7 @@ function restwell_media_import_photo_zip( $zip ) {
 	// Pages cached without photos must be rebuilt now the photos are back.
 	do_action( 'litespeed_purge_all' );
 
-	return array(
-		'copied'  => $copied,
-		'skipped' => $skipped,
-	);
+	return $result;
 }
 
 /**
@@ -288,10 +396,13 @@ function restwell_media_import_photo_zip( $zip ) {
  */
 function restwell_media_zip_result_message( array $result ) {
 	return sprintf(
-		/* translators: 1: number of photos copied, 2: number of files left out. */
-		__( 'Done: %1$d photos copied into the theme (%2$d other files left out). The website uses them from the next page load; they won’t appear in Media → Library.', 'restwell-retreats' ),
-		(int) $result['copied'],
-		(int) $result['skipped']
+		/* translators: 1: photos added to the library, 2: photos already there, 3: photos still to add. */
+		empty( $result['left'] )
+			? __( 'Done. Photos added to Media → Library: %1$d. Already there and left alone: %2$d.', 'restwell-retreats' )
+			: __( 'Part done. Photos added to Media → Library: %1$d. Already there: %2$d. Still to add: %3$d. Upload the same zip again to carry on.', 'restwell-retreats' ),
+		(int) $result['added'],
+		(int) $result['present'],
+		(int) $result['left']
 	);
 }
 
