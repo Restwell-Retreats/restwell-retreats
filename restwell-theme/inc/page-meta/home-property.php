@@ -166,6 +166,8 @@ function restwell_get_property_field_definitions() {
 			'prop_garden_heading'           => restwell_field( __( 'Outside / garden heading (h2 in tour)', 'restwell-retreats' ) ),
 			'prop_garden_body'              => restwell_field( __( 'Outside / garden body (paragraphs; blank line between)', 'restwell-retreats' ), 'textarea' ),
 			'prop_tour_garden_image_id'     => restwell_field( __( 'Garden tour image (optional; falls back to gallery image 4)', 'restwell-retreats' ), 'image' ),
+			'prop_dogs_heading'             => restwell_field( __( 'Dogs heading (h2 in tour)', 'restwell-retreats' ) ),
+			'prop_dogs_body'                => restwell_field( __( 'Dogs body (paragraphs; blank line between). "Whitstable guide" becomes a link.', 'restwell-retreats' ), 'textarea' ),
 			'prop_throughout_heading'       => restwell_field( __( 'Access / throughout heading (h2 in tour)', 'restwell-retreats' ) ),
 			'prop_throughout_body'          => restwell_field( __( 'Access / throughout body', 'restwell-retreats' ), 'textarea' ),
 			'prop_tour_throughout_image_id' => restwell_field( __( 'Access tour image (optional; falls back to gallery match)', 'restwell-retreats' ), 'image' ),

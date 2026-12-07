@@ -234,7 +234,10 @@ function restwell_get_property_page_defaults() {
 		'prop_conservatory_body'    => "The conservatory has a fold-out table to eat at and a double sofa bed. Its doors open out level onto the patio.\n\nThe laundry cupboards are in here too, with a washing machine and a tumble dryer.",
 
 		'prop_garden_heading' => 'Level patio, enclosed garden, and private driveway',
-		'prop_garden_body'    => "French doors open onto a level patio, with a non-slip ramp over the threshold. The garden is fully enclosed, with outdoor seating, a barbecue and fairy lights.\n\nDogs are welcome. Please let us know before you arrive, so we can do a quick risk assessment.\n\nAt the front there’s a level, resin-bound driveway with space for two cars. We’ve tested it with two wheelchair-accessible vehicles. Portable ramps are kept in the outdoor box by the front door, for the house or for days out.",
+		'prop_garden_body'    => "French doors open onto a level patio, with a non-slip ramp over the threshold. The garden is fully enclosed, with outdoor seating, a barbecue and fairy lights.\n\nAt the front there’s a level, resin-bound driveway with space for two cars. We’ve tested it with two wheelchair-accessible vehicles. Portable ramps are kept in the outdoor box by the front door, for the house or for days out.",
+
+		'prop_dogs_heading' => 'Dog-friendly, with an enclosed garden',
+		'prop_dogs_body'    => "Dogs are welcome at Restwell, and there’s no charge for them. Assistance dogs are welcome on the same terms. Tell us about your dog when you book. We’ll do a quick risk assessment to check it suits the equipment and everyone in the house.\n\nThe back garden is fully enclosed, so your dog can go out safely. The patio is level, with a ramp over the threshold. There’s no step to manage when you let your dog out. We just ask that dogs stay off the furniture.\n\nFor walks nearby, the gardens at Whitstable Castle welcome dogs and have accessible toilets in the main building. Our Whitstable guide has more places to go.",
 
 		'prop_throughout_heading' => 'Wide doorways, step-free throughout',
 		'prop_throughout_body'    => 'The bungalow is on one level with wide doorways (926 mm and 965 mm clear widths) and step-free routes from the porch through to the patio. Full door and transfer measurements are on the accessibility page if you need them before booking.',

@@ -3,6 +3,17 @@
 Theme versions from 1.1.5 on. Earlier changes are in the git history.
 This file is left out of the release zip (tools/build-release-zips.sh strips `.md`).
 
+## 1.1.8 (7 Dec 2026)
+
+- The Property: new "Dogs" tab in the room-by-room tour, headed
+  "Dog-friendly, with an enclosed garden", for dog-friendly Kent searches.
+  No charge for dogs, risk assessment on booking, assistance dogs on the
+  same terms. Editable in wp-admin (Dogs heading and body). The one-line dog
+  mention left the "Outside" tab.
+- Train travel guide: a "Booking a wheelchair-accessible taxi" checklist
+  under getting from the station (Abacus Cars, five questions to ask).
+- Migration v127 applies both to live content, keeping wp-admin edits.
+
 ## 1.1.7 (7 Dec 2026)
 
 - Home: stopped the hero text jumping on slow connections. Real-visitor

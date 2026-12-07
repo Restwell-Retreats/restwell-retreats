@@ -96,7 +96,16 @@ $prop_garden_heading = $prop_heading( 'prop_garden_heading', 'Level patio, enclo
 $prop_garden_paras   = $prop_paras(
 	$prop_txt(
 		'prop_garden_body',
-		"French doors open onto a level patio, with a non-slip ramp over the threshold. The garden is fully enclosed, with outdoor seating, a barbecue and fairy lights.\n\nDogs are welcome. Please let us know before you arrive, so we can do a quick risk assessment.\n\nAt the front there’s a level, resin-bound driveway with space for two cars. We’ve tested it with two wheelchair-accessible vehicles. Portable ramps are kept in the outdoor box by the front door, for the house or for days out."
+		"French doors open onto a level patio, with a non-slip ramp over the threshold. The garden is fully enclosed, with outdoor seating, a barbecue and fairy lights.\n\nAt the front there’s a level, resin-bound driveway with space for two cars. We’ve tested it with two wheelchair-accessible vehicles. Portable ramps are kept in the outdoor box by the front door, for the house or for days out."
+	)
+);
+
+// Dogs (7 Dec 2026): its own tab, for "dog friendly cottage Kent" searches.
+$prop_dogs_heading = $prop_heading( 'prop_dogs_heading', 'Dog-friendly, with an enclosed garden' );
+$prop_dogs_paras   = $prop_paras(
+	$prop_txt(
+		'prop_dogs_body',
+		"Dogs are welcome at Restwell, and there’s no charge for them. Assistance dogs are welcome on the same terms. Tell us about your dog when you book. We’ll do a quick risk assessment to check it suits the equipment and everyone in the house.\n\nThe back garden is fully enclosed, so your dog can go out safely. The patio is level, with a ramp over the threshold. There’s no step to manage when you let your dog out. We just ask that dogs stay off the furniture.\n\nFor walks nearby, the gardens at Whitstable Castle welcome dogs and have accessible toilets in the main building. Our Whitstable guide has more places to go."
 	)
 );
 
@@ -184,6 +193,7 @@ get_template_part(
 		array( 'kitchen', __( 'Kitchen', 'restwell-retreats' ), $prop_kitchen_heading, $prop_kitchen_paras, 'bungalow/KT-1-LS.jpg', 2400, 1500, 'Kitchen with lowered wheel-under worksurface' ),
 		array( 'conservatory', __( 'Conservatory', 'restwell-retreats' ), $prop_conservatory_heading, $prop_conservatory_paras, 'bungalow/SB-1-LS.jpg', 6000, 3750, 'The conservatory: the sofa bed under the windows on level wood flooring' ),
 		array( 'garden', __( 'Outside', 'restwell-retreats' ), $prop_garden_heading, $prop_garden_paras, 'journey/guest-garden-path.jpg', 1125, 1500, 'A guest in a powered wheelchair on the level resin path through the enclosed garden' ),
+		array( 'dogs', __( 'Dogs', 'restwell-retreats' ), $prop_dogs_heading, $prop_dogs_paras, 'bungalow/GRDEN-1-LS.jpg', 2400, 1500, 'The enclosed back garden and level patio' ),
 	);
 	?>
 	<section class="section-y band-white" id="rooms" aria-label="<?php esc_attr_e( 'Room by room', 'restwell-retreats' ); ?>">
@@ -204,7 +214,16 @@ get_template_part(
 			  <div class="room-tour__card">
 				<h2><?php echo esc_html( $prop_room[2] ); ?></h2>
 				<?php foreach ( $prop_room[3] as $prop_room_para ) : ?>
-				<p><?php echo 'wetroom' === $prop_room[0] ? wp_kses_post( $prop_wetroom_link( $prop_room_para ) ) : esc_html( $prop_room_para ); ?></p>
+					<?php
+					if ( 'wetroom' === $prop_room[0] ) {
+						$prop_room_html = $prop_wetroom_link( $prop_room_para );
+					} elseif ( 'dogs' === $prop_room[0] && function_exists( 'restwell_link_phrases' ) ) {
+						$prop_room_html = restwell_link_phrases( esc_html( $prop_room_para ), array( __( 'Whitstable guide', 'restwell-retreats' ) => restwell_nav_resolve_page_url( 'whitstable-area-guide' ) ) );
+					} else {
+						$prop_room_html = esc_html( $prop_room_para );
+					}
+					?>
+				<p><?php echo wp_kses_post( $prop_room_html ); ?></p>
 				<?php endforeach; ?>
 				<?php if ( 'bedrooms' === $prop_room[0] ) : ?>
 				<p class="room-tour__link"><a class="text-link" href="<?php echo esc_url( restwell_nav_resolve_page_url( 'accessibility' ) ); ?>"><?php esc_html_e( 'Door widths and the hoist', 'restwell-retreats' ); ?></a></p>

@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * Bump when adding new restwell_migrate_* callbacks that must run on existing sites.
  */
-const RESTWELL_SCHEMA_VERSION = 126;
+const RESTWELL_SCHEMA_VERSION = 127;
 
 
 /**
@@ -6155,6 +6155,58 @@ function restwell_migrate_guide_in_text_links_v126() {
 }
 
 /**
+ * v127 (7 Dec 2026): a wheelchair taxi checklist in the train travel guide,
+ * and the dog line moves out of the property page's "Outside" tab into its
+ * own "Dogs" tab. Ellie approved both. The guide changes only while it still
+ * holds the paragraph the checklist follows, and the garden text only while
+ * it still holds one of our own dog lines, so wp-admin edits are kept.
+ */
+function restwell_migrate_taxi_checklist_dogs_tab_v127() {
+	$flag = 'restwell_taxi_checklist_dogs_tab_v127';
+	if ( get_option( $flag, '' ) === '1' ) {
+		return;
+	}
+	update_option( $flag, '1', false );
+
+	$post = get_page_by_path( 'accessible-train-travel-whitstable-kent', OBJECT, 'post' );
+	if ( $post instanceof WP_Post ) {
+		$html   = str_replace( array( "\r\n", "\r" ), "\n", (string) $post->post_content );
+		$anchor = 'covers the rest of the town.</p>';
+		if ( 1 === substr_count( $html, $anchor ) && false === strpos( $html, 'Booking a wheelchair-accessible taxi' ) ) {
+			$block = $anchor . "\n<h3>Booking a wheelchair-accessible taxi</h3>\n"
+				. "<p>Abacus Cars, on 01227 277745, is the local firm we recommend for accessible taxis. Book ahead, because adapted cars get busy at school-run times. When you call, it helps to ask these questions.</p>\n"
+				. "<ul>\n"
+				. "<li>Does the car have a ramp or a lift, and how much weight can it take?</li>\n"
+				. "<li>Will my wheelchair fit? Give its width and length, and your height when you're sitting in it.</li>\n"
+				. "<li>Can I stay in my wheelchair for the trip, with the chair strapped down?</li>\n"
+				. "<li>How many other people can come, and is there room for bags?</li>\n"
+				. "<li>What will the fare be, and do you charge for waiting?</li>\n"
+				. '</ul>';
+			wp_update_post(
+				array(
+					'ID'           => (int) $post->ID,
+					'post_content' => wp_slash( str_replace( $anchor, $block, $html ) ),
+				)
+			);
+		}
+	}
+
+	$page = get_page_by_path( 'the-property', OBJECT, 'page' );
+	if ( $page instanceof WP_Post ) {
+		$garden = str_replace( array( "\r\n", "\r" ), "\n", (string) get_post_meta( $page->ID, 'prop_garden_body', true ) );
+		foreach ( array(
+			"\n\nDogs are welcome. Please let us know before you arrive, so we can do a quick risk assessment.",
+			"\n\nDogs are welcome, and we just ask you to let us know before you arrive so we can do a quick risk assessment.",
+		) as $dog_line ) {
+			if ( 1 === substr_count( $garden, $dog_line ) ) {
+				update_post_meta( $page->ID, 'prop_garden_body', wp_slash( str_replace( $dog_line, '', $garden ) ) );
+				break;
+			}
+		}
+	}
+}
+
+/**
  * Migration option flags that must be complete before the schema gate closes.
  *
  * @return string[]
@@ -6316,6 +6368,7 @@ function restwell_content_migration_flag_keys(): array {
 		'restwell_content_modified_backfill_v124',
 		'restwell_privacy_enquiry_source_v125',
 		'restwell_guide_in_text_links_v126',
+		'restwell_taxi_checklist_dogs_tab_v127',
 	);
 }
 
@@ -6554,6 +6607,8 @@ function restwell_register_content_migrations(): void {
 	add_action( 'after_switch_theme', 'restwell_migrate_privacy_enquiry_source_v125', 163 );
 	add_action( 'init', 'restwell_migrate_guide_in_text_links_v126', 169 );
 	add_action( 'after_switch_theme', 'restwell_migrate_guide_in_text_links_v126', 164 );
+	add_action( 'init', 'restwell_migrate_taxi_checklist_dogs_tab_v127', 170 );
+	add_action( 'after_switch_theme', 'restwell_migrate_taxi_checklist_dogs_tab_v127', 165 );
 
 	add_action( 'init', 'restwell_maybe_mark_schema_current', 100 );
 	add_action( 'admin_init', 'restwell_maybe_mark_schema_current', 100 );
