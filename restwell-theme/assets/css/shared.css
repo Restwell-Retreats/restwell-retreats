@@ -23,7 +23,7 @@
   --muted-grey: #3A5A63;
   --body-secondary: #2d4a52;
   --white: #fff;
-  /* Cool near-white. A warm sand wash was trialled in the design audit and reverted: it read dingy under the display headings. */
+  /* Cool near-white: a warm sand wash reads dingy under the display headings. */
   --bg-subtle: #F8FAFA;
 
   /* Dedicated dark ink for text ON gold fills — #1B4D5C on #D4A853 measures ~4.2:1,
@@ -75,8 +75,8 @@
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
-  /* Display/serif (11 Oct 2026): h1 and h2 are regular weight, large and
-     tightly led, the register of an editorial site; semibold at 34-43px read
+  /* Display/serif: h1 and h2 are regular weight, large and
+     tightly led, the register of an editorial site; semibold at 34-43px reads
      as a template. Titles (h3, card titles, serif figures) are medium so they
      still hold at 18-21px. Never bold Lora. Italic only via rare emphasis rules. */
   --type-display-weight: var(--weight-regular);
@@ -90,14 +90,12 @@
   --type-body-weight: var(--weight-regular);
 
   --type-lede-size: var(--text-base);
-  /* Hero subtitles are the largest body text on a page (13 Oct 2026): on phones
-     they were 14px over 17px body copy, on desktop the same 17px as every lede. */
+  /* Hero subtitles are the largest body text on a page. */
   --type-hero-lede-size: clamp(var(--text-lg), 1rem + 0.4vw, 1.3125rem);
   --type-lede-leading: var(--leading-lede);
 
   --type-eyebrow-size: var(--text-2xs);
-  /* One step up over a photo, where 12px gold caps lose against the image.
-     Heroes used to inherit the hero lede size (17px) by accident. */
+  /* One step up over a photo, where 12px gold caps lose against the image. */
   --type-eyebrow-hero-size: var(--text-xs);
   --type-eyebrow-weight: var(--weight-semibold);
   --type-eyebrow-tracking: 0.14em;
@@ -112,12 +110,12 @@
   /* 4. Heading / display clamps
    * Preferred term is rem + vw (never bare vw) — pure-vw text sizing can fail
    * WCAG 1.4.4 Resize Text, since some zoom mechanisms scale rem but not vw.
-   * rem coefficient below fits the previous pure-vw curve to a 400–1200px
+   * rem coefficient below is fitted over a 400–1200px
    * fluid range, matching --type-display's existing rem+vw pattern.
    */
-  /* Mobile floor 2.25rem (was 1.85) — hero display was only ~1.74× body @390 */
+  /* Mobile floor 2.25rem keeps hero display well clear of body size at 390px. */
   --type-h1: clamp(2.25rem, 1.2rem + 4.2vw, 3.25rem);
-  /* 44px at desktop (was 34px): section titles carry the page now, with the
+  /* 44px at desktop: section titles carry the page, with the
      eyebrow and intro around them at small sizes for contrast. */
   --type-h2: clamp(1.75rem, 1.2rem + 1.9vw, 2.75rem);
   --type-h3: clamp(var(--text-lg), 1.038rem + 0.35vw, 1.3rem);
@@ -128,8 +126,8 @@
   /* Title roles under h2. --type-h3 is the card and step title; the large one
      heads a group inside a section (a funding route, an access chapter); the
      small one is for asides, callouts and compact cards. Components pick a
-     role instead of a raw --text-* step, which is how card titles drifted to
-     18, 20, 20.8 and 24px for the same job. */
+     role instead of a raw --text-* step, so titles doing the same job stay one
+     size. */
   --type-title-lg: var(--text-2xl);
   --type-title-sm: var(--text-lg);
   --type-display: clamp(2.75rem, 2rem + 2vw, 3.75rem);
@@ -241,7 +239,7 @@
 
   --rhythm-after-head-0: var(--space-6);
   --rhythm-after-head-2: var(--space-8);
-  /* Interior phone: room after intro before the first block (was space-4 — cramped) */
+  /* Interior phone: room after intro before the first block (space-4 is cramped) */
   --rhythm-after-head-dense: var(--space-5);
   --rhythm-after-head-tight-0: var(--space-4);
   --rhythm-after-head-tight-2: var(--space-6);
@@ -261,7 +259,7 @@
 
   /* Slim band: a section that is one row (the optional-care pointer, the
      accessibility limits note). A full section-y above and below a single row
-     read as an empty band (12 Oct 2026 section audit). */
+     reads as an empty band. */
   --rhythm-slim-0: var(--space-8);
   --rhythm-slim-2: var(--space-12);
   --rhythm-slim-3: var(--space-16);
@@ -301,7 +299,7 @@
   --rw-max-page: 1200px;
   /* Distance from the content rail to the viewport edge, for photos that
      bleed off the page. 100vw includes a classic scrollbar, so shared.js
-     sets --scrollbar-w and it comes off here (22 Oct 2026); the sections
+     sets --scrollbar-w and it comes off here; the sections
      still clip overflow-x for the moment before the script runs. */
   --bleed: calc(max(0px, (100vw - var(--scrollbar-w, 0px) - var(--rw-max-page)) / 2) + var(--rw-gutter-x));
   --rw-readable: min(38rem, 100%);
@@ -312,13 +310,13 @@
      var() resolves in the consuming element, so it tracks that element's size. */
   --measure-text: 38rem;
 
-  /* Tighter radii (11 Oct 2026): 18px corners on every photo and card read
-     as app UI; the editorial references sit at 0-8px. Photos that bleed to
+  /* Tight radii: large corners on every photo and card read as app UI.
+     Photos that bleed to
      the viewport edge drop the radius altogether. */
   --radius: 0.375rem;
   --radius-sm: 0.25rem;
   --radius-lg: 0.5rem;
-  /* Pill. The design audit trialled 0.65rem; it read corporate against the coastal brand, so buttons keep their pill. */
+  /* Pill: a squarer radius reads corporate against the coastal brand. */
   --radius-control: 999px;
 
   /* Stacking scale — global layers only (things that can plausibly stack
@@ -350,7 +348,7 @@
   --hero-title-measure: min(14em, 100%);
   --hero-content-measure: min(40rem, 100%);
   --hero-min-h: min(78svh, 38rem);
-  /* Concept review banner removed — keep token at 0 so offsets stay consistent */
+  /* Kept at 0 so offsets that use it stay consistent */
   --banner-h: 0px;
   /* Header padding (space-4 × 2) + nav/toggle row (2.75rem) */
   --header-offset: 4.75rem;
@@ -390,8 +388,8 @@
     /* Keep in sync with .site-header: pad-block + 2.75rem nav row */
     --header-offset: 4.75rem;
     /* Let the lede/tldr measure breathe with the viewport instead of
-       staying pinned at the mobile 34rem cap — it was reading noticeably
-       narrower than the hero content column it sits in. */
+       staying pinned at the mobile 34rem cap, which reads narrower than the
+       hero content column it sits in. */
     --hero-measure: clamp(30rem, 58vw, 38rem);
   }
 }
@@ -444,8 +442,7 @@ body.page--interior {
   body.page--interior {
     --section-y: var(--rhythm-section-3);
     --section-y-cta: var(--rhythm-cta-3);
-    /* Lead is half a section here (was the 40px tablet step, and before that
-       the full 6.5rem): enough to clear the hero edge, not a void. */
+    /* Lead is half a section here: enough to clear the hero edge, not a void. */
     --section-y-lead: var(--rhythm-lead-3);
   }
 }
@@ -465,8 +462,8 @@ html {
   /* Hash jumps, scrollIntoView and keyboard focus clear the fixed header (and
      the sticky subnav when set). This is the only top offset: the browser adds
      a target's scroll-margin-top to it, so a component may only set extra room
-     there, never the header or subnav height again. Both together landed every
-     subnav jump a whole header and subnav too low (28 Oct 2026). */
+     there, never the header or subnav height again. Both together would land
+     every subnav jump a whole header and subnav too low. */
   scroll-padding-top: calc(var(--banner-h) + var(--header-offset) + var(--subnav-h) + var(--space-3));
 }
 html:has(.subnav) {
@@ -504,8 +501,8 @@ body {
 
 img { max-width: 100%; height: auto; display: block; }
 /* Any author `display` beats the UA sheet's [hidden] rule, so every component
-   that set one had to re-hide itself by hand — and the ones that forgot leaked.
-   `img { display: block }` above was leaking every lightbox slide into the page
+   that sets one would have to re-hide itself by hand.
+   `img { display: block }` above would leak every lightbox slide into the page
    as a stacked copy of the gallery. Defend the attribute once, globally. */
 [hidden] { display: none !important; }
 a { color: inherit; }
@@ -535,9 +532,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* The plain FAQ hero is light, so it keeps the dark ring. */
 .hero.hero--plain :focus-visible { outline-color: var(--deep-teal); }
 /* Over photos (the header at the top of a page, photo heroes, photo bands) a
-   gold ring alone can land on a light patch of the picture: the header
-   Enquire button's ring all but vanished over the property hero's wooden
-   floor (23 Oct 2026). A deep-teal band either side keeps the ring at 6:1
+   gold ring alone can land on a light patch of the picture, such as the
+   property hero's wooden floor. A deep-teal band either side keeps the ring at 6:1
    whatever the photo shows. */
 .site-header :focus-visible,
 .hero:not(.hero--plain) :focus-visible,
@@ -605,7 +601,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .section-y--slim { padding-block: var(--section-y-slim); }
 .subnav + .section-y { padding-top: var(--section-y-lead); }
 /* Hero already breaks the page — another full --section-y of white after a
-   photo/teal band left the first eyebrow floating (home property, interiors).
+   photo/teal band leaves the first eyebrow floating (home property, interiors).
    Same lead step as after the subnav, so a page's first band starts at the
    same distance whether or not it has an on-this-page bar. */
 .hero + .section-y {
@@ -638,9 +634,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 /* The tight gap still applies to the eyebrow→h2 pair (a label hugs its
    heading), but the note on .section-head > .lede — "one step further from
-   the title" — holds here too. Zeroing the lede's step collapsed the
+   the title" — holds here too. Zeroing the lede's step would collapse the
    h2→lede ink gap to 11px, *below* the lede's own 29px line pitch, so
-   heading and paragraph read as one clump. Restores the default box
+   heading and paragraph would read as one clump. Keeps the default box
    distance (8px gap + 8px = the default 12px gap + 4px margin). */
 .section-head--tight > .lede {
   margin-top: var(--space-2);
@@ -710,8 +706,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* Our Story closing band: the page's closing statement. The heading and the
    sign-off on the left, the three commitments on the right with the gold
-   list marker, a hairline between them and none above or below (13 Oct
-   2026: a rule over and under every row read as a table). */
+   list marker, a hairline between them and none above or below (a rule
+   over and under every row reads as a table). */
 .story-close__grid {
   display: grid;
   gap: var(--space-8);
@@ -731,7 +727,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .story-close__head > * { margin: 0; }
 .story-close h2 {
   /* The closing statement may sit above an h2, never above the page's own H1:
-     at --type-h1 it was 52px under a 43px title. */
+     at --type-h1 it would be 52px under a 43px title. */
   font-size: var(--type-h1-interior);
   text-wrap: balance;
 }
@@ -815,7 +811,7 @@ blockquote:not(.pull-quote__text):not(.testimonial-card__quote):not(.quote-block
   font-size: var(--type-lede-size);
 }
 /* Section intros sit above full-width content — allow a wider measure than body
-   copy, but still cap the line length (audit I42). */
+   copy, but still cap the line length. */
 .section-head .lede {
   max-width: min(var(--rw-measure-care), var(--measure-text));
 }
@@ -854,17 +850,16 @@ blockquote:not(.pull-quote__text),
   -webkit-hyphens: manual;
 }
 /* A full-width section intro is one to four lines under a heading. `pretty`
-   only stops a one-word orphan, so "your dates." was left alone on a second
+   only stops a one-word orphan, so a short phrase can sit alone on a second
    line; balance evens the lines out. Only where the head sits directly in the
    container: inside a photo-and-copy column the lede is followed by more
-   paragraphs, and balancing just the first one made the right edge stagger. */
+   paragraphs, and balancing just the first one makes the right edge stagger. */
 .container > .section-head .lede {
   text-wrap: balance;
 }
 
 /* Section heads stack at every width: eyebrow, heading, then the intro under
-   it. A desktop split (heading left, intro right, on one line) was removed on
-   13 Oct 2026 at the owner's request; don't bring it back. */
+   it. Don't split them into heading left, intro right. */
 
 /* Centered compositions */
 .section-head--center .lede,
@@ -889,9 +884,8 @@ blockquote:not(.pull-quote__text),
   border-radius: var(--radius-control);
   text-decoration: none;
   border: 2px solid transparent;
-  /* One label style for every button. <a> buttons inherited the 17px body
-     while <button> ones fell back to the browser's 13.3px system font, so
-     "Continue" on Enquire was a size smaller than "Enquire" beside it. A label
+  /* One label style for every button. <a> buttons would inherit the 17px body
+     while <button> ones fall back to the browser's 13.3px system font. A label
      that wraps on a phone centres its lines instead of ragging left. */
   font-family: var(--font-sans);
   font-size: var(--type-ui-size);
@@ -900,8 +894,8 @@ blockquote:not(.pull-quote__text),
   /* A long label that must wrap on a 320px phone splits into two even lines,
      not a full line and an orphan. */
   text-wrap: balance;
-  /* Buttons inherited body 400, which reads underweight against the label
-     size; carry a consistent semibold across every button (design-audit c3). */
+  /* Body 400 reads underweight against the label size; carry a consistent
+     semibold across every button. */
   font-weight: var(--weight-semibold);
   cursor: pointer;
   touch-action: manipulation;
@@ -935,7 +929,7 @@ blockquote:not(.pull-quote__text),
 /* Dark-background containers need a light outline instead of the global
    default — deep-teal-on-teal is invisible. Covers all .btn variants, not
    just .btn-gold: .band-teal__actions also carries .btn-outline-light,
-   which the older band-teal-only rule below doesn't reach on its own. */
+   which the band-teal-only rule below doesn't reach on its own. */
 .site-header .btn:focus-visible,
 .hero .btn:focus-visible,
 .mid-cta .btn:focus-visible,
@@ -971,9 +965,9 @@ blockquote:not(.pull-quote__text),
   text-decoration-color: var(--warm-gold);
 }
 .text-link:focus-visible {
-  /* Offset only. Setting the colour here (it was deep-teal) came after the
-     dark-surface ring list near the top and beat it, so text links on teal
-     panels showed a teal ring on teal (1:1, found 23 Oct 2026). */
+  /* Offset only. A colour set here comes after the dark-surface ring list
+     near the top and beats it, giving text links on teal panels a teal ring
+     on teal (1:1). */
   outline-offset: 3px;
 }
 /* Links inside a sentence are exempt from the touch-target minimum, and an
@@ -1009,7 +1003,7 @@ button.text-link {
   padding-block: var(--space-1);
 }
 
-/* Header — fixed under concept banner at all breakpoints; solidifies on scroll */
+/* Header — fixed at all breakpoints; solidifies on scroll */
 .site-header {
   position: fixed;
   top: var(--banner-h);
@@ -1032,8 +1026,8 @@ button.text-link {
 .site-header.is-menu-open {
   background-color: var(--deep-teal);
   box-shadow: 0 8px 24px rgba(9, 26, 32, 0.18);
-  /* Solidify instantly: a 0.35s fade-in left the white logo and nav over
-     white content mid-scroll (audit I35). The fade back to transparent,
+  /* Solidify instantly: a 0.35s fade-in leaves the white logo and nav over
+     white content mid-scroll. The fade back to transparent,
      over the hero photo, keeps the base transition. */
   transition: none;
 }
@@ -1091,8 +1085,8 @@ button.text-link {
   display: inline-flex;
   align-items: center;
 }
-/* Six nav items (was five before "Care options" got its own link) need the extra room
-   the 1024px breakpoint gives the container gutter — 900px was too tight and risked wrap.
+/* Six nav items need the extra room
+   the 1024px breakpoint gives the container gutter — 900px is too tight and risks wrap.
    Content grids (card-grid, comparison-list) already go 2–3 col from 720–900px, so
    900–1023px is a deliberate hybrid: desktop-width content, mobile-width chrome. Accepted
    tradeoff, not an oversight — re-test at 900px if a nav item is ever removed. */
@@ -1339,13 +1333,13 @@ body.nav-open { overflow: hidden; }
   .hero__content {
     width: clamp(40rem, 45vw, 44rem);
   }
-  /* The homepage title is 76px now; give it room to break into two lines. */
+  /* The homepage title is 76px; give it room to break into two lines. */
   .hero:not(.hero--interior) .hero__content {
     width: clamp(40rem, 54vw, 54rem);
   }
   /* Text-only interior heroes (no photo panel eating the row) can afford a
-     wider column than the photo hero's clamp — longer titles were breaking
-     to an uneven 3 lines at the narrower measure. .hero--place keeps the
+     wider column than the photo hero's clamp — longer titles break to an
+     uneven 3 lines at the narrower measure. .hero--place keeps the
      tighter column since it still shares the row with the coastal photo. */
   .hero.hero--interior:not(.hero--place) .hero__content {
     width: clamp(40rem, 58vw, 58rem);
@@ -1360,9 +1354,8 @@ body.nav-open { overflow: hidden; }
   width: 100%;
 }
 .hero__text h1 {
-  /* Own measure, wider than the lede's — the parent used to also cap at
-     --hero-measure (34rem), which quietly overrode this and forced long
-     interior titles into an uneven 3-line wrap on desktop. */
+  /* Own measure, wider than the lede's, so long interior titles don't break
+     into an uneven 3-line wrap on desktop. */
   max-width: var(--hero-title-measure);
   text-shadow: 0 1px 2px rgba(12, 35, 42, 0.45), 0 8px 24px rgba(12, 35, 42, 0.28);
 }
@@ -1377,9 +1370,7 @@ body.nav-open { overflow: hidden; }
   word-spacing: normal;
   text-shadow: 0 1px 2px rgba(12, 35, 42, 0.4);
 }
-/* Hero eyebrow: the section eyebrow, one size up and shadowed for the photo.
-   The paragraph rule above used to catch it too, so every hero printed its
-   label at the 17px lede size, louder than anything but the title. */
+/* Hero eyebrow: the section eyebrow, one size up and shadowed for the photo. */
 .hero__text .eyebrow {
   font-size: var(--type-eyebrow-hero-size);
   line-height: var(--leading-snug);
@@ -1399,7 +1390,7 @@ body.nav-open { overflow: hidden; }
 }
 /* Photo hero owns a larger display size than interior text heroes: the global
    --type-h1 caps at 3.25rem, which read timid on the full-bleed coastal image
-   at 1440px+. Scoped so interior heroes keep the standard h1 (design-audit c1). */
+   at 1440px+. Scoped so interior heroes keep the standard h1. */
 .hero:not(.hero--interior) h1 {
   font-size: clamp(2.25rem, 1.2rem + 4.6vw, 4.75rem);
 }
@@ -1407,7 +1398,6 @@ body.nav-open { overflow: hidden; }
 
 /*
  * Hero — mobile: bottom-left composition so the photo reads above the copy.
- * Centred mid-stack + even wash was the clunky template look.
  */
 @media (max-width: 767px) {
   .hero {
@@ -1559,7 +1549,7 @@ body.nav-open { overflow: hidden; }
 .mid-cta__inner {
   position: relative;
   z-index: 1;
-  /* 46rem (was 34rem): the 44px heading broke into three lines. */
+  /* 46rem: a narrower column breaks the 44px heading into three lines. */
   width: min(46rem, 100%);
   padding-inline: max(var(--rw-gutter-x), env(safe-area-inset-left))
                   max(var(--rw-gutter-x), env(safe-area-inset-right));
@@ -1601,7 +1591,7 @@ body.nav-open { overflow: hidden; }
   flex-direction: column;
   gap: var(--space-8);
   max-width: var(--rw-measure-faq);
-  /* Starts on the container edge like the sections around it (audit I26). */
+  /* Starts on the container edge like the sections around it. */
   margin-inline: 0;
   width: 100%;
 }
@@ -1616,8 +1606,8 @@ body.nav-open { overflow: hidden; }
   text-align: left;
   align-items: flex-start;
 }
-/* Left-aligned like the questions under it (audit I26): a centred multi-line
-   lede over a left-aligned list read as two different layouts. */
+/* Left-aligned like the questions under it: a centred multi-line
+   lede over a left-aligned list reads as two different layouts. */
 .faq__intro .lede {
   max-width: var(--measure-text);
   text-align: left;
@@ -1632,8 +1622,6 @@ body.nav-open { overflow: hidden; }
 
 /*
  * FAQ page — single readable column + sticky ask form on desktop.
- * Replaces the old 2-col split that left short questions stranded and
- * pushed the ask form into a separate band that felt mobile-only.
  */
 .faq-page {
   --faq-page-gap: var(--space-8);
@@ -1658,8 +1646,8 @@ body.nav-open { overflow: hidden; }
   width: 100%;
   min-width: 0;
 }
-/* Ask us directly (21 Oct 2026): Home's teal card, white fields and the gold
-   button. It was a flat grey panel. On teal the focus ring and a ticked box
+/* Ask us directly: Home's teal card, white fields and the gold
+   button. On teal the focus ring and a ticked box
    take the light gold (deep teal would vanish), and field errors a pale red. */
 .faq-ask {
   padding: var(--faq-aside-pad);
@@ -1858,9 +1846,8 @@ body.nav-open { overflow: hidden; }
   align-self: flex-start;
 }
 
-/* Footer (11 Oct 2026): brand column, the header menu's two groups as link
-   columns, then contact. Left-aligned like the rest of the page; the old
-   centred stack of links read as an afterthought next to the bands above. */
+/* Footer: brand column, the header menu's two groups as link
+   columns, then contact. Left-aligned like the rest of the page. */
 .site-footer {
   --footer-ink: rgba(255, 255, 255, 0.82);
   --footer-rule: rgba(255, 255, 255, 0.14);
@@ -2064,13 +2051,10 @@ body.page--interior:not(.has-photo-hero) .site-header::before { opacity: 0; }
  * Interior hero = homepage .hero, with only two deltas:
  * 1. breadcrumbs (extra node in .hero__content)
  * 2. no CTAs / note
- * No photo media → solid --deep-teal from .hero background. Tried gradients
- * here (gold-glow, then a monochromatic diagonal) chasing "depth" — both
- * looked worse, not better, because a short content-sized banner doesn't
- * need it; a diagonal wash just reads as an odd corner smudge at this
- * aspect ratio. The actual fix for this band was the min-height override
- * below (was inheriting the photo-hero's 70–92svh with nothing to fill it).
- * Flat fill is the right call once the box is sized to its content.
+ * No photo media → solid --deep-teal from .hero background. A gradient reads
+ * as an odd corner smudge on a short content-sized banner, so the fill is flat
+ * and the min-height override below sizes the box to its content instead of
+ * the photo hero's 70–92svh.
  */
 .hero.hero--interior .hero__media { display: none; }
 .hero.hero--interior .hero__ctas,
@@ -2105,8 +2089,8 @@ body.page--interior:not(.has-photo-hero) .site-header::before { opacity: 0; }
   }
 }
 
-/* One line, always. Wrapping left a lone "/" at the end of the first line
-   and a post's title on a line of its own (26 Oct 2026); now only the
+/* One line, always. Wrapping leaves a lone "/" at the end of the first line
+   and a post's title on a line of its own, so only the
    current page's name shortens, with an ellipsis, when space runs out. */
 .breadcrumb {
   display: flex;
@@ -2165,7 +2149,7 @@ body.page--interior:not(.has-photo-hero) .site-header::before { opacity: 0; }
 }
 /* Soft hairline between items — light enough to group, not a clinical table */
 .nav > li + li {
-  /* Space, not pipes, between items (11 Oct 2026): the 1px separators made
+  /* Space, not pipes, between items: 1px separators make
      the menu read as a breadcrumb. */
   margin-left: var(--space-6);
 }
@@ -2199,7 +2183,7 @@ body.page--interior:not(.has-photo-hero) .site-header::before { opacity: 0; }
 }
 /* Current page and the open menu: white text with a gold underline, not
    gold text. Over a bright hero photo at the top of the page the scrim is too
-   light for gold (3.7:1 on Blog, 4.2:1 on Optional Care, 23 Oct 2026); white
+   light for gold (3.7:1 on Blog, 4.2:1 on Optional Care); white
    passes there, and the underline means the marker isn't colour alone. */
 .nav a.is-active,
 .nav__item--has-dropdown > .nav__trigger[aria-expanded="true"],
@@ -2292,10 +2276,8 @@ body.page--interior:not(.has-photo-hero) .site-header::before { opacity: 0; }
 }
 
 /* Shared interior utilities */
-/* Flat cool near-white (9 Oct 2026). It was a 165deg wash from sand to
-   driftwood, which stretched with the band: a tall band showed a beige corner,
-   a short one barely did, so the same "subtle" band changed colour from section
-   to section, and the sand was the warm wash the design audit had reverted. */
+/* Flat cool near-white. A gradient stretches with the band, so the same
+   "subtle" band would change colour from section to section. */
 .band-subtle {
   background: var(--bg-subtle);
 }
@@ -2575,10 +2557,8 @@ body.page--interior:not(.has-photo-hero) .site-header::before { opacity: 0; }
 }
 
 /*
- * Persona cards (redesigned 3 Oct 2026). Was a single column of icon rows
- * beside a photo that ran out halfway, leaving half the section empty. Now a
- * card grid: icon badge on a warm tint, heading, copy, and the link pinned to
- * the foot so a row of cards lines up. --2 gives wider cards for long content.
+ * Persona cards: a card grid with an icon badge on a warm tint, heading,
+ * copy, and the link pinned to the foot so a row of cards lines up. --2 gives wider cards for long content.
  */
 .persona-list {
   display: grid;
@@ -2703,7 +2683,7 @@ body.page--interior:not(.has-photo-hero) .site-header::before { opacity: 0; }
     width: 100%;
   }
 }
-/* Retired sand fill — keep class so old markup doesn’t reintroduce cream */
+/* No sand fill: the class stays so markup that uses it doesn’t bring cream back */
 .info-card--sand,
 .path-card--area {
   background: color-mix(in srgb, var(--deep-teal) 6%, var(--white));
@@ -2778,7 +2758,7 @@ body.page--interior:not(.has-photo-hero) .site-header::before { opacity: 0; }
   }
 }
 /*
- * Phone: always copy then photo. Alternating DOM order was stacking two
+ * Phone: always copy then photo. Alternating DOM order would stack two
  * images back-to-back between sections (overview photo → living photo).
  */
 @media (max-width: 899px) {
@@ -2786,7 +2766,7 @@ body.page--interior:not(.has-photo-hero) .site-header::before { opacity: 0; }
     display: flex;
     flex-direction: column;
     /* Column mode: inherited center alignment would center children against
-       each other vertically — a 184px void opened between #origin's short text
+       each other vertically, opening a void between #origin's short text
        and its photo. Children must stretch and stack flush. */
     align-items: stretch;
   }
@@ -2811,8 +2791,8 @@ body.page--interior:not(.has-photo-hero) .site-header::before { opacity: 0; }
   }
 }
 
-/* Photo and copy rows (11 Oct 2026): the photo runs off the page on its own
-   side, the copy keeps the rail. Alternating rooms now read as an editorial
+/* Photo and copy rows: the photo runs off the page on its own
+   side, the copy keeps the rail. Alternating rooms read as an editorial
    sequence instead of a column of framed pictures. Only splits on the page
    rail (the container itself, or its direct child); splits nested deeper,
    inside a column, keep their frame. */
@@ -2822,7 +2802,7 @@ body.page--interior:not(.has-photo-hero) .site-header::before { opacity: 0; }
   :is(.container.split, .container > .split).split--flip > .split__media:last-child { margin-left: calc(-1 * var(--bleed)); }
   :is(.container.split, .container > .split):not(.split--flip) > .split__media:last-child,
   :is(.container.split, .container > .split).split--flip > .split__media:first-child { margin-right: calc(-1 * var(--bleed)); }
-  /* Rounded on the text side only (22 Oct 2026, owner's pick): the edge that
+  /* Rounded on the text side only: the edge that
      runs off the page stays square, so the photo still reads as bleeding. */
   :is(.container.split, .container > .split):not(.split--flip) > .split__media:first-child img,
   :is(.container.split, .container > .split).split--flip > .split__media:last-child img { border-radius: 0 var(--radius-lg) var(--radius-lg) 0; }
@@ -3276,8 +3256,8 @@ body:has(.subnav) {
     --subnav-pad-y: var(--space-3);
   }
 }
-/* Tabs (14 Oct 2026): the current section is underlined on the bar's rule,
-   as on Funding's tabs; the gold pill was one of the owner's "AI tells". */
+/* Tabs: the current section is underlined on the bar's rule,
+   as on Funding's tabs. */
 .subnav a {
   position: relative;
   scroll-margin-inline: var(--space-5);
@@ -3327,9 +3307,8 @@ body:has(.subnav) {
     top: var(--sidebar-sticky-top);
   }
 }
-/* Talk to us (Enquire, 21 Oct 2026): Home's teal card, like FAQ's "Ask us
-   directly". Phone and email in white, the two page links in light gold. It
-   was a flat grey panel. */
+/* Talk to us (Enquire): Home's teal card, like FAQ's "Ask us
+   directly". Phone and email in white, the two page links in light gold. */
 .sidebar-card {
   padding: var(--panel-pad);
   border-radius: var(--radius-lg);
@@ -3604,9 +3583,7 @@ body:has(.subnav) {
 /* Blog index grid: open editorial cards, three across on a wide screen. A 3:2
    photo with nothing pinned over it, then one meta line (topic in teal, read
    time in grey), the title, and a three-line excerpt. No box: on a white band
-   the photos give each card its edge, and the titles line up across the row.
-   (13 Oct 2026: the boxed cards had a chip over every photo and a clamp whose
-   padding let a fourth line leak under the ellipsis.) */
+   the photos give each card its edge, and the titles line up across the row. */
 .card-grid--blog { gap: var(--space-10) var(--space-6); }
 @media (min-width: 700px) {
   .card-grid--blog { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -3755,9 +3732,8 @@ body:has(.subnav) {
   }
 }
 
-/* Filters (FAQ topics, blog topics), 14 Oct 2026: words on one rule with the
-   chosen one underlined, the same as Funding's tabs and the subnav. They were
-   outlined pills with a solid teal pill for the current one. */
+/* Filters (FAQ topics, blog topics): words on one rule with the
+   chosen one underlined, the same as Funding's tabs and the subnav. */
 .pill-tabs {
   display: flex;
   flex-wrap: nowrap;
@@ -3774,8 +3750,8 @@ body:has(.subnav) {
   -webkit-mask-image: linear-gradient(to right, black calc(100% - 2rem), transparent 100%);
 }
 .pill-tabs::-webkit-scrollbar { display: none; }
-/* Full width on phones, so the row scrolls (21 Oct 2026). Flex let every
-   filter shrink to its 44px minimum and "The house" ran into "Booking". */
+/* Full width on phones, so the row scrolls. Flex would let every
+   filter shrink to its 44px minimum and run the labels together. */
 .pill-tabs > * { flex: none; }
 @media (min-width: 640px) {
   .pill-tabs {
@@ -3828,7 +3804,7 @@ body:has(.subnav) {
 }
 
 /*
- * Dates — availability board (2026-10 overhaul). Two months side by side
+ * Dates — availability board. Two months side by side
  * from 1024px, one month below that. Free nights are tiles carrying their nightly
  * rate; booked nights are hatched and struck through (never colour alone);
  * today has a gold dot. The chosen stay is one continuous band: a solid
@@ -4057,8 +4033,8 @@ button.availability__cell:focus-visible .availability__date {
 /* Past and booked: quiet, and booked is hatched + struck through. */
 .availability__day.is-past .availability__date {
   font-weight: var(--weight-regular);
-  /* 82% muted grey is 4.7:1 on white (40% was 1.9:1 and failed WCAG 1.4.3:
-     a past date is text, not a disabled control). It still reads as spent
+  /* 82% muted grey is 4.7:1 on white, passing WCAG 1.4.3: a past date is
+     text, not a disabled control. It still reads as spent
      beside the semibold teal of a bookable date. */
   color: color-mix(in srgb, var(--muted-grey) 82%, var(--white));
 }
@@ -4337,9 +4313,7 @@ button.availability__cell:focus-visible .availability__date {
     box-shadow: 0 -6px 24px rgb(9 26 32 / 0.08);
   }
   /* The stuck bar as three clean rows: the dates with a round clear button
-     beside them, the nights and guide total, then the button. (The "Clear
-     dates" link used to float over the dates, which then wrapped into a
-     ragged four-line stack beside an empty gutter.) */
+     beside them, the nights and guide total, then the button. */
   .availability__summary {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: var(--space-1) var(--space-3);
@@ -4456,8 +4430,8 @@ button.availability__cell:focus-visible .availability__date {
 
 /*
  * How-it-works arrival: three facts as an open list, each led by its icon in
- * a white disc, label over value. No box and no rules (13 Oct 2026: the white
- * card with a ruled label column read as a form).
+ * a white disc, label over value. No box and no rules (a white card with a
+ * ruled label column reads as a form).
  */
 .hiw-facts {
   display: grid;
@@ -4519,8 +4493,7 @@ button.availability__cell:focus-visible .availability__date {
   padding-block: 0;
 }
 
-/* No entrance animation (13 Oct 2026). Every block fading up as it scrolled
-   in is one of the owner's "AI tells"; content is simply there. The
+/* No entrance animation: content is simply there. The
    attribute stays as a harmless hook for shared.js. */
 [data-reveal] { opacity: 1; transform: none; transition: none; }
 
@@ -4585,7 +4558,7 @@ fieldset.form-stack {
   color: var(--deep-teal);
   font: inherit;
   /* select ignores inherited body line-height (1.65) in every engine, input/textarea
-     don't — that mismatch alone was rendering inputs ~10px taller than selects. */
+     don't — that mismatch alone renders inputs ~10px taller than selects. */
   line-height: 1.2;
 }
 .field textarea { min-height: 8rem; resize: vertical; }
@@ -4632,7 +4605,7 @@ fieldset.form-stack {
 }
 .field input[type="checkbox"] {
   flex: none;
-  /* 24px minimum target (WCAG 2.5.8, audit I37); the label adds the rest. */
+  /* 24px minimum target (WCAG 2.5.8); the label adds the rest. */
   width: 1.5rem;
   height: 1.5rem;
   margin: 0;
@@ -4841,8 +4814,7 @@ fieldset.form-stack {
 
 /*
  * Featured post: the newest article as a wide split, photo left and the
- * story beside it on white (stacked on phones). It used to be a 21:9 photo
- * with the headline on a dark scrim and a chip in the corner.
+ * story beside it on white (stacked on phones).
  */
 .blog-featured {
   position: relative;
@@ -5073,8 +5045,7 @@ a.tag:hover {
 }
 
 .mid-cta--plain .mid-cta__media {
-  /* The closing band shows its beach huts through the teal (11 Oct 2026); a
-     flat slab above the flat footer was the plainest moment on every page.
+  /* The closing band shows its beach huts through the teal.
      Darkest at the centre, where the text sits: over pure white the scrim
      still leaves white text above 6:1 at its lightest point. */
   background:
@@ -5519,8 +5490,7 @@ a.tag:hover {
   outline: 2px solid rgba(255, 255, 255, 0.55);
   outline-offset: 2px;
 }
-/* Previously used max(0.15rem, -2.9rem) which always resolved to 0.15rem —
-   arrows sat on the image. Negative offsets place them in the teal gutters. */
+/* Negative offsets place the arrows in the teal gutters, off the image. */
 .lightbox__nav--prev { left: calc(-1 * (3rem + 0.85rem)); }
 .lightbox__nav--next { right: calc(-1 * (3rem + 0.85rem)); }
 .lightbox__meta {
@@ -5594,7 +5564,7 @@ body.lightbox-open {
   cursor: pointer;
   opacity: 0;
   /* Hidden means hidden: an invisible button must not swallow taps on the
-     text beneath it (audit I27). */
+     text beneath it. */
   visibility: hidden;
   pointer-events: none;
   transform: translateY(8px);
@@ -5648,7 +5618,7 @@ body.page-template-template-accessibility-php .scroll-top {
   overflow-x: clip;
 }
 /* Full-bleed photo hero already supplies the section break — another full
-   --section-y of white left the eyebrow floating alone under the coastline. */
+   --section-y of white leaves the eyebrow floating alone under the coastline. */
 .hero + .property {
   --property-section-pt: var(--section-y-compact);
 }
@@ -5699,8 +5669,8 @@ body.page-template-template-accessibility-php .scroll-top {
 }
 
 /* Buttons only stretch on true phone widths. From 600-899px there is ample room
-   for them to sit inline at their natural width; stretching them turned the long
-   labels into full-bleed slabs at iPad portrait (design-audit follow-up). */
+   for them to sit inline at their natural width; stretching them turns the long
+   labels into full-bleed slabs at iPad portrait. */
 @media (max-width: 599px) {
   .property__cta-row {
     flex-direction: column;
@@ -5713,8 +5683,7 @@ body.page-template-template-accessibility-php .scroll-top {
 }
 
 @media (min-width: 900px) {
-  /* One button and a text link on one line (the secondary was a second
-     full-width pill stacked under the first). */
+  /* One button and a text link on one line. */
   .property__cta-row {
     align-items: center;
     column-gap: var(--space-6);
@@ -5766,11 +5735,8 @@ body.page-template-template-accessibility-php .scroll-top {
   color: var(--deep-teal);
 }
 /*
- * Note tiles (redesigned 3 Oct 2026). Was three hairline-ruled text columns,
- * which read as an unstyled list everywhere it was used (sister company,
- * your own team, for professionals, our story, area guide). Now each point is
- * a soft card with a gold Lora numeral, so a row of points has weight and
- * rhythm. On tinted bands the cards turn white.
+ * Note tiles: each point is a soft card with a gold Lora numeral, so a row
+ * of points has weight and rhythm. On tinted bands the cards turn white.
  */
 .comparison-list {
   counter-reset: note-tile;
@@ -5840,7 +5806,7 @@ body.page-template-template-accessibility-php .scroll-top {
 }
 
 /* Testimonials: the teal band, with the guests' words on cards among real
-   photos (the wall, 19 Oct 2026, see below). */
+   photos (the wall, see below). */
 .testimonials {
   background: var(--deep-teal);
   color: var(--white);
@@ -5860,7 +5826,7 @@ body.page-template-template-accessibility-php .scroll-top {
   text-decoration-color: var(--white);
 }
 
-/* The wall (19 Oct 2026): the first review large on a gold card, the rest
+/* The wall: the first review large on a gold card, the rest
    on white cards, with two real photos set among them. Three columns from
    900px; one column below that, where the second photo is dropped. With
    fewer than three reviews there are no photos and the cards sit two up. */
@@ -5975,8 +5941,8 @@ body.page-template-template-accessibility-php .scroll-top {
   padding-block: var(--pull-quote-pad-y);
   padding-inline: var(--pull-quote-pad-x);
   border-radius: var(--radius-lg);
-  /* Solid warm card — the 45% mix over a cool band read as a mismatched
-     blue-grey (owner: "colour combo ain't it"). Self-contained on any band:
+  /* Solid warm card — a 45% mix over a cool band reads as a mismatched
+     blue-grey. Self-contained on any band:
      .pull-quote also renders on who-it's-for and care. */
   background: var(--card-bg);
   box-shadow: var(--card-shadow);
@@ -6175,7 +6141,7 @@ body.page-template-template-accessibility-php .scroll-top {
 }
 
 /*
- * What's on (Whitstable guide, 29 Oct 2026; rows 30 Oct): each event is a
+ * What's on (Whitstable guide): each event is a
  * compact row on the band's card surface (the cool tint on a white band),
  * padded like the Plan further ahead cards below it. A date tile echoes the
  * travel times (gold weekday label, serif date, time beneath) on the left, and
@@ -6236,7 +6202,7 @@ body.page-template-template-accessibility-php .scroll-top {
   font-size: var(--text-md);
   color: var(--muted-grey);
 }
-/* Phone keeps the 30 Oct diary row: name and venue from the top of the tile. */
+/* Phone keeps the diary row: name and venue from the top of the tile. */
 @media (max-width: 599px) {
   .whats-on__event {
     grid-template-rows: none;
@@ -6467,8 +6433,8 @@ body:has(.site-header.is-menu-open) .cookie-banner { z-index: 1; }
 }
 
 /* =========================================================================
-   Section patterns (3 Oct 2026 redesign). Shared building blocks that
-   replace list-only sections: the sister-company band, link variants on dark.
+   Section patterns. Shared building blocks: the sister-company band, link
+   variants on dark.
    ========================================================================= */
 .text-link--on-dark {
   color: var(--warm-gold-hero);
@@ -6581,7 +6547,7 @@ body:has(.site-header.is-menu-open) .cookie-banner { z-index: 1; }
   display: inline-flex;
   align-items: center;
   /* Both pills share one height: the CQC card is taller than the wordmark and
-     used to make its neighbour look shorter. */
+     would make its neighbour look shorter. */
   min-height: 3.5rem;
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius);
@@ -6599,8 +6565,8 @@ body:has(.site-header.is-menu-open) .cookie-banner { z-index: 1; }
   padding: 0;
   list-style: none;
 }
-/* Side by side from 1024px; at 768 three columns were ~210px wide and
-   "Optional, not automatic" broke onto two lines. */
+/* Side by side from 1024px; at 768 three columns are ~210px wide and
+   "Optional, not automatic" breaks onto two lines. */
 @media (min-width: 1024px) {
   .sister-band__cards {
     grid-template-columns: repeat(var(--sister-cols, 3), minmax(0, 1fr));
@@ -6833,10 +6799,10 @@ body:has(.site-header.is-menu-open) .cookie-banner { z-index: 1; }
 }
 
 /* -------------------------------------------------------------------------
-   Area guide patterns (3 Oct 2026): filled split photo, callout, venue
+   Area guide patterns: filled split photo, callout, venue
    cards, pill actions, route list.
    ------------------------------------------------------------------------- */
-/* Inside a split column, note tiles stack: two-up was too narrow to read. */
+/* Inside a split column, note tiles stack: two-up is too narrow to read. */
 .split .comparison-list { grid-template-columns: 1fr; }
 
 /* Photo fills its column height, so it never ends halfway down the copy. */
@@ -6850,8 +6816,8 @@ body:has(.site-header.is-menu-open) .cookie-banner { z-index: 1; }
   .split--fill > .split__media { display: flex; }
   .split--fill > .split__media img { width: 100%; height: 100%; min-height: 22rem; object-fit: cover; }
 }
-/* A long copy column beside the photo (at 900-1100px especially) stretched a
-   landscape room shot into a tall sliver, 433 x 789 for the second bedroom.
+/* A long copy column beside the photo (at 900-1100px especially) would stretch
+   a landscape room shot into a tall sliver.
    The photo still fills, but never past a square; past that it centres on
    the copy instead. cqw is the photo cell's own width. */
 @media (min-width: 900px) {
@@ -6891,15 +6857,13 @@ body:has(.site-header.is-menu-open) .cookie-banner { z-index: 1; }
   background: color-mix(in srgb, var(--warm-gold) 12%, var(--white));
 }
 
-/* Plain hero (FAQ), 5 Oct 2026: a light band under the solid header,
-   dark text, a faint gold wave motif on the right. The dark teal version read
-   as a second header. */
+/* Plain hero (FAQ): a light band under the solid header and dark text.
+   A dark teal band would read as a second header. */
 .hero.hero--plain {
   min-height: 0;
   color: var(--deep-teal);
   background: linear-gradient(165deg, var(--tint-cool) 0%, var(--bg-subtle) 100%);
-  /* Cool tint, not sand (9 Oct 2026). The gold wave motif went on 13 Oct
-     2026 (decoration with no meaning). */
+  /* Cool tint, not sand. */
   border-bottom: 1px solid var(--card-line);
 }
 .hero.hero--plain .hero__content {
@@ -6912,15 +6876,14 @@ body:has(.site-header.is-menu-open) .cookie-banner { z-index: 1; }
 .hero.hero--plain .breadcrumb li { color: var(--muted-grey); text-shadow: none; }
 .hero.hero--plain .hero__text h1 { color: var(--deep-teal); text-shadow: none; }
 .hero.hero--plain .hero__text p:not(.eyebrow) { color: var(--body-secondary); text-shadow: none; }
-/* Plain hero, compact (13 Oct 2026, owner's pick): heading on one line at
-   desktop, the intro under it, and the FAQ list starts soon after. A chat
-   of question bubbles was tried here and dropped. */
+/* Plain hero, compact: heading on one line at
+   desktop, the intro under it, and the FAQ list starts soon after. */
 @media (min-width: 1024px) {
   .hero.hero--interior.hero--plain .hero__content { width: 100%; }
 }
 
 /* -------------------------------------------------------------------------
-   Blog post components (3 Oct 2026): built by restwell_enhance_post_html().
+   Blog post components: built by restwell_enhance_post_html().
    ------------------------------------------------------------------------- */
 @media (min-width: 1100px) {
   .blog-article--has-toc .blog-article__inner {
@@ -6993,7 +6956,7 @@ body:has(.site-header.is-menu-open) .cookie-banner { z-index: 1; }
   line-height: 1.5;
   color: var(--deep-teal);
 }
-/* "About this guide" under every post (23 Oct 2026): the summary panel in a
+/* "About this guide" under every post: the summary panel in a
    quieter voice, since it's a note about the guide, not part of it. */
 .post-summary.post-note { margin: var(--space-10) 0 var(--space-8); }
 .post-summary.post-note h2.post-summary__label { font-family: var(--font-sans); line-height: 1.4; }
@@ -7099,7 +7062,7 @@ body:has(.site-header.is-menu-open) .cookie-banner { z-index: 1; }
 .post-table table { margin: 0; }
 .post-table:focus-visible { outline: 2px solid var(--deep-teal); outline-offset: 2px; }
 
-/* Site search (search results + 404, audit I30) */
+/* Site search (search results + 404) */
 .site-search {
   max-width: var(--rw-measure-faq);
 }
@@ -7119,7 +7082,7 @@ body:has(.site-header.is-menu-open) .cookie-banner { z-index: 1; }
   margin-bottom: var(--section-stack-gap);
 }
 
-/* Legal contents list (audit I46) */
+/* Legal contents list */
 .legal-toc {
   max-width: min(44rem, 100%);
   margin-bottom: var(--section-stack-gap);
@@ -7149,9 +7112,8 @@ body:has(.site-header.is-menu-open) .cookie-banner { z-index: 1; }
   font-weight: var(--weight-medium);
   text-underline-offset: 0.15em;
 }
-/* The contents box was 44rem over a 38rem text column, both pinned to the
-   left of a 70rem rail, so the box overhung the text and the right half of
-   the page sat empty. Below 1100px it matches the text width; from 1100px it
+/* The contents box never overhangs the text column. Below 1100px it matches
+   the text width; from 1100px it
    becomes the same sticky rail as a blog post's "On this page", beside the
    text, and the pair is centred like an article. */
 .legal-toc { max-width: min(var(--measure-text), 100%); }
@@ -7205,9 +7167,8 @@ body:has(.site-header.is-menu-open) .cookie-banner { z-index: 1; }
 }
 
 /* =========================================================================
-   Hero scrim (audit I24, 2 Oct 2026) — the photo at full strength, darkened
-   only towards the corner where the type sits. Previously every hero showed
-   the photo at 62–68% opacity over teal under a dark wash, which read cold.
+   Hero scrim — the photo at full strength, darkened
+   only towards the corner where the type sits.
 
    Only full-bleed gradients, so there is never a visible edge or seam: a band
    at the top keeps the transparent header legible, the middle stays clear,
@@ -7239,11 +7200,9 @@ body:has(.site-header.is-menu-open) .cookie-banner { z-index: 1; }
     );
 }
 /*
- * Photo heroes on phones (26 Oct 2026, the owner's pick of three options):
- * the photo shows clear at the top, the title sits on its darker foot, and
- * the intro and buttons sit on plain teal below. With everything over the
- * photo, a five-line intro and two stacked buttons covered the picture, and
- * the wash had to darken nearly all of it. Text-only and plain heroes have
+ * Photo heroes on phones: the photo shows clear at the top, the title sits on
+ * its darker foot, and the intro and buttons sit on plain teal below, so they
+ * don't cover the picture and the wash stays light. Text-only and plain heroes have
  * no photo and keep their own layout.
  */
 @media (max-width: 767px) {
@@ -7289,7 +7248,7 @@ body:has(.site-header.is-menu-open) .cookie-banner { z-index: 1; }
 }
 
 /* =========================================================================
-   Homepage visual pass (5 Oct 2026, checked at 390/768/900/1280).
+   Homepage (checked at 390/768/900/1280).
    ========================================================================= */
 /* Gallery: "View photos" sits at the end of the heading row, not centred
    under a left-aligned title. */
@@ -7317,7 +7276,7 @@ body:has(.site-header.is-menu-open) .cookie-banner { z-index: 1; }
   .faq-item__panel > * { max-width: var(--measure-text); }
 }
 
-/* Our Story specialists: a normal light section (was a dark teal band). */
+/* Our Story specialists: a normal light section. */
 .specialists__copy { display: flex; flex-direction: column; gap: var(--space-4); }
 .specialists__copy > * { margin: 0; }
 .specialists__copy .lede { color: var(--body-secondary); }
@@ -7328,7 +7287,7 @@ body:has(.site-header.is-menu-open) .cookie-banner { z-index: 1; }
 .section-y.band-white + .section-y.band-white,
 .section-y.band-subtle + .section-y.band-subtle { padding-top: 0; }
 
-/* Tablet (600-899px), visual pass 5 Oct 2026. Stacked photos take a wide
+/* Tablet (600-899px). Stacked photos take a wide
    crop so a column of near-square images doesn't fill each screen; route stops
    go horizontal (photo left, text right) instead of three tall cards. */
 @media (min-width: 600px) and (max-width: 899px) {
@@ -7454,7 +7413,7 @@ body:has(.site-header.is-menu-open) .cookie-banner { z-index: 1; }
   margin-top: var(--section-after-head);
 }
 
-/* Rooms (5 Oct 2026): collapsible panels. The summary row is the overview
+/* Rooms: collapsible panels. The summary row is the overview
    (number, room, its key figures); the first room opens by default and
    every room opens for printing (assets/js/shared.js). */
 .acc-room {
@@ -7475,7 +7434,7 @@ body:has(.site-header.is-menu-open) .cookie-banner { z-index: 1; }
 .acc-room__summary::-webkit-details-marker { display: none; }
 .acc-room__summary:focus-visible { outline: 3px solid var(--deep-teal); outline-offset: -3px; border-radius: var(--radius-lg); }
 .acc-room__summary h3 { margin: 0; font-size: var(--type-title-lg); }
-/* The key figures as plain text under the room name (15 Oct 2026): no numeral
+/* The key figures as plain text under the room name: no numeral
    before the name, no pill around each figure, no disc behind the chevron. */
 .acc-room__facts {
   grid-column: 1 / -1;
@@ -7611,11 +7570,11 @@ body:has(.site-header.is-menu-open) .cookie-banner { z-index: 1; }
 }
 
 /* =========================================================================
-   Line length (audit I42) — last in the file so it caps components that set
+   Line length — last in the file so it caps components that set
    their own wider max-width earlier.
    ========================================================================= */
 /* Tables and figures may use the full prose column; running text keeps a
-   readable line length (legal pages and posts ran ~88 characters, audit I42). */
+   readable line length. */
 .prose > :where(p, ul, ol, h2, h3, h4, blockquote),
 .persona-list__item p,
 .acc-limits__contact,
@@ -7625,10 +7584,9 @@ body:has(.site-header.is-menu-open) .cookie-banner { z-index: 1; }
   max-width: var(--measure-text);
 }
 
-/* One gap between a section heading and whatever follows it. The heading's own
-   bottom margin was 24px while some blocks added a 32px top margin of their own
-   (the two collapse to 32), so the same heading sat 24px or 32px above its
-   content depending on the block. Direct container children only: headings
+/* One gap between a section heading and whatever follows it, so a heading
+   sits the same distance above its content whatever the block's own top
+   margin. Direct container children only: headings
    inside a split column keep their own rhythm. */
 .container > .section-head--tight { margin-bottom: var(--section-after-head); }
 
@@ -7705,10 +7663,7 @@ body:has(.site-header.is-menu-open) .cookie-banner { z-index: 1; }
 }
 
 /* =========================================================================
-   Equipment register, flattened (9 Oct 2026). Opened up it was a card holding
-   room cards holding spec cards, an intro paragraph squeezed to 40% of the
-   width, and a 16rem photo floating far right beside two short lines. Now the
-   register is the one card; its rooms are separated by hairlines, not boxes;
+   Equipment register, flattened. The register is the one card; its rooms are separated by hairlines, not boxes;
    the photo is a small thumbnail beside its sentence.
    ========================================================================= */
 .acc-register .acc-reg__tour {
@@ -7727,8 +7682,7 @@ body:has(.site-header.is-menu-open) .cookie-banner { z-index: 1; }
 
 /* A text link that stands alone (the only thing in its paragraph, or a flex
    item in a card footer) is a tap target in its own right, not an inline link
-   in a sentence, so it gets the theme's 44px height. Four were 20px at phone
-   width. Links inside a sentence are untouched. */
+   in a sentence, so it gets the theme's 44px height. Links inside a sentence are untouched. */
 p > .text-link:only-child,
 .section-follow > .text-link {
   display: inline-flex;
@@ -7764,10 +7718,9 @@ label .text-link {
 }
 
 /* =========================================================================
-   Open columns (11 Oct 2026). Parallel points (who it's for, what support
-   looks like, the places to eat) are open columns, not grey or white boxes. A page of boxed card rows read as a
-   template; the reference sites Ellie benchmarked against separate items
-   with rules and space, and the step lists here already did. Boxes stay
+   Open columns. Parallel points (who it's for, what support
+   looks like, the places to eat) are open columns, not grey or white boxes,
+   separated by rules and space like the step lists. Boxes stay
    where they do a job: interactive link cards, warnings (.callout,
    .acc-callout), the calendar, forms, the rating card, the fit check, and
    the white review cards on the teal band.
@@ -7789,9 +7742,8 @@ label .text-link {
   background: none;
   box-shadow: none;
 }
-/* 13 Oct 2026: no rule over each column. A short hairline per column broke
-   into dashes across the row; the owner's rule is one long hairline or none,
-   and space alone separates these. */
+/* No rule over each column: a short hairline per column breaks into dashes
+   across the row, so space alone separates these. */
 
 .comparison-list__item:not(.funding-route *)::before { top: 0; left: 0; }
 .place-list__item:hover {
@@ -7821,15 +7773,12 @@ label .text-link {
 .acc-limits .acc-limits__contact { margin: var(--space-3) 0 0; max-width: var(--measure-text); color: var(--body-secondary); }
 
 /* =========================================================================
-   Section audit fixes (12 Oct 2026): every section of every page checked at
-   375, 768, 1024 and 1440 (and 320/1920 by script). Findings are listed in
-   docs/visual-audit-2026-10-12.md.
+   Section fixes, checked at 375, 768, 1024 and 1440 (and 320/1920 by script).
    ========================================================================= */
 
 /* Interior heroes: the breadcrumb sits at the same height on every page and
-   the title block sits at the foot of the photo. The two moved together as one
-   bottom-aligned block, so the breadcrumb landed anywhere from 140px to 230px
-   down depending on how many lines the title took. */
+   the title block sits at the foot of the photo. As one bottom-aligned block,
+   the breadcrumb would move with however many lines the title takes. */
 .hero.hero--interior > .container {
   display: flex;
   align-self: stretch;
@@ -7884,23 +7833,19 @@ label .text-link {
 }
 
 /* =========================================================================
-   Premium pass (13 Oct 2026). Benchmarked against the reference sites the
-   owner shared: colour where the photos have it, fewer small boxes and pills,
+   Premium pass: colour where the photos have it, fewer small boxes and pills,
    and one composed moment per section.
    ========================================================================= */
 
 /* Who it's for: the four audiences and the three funding routes read as an
    index, one row each, title on the left half and the
-   detail on the right, on the same axis as the section head above. As a 2x2
-   of small blocks each with a tinted icon tile, two rules and a link, the
-   section was busy and nothing lined up across the pair. */
+   detail on the right, on the same axis as the section head above. */
 .persona-list.persona-list--index {
   grid-template-columns: minmax(0, 1fr);
   row-gap: 0;
 }
 /* One hairline between neighbouring rows and none above the first or under
-   the last (13 Oct 2026: five rules for four rows read as a table, and the
-   closing one sat on its own before the band ended). */
+   the last (a rule round every row reads as a table). */
 .persona-list--index .persona-list__item {
   padding: var(--space-8) 0;
   border: 0;
@@ -7979,7 +7924,7 @@ label .text-link {
 }
 
 /* Further reading: rows under a rule, not grey boxes. Two columns of boxed
-   links left an odd one out on its own (2+2+1, 2+2+2+1); a ruled list carries
+   links leave an odd one out on its own (2+2+1, 2+2+2+1); a ruled list carries
    an odd count without looking unfinished. The whole row is still the link. */
 .link-list--cards li,
 .section-head + .link-list.link-list--cards > li:first-child {
@@ -8002,8 +7947,7 @@ label .text-link {
 }
 
 /* Icons beside list items (Getting around, What we send): the line icon on
-   its own, not in a tinted tile. A row of tinted tiles was the most
-   template-looking detail on the guide pages. */
+   its own, not in a tinted tile. */
 .persona-list__item .icon-circle {
   --icon-circle-size: 2rem;
   justify-content: flex-start;
@@ -8083,21 +8027,18 @@ label .text-link {
 .acc-callout--quiet .acc-callout__icon { color: var(--deep-teal); }
 .acc-callout__icon .icon { display: block; width: 100%; height: 100%; }
 
-/* Measure and leading (13 Oct 2026). Section intros were balanced, so a
-   two-line intro broke at ~40 characters in a 70-character column, and set at
-   1.7 leading, looser than body copy, under 1.1 headings: short, gappy lines
-   that read as unfinished at tablet widths. Intros now fill their measure
-   (pretty only avoids a lone last word) at 1.55, and heads stacked below the
+/* Measure and leading. Section intros fill their measure (balanced, a
+   two-line intro breaks at ~40 characters in a 70-character column; pretty
+   only avoids a lone last word) at 1.55, and heads stacked below the
    1024px split take the full column instead of a 608px box. */
 .container > .section-head .lede,
 .section-head .lede { text-wrap: pretty; }
 
 .container > .section-head { max-width: none; }
 .container > .section-head > h2 { max-width: 20em; }
-/* One intro width on every section (owner, 14 Oct 2026): 36rem, about 70
+/* One intro width on every section: 36rem, about 70
    characters, whatever the heading's length. Matching each intro to its
-   heading was tried first: a short heading left a tall, narrow intro, and a
-   40rem floor ran the intro past it. Heroes and the closing band share it. */
+   heading leaves a tall, narrow intro under a short heading. Heroes and the closing band share it. */
 .container > .section-head:not(.section-head--center) > .lede,
 .hero .hero__text > p:not(.eyebrow),
 .mid-cta .mid-cta__inner > p {
@@ -8114,9 +8055,7 @@ label .text-link {
 /* =========================================================================
    Door checker (Accessibility). One question, one answer: the chair's width
    as a large typed number with four typical chairs beneath it, and on the
-   right a sentence of verdict and a line for each doorway. 15 Oct 2026: the
-   slider and its scale, the chair ranges, the three-sentence hint and the
-   per-door captions went; "too complex to use". The script
+   right a sentence of verdict and a line for each doorway. The script
    (assets/js/shared.js) works off the data-fit-* hooks.
    ========================================================================= */
 .door-check {
@@ -8175,8 +8114,7 @@ label .text-link {
   gap: var(--space-1);
   margin-bottom: var(--space-2);
 }
-/* mm / in as two words, the chosen one underlined (a pill switch was one
-   of the "AI tells"). */
+/* mm / in as two words, the chosen one underlined. */
 .door-check__units button {
   min-width: 2.75rem;
   min-height: 2.75rem;
@@ -8297,7 +8235,7 @@ label .text-link {
 .fit-bar--no .door-check__result { color: var(--error-red); }
 .fit-bar--no .door-check__jamb { background: var(--error-red); }
 /* The guide note and the two standards, once, under the card. */
-/* Full width under the card (22 Oct 2026): at the 38rem measure it stopped
+/* Full width under the card: at the 38rem measure it stops
    at no edge the card has. */
 .door-check__foot { margin: var(--space-5) 0 0; max-width: none; font-size: var(--text-md); color: var(--body-secondary); }
 @media (prefers-reduced-motion: reduce) {
@@ -8311,10 +8249,10 @@ label .text-link {
 }
 
 /* =========================================================================
-   Accessibility, equipment section (13 Oct 2026). Four room cards with their
+   Accessibility, equipment section. Four room cards with their
    headline figures pinned to the foot, a calm note about slings, the spec
    register as one card that opens, and the access statement as a dark panel
-   that closes the section. Replaces the 6, 9 and 11 Oct layers.
+   that closes the section.
    ========================================================================= */
 .acc-glance {
   display: grid;
@@ -8452,8 +8390,8 @@ label .text-link {
 .acc-register__summary::-webkit-details-marker { display: none; }
 .acc-register__summary:hover { background: var(--tint-cool); }
 .acc-register__summary:focus-visible { outline: 3px solid var(--deep-teal); outline-offset: -3px; border-radius: var(--radius-lg); }
-/* The register's icon and toggle are bare glyphs (15 Oct 2026): a tinted disc
-   behind the icon and a ringed disc around the plus were both template marks. */
+/* The register's icon and toggle are bare glyphs, with no disc behind the
+   icon or ring around the plus. */
 .acc-register__icon {
   display: grid;
   place-items: center;
@@ -8650,12 +8588,10 @@ label .text-link {
 }
 
 /* =========================================================================
-   Funding & Support (13 Oct 2026; 14 Oct). The three routes as tabs: plain
-   names on one long rule, the chosen one underlined (the owner preferred a
-   rule to numerals, and the pill track was one of the "AI tells"), then one
+   Funding & Support. The three routes as tabs: plain
+   names on one long rule, the chosen one underlined, then one
    panel: the route's title and what it is, then what it usually covers and
-   doesn't as two short sentences side by side (owner's pick from rendered
-   options over tick-and-cross lists). Without script the tab list stays
+   doesn't as two short sentences side by side. Without script the tab list stays
    hidden and the three panels stack.
    ========================================================================= */
 .funding-tabs__list {
@@ -8702,10 +8638,9 @@ label .text-link {
   display: grid;
   gap: var(--space-6);
 }
-/* Inside a tab (22 Oct 2026, owner's pick from M-Design's tabs): each route
+/* Inside a tab: each route
    is a deep-teal card, its words on the left in white and its photo on the
-   right; on phones the photo leads. It was open text on the white band (and
-   on 13 Oct white cards in a grey panel were rejected). */
+   right; on phones the photo leads. */
 .funding-route {
   display: grid;
   min-width: 0;
@@ -8776,15 +8711,14 @@ label .text-link {
 .funding-route__foot p { margin: 0; color: var(--white); font-weight: var(--weight-semibold); }
 .funding-route__foot a { color: var(--warm-gold-hero); }
 /* The generic .text-link:hover is dark gold for light surfaces; on this teal
-   card it measured 1.15:1 (owner's screenshot, 23 Oct 2026). */
+   card it measures 1.15:1. */
 .funding-route__foot a:hover,
 .funding-route__foot a:focus-visible { color: var(--white); text-decoration-color: var(--white); }
 
 /* =========================================================================
-   No icon tiles (13 Oct 2026). A line icon sitting in a tinted disc or
-   rounded square is one of the marks of a template-built site (owner's list
-   of "AI tells"). Icons are plain line drawings at text size, in the ink
-   colour, beside or above their text.
+   No icon tiles. A line icon sitting in a tinted disc or rounded square is a
+   mark of a template-built site. Icons are plain line drawings at text size,
+   in the ink colour, beside or above their text.
    ========================================================================= */
 .icon-circle,
 .persona-list__item .icon-circle,
@@ -8811,7 +8745,7 @@ label .text-link {
 .acc-callout { column-gap: var(--space-4); }
 .acc-callout > div { padding-top: 0; }
 /* The icon's box is one title line tall, so the icon centres on the title's
-   first line at any type size (22 Oct 2026: it sat 3px high). */
+   first line at any type size. */
 .acc-callout__icon,
 .acc-callout--quiet .acc-callout__icon {
   display: flex;
@@ -8826,18 +8760,16 @@ label .text-link {
 .notice__icon { margin-top: 0.15rem; }
 .acc-download__icon .icon { width: 2rem; height: 2rem; }
 
-/* Eyebrows used selectively (13 Oct 2026). A small tracked uppercase label
-   over every heading is the most recognisable "AI tell" on the owner's list,
-   and most of ours repeated the heading or the breadcrumb ("Accessibility"
+/* Eyebrows used selectively. A small tracked uppercase label
+   over every heading looks templated, and most would repeat the heading or the breadcrumb ("Accessibility"
    over the Accessibility page, "Getting around" over "Station, buses and
    taxis"). They stay only where they do a job: the room names on the
    property tour, which read as a floor plan's legend. */
 .eyebrow { display: none; }
 .page-template-template-property .split .section-head > .eyebrow { display: block; }
 
-/* What we can't promise (15 Oct 2026): the copy on the left, the way to reach
-   us as a panel on the right with the phone number set large. It was one
-   narrow column against an empty half-page. */
+/* What we can't promise: the copy on the left, the way to reach
+   us as a panel on the right with the phone number set large. */
 .acc-limits__layout { display: grid; gap: var(--space-8); align-items: start; }
 @media (min-width: 900px) {
   .acc-limits__layout { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-16); }
@@ -8865,7 +8797,7 @@ label .text-link {
 }
 .acc-limits__layout > .acc-limits__contact a:focus-visible { outline-color: var(--warm-gold-hero); }
 
-/* Marks without discs on the blog (15 Oct 2026): the do/avoid ticks and
+/* Marks without discs on the blog: the do/avoid ticks and
    crosses and the category tag lose their fills and pill, like the register
    and the destination lists. */
 .post-body ul.post-marks--do li::before { background: none; color: var(--deep-teal); }
@@ -8891,14 +8823,13 @@ label .text-link {
   white-space: nowrap;
 }
 
-/* Home at a glance (19 Oct 2026): four real photos with a label each,
-   rising over the bottom of the hero like a hotel's amenity tiles. They
-   replaced icons in circles. The section's top is see-through so the tiles
-   sit on the hero photo, and the hero gains the same room at its foot.
+/* Home at a glance: four real photos with a label each,
+   rising over the bottom of the hero like a hotel's amenity tiles. The
+   section's top is see-through so the tiles sit on the hero photo, and the hero gains the same room at its foot.
    Two across on phones, four from 900px.
    The hero is marked .hero--glance in the HTML rather than found with
    :has(+ .facts-strip): on a slow connection the hero is drawn before the
-   strip arrives, and the late padding made the hero text jump (CLS, 7 Dec). */
+   strip arrives, and late padding would make the hero text jump (CLS). */
 .hero--glance,
 .facts-strip { --glance-rise: 2.5rem; }
 @media (min-width: 900px) {
@@ -8987,7 +8918,7 @@ label .text-link {
   .facts-strip__text { padding: var(--space-3); }
 }
 
-/* Home care (19 Oct 2026): the two ways guests handle it, as two cards.
+/* Home care: the two ways guests handle it, as two cards.
    "Bring your own support" is a photo of the second bedroom with its words
    on the darkened foot; "Add care from Continuity" is a teal card with
    Keelie and Nikki. 7:5 from 900px, stacked below. */
@@ -9087,9 +9018,8 @@ label .text-link {
 .care-choice--continuity :focus-visible { outline-color: var(--warm-gold-hero); }
 .care-choice--link { justify-content: flex-start; color: var(--deep-teal); }
 .care-choice--link .care-choice__link { color: var(--deep-teal); }
-/* Side by side, the two cards' headings start on one line (19 Oct 2026):
-   they were 114px apart because the copy under them differs in length.
-   Both cards share four rows through subgrid (team photos, heading, copy,
+/* Side by side, the two cards' headings start on one line even though the
+   copy under them differs in length. Both cards share four rows through subgrid (team photos, heading, copy,
    link), so the longer copy sets the copy row for both, and the shorter
    card's spare room falls below its words rather than between them. */
 @media (min-width: 960px) {
@@ -9112,9 +9042,9 @@ label .text-link {
     }
     .care-choices .care-choice__text > * { align-self: start; }
     .care-choices .care-choice__text > .care-choice__link { justify-self: start; }
-    /* The photo card's words sit on its foot, over the darkened gradient
-       (22 Oct 2026): on the shared rows they stopped level with the teal
-       card's heading and floated mid-photo. */
+    /* The photo card's words sit on its foot, over the darkened gradient:
+       on the shared rows they would stop level with the teal
+       card's heading and float mid-photo. */
     .care-choices .care-choice--own .care-choice__text {
       display: flex;
       flex-direction: column;
@@ -9124,7 +9054,7 @@ label .text-link {
   }
 }
 
-/* The bungalow (19 Oct 2026): the first-guests photo large on the left and a
+/* The bungalow: the first-guests photo large on the left and a
    white panel overlapping its right edge, holding the words and links. The
    copy is first in the markup; the grid sets the photo left from 960px and
    above the panel on phones, where the panel rises over its foot. */
@@ -9151,7 +9081,7 @@ label .text-link {
 .property__copy h2 { margin: 0; }
 /* From 960px the photo spans three rows and the panel sits in the middle
    one, so the photo always stands a fixed step above and below the panel,
-   whatever its height. A fixed photo shape left a sliver at some widths. */
+   whatever its height. A fixed photo shape leaves a sliver at some widths. */
 @media (min-width: 960px) {
   .property__layout {
     --property-overhang: var(--space-16);
@@ -9174,7 +9104,7 @@ label .text-link {
   }
 }
 
-/* The Property, room by room (20 Oct 2026): the rooms as tabs beside one
+/* The Property, room by room: the rooms as tabs beside one
    large photo, with the room's words on a white card over the photo's
    corner (as on Home's bungalow panel). The tab list is hidden until
    shared.js [data-tabs] runs; without it every room shows in turn.
@@ -9294,14 +9224,14 @@ label .text-link {
   .room-tour__tabs [role="tab"]:not([aria-selected="true"]):hover { background: color-mix(in srgb, var(--deep-teal) 6%, transparent); }
 }
 
-/* The Property, location (20 Oct 2026): Home's overlapping panel, mirrored,
+/* The Property, location: Home's overlapping panel, mirrored,
    so the seafront photo sits on the right. */
 @media (min-width: 960px) {
   .property__layout--flip .property__photo { grid-column: 5 / 13; }
   .property__layout--flip .property__copy { grid-column: 1 / 7; }
 }
 
-/* The Property, photos (20 Oct 2026): a mosaic. The garden leads full width
+/* The Property, photos: a mosaic. The garden leads full width
    on phones; from 900px it takes two columns and two rows, the other eight
    sit round it. The viewer still opens on whichever photo you click. */
 .gallery-grid--mosaic li:first-child { grid-column: 1 / -1; }
@@ -9318,7 +9248,7 @@ label .text-link {
   .gallery-grid--mosaic img { aspect-ratio: auto; }
 }
 
-/* The Property, optional care (20 Oct 2026): Home's teal care card on its
+/* The Property, optional care: Home's teal care card on its
    own, laid out wide: Keelie and Nikki on the left, the words on the right. */
 @media (min-width: 900px) {
   .care-choice--wide {
@@ -9330,7 +9260,7 @@ label .text-link {
   .care-choice--wide .care-choice__team { padding-bottom: var(--space-8); }
 }
 
-/* Accessibility, getting around Whitstable (20 Oct 2026): Home's overlapping
+/* Accessibility, getting around Whitstable: Home's overlapping
    panel over a guest on Harbour Beach. The good and the challenges are two
    tabs inside the panel; without script both lists show under their titles.
    The reality is a closing line with the guide linked. */
@@ -9379,8 +9309,7 @@ label .text-link {
 .acc-dest__panel--watch .acc-dest__lines li::before { background: var(--warm-gold); }
 .property__copy .acc-dest__more { margin: 0; font-size: var(--text-md); line-height: 1.6; color: var(--body-secondary); }
 
-/* Accessibility, the house in numbers (20 Oct 2026): a typed index after a
-   luxury listing on Dribbble. Each item's name and note on the left, a large
+/* Accessibility, the house in numbers: a typed index. Each item's name and note on the left, a large
    light number on the right, rows split by hairlines, and the front door
    beside the list from 960px (above it on phones). */
 .acc-index { display: grid; gap: var(--space-8); }
@@ -9427,7 +9356,7 @@ label .text-link {
   .acc-index__photo { order: -1; height: auto; min-height: 0; aspect-ratio: 4 / 3; }
 }
 
-/* Pricing, how payment works (21 Oct 2026): Home's overlapping panel, the
+/* Pricing, how payment works: Home's overlapping panel, the
    three steps listed between hairlines on the white panel. */
 .pay-steps { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
 .pay-steps li { padding: var(--space-4) 0; border-bottom: 1px solid var(--rule); }
@@ -9435,7 +9364,7 @@ label .text-link {
 .pay-steps p { margin: 0; font-size: var(--text-md); line-height: 1.55; color: var(--body-secondary); }
 .property__copy .pay-note { margin: 0; font-size: var(--text-md); line-height: 1.6; color: var(--body-secondary); }
 
-/* Pricing, care guide rates (21 Oct 2026): the typed index the
+/* Pricing, care guide rates: the typed index the
    Accessibility numbers use, with two headline prices (the lowest weekday
    rates), one line on what costs more, and every rate and note behind "See
    every rate". The hoist photo and the Continuity and CQC marks sit beside
@@ -9520,7 +9449,7 @@ label .text-link {
   .care-index__media > img { aspect-ratio: 16 / 10; }
 }
 
-/* How It Works, enquire / confirm / arrive (21 Oct 2026): a photo per step,
+/* How It Works, enquire / confirm / arrive: a photo per step,
    three across on the page grid from 768px, stacked on phones. */
 .step-photos { display: grid; gap: var(--space-8); margin: var(--space-10) 0 0; padding: 0; list-style: none; }
 @media (min-width: 768px) {
@@ -9538,8 +9467,8 @@ label .text-link {
 .step-photos h3 { margin: 0 0 var(--space-2); font-size: var(--type-h3); }
 .step-photos p { margin: 0; font-size: var(--text-md); line-height: 1.6; color: var(--body-secondary); }
 
-/* Our Story, who runs both (21 Oct 2026): Victoria's full-length portrait
-   beside her words. 22 Oct: 5:7 with a wide gap, so the words fill their
+/* Our Story, who runs both: Victoria's full-length portrait
+   beside her words, 5:7 with a wide gap, so the words fill their
    column instead of leaving the right third empty. */
 .story-host { display: grid; gap: var(--space-8); }
 .story-host__photo {
@@ -9559,7 +9488,7 @@ label .text-link {
   }
 }
 
-/* Our Story, who does what (21 Oct 2026): Home's photo card for Restwell
+/* Our Story, who does what: Home's photo card for Restwell
    beside a white card for Continuity, its logo and CQC badge loose with the
    registration note under them. From 960px the cards share three rows through
    subgrid (marks, heading, words), so both headings start on one line and the
@@ -9640,12 +9569,12 @@ label .text-link {
   }
 }
 
-/* Who It's For, who Restwell is built for (21 Oct 2026): The Property's room
+/* Who It's For, who Restwell is built for: The Property's room
    tabs, one group per tab, with the group's checklist in the card. */
 .room-tour--groups { margin-top: var(--space-10); }
 .room-tour__card .checklist { margin: var(--space-4) 0 0; }
 
-/* Who It's For, the kit (21 Oct 2026): Home's photo cards, the wet room large
+/* Who It's For, the kit: Home's photo cards, the wet room large
    across two columns and the hoist and kitchen stacked in the third. The
    smaller cards carry a deeper scrim: their words reach the bright ceiling. */
 .kit-cards {
@@ -9664,8 +9593,8 @@ label .text-link {
   .kit-cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-rows: repeat(2, minmax(17rem, auto));
-    /* One gap both ways, as on Home's care cards (22 Oct 2026): 32px across
-       beside 20px down read as loose. */
+    /* One gap both ways, as on Home's care cards: 32px across
+       beside 20px down reads as loose. */
     gap: var(--space-5);
   }
   .kit-cards > li:first-child { grid-column: 1 / 3; grid-row: 1 / 3; }
@@ -9673,7 +9602,7 @@ label .text-link {
 }
 .kit-cards:last-child { margin-bottom: 0; }
 
-/* Optional Care, your own carer (22 Oct 2026): Home's photo card beside a
+/* Optional Care, your own carer: Home's photo card beside a
    teal card. Both cards' words sit at the foot, so this pair doesn't share
    Home's heading rows: the photo card's words would float above its foot. */
 .care-choices--foot { margin-top: 0; }
@@ -9688,14 +9617,13 @@ label .text-link {
   }
   .care-choices--foot .care-choice__text { display: block; grid-row: auto; }
 }
-/* Funding, what we send (22 Oct 2026, owner's note "spacing uneven"): every
-   block in the panel one step apart. The button's own 24px margin on top of
-   the panel gap left it 44px below the note, so the note read as part of the
-   list and the button sat on its own. */
+/* Funding, what we send: every block in the panel one step apart. The
+   button's own 24px margin on top of the panel gap would leave it 44px below
+   the note, so the note would read as part of the list. */
 #help .property__copy { --property-copy-gap: var(--space-6); }
 .property__action { margin: 0; }
 
-/* Further reading (22 Oct 2026): the first guide as Home's photo card, the
+/* Further reading: the first guide as Home's photo card, the
    rest beside it as a list with a thumbnail each. Funding and Whitstable. */
 .guide-feature { display: grid; gap: var(--space-5); margin-top: var(--space-10); }
 @media (min-width: 900px) {
@@ -9726,7 +9654,7 @@ label .text-link {
 .guide-feature__list img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); }
 .guide-feature__list a:hover span { text-decoration: underline; text-underline-offset: 0.2em; }
 
-/* Whitstable, travel times (22 Oct 2026, owner's pick): the times as rows in
+/* Whitstable, travel times: the times as rows in
    the teal card, the label left in gold and the time right, beside the
    promenade at sunset. 7:5 from 768px; the photo under the card on phones. */
 .travel-card { display: grid; gap: var(--space-4); }
@@ -9768,7 +9696,7 @@ label .text-link {
   .travel-card__photo { height: 100%; min-height: 16rem; }
 }
 
-/* Whitstable, getting around (22 Oct 2026): three short white cards rising
+/* Whitstable, getting around: three short white cards rising
    over the beach-path photo; each links to its full guide. */
 .around { display: grid; margin-top: var(--space-10); }
 .around__photo {
@@ -9813,7 +9741,7 @@ label .text-link {
   color: var(--deep-teal);
 }
 
-/* Whitstable, pubs and restaurants (22 Oct 2026): the harbour photo beside
+/* Whitstable, pubs and restaurants: the harbour photo beside
    three short rows. */
 .eat-near { display: grid; gap: var(--space-8); align-items: center; }
 @media (min-width: 900px) { .eat-near { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-10); } }
@@ -9827,7 +9755,7 @@ label .text-link {
 .eat-near__list p { margin: 0; color: var(--body-secondary); }
 .eat-near__list p span { font-weight: var(--weight-semibold); color: var(--warm-gold-text); }
 
-/* Our Story, how the bungalow was built (22 Oct 2026): the teal card from
+/* Our Story, how the bungalow was built: the teal card from
    Funding & Support, the month in white on the left and the finished house
    on the right; on phones the photo leads. */
 .build-card {
@@ -9862,7 +9790,7 @@ label .text-link {
 .build-card a { color: var(--warm-gold-hero); text-underline-offset: 0.2em; }
 .build-card :focus-visible { outline-color: var(--warm-gold-hero); }
 
-/* Pricing, rates (22 Oct 2026, owner's pick after eight rounds): the living
+/* Pricing, rates: the living
    room wide, then off-peak and peak as two columns under it. Example stays
    and the peak dates sit behind one tap, like the care rates. */
 .season-rates__photo {
@@ -9892,7 +9820,7 @@ label .text-link {
 .season-rates__col dt { font-weight: var(--weight-semibold); color: var(--deep-teal); }
 .season-rates__col dt span { display: block; font-weight: 400; font-size: var(--text-sm); color: var(--muted-grey); }
 .season-rates__col dd { margin: 0; font-family: var(--font-serif); font-size: var(--text-2xl); color: var(--deep-teal); white-space: nowrap; }
-/* Peak dates (22 Oct 2026, owner's pick): grouped by the year they start,
+/* Peak dates: grouped by the year they start,
    one year under each season column so the section stays balanced. */
 .peak-years { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); margin-top: var(--space-10); }
 @media (min-width: 768px) { .peak-years { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-12); } }
@@ -9911,7 +9839,6 @@ label .text-link {
 .peak-years dt { font-weight: var(--weight-semibold); color: var(--deep-teal); }
 .peak-years dd { margin: 0; color: var(--body-secondary); white-space: nowrap; }
 
-/* Owner's notes, 22 Oct 2026 (2). */
 /* Accessibility, getting around Whitstable: both tab panels share one grid
    cell, so the panel is always as tall as the longer list and the photo
    beside it stops changing size between tabs. The hidden panel keeps its
@@ -9943,12 +9870,11 @@ label .text-link {
   background: var(--warm-gold);
 }
 
-/* Accessibility, the kit room by room (22 Oct 2026, owner's pick from three
-   Dribbble-led options): inside each room, the room's words, then a tab per
+/* Accessibility, the kit room by room: inside each room, the room's words, then a tab per
    item and the room photo beside one spec sheet. The tab list ships hidden
    (shared.js [data-tabs]), so without script every sheet shows in turn under
    a rule. Labels and values share one baseline in two columns. */
-/* The tab row's full width is its minimum; without this the room grew past
+/* The tab row's full width is its minimum; without this the room grows past
    the register on phones instead of letting the row scroll. */
 .acc-room { min-width: 0; }
 /* One rule across the body under the summary, not a short one over the words. */

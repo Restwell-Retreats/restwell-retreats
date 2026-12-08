@@ -1,6 +1,5 @@
 /**
- * WordPress-only overlays on top of shared.css (concept system).
- * Keep mockup shared.css untouched — logo image live in .logo, etc.
+ * WordPress-only overlays on top of shared.css (logo image in .logo, etc.).
  */
 
 .logo {
@@ -19,8 +18,8 @@
 }
 
 /*
- * Header + footer chrome are always on deep teal / dark scrim (mockup white
- * wordmark). The uploaded long logo is dark — flatten to white so it matches.
+ * Header + footer chrome are always on deep teal / dark scrim. The uploaded
+ * long logo is dark — flatten to white so it matches.
  */
 .site-header .logo img,
 .site-header .logo .site-logo__img,

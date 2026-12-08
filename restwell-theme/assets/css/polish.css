@@ -9,7 +9,7 @@
 .sidebar-card a, .site-footer a, .prose a { overflow-wrap: anywhere; }
 .field input, .field select, .field textarea { min-width: 0; max-width: 100%; }
 /* Steps size to their labels so the connector lines run the full gap between
-   the circles; at a 30% basis each line was an 18px dash floating in space. */
+   the circles. */
 .step-indicator__item { min-width: 0; flex: 0 1 auto; }
 .step-indicator__connector { min-width: var(--space-2); }
 .multistep,
@@ -20,7 +20,7 @@
   scroll-margin-top: var(--space-5);
 }
 
-/* Filters scroll in one row on phones like the subnav (14 Oct 2026); each
+/* Filters scroll in one row on phones like the subnav; each
    tab still takes focus, and scroll-margin-inline brings it into view. */
 
 /* A little more separation makes a question's expanded state easier to scan. */
@@ -29,7 +29,7 @@
 .faq-item.is-open { border-bottom-color: color-mix(in srgb, var(--deep-teal) 28%, transparent); }
 .faq-item__trigger:hover { color: var(--warm-gold-text); }
 
-/* A deliberate form footer. (The contact card is teal since 21 Oct 2026; see shared.css.) */
+/* A deliberate form footer. (The contact card colour is set in shared.css.) */
 .form-actions { padding-top: var(--space-3); }
 .field-error { line-height: var(--leading-snug); }
 .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible {
@@ -134,10 +134,9 @@
 /* -------------------------------------------------------------------------- */
 
 /*
- * Interior photo heroes keep the coastal treatment; long H1s were wrapping
- * to an uneven last line ("statement") because the display size outgrew the
- * copy column. A slightly smaller title, using the full column, sits on one
- * line from tablet up without covering more of the photo.
+ * Interior photo heroes keep the coastal treatment. A slightly smaller title,
+ * using the full copy column, keeps long H1s on one line from tablet up
+ * without covering more of the photo.
  */
 .hero.hero--interior .hero__text h1 {
   max-width: 100%;
@@ -160,7 +159,7 @@
 }
 
 /* Body copy: about 70–75 characters. Measured in em (--measure-text), not ch:
-   70ch of Inter ran ~88 characters a line on the legal pages (audit I42). */
+   70ch of Inter runs about 88 characters a line. */
 .prose,
 .prose--wide {
   max-width: min(var(--measure-text), 100%);
@@ -169,7 +168,7 @@
   max-width: min(var(--measure-text), 100%);
 }
 
-/* First editorial heading was stacking h2 margin-top on section padding. */
+/* Stop the first editorial heading stacking h2 margin-top on section padding. */
 .prose > :first-child {
   margin-top: 0;
 }
@@ -219,8 +218,8 @@ a.path-card:hover {
 }
 
 /*
- * Phones: keep on-this-page chips in one scrolling row. Wrapping them into
- * three sticky rows covered headings while you read.
+ * Phones: keep on-this-page chips in one scrolling row. Wrapped into
+ * three sticky rows, they cover headings while you read.
  * WP's admin bar is not sticky below 783px — it scrolls away. A fixed header
  * that still clears 46px leaves a gap of page copy above the logo.
  */
@@ -285,8 +284,8 @@ a.path-card:hover {
 
 /* The fixed back-to-top FAB (.scroll-top) is transient: it only appears after
  * one viewport of scrolling and fades out at the top, so copy never needs a
- * permanent gutter reserved for it — an 80px right inset left a ~265px column
- * that ragged every band-teal paragraph on phones. Long full-width CTAs that
+ * permanent gutter reserved for it — an 80px right inset would leave a ~265px
+ * column that rags every band-teal paragraph on phones. Long full-width CTAs that
  * must clear the FAB get breathing room from their own --band-teal-actions-mt.
  */
 
@@ -305,10 +304,8 @@ a.path-card:hover {
 
 
 /*
- * Photo heroes on phones: one copy column. shared.css used a narrower CTA
- * strip and an underline secondary, so the stack looked like a leftover.
- * The two buttons sit side by side (26 Oct 2026): stacked full width, they
- * took a whole extra row under the intro.
+ * Photo heroes on phones: one copy column. The two buttons sit side by side
+ * so they don't take a whole extra row under the intro.
  */
 @media (max-width: 767px) {
   .hero:not(.hero--interior) h1 {
@@ -353,7 +350,7 @@ a.path-card:hover {
   }
 }
 
-/* Mosaic lead photo was cropped to ceiling; bias toward the room. */
+/* Mosaic lead photo: bias the crop toward the room, not the ceiling. */
 .gallery__item:first-child img {
   object-position: center 70%;
 }
@@ -375,8 +372,8 @@ html.has-cookie-banner body {
 }
 
 /*
- * Interior photo heroes on pale rooms (pricing living room): type was sitting
- * on cream walls. Heavy scrim already exists — use it. Balance the H1 so
+ * Interior photo heroes on pale rooms (pricing living room) use the heavy
+ * scrim so type stays readable over cream walls. Balance the H1 so
  * “What a stay here costs” does not leave “here costs” as an orphan.
  */
 .hero.hero--interior .hero__text h1 {
@@ -390,8 +387,8 @@ html.has-cookie-banner body {
 }
 
 /* Pricing: crop to the furniture, not the floor; hold crumbs over the window.
-   The hero keeps the shared place height: a shorter one here made Pricing the
-   only interior page whose title sat higher than the rest. */
+   The hero keeps the shared place height so its title sits level with the
+   other interior pages. */
 @media (max-width: 767px) {
   .page-template-template-pricing .hero__media-img {
     object-position: 40% 16%;
@@ -399,10 +396,9 @@ html.has-cookie-banner body {
 }
 
 /* =========================================================================
-   FAQ accordions (13 Oct 2026; toggle flattened 15 Oct). Questions in the
-   serif at a readable size, generous rows, and a bare plus that folds into a
-   minus when open (a ringed disc that filled teal was a template mark). The answer eases in on the question's left edge instead of
-   jumping. Here, not in shared.css, because the bundle loads polish.css last
+   FAQ accordions. Questions in the serif at a readable size, generous rows,
+   and a bare plus that folds into a minus when open. The answer eases in on
+   the question's left edge instead of jumping. Here, not in shared.css, because the bundle loads polish.css last
    and its gold hover would otherwise win.
    ========================================================================= */
 .faq-item__trigger {
