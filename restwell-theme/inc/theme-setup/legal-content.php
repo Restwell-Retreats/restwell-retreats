@@ -24,7 +24,7 @@ function restwell_get_public_site_host(): string {
 
 /** Bump when the privacy policy wording that guests consent to changes. */
 function restwell_privacy_policy_version(): string {
-	return '2026-11-17';
+	return '2026-12-09';
 }
 
 /** A fixed date: change it only when the Terms wording changes. */
@@ -65,7 +65,7 @@ function restwell_get_privacy_policy_content(): string {
 <p>The care and accessibility boxes on the enquiry form are optional. What you write there can include health information, which the law calls special category data. We only store it if you tick the separate health-data box.</p>
 <p>The legal basis is your explicit consent (UK GDPR Article 9(2)(a)). We use these notes only to reply and to check the bungalow is likely to suit you. If you later agree in writing to a stay with care, we use them to introduce Continuity.</p>
 <p>Please put care and accessibility notes in the labelled boxes, not just in your general message. We treat what’s in those boxes as special category data. If your FAQ question includes health or care details, we use them only to reply.</p>
-<p>We never use health notes for marketing, and we don’t send them to Google, Metricool, TikTok, Meta or Mailchimp. We don’t create medical records. Ticking the privacy box on the enquiry form doesn’t share your details with Continuity.</p>
+<p>We never use health notes for marketing, and we don’t send them to Google, Metricool, TikTok, Meta, Ahrefs or Mailchimp. We don’t create medical records. Ticking the privacy box on the enquiry form doesn’t share your details with Continuity.</p>
 
 <h2>Who we share it with</h2>
 <p>We never sell your personal information. We share it only with:</p>
@@ -73,17 +73,19 @@ function restwell_get_privacy_policy_content(): string {
 <li>The firms that run our website, email and hosting, who use it only as we tell them.</li>
 <li>Mailchimp (The Rocket Science Group, part of Intuit), only if you sign up for news.</li>
 <li>Google Analytics 4, Metricool, TikTok Pixel and Meta Pixel (Meta runs Facebook and Instagram), only if you accept analytics cookies. TikTok learns when a page is viewed or an enquiry is sent. Meta learns when a page is viewed. Neither learns what you wrote on a form.</li>
+<li>Ahrefs Web Analytics (Ahrefs Pte. Ltd. in Singapore), which counts visits on every page without cookies. It never learns what you wrote on a form.</li>
 <li>Continuity, only if you later agree in writing to a stay with care.</li>
 <li>Insurers, accountants or public bodies, when the law says we must.</li>
 </ul>
 
 <h2>Sending data outside the UK</h2>
-<p>Google, Mailchimp, Metricool, TikTok and Meta may handle data outside the UK, including the US. They only get it after you accept analytics cookies or sign up for news. If a tool can’t protect it as well as UK law does, we won’t use that tool.</p>
+<p>Google, Mailchimp, Metricool, TikTok and Meta may handle data outside the UK, including the US. They only get it after you accept analytics cookies or sign up for news. Ahrefs stores its visit counts in the US, and it runs on every page because it sets no cookies. If a tool can’t protect it as well as UK law does, we won’t use that tool.</p>
 
 <h2>Cookies and analytics</h2>
 <p>Essential cookies keep the site working. They remember your cookie choice and run security checks on our forms. After the email code, they also keep a booked guest signed in to the arrival guide for a while.</p>
 <p>Analytics and advertising measurement cookies (Google Analytics 4, Metricool, TikTok Pixel and Meta Pixel, if set up) are optional. None is set until you choose Accept analytics on the cookie banner. If you accept analytics, your browser also remembers which advert or website brought you here until you close the tab.</p>
-<p>You can reject them and still use the whole site, or change your mind in Cookie settings in the footer. Tracking scripts stay off until you agree, even if we add a new service later.</p>
+<p>Ahrefs Web Analytics works differently. It sets no cookies and stores nothing on your device, so it runs without asking. It records the page, the website that sent you, your browser and your screen size. Link clicks and sent forms are counted too, but never what you typed. Your IP address is used to find your town and count visitors, then thrown away. Nothing links your visits from one day to the next. Our legal basis is our legitimate interest in knowing which pages help people.</p>
+<p>You can reject them and still use the whole site, or change your mind in Cookie settings in the footer. Tracking that sets cookies stays off until you agree, even if we add a new service later.</p>
 <p>If you accept analytics, TikTok Pixel records when a page is viewed and when an enquiry form is sent. Meta Pixel records when a page is viewed. We never send either of them names, email addresses, phone numbers, addresses, care or accessibility notes, or other form fields. If you’re signed in to Facebook or Instagram in this browser, Meta may link the visit to your account.</p>
 
 <h2>How long we keep it</h2>

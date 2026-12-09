@@ -30,6 +30,10 @@ This file is left out of the release zip (tools/build-release-zips.sh strips `.m
 - **llms.txt** refreshed: page links, dogs, check-in times, carers wording.
 - **Ahrefs Web Analytics** (cookieless) loads on every page. The key is in
   SEO → Site-wide; clear it to switch it off.
+- **Privacy policy** (migration v134, version 9 December 2026) names Ahrefs:
+  cookieless, runs without the banner, IP used for town and visitor counts
+  then discarded, data stored in the US. A stored policy is edited in place,
+  so changes made in wp-admin are kept.
 
 ## 1.1.11 (7 Dec 2026)
 

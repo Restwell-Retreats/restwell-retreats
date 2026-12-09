@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** Bump when adding a migration that must run on existing sites. */
-const RESTWELL_SCHEMA_VERSION = 133;
+const RESTWELL_SCHEMA_VERSION = 134;
 
 
 function restwell_maybe_load_legacy_content_migrations(): void {
@@ -5713,6 +5713,36 @@ function restwell_migrate_real_search_seo_v133() {
 	delete_transient( 'restwell_keyword_cannibalisation_audit' );
 }
 
+// Adds Ahrefs Web Analytics to a stored privacy policy, keeping any edits made in wp-admin.
+function restwell_migrate_privacy_ahrefs_v134() {
+	$flag = 'restwell_privacy_ahrefs_v134';
+	if ( get_option( $flag, '' ) === '1' ) {
+		return;
+	}
+	update_option( $flag, '1', false );
+	$page = get_page_by_path( 'privacy-policy', OBJECT, 'page' );
+	if ( ! $page instanceof WP_Post ) {
+		return;
+	}
+	$html = str_replace( "\r\n", "\n", (string) get_post_meta( $page->ID, 'legal_body_html', true ) );
+	if ( '' === trim( $html ) || false !== strpos( $html, 'Ahrefs' ) ) {
+		return;
+	}
+	foreach ( array(
+		array( 'we don’t send them to Google, Metricool, TikTok, Meta or Mailchimp.', 'we don’t send them to Google, Metricool, TikTok, Meta, Ahrefs or Mailchimp.' ),
+		array( 'Neither learns what you wrote on a form.</li>', 'Neither learns what you wrote on a form.</li><li>Ahrefs Web Analytics (Ahrefs Pte. Ltd. in Singapore), which counts visits on every page without cookies. It never learns what you wrote on a form.</li>' ),
+		array( 'They only get it after you accept analytics cookies or sign up for news.', 'They only get it after you accept analytics cookies or sign up for news. Ahrefs stores its visit counts in the US, and it runs on every page because it sets no cookies.' ),
+		array( 'None is set until you choose Accept analytics on the cookie banner. If you accept analytics, your browser also remembers which advert or website brought you here until you close the tab.</p>', 'None is set until you choose Accept analytics on the cookie banner. If you accept analytics, your browser also remembers which advert or website brought you here until you close the tab.</p><p>Ahrefs Web Analytics works differently. It sets no cookies and stores nothing on your device, so it runs without asking. It records the page, the website that sent you, your browser and your screen size. Link clicks and sent forms are counted too, but never what you typed. Your IP address is used to find your town and count visitors, then thrown away. Nothing links your visits from one day to the next. Our legal basis is our legitimate interest in knowing which pages help people.</p>' ),
+		array( 'Tracking scripts stay off until you agree, even if we add a new service later.', 'Tracking that sets cookies stays off until you agree, even if we add a new service later.' ),
+		array( 'This is version 2026-11-17, last updated on 17 November 2026.', 'This is version 2026-12-09, last updated on 9 December 2026.' ),
+	) as $pair ) {
+		if ( false !== strpos( $html, $pair[0] ) ) {
+			$html = str_replace( $pair[0], $pair[1], $html );
+		}
+	}
+	update_post_meta( $page->ID, 'legal_body_html', $html );
+}
+
 /** Flags that must be complete before the schema gate closes. */
 function restwell_content_migration_flag_keys(): array {
 	return array(
@@ -5878,6 +5908,7 @@ function restwell_content_migration_flag_keys(): array {
 		'restwell_carer_bedroom_wording_v131',
 		'restwell_media_details_v132',
 		'restwell_real_search_seo_v133',
+		'restwell_privacy_ahrefs_v134',
 	);
 }
 
@@ -6166,6 +6197,8 @@ function restwell_register_content_migrations(): void {
 	add_action( 'after_switch_theme', 'restwell_migrate_media_details_v132', 170 );
 	add_action( 'init', 'restwell_migrate_real_search_seo_v133', 176 );
 	add_action( 'after_switch_theme', 'restwell_migrate_real_search_seo_v133', 171 );
+	add_action( 'init', 'restwell_migrate_privacy_ahrefs_v134', 177 );
+	add_action( 'after_switch_theme', 'restwell_migrate_privacy_ahrefs_v134', 172 );
 
 	add_action( 'init', 'restwell_maybe_mark_schema_current', 100 );
 	add_action( 'admin_init', 'restwell_maybe_mark_schema_current', 100 );
