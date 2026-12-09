@@ -40,10 +40,10 @@ if ( 'What a day out from the bungalow is actually like' === $restwell_wg_headin
 }
 $restwell_wg_intro   = $wg_txt(
 	'wg_intro',
-	'Parts of it are. Tankerton’s promenade and the harbour are level and step-free, but the beach is shingle and some older streets are uneven. Here are the routes we know well, and where to eat.'
+	'Whitstable is partly wheelchair friendly. Tankerton’s promenade and the harbour are level and step-free, but the beach is shingle and some older streets are uneven. Here are the routes we know well, and where to eat.'
 );
 
-$wg_about_heading = $wg_txt( 'wg_about_heading', 'Tankerton promenade' );
+$wg_about_heading = $wg_txt( 'wg_about_heading', 'Tankerton promenade, the most wheelchair-friendly route in Whitstable' );
 $wg_about_body    = $wg_txt(
 	'wg_about_body',
 	'About two miles of paved path runs from Tankerton Slopes towards the castle and harbour. The slopes down to the shingle are steep, so stay on the promenade for the level route.'

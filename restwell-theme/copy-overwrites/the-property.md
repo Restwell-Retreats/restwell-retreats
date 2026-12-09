@@ -16,7 +16,7 @@ A ground floor holiday cottage with disabled access
 
 ## Intro (`prop_hero_subtitle`)
 
-Here’s a walk round Restwell, room by room. It’s a wheelchair accessible holiday bungalow on a quiet street in Whitstable, with every room on one level. It has two bedrooms and space for up to five people.
+Here’s a walk round Restwell, our holiday cottage with disabled access in Whitstable. Every room is on the ground floor, from the two bedrooms to the wet room. It sleeps up to five, with a sofa bed in the conservatory.
 
 ## Bedrooms
 

@@ -17,9 +17,9 @@ $restwell_hiw_intro   = function_exists( 'restwell_page_content_text' )
 	? restwell_page_content_text(
 		$restwell_hiw_id,
 		'hiw_intro',
-		'There’s no online checkout. You tell us your dates and what you need, and we check the house will work for you. Only then do you pay a deposit.'
+		'There’s no online checkout. To book a stay, tell us your dates and what you need, and we’ll check the house works for you. Only then do you pay a deposit.'
 	)
-	: 'There’s no online checkout. You tell us your dates and what you need, and we check the house will work for you. Only then do you pay a deposit.';
+	: 'There’s no online checkout. To book a stay, tell us your dates and what you need, and we’ll check the house works for you. Only then do you pay a deposit.';
 $restwell_hiw_eyebrow = function_exists( 'restwell_page_content_text' )
 	? restwell_page_content_text( $restwell_hiw_id, 'hiw_label', '' )
 	: '';

@@ -50,7 +50,7 @@ function restwell_get_theme_setup_defaults() {
 	$defaults = array(
 		'hero_eyebrow'             => 'Restwell Retreats',
 		'hero_heading'             => 'Disabled holiday cottage by the sea in Whitstable',
-		'hero_subheading'          => 'A private, single-storey bungalow in Kent, a short walk from the sea. The level wet room and ceiling track hoist are already fitted. Home care from our sister company is there if you’d like it.',
+		'hero_subheading'          => 'Our private, single-storey holiday cottage is a short walk from the sea in Whitstable, Kent. The level wet room and ceiling track hoist are already fitted. Home care from our sister company is there if you’d like it.',
 		'hero_spec_heading'        => '',
 		'hero_cta_primary_label'   => 'Enquire',
 		'hero_cta_primary_url'     => '/enquire/',
@@ -115,8 +115,8 @@ function restwell_get_theme_setup_defaults() {
 		'who_carer_body'   => 'The layout supports everyday routines: separate sleeping, practical bathroom access, and space to assist when needed. Optional CQC-regulated support is available through Continuity of Care Services, or bring your own support. Either way, the environment is set up for real routines, day and night, so you are not improvising.',
 
 		'property_label'      => 'The bungalow',
-		'property_heading'   => 'A private bungalow that sleeps five',
-		'property_body'      => "It sits on a quiet residential street in Whitstable, about ten minutes from the seafront. The driveway is private and level. It takes two cars, including an adapted vehicle, and the front door is straight ahead when you park.\n\nInside there are two bedrooms and a double sofa bed in the conservatory, so up to five can stay. You can book from a single night, and we’ll set the bedroom up for you. We’ll send the address once your stay is confirmed.",
+		'property_heading'   => 'A disabled holiday cottage by the sea, for up to five',
+		'property_body'      => "Our disabled holiday cottage is on a quiet street in Whitstable, about ten minutes from the sea. The driveway is private and level. It takes two cars, including an adapted vehicle, and the front door is straight ahead when you park.\n\nInside there are two bedrooms and a double sofa bed in the conservatory, so up to five can stay. You can book from a single night, and we’ll set the bedroom up for you. We’ll send the address once your stay is confirmed.",
 		'property_cta_label' => 'See the rooms',
 		'property_cta_url'   => '/the-property/',
 		'property_image_id'  => 0,
@@ -185,7 +185,7 @@ function restwell_get_property_page_defaults() {
 
 		'prop_hero_label'               => 'The bungalow',
 		'prop_hero_heading'             => 'A ground floor holiday cottage with disabled access',
-		'prop_hero_subtitle'            => 'Here’s a walk round Restwell, room by room. It’s a wheelchair accessible holiday bungalow on a quiet street in Whitstable, with every room on one level. It has two bedrooms and space for up to five people.',
+		'prop_hero_subtitle'            => 'Here’s a walk round Restwell, our holiday cottage with disabled access in Whitstable. Every room is on the ground floor, from the two bedrooms to the wet room. It sleeps up to five, with a sofa bed in the conservatory.',
 		'prop_hero_cta_text'            => 'Ask about your dates',
 		'prop_hero_cta_url'             => '/enquire/',
 		'prop_hero_cta_secondary_text'  => 'How it works',
@@ -286,7 +286,7 @@ function restwell_get_property_page_defaults() {
 		'prop_comparison_right_4'       => '',
 
 		'prop_gallery_label'       => 'Photos',
-		'prop_gallery_heading'     => 'More photos of the bungalow',
+		'prop_gallery_heading'     => 'More photos of the holiday cottage and its disabled access',
 		'prop_gallery_image_ids'   => '',
 		'prop_gallery_btn_1_label' => '',
 		'prop_gallery_btn_1_url'   => '',
@@ -375,7 +375,7 @@ function restwell_get_how_it_works_page_defaults() {
 	$defaults = array(
 		'hiw_label'   => 'How it works',
 		'hiw_heading' => 'How to book a stay',
-		'hiw_intro'   => 'There’s no online checkout. You tell us your dates and what you need, and we check the house will work for you. Only then do you pay a deposit.',
+		'hiw_intro'   => 'There’s no online checkout. To book a stay, tell us your dates and what you need, and we’ll check the house works for you. Only then do you pay a deposit.',
 
 		'hiw_steps_label'   => 'How it works',
 		'hiw_steps_heading' => 'Enquire, confirm, arrive',
@@ -442,7 +442,7 @@ function restwell_get_accessibility_page_defaults() {
 	return array(
 		'acc_label'   => 'Accessibility',
 		'acc_heading' => 'A disabled holiday cottage with a wet room and hoists',
-		'acc_intro'   => 'This is the full access statement for Restwell, our adapted bungalow in Whitstable. Check every measurement against your own needs before you book.',
+		'acc_intro'   => 'This is the full access statement for our disabled holiday cottage in Whitstable, its wet room and hoists. Check every measurement against your own needs before you book.',
 
 		'acc_stat_1_label' => 'Front door, clear opening',
 		'acc_stat_1_value' => '965mm',
@@ -490,9 +490,9 @@ function restwell_get_faq_page_defaults() {
 	$defaults = array(
 		'faq_label'        => 'FAQ',
 		'faq_heading'      => 'FAQ: the questions people ask before they book',
-		'faq_intro'        => 'These are the things people ask us most before they book. Each answer is short and links to the page with more detail.',
+		'faq_intro'        => 'These are the questions people ask us most about disabled holidays in the UK, and about Restwell. Each answer is short and links to the page with more detail.',
 		'faq_list_label'   => '',
-		'faq_list_heading' => 'Frequently asked questions',
+		'faq_list_heading' => 'Questions about disabled holidays in the UK',
 
 		'faq_cta_label'   => '',
 		'faq_cta_heading' => 'Ask about your dates',
@@ -540,7 +540,7 @@ function restwell_get_pricing_page_defaults() {
 		'pricing_label'         => 'Pricing & dates',
 		'pricing_heading'       => 'Prices: what a stay here costs',
 		'pricing_subheading'    => 'A full week in the bungalow is £1,300 off-peak and £1,400 in peak season. The rate is the same whoever we invoice.',
-		'pricing_intro'         => 'Here are the weekly and nightly rates, the nights that are free and how the deposit works. You can stay for one night or a whole week, and the access equipment is included.',
+		'pricing_intro'         => 'Here are our prices: the weekly and nightly rates, the nights that are free and how the deposit works. You can stay for one night or a whole week, and the access equipment is included.',
 		'pricing_hero_cta_text' => 'Tell us your dates',
 		'pricing_hero_cta_url'  => '/enquire/',
 		'pricing_hero_cta_promise' => 'No deposit until you’ve decided the house fits.',
@@ -578,9 +578,9 @@ function restwell_get_resources_page_defaults() {
 	return array(
 		'res_label'   => 'Funding & support',
 		'res_heading' => 'Grants and funding for disabled holidays',
-		'res_intro'   => 'A stay can be paid for by you, a council, the NHS or a grant body. Here’s how each route usually works, and what to ask before you book.',
+		'res_intro'   => 'A stay can be paid for by you, a council, the NHS or a grant for disabled holidays. Here’s how each route usually works, and what to ask before you book.',
 
-		'res_grants_heading' => 'Grants and key contacts',
+		'res_grants_heading' => 'Grants for disabled holidays, and who to contact',
 		'res_grants_body'    => 'These are the organisations people actually use. We can’t say yes on their behalf, but we can send whatever paperwork they ask for.',
 
 		'res_chc_heading' => 'Continuing Healthcare and personal health budgets',
@@ -622,11 +622,11 @@ function restwell_get_who_its_for_page_defaults() {
 	return array(
 		'wif_label'         => 'Who it is for',
 		'wif_heading'       => 'Holidays for disabled adults, their carers and families',
-		'wif_intro'         => 'Restwell is a private holiday home in Whitstable that sleeps five. Carers and the people they look after can take a respite holiday in Kent together. Wheelchair users, people with learning disabilities, and guests with or without a PA are all welcome.',
+		'wif_intro'         => 'Restwell is a holiday home by the sea for disabled adults, older people and their carers. It’s a private bungalow in Whitstable that sleeps five, so you can take a respite holiday together. Wheelchair users, people with learning disabilities, and guests with or without a PA are all welcome.',
 		'wif_hero_image_id' => 0,
 
-		'wif_audience_heading' => 'Who Restwell is built for',
-		'wif_audience_intro'   => 'Everyone works from the same door widths and kit list, so you can check the bungalow fits before anyone travels.',
+		'wif_audience_heading' => 'Holidays for disabled adults, older people and carers',
+		'wif_audience_intro'   => 'Families and case managers plan holidays for disabled adults here from the same door widths and kit list. You can check the bungalow fits before anyone travels.',
 
 		'wif_nav_family_label'        => "I'm a guest or family",
 		'wif_nav_carers_label'        => "I'm a carer",
@@ -681,9 +681,9 @@ function restwell_get_whitstable_guide_page_defaults() {
 	return array(
 		'wg_label'         => 'Whitstable & Kent coast',
 		'wg_heading'       => 'Is Whitstable wheelchair friendly?',
-		'wg_intro'         => 'Parts of it are. Tankerton’s promenade and the harbour are level and step-free, but the beach is shingle and some older streets are uneven. Here are the routes we know well, and where to eat.',
+		'wg_intro'         => 'Whitstable is partly wheelchair friendly. Tankerton’s promenade and the harbour are level and step-free, but the beach is shingle and some older streets are uneven. Here are the routes we know well, and where to eat.',
 		'wg_hero_image_id' => 0,
-		'wg_about_heading' => 'Tankerton promenade',
+		'wg_about_heading' => 'Tankerton promenade, the most wheelchair-friendly route in Whitstable',
 		'wg_about_body'    => 'About two miles of paved path runs from Tankerton Slopes towards the castle and harbour. The slopes down to the shingle are steep, so stay on the promenade for the level route.',
 		'wg_towns_heading' => 'Herne Bay, Wildwood, Dreamland and Canterbury',
 		'wg_towns_body'    => 'Check each venue for scooter hire, companion tickets and parking.',
@@ -718,9 +718,9 @@ function restwell_get_care_page_defaults() {
 	return array(
 		'care_label'   => 'Optional care',
 		'care_heading' => 'Disabled holidays with carers provided, if you want them',
-		'care_intro'   => 'Our sister company, Continuity of Care Services, can come into the bungalow while you’re here. Tell us what you need and we’ll check who’s free.',
+		'care_intro'   => 'Restwell offers disabled holidays with carers provided by our sister company, Continuity of Care Services. Care is optional, so tell us what you need and Continuity will quote for it.',
 
-		'care_day_heading' => 'Morning, daytime and overnight help',
+		'care_day_heading' => 'Carers provided on your holiday: morning, day or night',
 		'care_day_lede' => 'Tell us what a normal day looks like, and Continuity will plan around it.',
 		'care_day_1_time' => 'Morning',
 		'care_day_1_body' => 'Someone can help you get up, washed and dressed at the time you’d get up at home. The shower chair is already in the wet room.',
@@ -780,7 +780,7 @@ function restwell_get_our_story_page_defaults() {
 		'story_intro'   => 'We started Restwell because of a gap we kept running into from the other side of it.',
 
 		'story_origin_label'   => 'The gap',
-		'story_origin_heading' => 'How Restwell started',
+		'story_origin_heading' => 'Why accessible holidays were so hard to find',
 		'story_origin_lede'    => 'For over a decade, Continuity of Care Services has supported people in their own homes across Kent. In that time, we lost count of families who couldn’t make a holiday work. Honest access details were hard to find, and so was care for the stay.',
 		'story_origin_body'    => 'People would travel three hours, only to find a door they couldn’t get through. So we bought a bungalow in Whitstable, adapted it properly and published every measurement. Now guests can check the fit first, and ask about care through the same office.',
 

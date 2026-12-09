@@ -37,7 +37,7 @@ $res_txt = static function ( $key, $fallback ) use ( $restwell_res_id ) {
 $restwell_res_heading = $res_txt( 'res_heading', 'Grants and funding for disabled holidays' );
 $restwell_res_intro   = $res_txt(
 	'res_intro',
-	'A stay can be paid for by you, a council, the NHS or a grant body. Here’s how each route usually works, and what to ask before you book.'
+	'A stay can be paid for by you, a council, the NHS or a grant for disabled holidays. Here’s how each route usually works, and what to ask before you book.'
 );
 
 $res_chc_heading = $res_txt( 'res_chc_heading', 'Continuing Healthcare and personal health budgets' );
@@ -46,7 +46,7 @@ $res_chc_body    = $res_txt(
 	'Continuing Healthcare is there to pay for your care, not the holiday itself. Some teams will keep paying your usual hours while you’re away, if they agree it in writing. The bungalow rent is rarely part of that.'
 );
 
-$res_grants_heading = $res_txt( 'res_grants_heading', 'Grants and key contacts' );
+$res_grants_heading = $res_txt( 'res_grants_heading', 'Grants for disabled holidays, and who to contact' );
 $res_grants_body    = $res_txt(
 	'res_grants_body',
 	'These are the organisations people actually use. We can’t say yes on their behalf, but we can send whatever paperwork they ask for.'

@@ -18,7 +18,7 @@ Grants and funding for disabled holidays
 
 ## Intro (`res_intro`)
 
-A stay can be paid for by you, a council, the NHS or a grant body. Here’s how each route usually works, and what to ask before you book.
+A stay can be paid for by you, a council, the NHS or a grant for disabled holidays. Here’s how each route usually works, and what to ask before you book.
 
 ## A Disabled Facilities Grant won’t pay for this
 

@@ -182,10 +182,18 @@ function restwell_seo_duplicate_meta_titles( WP_Post $post, string $field ): arr
 
 // Same checks as the page editor, so a row says "Looking good" only when the editor agrees.
 function restwell_seo_checklist_summarize_post_list( WP_Post $post ): array {
-	$meta   = restwell_seo_checklist_effective_meta( $post );
+	$meta = restwell_seo_checklist_effective_meta( $post );
+	// One request per row would stall the table; rows use the daily cached reading.
+	$fetch = function_exists( 'restwell_seo_body_fetch_allowed' ) ? restwell_seo_body_fetch_allowed() : true;
+	if ( function_exists( 'restwell_seo_body_fetch_allowed' ) ) {
+		restwell_seo_body_fetch_allowed( false );
+	}
 	$checks = function_exists( 'restwell_seo_admin_run_checks' )
 		? restwell_seo_admin_run_checks( $post, $meta['focus_keyphrase'], $meta['meta_title'], $meta['meta_description'] )
 		: array();
+	if ( function_exists( 'restwell_seo_body_fetch_allowed' ) ) {
+		restwell_seo_body_fetch_allowed( $fetch );
+	}
 	return restwell_seo_checklist_build_summary_from_checks( $checks, $post );
 }
 

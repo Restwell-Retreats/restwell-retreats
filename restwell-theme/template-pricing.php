@@ -40,8 +40,8 @@ $restwell_pricing_heading = function_exists( 'restwell_page_content_text' )
 	? restwell_page_content_text( $restwell_pricing_id, 'pricing_heading', 'Prices: what a stay here costs' )
 	: 'Prices: what a stay here costs';
 $restwell_pricing_intro   = function_exists( 'restwell_page_content_text' )
-	? restwell_page_content_text( $restwell_pricing_id, 'pricing_intro', 'Here are the weekly and nightly rates, the nights that are free and how the deposit works. You can stay for one night or a whole week, and the access equipment is included.' )
-	: 'Here are the weekly and nightly rates, the nights that are free and how the deposit works. You can stay for one night or a whole week, and the access equipment is included.';
+	? restwell_page_content_text( $restwell_pricing_id, 'pricing_intro', 'Here are our prices: the weekly and nightly rates, the nights that are free and how the deposit works. You can stay for one night or a whole week, and the access equipment is included.' )
+	: 'Here are our prices: the weekly and nightly rates, the nights that are free and how the deposit works. You can stay for one night or a whole week, and the access equipment is included.';
 
 $pricing_txt = static function ( $key, $fallback ) use ( $restwell_pricing_id ) {
 	return function_exists( 'restwell_page_content_text' )

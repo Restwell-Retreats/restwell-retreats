@@ -17,9 +17,9 @@ $restwell_faq_intro   = function_exists( 'restwell_page_content_text' )
 	? restwell_page_content_text(
 		$restwell_faq_id,
 		'faq_intro',
-		'These are the things people ask us most before they book. Each answer is short and links to the page with more detail.'
+		'These are the questions people ask us most about disabled holidays in the UK, and about Restwell. Each answer is short and links to the page with more detail.'
 	)
-	: 'These are the things people ask us most before they book. Each answer is short and links to the page with more detail.';
+	: 'These are the questions people ask us most about disabled holidays in the UK, and about Restwell. Each answer is short and links to the page with more detail.';
 $faq_page_items = function_exists( 'restwell_get_faq_items' ) ? restwell_get_faq_items( 'faq-page' ) : array();
 ?>
 
@@ -54,7 +54,7 @@ get_template_part(
 	  <div class="container faq-page">
 		<header class="faq-page__head section-head section-head--tight">
 		  <p class="eyebrow"><?php esc_html_e( 'Browse by topic', 'restwell-retreats' ); ?></p>
-		  <h2 id="faq-list-h"><?php esc_html_e( 'Frequently asked questions', 'restwell-retreats' ); ?></h2>
+		  <h2 id="faq-list-h"><?php esc_html_e( 'Questions about disabled holidays in the UK', 'restwell-retreats' ); ?></h2>
 		</header>
 		<div class="pill-tabs" data-faq-filters role="group" aria-label="<?php esc_attr_e( 'Filter questions by category', 'restwell-retreats' ); ?>">
 		  <button type="button" data-filter="all" class="is-active" aria-pressed="true">All</button>

@@ -18,7 +18,7 @@ Holidays for disabled adults, their carers and families
 
 ## Intro (`wif_intro`)
 
-Restwell is a private holiday home in Whitstable that sleeps five. Carers and the people they look after can take a respite holiday in Kent together. Wheelchair users, people with learning disabilities, and guests with or without a PA are all welcome.
+Restwell is a holiday home by the sea for disabled adults, older people and their carers. It’s a private bungalow in Whitstable that sleeps five, so you can take a respite holiday together. Wheelchair users, people with learning disabilities, and guests with or without a PA are all welcome.
 
 ## If you’re coming as a guest or a family
 

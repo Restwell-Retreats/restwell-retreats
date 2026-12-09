@@ -35,7 +35,7 @@ $story_txt = static function ( $key, $fallback ) use ( $restwell_story_id ) {
 };
 
 $story_origin_label   = $story_txt( 'story_origin_label', 'The gap' );
-$story_origin_heading = $story_txt( 'story_origin_heading', 'How Restwell started' );
+$story_origin_heading = $story_txt( 'story_origin_heading', 'Why accessible holidays were so hard to find' );
 $story_origin_lede    = $story_txt( 'story_origin_lede', 'For over a decade, Continuity of Care Services has supported people in their own homes across Kent. In that time, we lost count of families who couldn’t make a holiday work. Honest access details were hard to find, and so was care for the stay.' );
 $story_origin_body    = $story_txt( 'story_origin_body', 'People would travel three hours, only to find a door they couldn’t get through. So we bought a bungalow in Whitstable, adapted it properly and published every measurement. Now guests can check the fit first, and ask about care through the same office.' );
 

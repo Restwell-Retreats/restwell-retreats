@@ -17,9 +17,9 @@ $restwell_care_intro   = function_exists( 'restwell_page_content_text' )
 	? restwell_page_content_text(
 		$restwell_care_id,
 		'care_intro',
-		'Our sister company, Continuity of Care Services, can come into the bungalow while you’re here. Tell us what you need and we’ll check who’s free.'
+		'Restwell offers disabled holidays with carers provided by our sister company, Continuity of Care Services. Care is optional, so tell us what you need and Continuity will quote for it.'
 	)
-	: 'Our sister company, Continuity of Care Services, can come into the bungalow while you’re here. Tell us what you need and we’ll check who’s free.';
+	: 'Restwell offers disabled holidays with carers provided by our sister company, Continuity of Care Services. Care is optional, so tell us what you need and Continuity will quote for it.';
 $restwell_care_eyebrow = function_exists( 'restwell_page_content_text' )
 	? restwell_page_content_text( $restwell_care_id, 'care_label', '' )
 	: '';
@@ -30,7 +30,7 @@ $care_txt = static function ( $key, $fallback ) use ( $restwell_care_id ) {
 		: $fallback;
 };
 
-$care_day_heading = $care_txt( 'care_day_heading', 'Morning, daytime and overnight help' );
+$care_day_heading = $care_txt( 'care_day_heading', 'Carers provided on your holiday: morning, day or night' );
 $care_day_lede = $care_txt( 'care_day_lede', 'Tell us what a normal day looks like, and Continuity will plan around it.' );
 $care_who_heading = $care_txt( 'care_who_heading', 'Rated Good by the Care Quality Commission' );
 $care_who_lede = $care_txt( 'care_who_lede', 'The people who come in work for Continuity of Care Services, our sister company. Victoria Walker owns Restwell and is Continuity’s registered manager, so one call covers both.' );

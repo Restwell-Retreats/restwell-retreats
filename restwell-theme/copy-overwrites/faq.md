@@ -16,7 +16,7 @@ FAQ: the questions people ask before they book
 
 ## Intro (`faq_intro`)
 
-These are the things people ask us most before they book. Each answer is short and links to the page with more detail.
+These are the questions people ask us most about disabled holidays in the UK, and about Restwell. Each answer is short and links to the page with more detail.
 
 ## The questions
 

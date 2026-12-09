@@ -20,9 +20,9 @@ $hero_intro   = function_exists( 'restwell_page_content_text' )
 	? restwell_page_content_text(
 		$home_id,
 		'hero_subheading',
-		'A private, single-storey bungalow in Kent, a short walk from the sea. The level wet room and ceiling track hoist are already fitted. Home care from our sister company is there if you’d like it.'
+		'Our private, single-storey holiday cottage is a short walk from the sea in Whitstable, Kent. The level wet room and ceiling track hoist are already fitted. Home care from our sister company is there if you’d like it.'
 	)
-	: 'A private, single-storey bungalow in Kent, a short walk from the sea. The level wet room and ceiling track hoist are already fitted. Home care from our sister company is there if you’d like it.';
+	: 'Our private, single-storey holiday cottage is a short walk from the sea in Whitstable, Kent. The level wet room and ceiling track hoist are already fitted. Home care from our sister company is there if you’d like it.';
 
 $hero_cta_primary_label = function_exists( 'restwell_page_content_text' )
 	? restwell_page_content_text( $home_id, 'hero_cta_primary_label', __( 'Enquire', 'restwell-retreats' ) )
@@ -40,15 +40,15 @@ $property_label   = function_exists( 'restwell_page_content_text' )
 	? restwell_page_content_text( $home_id, 'property_label', __( 'The bungalow', 'restwell-retreats' ) )
 	: __( 'The bungalow', 'restwell-retreats' );
 $property_heading = function_exists( 'restwell_page_content_text' )
-	? restwell_page_content_text( $home_id, 'property_heading', __( 'A private bungalow that sleeps five', 'restwell-retreats' ) )
-	: __( 'A private bungalow that sleeps five', 'restwell-retreats' );
+	? restwell_page_content_text( $home_id, 'property_heading', __( 'A disabled holiday cottage by the sea, for up to five', 'restwell-retreats' ) )
+	: __( 'A disabled holiday cottage by the sea, for up to five', 'restwell-retreats' );
 $property_body    = function_exists( 'restwell_page_content_text' )
 	? restwell_page_content_text(
 		$home_id,
 		'property_body',
-		__( "It sits on a quiet residential street in Whitstable, about ten minutes from the seafront. The driveway is private and level. It takes two cars, including an adapted vehicle, and the front door is straight ahead when you park.\n\nInside there are two bedrooms and a double sofa bed in the conservatory, so up to five can stay. You can book from a single night, and we’ll set the bedroom up for you. We’ll send the address once your stay is confirmed.", 'restwell-retreats' )
+		__( "Our disabled holiday cottage is on a quiet street in Whitstable, about ten minutes from the sea. The driveway is private and level. It takes two cars, including an adapted vehicle, and the front door is straight ahead when you park.\n\nInside there are two bedrooms and a double sofa bed in the conservatory, so up to five can stay. You can book from a single night, and we’ll set the bedroom up for you. We’ll send the address once your stay is confirmed.", 'restwell-retreats' )
 	)
-	: __( "It sits on a quiet residential street in Whitstable, about ten minutes from the seafront. The driveway is private and level. It takes two cars, including an adapted vehicle, and the front door is straight ahead when you park.\n\nInside there are two bedrooms and a double sofa bed in the conservatory, so up to five can stay. You can book from a single night, and we’ll set the bedroom up for you. We’ll send the address once your stay is confirmed.", 'restwell-retreats' );
+	: __( "Our disabled holiday cottage is on a quiet street in Whitstable, about ten minutes from the sea. The driveway is private and level. It takes two cars, including an adapted vehicle, and the front door is straight ahead when you park.\n\nInside there are two bedrooms and a double sofa bed in the conservatory, so up to five can stay. You can book from a single night, and we’ll set the bedroom up for you. We’ll send the address once your stay is confirmed.", 'restwell-retreats' );
 $property_cta_label = function_exists( 'restwell_page_content_text' )
 	? restwell_page_content_text( $home_id, 'property_cta_label', __( 'See the rooms', 'restwell-retreats' ) )
 	: __( 'See the rooms', 'restwell-retreats' );

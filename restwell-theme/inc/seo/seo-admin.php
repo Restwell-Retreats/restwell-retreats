@@ -509,6 +509,20 @@ function restwell_seo_admin_run_checks( WP_Post $post, string $focus_kp, string 
 		'state' => $has_og ? 'ok' : ( $has_site_og ? 'info' : 'warn' ),
 	);
 
+	// Body checks read the published page, so template copy counts too.
+	if ( ! $hidden && function_exists( 'restwell_seo_body_checks' ) ) {
+		$main = restwell_seo_rendered_main_html( $post );
+		if ( null !== $main ) {
+			$checks = array_merge( $checks, restwell_seo_body_checks( $main, $focus_kp ) );
+		} elseif ( 'publish' === $post->post_status && restwell_seo_body_fetch_allowed() ) {
+			$checks[] = array(
+				'id'    => 'body_unread',
+				'label' => __( 'Couldn’t read the published page to check its text. Try again in a minute.', 'restwell-retreats' ),
+				'state' => 'info',
+			);
+		}
+	}
+
 	// Content checks run on posts only: a page's copy lives partly in its template, so pages got false alarms.
 	if ( 'post' !== $post->post_type ) {
 		return $checks;

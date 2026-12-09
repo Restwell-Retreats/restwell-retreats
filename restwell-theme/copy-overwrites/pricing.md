@@ -16,7 +16,7 @@ Prices: what a stay here costs
 
 ## Intro (`pricing_intro`)
 
-Here are the weekly and nightly rates, the nights that are free and how the deposit works. You can stay for one night or a whole week, and the access equipment is included.
+Here are our prices: the weekly and nightly rates, the nights that are free and how the deposit works. You can stay for one night or a whole week, and the access equipment is included.
 
 ## Rates
 

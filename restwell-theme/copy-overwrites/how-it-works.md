@@ -16,7 +16,7 @@ How to book a stay
 
 ## Intro (`hiw_intro`)
 
-There’s no online checkout. You tell us your dates and what you need, and we check the house will work for you. Only then do you pay a deposit.
+There’s no online checkout. To book a stay, tell us your dates and what you need, and we’ll check the house works for you. Only then do you pay a deposit.
 
 ## The three steps
 

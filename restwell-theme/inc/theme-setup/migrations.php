@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** Bump when adding a migration that must run on existing sites. */
-const RESTWELL_SCHEMA_VERSION = 134;
+const RESTWELL_SCHEMA_VERSION = 135;
 
 
 function restwell_maybe_load_legacy_content_migrations(): void {
@@ -5743,6 +5743,41 @@ function restwell_migrate_privacy_ahrefs_v134() {
 	update_post_meta( $page->ID, 'legal_body_html', $html );
 }
 
+// Dec 2026: each page's opening paragraph and one subheading now use the phrase its title aims at.
+function restwell_migrate_body_keyphrases_v135() {
+	$flag = 'restwell_body_keyphrases_v135';
+	if ( get_option( $flag, '' ) === '1' ) {
+		return;
+	}
+	update_option( $flag, '1', false );
+	foreach (
+		array(
+			array( 'home' => array( 'hero_subheading' => array( 'A private, single-storey bungalow in Kent, a short walk from the sea. The level wet room and ceiling track hoist are already fitted. Home care from our sister company is there if you’d like it.', 'Our private, single-storey holiday cottage is a short walk from the sea in Whitstable, Kent. The level wet room and ceiling track hoist are already fitted. Home care from our sister company is there if you’d like it.' ) ) ),
+			array( 'home' => array( 'property_heading' => array( 'A private bungalow that sleeps five', 'A disabled holiday cottage by the sea, for up to five' ) ) ),
+			array( 'home' => array( 'property_body' => array( "It sits on a quiet residential street in Whitstable, about ten minutes from the seafront. The driveway is private and level. It takes two cars, including an adapted vehicle, and the front door is straight ahead when you park.\n\nInside there are two bedrooms and a double sofa bed in the conservatory, so up to five can stay. You can book from a single night, and we’ll set the bedroom up for you. We’ll send the address once your stay is confirmed.", "Our disabled holiday cottage is on a quiet street in Whitstable, about ten minutes from the sea. The driveway is private and level. It takes two cars, including an adapted vehicle, and the front door is straight ahead when you park.\n\nInside there are two bedrooms and a double sofa bed in the conservatory, so up to five can stay. You can book from a single night, and we’ll set the bedroom up for you. We’ll send the address once your stay is confirmed." ) ) ),
+			array( 'the-property' => array( 'prop_hero_subtitle' => array( 'Here’s a walk round Restwell, room by room. It’s a wheelchair accessible holiday bungalow on a quiet street in Whitstable, with every room on one level. It has two bedrooms and space for up to five people.', 'Here’s a walk round Restwell, our holiday cottage with disabled access in Whitstable. Every room is on the ground floor, from the two bedrooms to the wet room. It sleeps up to five, with a sofa bed in the conservatory.' ) ) ),
+			array( 'the-property' => array( 'prop_gallery_heading' => array( 'More photos of the bungalow', 'More photos of the holiday cottage and its disabled access' ) ) ),
+			array( 'accessibility' => array( 'acc_intro' => array( 'This is the full access statement for Restwell, our adapted bungalow in Whitstable. Check every measurement against your own needs before you book.', 'This is the full access statement for our disabled holiday cottage in Whitstable, its wet room and hoists. Check every measurement against your own needs before you book.' ) ) ),
+			array( 'who-its-for' => array( 'wif_intro' => array( 'Restwell is a private holiday home in Whitstable that sleeps five. Carers and the people they look after can take a respite holiday in Kent together. Wheelchair users, people with learning disabilities, and guests with or without a PA are all welcome.', 'Restwell is a holiday home by the sea for disabled adults, older people and their carers. It’s a private bungalow in Whitstable that sleeps five, so you can take a respite holiday together. Wheelchair users, people with learning disabilities, and guests with or without a PA are all welcome.' ) ) ),
+			array( 'who-its-for' => array( 'wif_audience_heading' => array( 'Who Restwell is built for', 'Holidays for disabled adults, older people and carers' ) ) ),
+			array( 'who-its-for' => array( 'wif_audience_intro' => array( 'Everyone works from the same door widths and kit list, so you can check the bungalow fits before anyone travels.', 'Families and case managers plan holidays for disabled adults here from the same door widths and kit list. You can check the bungalow fits before anyone travels.' ) ) ),
+			array( 'optional-care' => array( 'care_intro' => array( 'Our sister company, Continuity of Care Services, can come into the bungalow while you’re here. Tell us what you need and we’ll check who’s free.', 'Restwell offers disabled holidays with carers provided by our sister company, Continuity of Care Services. Care is optional, so tell us what you need and Continuity will quote for it.' ) ) ),
+			array( 'optional-care' => array( 'care_day_heading' => array( 'Morning, daytime and overnight help', 'Carers provided on your holiday: morning, day or night' ) ) ),
+			array( 'funding-and-support' => array( 'res_intro' => array( 'A stay can be paid for by you, a council, the NHS or a grant body. Here’s how each route usually works, and what to ask before you book.', 'A stay can be paid for by you, a council, the NHS or a grant for disabled holidays. Here’s how each route usually works, and what to ask before you book.' ) ) ),
+			array( 'funding-and-support' => array( 'res_grants_heading' => array( 'Grants and key contacts', 'Grants for disabled holidays, and who to contact' ) ) ),
+			array( 'faq' => array( 'faq_intro' => array( 'These are the things people ask us most before they book. Each answer is short and links to the page with more detail.', 'These are the questions people ask us most about disabled holidays in the UK, and about Restwell. Each answer is short and links to the page with more detail.' ) ) ),
+			array( 'faq' => array( 'faq_list_heading' => array( 'Frequently asked questions', 'Questions about disabled holidays in the UK' ) ) ),
+			array( 'whitstable-area-guide' => array( 'wg_intro' => array( 'Parts of it are. Tankerton’s promenade and the harbour are level and step-free, but the beach is shingle and some older streets are uneven. Here are the routes we know well, and where to eat.', 'Whitstable is partly wheelchair friendly. Tankerton’s promenade and the harbour are level and step-free, but the beach is shingle and some older streets are uneven. Here are the routes we know well, and where to eat.' ) ) ),
+			array( 'whitstable-area-guide' => array( 'wg_about_heading' => array( 'Tankerton promenade', 'Tankerton promenade, the most wheelchair-friendly route in Whitstable' ) ) ),
+			array( 'how-it-works' => array( 'hiw_intro' => array( 'There’s no online checkout. You tell us your dates and what you need, and we check the house will work for you. Only then do you pay a deposit.', 'There’s no online checkout. To book a stay, tell us your dates and what you need, and we’ll check the house works for you. Only then do you pay a deposit.' ) ) ),
+			array( 'pricing' => array( 'pricing_intro' => array( 'Here are the weekly and nightly rates, the nights that are free and how the deposit works. You can stay for one night or a whole week, and the access equipment is included.', 'Here are our prices: the weekly and nightly rates, the nights that are free and how the deposit works. You can stay for one night or a whole week, and the access equipment is included.' ) ) ),
+			array( 'our-story' => array( 'story_origin_heading' => array( 'How Restwell started', 'Why accessible holidays were so hard to find' ) ) ),
+		) as $restwell_v135_change
+	) {
+		restwell_replace_stale_page_copy( $restwell_v135_change );
+	}
+}
+
 /** Flags that must be complete before the schema gate closes. */
 function restwell_content_migration_flag_keys(): array {
 	return array(
@@ -5909,6 +5944,7 @@ function restwell_content_migration_flag_keys(): array {
 		'restwell_media_details_v132',
 		'restwell_real_search_seo_v133',
 		'restwell_privacy_ahrefs_v134',
+		'restwell_body_keyphrases_v135',
 	);
 }
 
@@ -6199,6 +6235,8 @@ function restwell_register_content_migrations(): void {
 	add_action( 'after_switch_theme', 'restwell_migrate_real_search_seo_v133', 171 );
 	add_action( 'init', 'restwell_migrate_privacy_ahrefs_v134', 177 );
 	add_action( 'after_switch_theme', 'restwell_migrate_privacy_ahrefs_v134', 172 );
+	add_action( 'init', 'restwell_migrate_body_keyphrases_v135', 178 );
+	add_action( 'after_switch_theme', 'restwell_migrate_body_keyphrases_v135', 173 );
 
 	add_action( 'init', 'restwell_maybe_mark_schema_current', 100 );
 	add_action( 'admin_init', 'restwell_maybe_mark_schema_current', 100 );

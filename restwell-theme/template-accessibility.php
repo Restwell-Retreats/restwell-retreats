@@ -19,7 +19,7 @@ $acc_txt = static function ( $key, $fallback ) use ( $restwell_acc_id ) {
 
 $restwell_acc_label   = $acc_txt( 'acc_label', 'Accessibility' );
 $restwell_acc_heading = $acc_txt( 'acc_heading', 'A disabled holiday cottage with a wet room and hoists' );
-$restwell_acc_hero_lede = 'This is the full access statement for Restwell, our adapted bungalow in Whitstable. Check every measurement against your own needs before you book.';
+$restwell_acc_hero_lede = 'This is the full access statement for our disabled holiday cottage in Whitstable, its wet room and hoists. Check every measurement against your own needs before you book.';
 $restwell_acc_intro     = $acc_txt(
 	'acc_intro',
 	$restwell_acc_hero_lede
@@ -46,8 +46,8 @@ if ( 'Full-room' === $acc_stat_3_value ) {
 		$acc_stat_3_label = 'Ceiling hoist, safe working load';
 	}
 }
-$acc_statement_heading = __( 'Exact measurements, so you can check the fit', 'restwell-retreats' );
-$acc_statement_body    = __( 'We publish makes, models and safe working loads for a reason. Maybe you’ve been told a place was accessible, then found out in the doorway with your coat still on. If we haven’t published a measurement you need, ring us and we’ll measure it.', 'restwell-retreats' );
+$acc_statement_heading = __( 'Measurements for the wet room, hoists and the rest of the cottage', 'restwell-retreats' );
+$acc_statement_body    = __( 'We publish makes, models and safe working loads for a reason. Maybe a cottage promised a wet room and hoist, and you found out in the doorway with your coat on. If we haven’t published a measurement you need, ring us and we’ll measure it.', 'restwell-retreats' );
 
 $acc_host_phone = function_exists( 'restwell_get_public_phone_number' )
 	? restwell_get_public_phone_number()

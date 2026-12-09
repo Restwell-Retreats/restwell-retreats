@@ -45,6 +45,7 @@ require_once get_template_directory() . '/inc/seo/seo.php';
 require_once get_template_directory() . '/inc/cookie-consent.php';
 require_once get_template_directory() . '/inc/seo/seo-admin.php';
 require_once get_template_directory() . '/inc/seo/seo-checklist.php';
+require_once get_template_directory() . '/inc/seo/seo-body-checks.php';
 require_once get_template_directory() . '/inc/seo/seo-pages-admin.php';
 require_once get_template_directory() . '/inc/seo/seo-sitewide-admin.php';
 require_once get_template_directory() . '/inc/seo/seo-dashboard.php';

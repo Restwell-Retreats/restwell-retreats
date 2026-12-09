@@ -17,20 +17,20 @@ $restwell_wif_intro   = function_exists( 'restwell_page_content_text' )
 	? restwell_page_content_text(
 		$restwell_wif_id,
 		'wif_intro',
-		'Restwell is a private holiday home in Whitstable that sleeps five. Carers and the people they look after can take a respite holiday in Kent together. Wheelchair users, people with learning disabilities, and guests with or without a PA are all welcome.'
+		'Restwell is a holiday home by the sea for disabled adults, older people and their carers. It’s a private bungalow in Whitstable that sleeps five, so you can take a respite holiday together. Wheelchair users, people with learning disabilities, and guests with or without a PA are all welcome.'
 	)
-	: 'Restwell is a private holiday home in Whitstable that sleeps five. Carers and the people they look after can take a respite holiday in Kent together. Wheelchair users, people with learning disabilities, and guests with or without a PA are all welcome.';
+	: 'Restwell is a holiday home by the sea for disabled adults, older people and their carers. It’s a private bungalow in Whitstable that sleeps five, so you can take a respite holiday together. Wheelchair users, people with learning disabilities, and guests with or without a PA are all welcome.';
 
 $wif_audience_heading = function_exists( 'restwell_page_content_text' )
-	? restwell_page_content_text( $restwell_wif_id, 'wif_audience_heading', 'Who Restwell is built for' )
-	: 'Who Restwell is built for';
+	? restwell_page_content_text( $restwell_wif_id, 'wif_audience_heading', 'Holidays for disabled adults, older people and carers' )
+	: 'Holidays for disabled adults, older people and carers';
 $wif_audience_intro   = function_exists( 'restwell_page_content_text' )
 	? restwell_page_content_text(
 		$restwell_wif_id,
 		'wif_audience_intro',
-		'Everyone works from the same door widths and kit list, so you can check the bungalow fits before anyone travels.'
+		'Families and case managers plan holidays for disabled adults here from the same door widths and kit list. You can check the bungalow fits before anyone travels.'
 	)
-	: 'Everyone works from the same door widths and kit list, so you can check the bungalow fits before anyone travels.';
+	: 'Families and case managers plan holidays for disabled adults here from the same door widths and kit list. You can check the bungalow fits before anyone travels.';
 
 $wif_default_family_bullets = function_exists( 'restwell_get_property_facts_persona_bullets' )
 	? restwell_get_property_facts_persona_bullets( 'family' )

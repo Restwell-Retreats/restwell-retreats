@@ -24,7 +24,7 @@ Accessible holiday cottage in Kent
 
 ## Opening paragraph (print directly under the H1, before the welcome)
 
-A private, single-storey bungalow in Kent, a short walk from the sea. The level wet room and ceiling track hoist are already fitted. Home care from our sister company is there if you’d like it.
+Our private, single-storey holiday cottage is a short walk from the sea in Whitstable, Kent. The level wet room and ceiling track hoist are already fitted. Home care from our sister company is there if you’d like it.
 
 ## Hero proof line
 
@@ -32,7 +32,7 @@ One named Google review, or a rating and review count, inside the first screen. 
 
 ## Intro (`hero_subheading`)
 
-A private, single-storey bungalow in Kent, a short walk from the sea. The level wet room and ceiling track hoist are already fitted. Home care from our sister company is there if you’d like it.
+Our private, single-storey holiday cottage is a short walk from the sea in Whitstable, Kent. The level wet room and ceiling track hoist are already fitted. Home care from our sister company is there if you’d like it.
 
 ## Hero CTAs
 
@@ -47,9 +47,9 @@ No em dashes in on-page copy. Continuity depth stays on `/optional-care/`. Hero 
 
 Facts strip: Two bedrooms, sleeps up to five · Level parking for two cars · Level-access wet room · Ceiling track hoist
 
-H2: A private bungalow that sleeps five
+H2: A disabled holiday cottage by the sea, for up to five
 
-It sits on a quiet residential street in Whitstable, about ten minutes from the seafront. The driveway is private and level. It takes two cars, including an adapted vehicle, and the front door is straight ahead when you park.
+Our disabled holiday cottage is on a quiet street in Whitstable, about ten minutes from the sea. The driveway is private and level. It takes two cars, including an adapted vehicle, and the front door is straight ahead when you park.
 
 Inside there are two bedrooms and a double sofa bed in the conservatory, so up to five can stay. You can book from a single night, and we’ll set the bedroom up for you. We’ll send the address once your stay is confirmed.
 

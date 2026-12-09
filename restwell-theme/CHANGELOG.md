@@ -3,6 +3,19 @@
 Theme versions from 1.1.5 on. Earlier changes are in the git history.
 This file is left out of the release zip (tools/build-release-zips.sh strips `.md`).
 
+## 1.1.13 (9 Dec 2026)
+
+- **SEO checks now read the page text.** SEO → each page's screen reads the
+  published page and checks: words to read (warns under 300), keyphrase in
+  the opening paragraph, a subheading that uses it, how many sentences use it
+  (aim 2–4), and a photo-description hint. Long keyphrases may miss a third
+  of their words, so nothing gets stuffed in. The all-pages table uses a
+  reading cached daily and after each save, so it never stalls.
+- **Opening paragraphs and subheadings** (migration v135) now use the phrase
+  each page's title aims at: Home, The Property, Accessibility, Who it's for,
+  Optional care, Funding, FAQ, Whitstable guide, How it works, Pricing and
+  Our story. Only wording the theme shipped is replaced.
+
 ## 1.1.12 (9 Dec 2026)
 
 - **Page titles aimed at real searches** (migration v133). Each main page

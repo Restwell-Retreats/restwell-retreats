@@ -45,7 +45,7 @@ $prop_paras = static function ( $text ) {
 $restwell_prop_heading = $prop_heading( 'prop_hero_heading', 'A ground floor holiday cottage with disabled access' );
 $restwell_prop_intro   = $prop_txt(
 	'prop_hero_subtitle',
-	'Here’s a walk round Restwell, room by room. It’s a wheelchair accessible holiday bungalow on a quiet street in Whitstable, with every room on one level. It has two bedrooms and space for up to five people.'
+	'Here’s a walk round Restwell, our holiday cottage with disabled access in Whitstable. Every room is on the ground floor, from the two bedrooms to the wet room. It sleeps up to five, with a sofa bed in the conservatory.'
 );
 
 $prop_bedrooms_heading = $prop_heading( 'prop_bedrooms_section_heading', 'Two bedrooms and a sofa bed, for up to five' );
@@ -106,7 +106,7 @@ $prop_dogs_paras   = $prop_paras(
 );
 
 $prop_gallery_label   = $prop_txt( 'prop_gallery_label', 'Photos' );
-$prop_gallery_heading = $prop_heading( 'prop_gallery_heading', 'More photos of the bungalow' );
+$prop_gallery_heading = $prop_heading( 'prop_gallery_heading', 'More photos of the holiday cottage and its disabled access' );
 
 $prop_care_heading = $prop_heading( 'prop_care_heading', 'Care in the bungalow, if you need it' );
 $prop_care_body    = $prop_txt(
