@@ -15,6 +15,9 @@ This file is left out of the release zip (tools/build-release-zips.sh strips `.m
   each page's title aims at: Home, The Property, Accessibility, Who it's for,
   Optional care, Funding, FAQ, Whitstable guide, How it works, Pricing and
   Our story. Only wording the theme shipped is replaced.
+- **Street name in the schema:** LodgingBusiness shows Russell Drive,
+  Whitstable, CT5 (house number still private), matching Tourism for All.
+  Editable in SEO → Site-wide; also in llms.txt.
 
 ## 1.1.12 (9 Dec 2026)
 

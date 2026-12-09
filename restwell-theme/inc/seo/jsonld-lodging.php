@@ -133,14 +133,19 @@ function restwell_output_jsonld_local_business( $page_id = 0 ) {
 		? restwell_get_submission_notify_email()
 		: 'hello@restwellretreats.co.uk';
 
-	// Locality only: the street goes in the booking confirmation, never published. The postcode is cut to its outward code.
+	// Street name only (approved 9 Dec 2026); the house number goes in the booking confirmation. The postcode is cut to its outward code.
 	$address = array(
 		'@type'           => 'PostalAddress',
+		'streetAddress'   => trim( (string) get_option( 'restwell_property_street', 'Russell Drive' ) ),
 		'addressLocality' => 'Whitstable',
 		'addressRegion'   => 'Kent',
 		'postalCode'      => 'CT5',
 		'addressCountry'  => 'GB',
 	);
+
+	if ( '' === $address['streetAddress'] ) {
+		unset( $address['streetAddress'] );
+	}
 
 	$postcode = strtoupper( trim( (string) get_option( 'restwell_property_postcode', '' ) ) );
 	if ( preg_match( '/^([A-Z]{1,2}[0-9][A-Z0-9]?)/', $postcode, $outward ) ) {

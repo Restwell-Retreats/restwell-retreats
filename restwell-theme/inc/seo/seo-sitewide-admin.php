@@ -162,6 +162,11 @@ function restwell_seo_sitewide_handle_save() {
 		: '';
 	update_option( 'restwell_property_postcode', $property_postcode );
 
+	$property_street = isset( $_POST['restwell_property_street'] )
+		? sanitize_text_field( wp_unslash( $_POST['restwell_property_street'] ) )
+		: '';
+	update_option( 'restwell_property_street', $property_street );
+
 	$footer_heading = isset( $_POST['restwell_footer_cta_heading'] )
 		? sanitize_text_field( wp_unslash( $_POST['restwell_footer_cta_heading'] ) )
 		: '';
