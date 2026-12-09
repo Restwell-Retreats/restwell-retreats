@@ -368,17 +368,17 @@ function restwell_seo_sitewide_render_copy_card( $issues ) {
 					<div class="rw-seo-sitewide__grid">
 						<?php restwell_seo_sitewide_field_open( 'restwell_property_address', __( 'Property street address', 'restwell-retreats' ), $issues ); ?>
 							<input type="text" class="rw-seo-field__input" id="restwell_property_address" name="restwell_property_address" value="<?php echo esc_attr( (string) get_option( 'restwell_property_address', '' ) ); ?>" />
-							<p class="rw-seo-field__hint"><?php esc_html_e( 'Internal reference only. Never published: schema shows the street name, Whitstable and the outward postcode, and guests get the full address in their booking confirmation.', 'restwell-retreats' ); ?></p>
+							<p class="rw-seo-field__hint"><?php esc_html_e( 'Internal reference only. The house number is never published: schema shows the street name, Whitstable and the postcode, and guests get the full address in their booking confirmation.', 'restwell-retreats' ); ?></p>
 						<?php restwell_seo_sitewide_field_close(); ?>
 
 						<?php restwell_seo_sitewide_field_open( 'restwell_property_postcode', __( 'Property postcode', 'restwell-retreats' ), $issues ); ?>
 							<input type="text" class="rw-seo-field__input" id="restwell_property_postcode" name="restwell_property_postcode" value="<?php echo esc_attr( (string) get_option( 'restwell_property_postcode', '' ) ); ?>" />
-							<p class="rw-seo-field__hint"><?php esc_html_e( 'Only the first half (e.g. CT5) appears in Google schema.', 'restwell-retreats' ); ?></p>
+							<p class="rw-seo-field__hint"><?php esc_html_e( 'Shown in full in the schema Google reads, matching Tourism for All.', 'restwell-retreats' ); ?></p>
 						<?php restwell_seo_sitewide_field_close(); ?>
 
 						<?php restwell_seo_sitewide_field_open( 'restwell_property_street', __( 'Street name shown to Google', 'restwell-retreats' ), $issues ); ?>
 							<input type="text" class="rw-seo-field__input" id="restwell_property_street" name="restwell_property_street" value="<?php echo esc_attr( (string) get_option( 'restwell_property_street', 'Russell Drive' ) ); ?>" />
-							<p class="rw-seo-field__hint"><?php esc_html_e( 'The street name only, never the house number. It goes in the schema Google reads, matching Tourism for All. Clear it to leave the street out.', 'restwell-retreats' ); ?></p>
+							<p class="rw-seo-field__hint"><?php esc_html_e( 'The street name only, never the house number. It goes in the schema Google reads, with the postcode, matching Tourism for All. Clear it to leave the street out.', 'restwell-retreats' ); ?></p>
 						<?php restwell_seo_sitewide_field_close(); ?>
 					</div>
 

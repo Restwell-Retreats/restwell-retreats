@@ -133,13 +133,13 @@ function restwell_output_jsonld_local_business( $page_id = 0 ) {
 		? restwell_get_submission_notify_email()
 		: 'hello@restwellretreats.co.uk';
 
-	// Street name only (approved 9 Dec 2026); the house number goes in the booking confirmation. The postcode is cut to its outward code.
+	// Street name and full postcode (approved 9 Dec 2026); the house number goes in the booking confirmation only.
 	$address = array(
 		'@type'           => 'PostalAddress',
 		'streetAddress'   => trim( (string) get_option( 'restwell_property_street', 'Russell Drive' ) ),
 		'addressLocality' => 'Whitstable',
 		'addressRegion'   => 'Kent',
-		'postalCode'      => 'CT5',
+		'postalCode'      => 'CT5 2RQ',
 		'addressCountry'  => 'GB',
 	);
 
@@ -148,7 +148,9 @@ function restwell_output_jsonld_local_business( $page_id = 0 ) {
 	}
 
 	$postcode = strtoupper( trim( (string) get_option( 'restwell_property_postcode', '' ) ) );
-	if ( preg_match( '/^([A-Z]{1,2}[0-9][A-Z0-9]?)/', $postcode, $outward ) ) {
+	if ( preg_match( '/^[A-Z]{1,2}[0-9][A-Z0-9]?\s*[0-9][A-Z]{2}$/', $postcode ) ) {
+		$address['postalCode'] = preg_replace( '/\s*([0-9][A-Z]{2})$/', ' $1', $postcode );
+	} elseif ( preg_match( '/^([A-Z]{1,2}[0-9][A-Z0-9]?)/', $postcode, $outward ) ) {
 		$address['postalCode'] = $outward[1];
 	}
 
