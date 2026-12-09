@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** Bump when adding a migration that must run on existing sites. */
-const RESTWELL_SCHEMA_VERSION = 132;
+const RESTWELL_SCHEMA_VERSION = 133;
 
 
 function restwell_maybe_load_legacy_content_migrations(): void {
@@ -5678,6 +5678,41 @@ function restwell_migrate_media_details_v132() {
 	}
 }
 
+// Dec 2026 SEO research: each page aims at a phrase people really type, and no two pages share one.
+function restwell_migrate_real_search_seo_v133() {
+	$flag = 'restwell_real_search_seo_v133';
+	if ( get_option( $flag, '' ) === '1' ) {
+		return;
+	}
+	update_option( $flag, '1', false );
+	foreach (
+		array(
+			array( 'home' => array( 'meta_title' => array( 'Disabled holiday cottage in Whitstable, Kent, care optional', 'Disabled holiday cottage by the sea in Whitstable, Kent' ) ) ),
+			array( 'home' => array( 'meta_description' => array( 'An accessible holiday cottage by the sea in Whitstable, Kent, with a level wet room and hoist. It sleeps five, and home care is there if you want it.', 'A disabled holiday cottage by the sea in Whitstable, Kent, with a level wet room and ceiling hoist. It sleeps five, and home care is there if you want it.' ) ) ),
+			array( 'home' => array( 'focus_keyphrase' => array( 'disabled holiday cottages kent', 'disabled holiday cottages by the sea' ) ) ),
+			array( 'home' => array( 'hero_heading' => array( 'Accessible holiday cottage in Whitstable, Kent', 'Disabled holiday cottage by the sea in Whitstable' ) ) ),
+			array( 'the-property' => array( 'meta_title' => array( 'Wheelchair accessible holiday bungalow in Whitstable', 'Ground floor holiday cottage with disabled access, Whitstable' ) ) ),
+			array( 'the-property' => array( 'meta_description' => array( 'Look round our wheelchair accessible holiday bungalow, room by room: two bedrooms, a level wet room, a kitchen you can wheel under and a level garden.', 'Look round our holiday cottage with disabled access. Every room is on the ground floor: two bedrooms, a level wet room, a wheel-under kitchen and a garden.' ) ) ),
+			array( 'the-property' => array( 'focus_keyphrase' => array( 'wheelchair accessible holiday bungalow', 'holiday cottage with disabled access' ) ) ),
+			array( 'the-property' => array( 'prop_hero_heading' => array( 'Inside the accessible holiday bungalow, room by room', 'A ground floor holiday cottage with disabled access' ) ) ),
+			array( 'accessibility' => array( 'meta_title' => array( 'A disabled holiday cottage with a wet room and hoist', 'Disabled holiday cottage, UK: wet room, hoists and hospital bed' ) ) ),
+			array( 'accessibility' => array( 'meta_description' => array( 'Looking for disabled holiday accommodation in the UK? Our Whitstable cottage has a level wet room, a 965mm front door and hoists that take 180kg.', 'A disabled holiday cottage in Whitstable, UK, with a level wet room, ceiling and mobile hoists and a hospital-style profiling bed. Every measurement is here.' ) ) ),
+			array( 'who-its-for' => array( 'meta_title' => array( 'Respite holidays in Kent for disabled adults and carers', 'Seaside holidays for disabled adults, older people and carers' ) ) ),
+			array( 'who-its-for' => array( 'meta_description' => array( 'A private adapted bungalow in Whitstable, Kent, that sleeps five. A short break or respite holiday for disabled adults and the people who care for them.', 'Holidays by the sea in Whitstable for disabled adults, older people with limited mobility and their carers. Our private holiday home sleeps five.' ) ) ),
+			array( 'who-its-for' => array( 'focus_keyphrase' => array( 'respite holidays in kent', 'holidays for disabled adults' ) ) ),
+			array( 'optional-care' => array( 'meta_title' => array( 'Holidays with care in Kent: home care if you want it', 'Disabled holidays with carers provided in Whitstable, Kent' ) ) ),
+			array( 'optional-care' => array( 'meta_description' => array( 'Our holiday bungalow is in Whitstable. Home care comes from our sister company, Continuity of Care Services, rated Good by the CQC. One call arranges both.', 'Disabled holidays in Whitstable with carers provided if you want them. Our sister company, Continuity of Care Services, rated Good by the CQC, quotes for care.' ) ) ),
+			array( 'optional-care' => array( 'focus_keyphrase' => array( 'holidays with care', 'disabled holidays with carers provided' ) ) ),
+			array( 'optional-care' => array( 'care_heading' => array( 'Holidays with care provided, if you want it', 'Disabled holidays with carers provided, if you want them' ) ) ),
+			array( 'funding-and-support' => array( 'meta_title' => array( 'Funding and grants for a disabled holiday', 'Grants for disabled holidays and other ways to pay' ) ) ),
+			array( 'funding-and-support' => array( 'focus_keyphrase' => array( 'funding and grants for disabled holidays', 'grants for disabled holidays' ) ) ),
+		) as $restwell_v133_change
+	) {
+		restwell_replace_stale_page_copy( $restwell_v133_change );
+	}
+	delete_transient( 'restwell_keyword_cannibalisation_audit' );
+}
+
 /** Flags that must be complete before the schema gate closes. */
 function restwell_content_migration_flag_keys(): array {
 	return array(
@@ -5842,6 +5877,7 @@ function restwell_content_migration_flag_keys(): array {
 		'restwell_media_alt_text_v130',
 		'restwell_carer_bedroom_wording_v131',
 		'restwell_media_details_v132',
+		'restwell_real_search_seo_v133',
 	);
 }
 
@@ -6128,6 +6164,8 @@ function restwell_register_content_migrations(): void {
 	add_action( 'after_switch_theme', 'restwell_migrate_carer_bedroom_wording_v131', 169 );
 	add_action( 'init', 'restwell_migrate_media_details_v132', 175 );
 	add_action( 'after_switch_theme', 'restwell_migrate_media_details_v132', 170 );
+	add_action( 'init', 'restwell_migrate_real_search_seo_v133', 176 );
+	add_action( 'after_switch_theme', 'restwell_migrate_real_search_seo_v133', 171 );
 
 	add_action( 'init', 'restwell_maybe_mark_schema_current', 100 );
 	add_action( 'admin_init', 'restwell_maybe_mark_schema_current', 100 );

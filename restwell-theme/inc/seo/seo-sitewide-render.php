@@ -250,6 +250,17 @@ function restwell_seo_sitewide_render_analytics_card(
 						</div>
 					<?php restwell_seo_sitewide_field_close(); ?>
 
+					<?php
+					$ahrefs_current = function_exists( 'restwell_analytics_ahrefs_key_sanitized' ) ? restwell_analytics_ahrefs_key_sanitized() : '';
+					restwell_seo_sitewide_field_open( 'restwell_ahrefs_analytics_key', __( 'Ahrefs Web Analytics key', 'restwell-retreats' ), $issues );
+					?>
+						<div class="rw-seo-sitewide__inline">
+							<input type="text" class="rw-seo-field__input" id="restwell_ahrefs_analytics_key" name="restwell_ahrefs_analytics_key" value="<?php echo esc_attr( $ahrefs_current ); ?>" />
+							<span class="<?php echo esc_attr( '' === $ahrefs_current ? 'rw-seo-flag rw-seo-flag--warn' : 'rw-seo-flag rw-seo-flag--ok' ); ?>" aria-live="polite"><?php echo esc_html( '' === $ahrefs_current ? __( 'Off', 'restwell-retreats' ) : __( 'Active', 'restwell-retreats' ) ); ?></span>
+						</div>
+						<p class="rw-seo-field__hint"><?php esc_html_e( 'The data-key from the Ahrefs tracking code. It sets no cookies, so it runs without the cookie banner. Clear it to switch it off.', 'restwell-retreats' ); ?></p>
+					<?php restwell_seo_sitewide_field_close(); ?>
+
 					<?php restwell_seo_sitewide_field_open( 'restwell_tiktok_pixel_id', __( 'TikTok Pixel ID', 'restwell-retreats' ), $issues ); ?>
 						<div class="rw-seo-sitewide__inline">
 							<input type="text" class="rw-seo-field__input" id="restwell_tiktok_pixel_id" name="restwell_tiktok_pixel_id" value="<?php echo esc_attr( $tiktok_current ); ?>" placeholder="<?php esc_attr_e( 'From TikTok Ads Manager, e.g. C1A2B3C4D5E6F7G8H9', 'restwell-retreats' ); ?>" />

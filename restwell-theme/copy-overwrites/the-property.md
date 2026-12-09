@@ -4,15 +4,15 @@
 
 ## Title
 
-Wheelchair accessible holiday bungalow in Whitstable
+Ground floor holiday cottage with disabled access, Whitstable
 
 ## Meta description
 
-Look round our wheelchair accessible holiday bungalow, room by room: two bedrooms, a level wet room, a kitchen you can wheel under and a level garden.
+Look round our holiday cottage with disabled access. Every room is on the ground floor: two bedrooms, a level wet room, a wheel-under kitchen and a garden.
 
 ## H1 (`prop_hero_heading`)
 
-Inside the accessible holiday bungalow, room by room
+A ground floor holiday cottage with disabled access
 
 ## Intro (`prop_hero_subtitle`)
 

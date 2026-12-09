@@ -6,7 +6,7 @@
 
 ## Title
 
-Funding and grants for a disabled holiday
+Grants for disabled holidays and other ways to pay
 
 ## Meta description
 

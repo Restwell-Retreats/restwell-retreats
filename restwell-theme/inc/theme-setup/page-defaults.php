@@ -49,7 +49,7 @@ function restwell_get_theme_setup_page_templates() {
 function restwell_get_theme_setup_defaults() {
 	$defaults = array(
 		'hero_eyebrow'             => 'Restwell Retreats',
-		'hero_heading'             => 'Accessible holiday cottage in Whitstable, Kent',
+		'hero_heading'             => 'Disabled holiday cottage by the sea in Whitstable',
 		'hero_subheading'          => 'A private, single-storey bungalow in Kent, a short walk from the sea. The level wet room and ceiling track hoist are already fitted. Home care from our sister company is there if you’d like it.',
 		'hero_spec_heading'        => '',
 		'hero_cta_primary_label'   => 'Enquire',
@@ -184,7 +184,7 @@ function restwell_get_property_page_defaults() {
 		'prop_address_postcode' => 'CT5 2RQ',
 
 		'prop_hero_label'               => 'The bungalow',
-		'prop_hero_heading'             => 'Inside the accessible holiday bungalow, room by room',
+		'prop_hero_heading'             => 'A ground floor holiday cottage with disabled access',
 		'prop_hero_subtitle'            => 'Here’s a walk round Restwell, room by room. It’s a wheelchair accessible holiday bungalow on a quiet street in Whitstable, with every room on one level. It has two bedrooms and space for up to five people.',
 		'prop_hero_cta_text'            => 'Ask about your dates',
 		'prop_hero_cta_url'             => '/enquire/',
@@ -717,7 +717,7 @@ function restwell_get_whitstable_guide_page_defaults() {
 function restwell_get_care_page_defaults() {
 	return array(
 		'care_label'   => 'Optional care',
-		'care_heading' => 'Holidays with care provided, if you want it',
+		'care_heading' => 'Disabled holidays with carers provided, if you want them',
 		'care_intro'   => 'Our sister company, Continuity of Care Services, can come into the bungalow while you’re here. Tell us what you need and we’ll check who’s free.',
 
 		'care_day_heading' => 'Morning, daytime and overnight help',

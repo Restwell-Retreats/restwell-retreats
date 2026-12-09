@@ -260,7 +260,11 @@ function restwell_output_social_meta() {
 		$post_obj = get_post();
 		if ( $post_obj ) {
 			echo '<meta property="article:published_time" content="' . esc_attr( get_the_date( 'c', $post_obj ) ) . '">' . "\n";
-			echo '<meta property="article:author" content="' . esc_attr( get_the_author_meta( 'display_name', (int) $post_obj->post_author ) ) . '">' . "\n";
+			// The visible byline, never the login's display name.
+			$byline = function_exists( 'restwell_get_post_byline' ) ? restwell_get_post_byline() : array();
+			if ( ! empty( $byline['name'] ) ) {
+				echo '<meta property="article:author" content="' . esc_attr( $byline['name'] ) . '">' . "\n";
+			}
 		}
 	}
 
@@ -277,3 +281,13 @@ function restwell_output_social_meta() {
 	echo "\n";
 }
 add_action( 'wp_head', 'restwell_output_social_meta', 5 );
+
+// Feeds print the_author() as dc:creator; use the visible byline so the login name stays private.
+function restwell_feed_author_byline( $author ) {
+	if ( ! is_feed() || ! function_exists( 'restwell_get_post_byline' ) ) {
+		return $author;
+	}
+	$byline = restwell_get_post_byline();
+	return ! empty( $byline['name'] ) ? $byline['name'] : $author;
+}
+add_filter( 'the_author', 'restwell_feed_author_byline' );

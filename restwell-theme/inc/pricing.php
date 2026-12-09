@@ -339,7 +339,12 @@ function restwell_get_peak_season_labels_sentence(): string {
 
 function restwell_get_peak_ranges_display(): array {
 	$ranges = array();
+	$today  = wp_date( 'Y-m-d' );
 	foreach ( restwell_get_pricing()['peak_ranges'] as $range ) {
+		// Pages are cached for days, so a period can linger a little after it ends.
+		if ( (string) $range['end'] < $today ) {
+			continue;
+		}
 		$label    = isset( $range['label_short'] ) && $range['label_short'] !== '' ? $range['label_short'] : $range['label'];
 		$ranges[] = array(
 			'label' => $label,

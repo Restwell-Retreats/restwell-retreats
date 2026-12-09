@@ -3,6 +3,34 @@
 Theme versions from 1.1.5 on. Earlier changes are in the git history.
 This file is left out of the release zip (tools/build-release-zips.sh strips `.md`).
 
+## 1.1.12 (9 Dec 2026)
+
+- **Page titles aimed at real searches** (migration v133). Each main page
+  now aims at a phrase people type, proved by Google suggestions and search
+  volumes in December, and no two pages share one:
+  - Home: "disabled holiday cottages by the sea". New H1: "Disabled holiday
+    cottage by the sea in Whitstable".
+  - The Property: "holiday cottage with disabled access". New H1: "A ground
+    floor holiday cottage with disabled access".
+  - Accessibility: title adds the hoists and the hospital-style bed.
+  - Who it's for: "holidays for disabled adults" (was "respite holidays in
+    kent", which Google reads as care homes).
+  - Optional care: "disabled holidays with carers provided". New H1.
+  - Funding: "grants for disabled holidays".
+  The migration only replaces wording the theme shipped, never an edit
+  made in wp-admin.
+- **Business schema:** check-in 3pm, check-out 11am, dogs allowed, and a
+  link to the Google Business Profile (hasMap and sameAs).
+- **Date and author archives** (such as /2026/) are now noindex, like the
+  category archives.
+- **Blog author tags** show the byline name, never the wp-admin login name.
+- **Pricing:** peak periods that have ended drop off the list by themselves.
+- **https:** http visits are redirected to https in PHP as a fallback. The
+  host's Force HTTPS setting is still needed for cached pages.
+- **llms.txt** refreshed: page links, dogs, check-in times, carers wording.
+- **Ahrefs Web Analytics** (cookieless) loads on every page. The key is in
+  SEO → Site-wide; clear it to switch it off.
+
 ## 1.1.11 (7 Dec 2026)
 
 - Post-stay email: links to Euan's Guide as well as Google and Facebook,

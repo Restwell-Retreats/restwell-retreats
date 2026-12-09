@@ -193,10 +193,10 @@ remove_action( 'wp_head', 'rel_canonical' );
 
 // Fold noindex into core's wp_robots so the page has one robots tag.
 function restwell_robots_noindex_utility_views( $robots ) {
-	// Category archives repeat the blog index, so they're never indexed;
+	// Category, date and author archives repeat the blog index, so they're never indexed;
 	// follow lets Google reach the posts through them.
 	$thin_term = is_tag() && restwell_count_indexable_posts_in_term( get_queried_object() ) < RESTWELL_MIN_INDEXABLE_TERM_POSTS;
-	if ( is_search() || is_404() || is_category() || $thin_term || restwell_is_noindex_singular_request() ) {
+	if ( is_search() || is_404() || is_category() || is_date() || is_author() || $thin_term || restwell_is_noindex_singular_request() ) {
 		$robots['noindex'] = true;
 		$robots['follow']  = true;
 		unset( $robots['index'], $robots['nofollow'] );

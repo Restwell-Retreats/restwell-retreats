@@ -6,11 +6,11 @@
 
 ## Title
 
-Respite holidays in Kent for disabled adults and carers
+Seaside holidays for disabled adults, older people and carers
 
 ## Meta description
 
-A private adapted bungalow in Whitstable, Kent, that sleeps five. A short break or respite holiday for disabled adults and the people who care for them.
+Holidays by the sea in Whitstable for disabled adults, older people with limited mobility and their carers. Our private holiday home sleeps five.
 
 ## H1 (`wif_heading`)
 

@@ -221,7 +221,16 @@ function restwell_output_jsonld_local_business( $page_id = 0 ) {
 		),
 		'amenityFeature'      => restwell_get_default_lodging_amenity_features(),
 		'acceptsReservations' => true,
+		// Match How it works: check-in from 3pm, check-out by 11am.
+		'checkinTime'         => '15:00',
+		'checkoutTime'        => '11:00',
+		'petsAllowed'         => true,
 	);
+
+	$place_id = function_exists( 'restwell_google_place_id' ) ? restwell_google_place_id() : '';
+	if ( '' !== $place_id ) {
+		$schema['hasMap'] = 'https://www.google.com/maps/place/?q=place_id:' . rawurlencode( $place_id );
+	}
 
 	$schema['telephone'] = $phone;
 	if ( $email !== '' ) {
@@ -266,6 +275,10 @@ function restwell_output_jsonld_local_business( $page_id = 0 ) {
 	}
 
 	$schema = restwell_jsonld_with_same_as( $schema );
+	if ( isset( $schema['hasMap'] ) ) {
+		$schema['sameAs']   = isset( $schema['sameAs'] ) ? (array) $schema['sameAs'] : array();
+		$schema['sameAs'][] = $schema['hasMap'];
+	}
 
 	restwell_print_jsonld( $schema );
 }

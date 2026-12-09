@@ -147,31 +147,39 @@ function restwell_redirect_news_to_blog() {
 }
 add_action( 'template_redirect', 'restwell_redirect_news_to_blog', 20 );
 
-// PHP fallback for www vs apex; a server-level redirect is better where the host allows it.
+// PHP fallback for www vs apex and http vs https; a server-level redirect is better where the host allows it.
+// Cached pages can be served before PHP runs, so the host's "Force HTTPS" setting is still needed.
 function restwell_redirect_to_canonical_host() {
 	if ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
 		return;
 	}
 
-	$home    = (string) home_url( '/' );
-	$home_parts = wp_parse_url( $home );
+	$home_parts     = wp_parse_url( (string) home_url( '/' ) );
 	$canonical_host = isset( $home_parts['host'] ) ? strtolower( $home_parts['host'] ) : '';
-	if ( $canonical_host === '' ) {
+	if ( '' === $canonical_host ) {
 		return;
 	}
+	$canonical_scheme = isset( $home_parts['scheme'] ) ? strtolower( $home_parts['scheme'] ) : 'http';
 
 	$current_host = isset( $_SERVER['HTTP_HOST'] ) ? strtolower( sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) ) : '';
-	if ( $current_host === '' || $current_host === $canonical_host ) {
+	if ( '' === $current_host ) {
+		return;
+	}
+	if ( preg_replace( '/^www\./', '', $canonical_host ) !== preg_replace( '/^www\./', '', $current_host ) ) {
 		return;
 	}
 
-	$canonical_no_www = preg_replace( '/^www./', '', $canonical_host );
-	$current_no_www   = preg_replace( '/^www./', '', $current_host );
-	if ( $canonical_no_www !== $current_no_www ) {
+	// A proxy that ends TLS says so in X-Forwarded-Proto; trust it so https visits never loop.
+	$forwarded = isset( $_SERVER['HTTP_X_FORWARDED_PROTO'] ) ? strtolower( sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_FORWARDED_PROTO'] ) ) ) : '';
+	$is_https  = is_ssl() || 'https' === $forwarded;
+
+	$wrong_host   = $current_host !== $canonical_host;
+	$needs_https  = 'https' === $canonical_scheme && ! $is_https;
+	if ( ! $wrong_host && ! $needs_https ) {
 		return;
 	}
 
-	$scheme  = ( isset( $_SERVER['HTTPS'] ) && 'off' !== $_SERVER['HTTPS'] ) ? 'https' : 'http';
+	$scheme  = ( 'https' === $canonical_scheme || $is_https ) ? 'https' : 'http';
 	$request = isset( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '/';
 	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 	$redirect = $scheme . '://' . $canonical_host . $request;

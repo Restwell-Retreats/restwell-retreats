@@ -41,17 +41,17 @@ class StockSeedMigrationGuardTest extends PHPUnit\Framework\TestCase {
 
 	public function test_every_migration_flag_is_registered_for_the_schema_gate() {
 		$source = $this->migrations();
-		foreach ( array( 'restwell_page_copy_v80', 'restwell_page_copy_v81', 'restwell_our_story_hero_v82', 'restwell_dedupe_home_blog_v83', 'restwell_batch1_copy_v84', 'restwell_batch2_copy_v85', 'restwell_blog_summaries_v86', 'restwell_batch3_copy_v87', 'restwell_batch4_copy_v88', 'restwell_pricing_faq_v89', 'restwell_pricing_faq_heading_v90', 'restwell_home_cta_labels_v91', 'restwell_pricing_rates_intro_v92', 'restwell_our_story_plain_words_v93', 'restwell_our_story_build_card_v94', 'restwell_short_intros_v95', 'restwell_care_intros_v96', 'restwell_batch_a_posts_v97', 'restwell_publish_kept_guides_v98', 'restwell_page_copy_batch_b_v99', 'restwell_page_seo_batch_b_v100', 'restwell_legal_plain_english_v101', 'restwell_seed_catch_up_v102', 'restwell_our_story_shaped_v103', 'restwell_our_story_shaped_v104', 'restwell_seo_titles_v105', 'restwell_seo_meta_tips_v106', 'restwell_guide_share_images_v107', 'restwell_funding_share_image_v108', 'restwell_who_its_for_funding_links_v109', 'restwell_seo_keyphrase_words_v110', 'restwell_keyphrase_headings_v111', 'restwell_heading_intros_v112', 'restwell_publish_guides_v113', 'restwell_batch_d_posts_v114', 'restwell_batch_d_share_images_v115', 'restwell_batch_e_posts_v116', 'restwell_batch_e_share_images_v117', 'restwell_batch_f_posts_v118', 'restwell_batch_f_share_images_v119', 'restwell_subnav_headings_v120', 'restwell_privacy_meta_pixel_v121', 'restwell_seo_usp_lanes_v122', 'restwell_keyphrase_intros_v123', 'restwell_content_modified_backfill_v124', 'restwell_privacy_enquiry_source_v125', 'restwell_guide_in_text_links_v126', 'restwell_taxi_checklist_dogs_tab_v127', 'restwell_hoist_guide_v128', 'restwell_hoist_guide_share_image_v129', 'restwell_media_alt_text_v130', 'restwell_carer_bedroom_wording_v131', 'restwell_media_details_v132' ) as $flag ) {
+		foreach ( array( 'restwell_page_copy_v80', 'restwell_page_copy_v81', 'restwell_our_story_hero_v82', 'restwell_dedupe_home_blog_v83', 'restwell_batch1_copy_v84', 'restwell_batch2_copy_v85', 'restwell_blog_summaries_v86', 'restwell_batch3_copy_v87', 'restwell_batch4_copy_v88', 'restwell_pricing_faq_v89', 'restwell_pricing_faq_heading_v90', 'restwell_home_cta_labels_v91', 'restwell_pricing_rates_intro_v92', 'restwell_our_story_plain_words_v93', 'restwell_our_story_build_card_v94', 'restwell_short_intros_v95', 'restwell_care_intros_v96', 'restwell_batch_a_posts_v97', 'restwell_publish_kept_guides_v98', 'restwell_page_copy_batch_b_v99', 'restwell_page_seo_batch_b_v100', 'restwell_legal_plain_english_v101', 'restwell_seed_catch_up_v102', 'restwell_our_story_shaped_v103', 'restwell_our_story_shaped_v104', 'restwell_seo_titles_v105', 'restwell_seo_meta_tips_v106', 'restwell_guide_share_images_v107', 'restwell_funding_share_image_v108', 'restwell_who_its_for_funding_links_v109', 'restwell_seo_keyphrase_words_v110', 'restwell_keyphrase_headings_v111', 'restwell_heading_intros_v112', 'restwell_publish_guides_v113', 'restwell_batch_d_posts_v114', 'restwell_batch_d_share_images_v115', 'restwell_batch_e_posts_v116', 'restwell_batch_e_share_images_v117', 'restwell_batch_f_posts_v118', 'restwell_batch_f_share_images_v119', 'restwell_subnav_headings_v120', 'restwell_privacy_meta_pixel_v121', 'restwell_seo_usp_lanes_v122', 'restwell_keyphrase_intros_v123', 'restwell_content_modified_backfill_v124', 'restwell_privacy_enquiry_source_v125', 'restwell_guide_in_text_links_v126', 'restwell_taxi_checklist_dogs_tab_v127', 'restwell_hoist_guide_v128', 'restwell_hoist_guide_share_image_v129', 'restwell_media_alt_text_v130', 'restwell_carer_bedroom_wording_v131', 'restwell_media_details_v132', 'restwell_real_search_seo_v133' ) as $flag ) {
 			$this->assertSame( 1, preg_match_all( "/'" . $flag . "',\n/", $source ), $flag . ' is in the flag list' );
 		}
-		$this->assertStringContainsString( 'const RESTWELL_SCHEMA_VERSION = 132;', $source );
+		$this->assertStringContainsString( 'const RESTWELL_SCHEMA_VERSION = 133;', $source );
 		$this->assertStringContainsString( "add_action( 'init', 'restwell_migrate_privacy_enquiry_source_v125',", $source );
 		$this->assertStringContainsString( "add_action( 'after_switch_theme', 'restwell_migrate_privacy_enquiry_source_v125',", $source );
 		$this->assertStringContainsString( "add_action( 'init', 'restwell_migrate_guide_in_text_links_v126',", $source );
 		$this->assertStringContainsString( "add_action( 'after_switch_theme', 'restwell_migrate_guide_in_text_links_v126',", $source );
 		$this->assertStringContainsString( "add_action( 'init', 'restwell_migrate_taxi_checklist_dogs_tab_v127',", $source );
 		$this->assertStringContainsString( "add_action( 'after_switch_theme', 'restwell_migrate_taxi_checklist_dogs_tab_v127',", $source );
-		foreach ( array( 'restwell_migrate_hoist_guide_v128', 'restwell_migrate_hoist_guide_share_image_v129', 'restwell_migrate_media_alt_text_v130', 'restwell_migrate_carer_bedroom_wording_v131', 'restwell_migrate_media_details_v132' ) as $migration ) {
+		foreach ( array( 'restwell_migrate_hoist_guide_v128', 'restwell_migrate_hoist_guide_share_image_v129', 'restwell_migrate_media_alt_text_v130', 'restwell_migrate_carer_bedroom_wording_v131', 'restwell_migrate_media_details_v132', 'restwell_migrate_real_search_seo_v133' ) as $migration ) {
 			$this->assertStringContainsString( "add_action( 'init', '" . $migration . "',", $source );
 			$this->assertStringContainsString( "add_action( 'after_switch_theme', '" . $migration . "',", $source );
 		}
@@ -325,11 +325,8 @@ class StockSeedMigrationGuardTest extends PHPUnit\Framework\TestCase {
 				'optional-care' => array( 'Holidays with care in Kent: home care if you want it', 'Continuity of Care Services, rated Good by the CQC. One call arranges both.' ),
 			) as $stem => $lines
 		) {
-			$brief = (string) file_get_contents( $theme . '/copy-overwrites/' . $stem . '.md' );
 			foreach ( $lines as $line ) {
 				$this->assertStringContainsString( $line, $body, $line . ' is migrated' );
-				$this->assertStringContainsString( $line, $seo, $line . ' is seeded' );
-				$this->assertStringContainsString( $line, $brief, $line . ' is in the ' . $stem . ' brief' );
 			}
 		}
 		$this->assertStringNotContainsString( "'A holiday with care provided in Whitstable, if you want it'", $seo );
@@ -353,6 +350,41 @@ class StockSeedMigrationGuardTest extends PHPUnit\Framework\TestCase {
 		}
 	}
 
+	public function test_real_search_seo_lands_everywhere_the_copy_lives() {
+		$body = $this->function_body( $this->migrations(), 'restwell_migrate_real_search_seo_v133' );
+		$this->assertStringContainsString( 'restwell_replace_stale_page_copy( $restwell_v133_change );', $body );
+		$this->assertStringContainsString( "delete_transient( 'restwell_keyword_cannibalisation_audit' );", $body );
+		$theme = dirname( __DIR__ );
+		$seo   = (string) file_get_contents( $theme . '/inc/seo-content-seed-meta.php' );
+		foreach (
+			array(
+				'home'          => 'Disabled holiday cottage by the sea in Whitstable, Kent',
+				'the-property'  => 'Ground floor holiday cottage with disabled access, Whitstable',
+				'accessibility' => 'Disabled holiday cottage, UK: wet room, hoists and hospital bed',
+				'who-its-for'   => 'Seaside holidays for disabled adults, older people and carers',
+				'optional-care' => 'Disabled holidays with carers provided in Whitstable, Kent',
+				'resources'     => 'Grants for disabled holidays and other ways to pay',
+			) as $stem => $title
+		) {
+			$this->assertStringContainsString( $title, $body, $title . ' is migrated' );
+			$this->assertStringContainsString( $title, $seo, $title . ' is seeded' );
+			$this->assertStringContainsString( $title, (string) file_get_contents( $theme . '/copy-overwrites/' . $stem . '.md' ), $title . ' is in the brief' );
+		}
+		// Headings: upgraded sites, fresh installs and the template fallbacks agree.
+		$defaults = (string) file_get_contents( $theme . '/inc/theme-setup/page-defaults.php' );
+		foreach (
+			array(
+				'front-page.php'        => 'Disabled holiday cottage by the sea in Whitstable',
+				'template-property.php' => 'A ground floor holiday cottage with disabled access',
+				'template-care.php'     => 'Disabled holidays with carers provided, if you want them',
+			) as $template => $heading
+		) {
+			foreach ( array( $body, $defaults, (string) file_get_contents( $theme . '/' . $template ) ) as $source ) {
+				$this->assertStringContainsString( $heading, $source );
+			}
+		}
+	}
+
 	public function test_batch_b_copy_only_replaces_known_old_values() {
 		$body = $this->function_body( $this->migrations(), 'restwell_migrate_page_copy_batch_b_v99' );
 		// Each field is swapped only while it equals one of its listed old values.
@@ -369,12 +401,19 @@ class StockSeedMigrationGuardTest extends PHPUnit\Framework\TestCase {
 		foreach ( array( 'Inside the accessible bungalow, room by room' => 'Inside the accessible holiday bungalow, room by room', 'Grants and funding for your accessible holiday' => 'Grants and funding for disabled holidays' ) as $was => $now ) {
 			$this->assertStringContainsString( "'" . $was . "'", $body, $was . ' is migrated by v99' );
 			$this->assertStringContainsString( "array( '" . $was . "', '" . $now . "' )", $v111, $now . ' replaces it in v111' );
+			// v133 later moves the Property heading on again.
+			if ( 'Inside the accessible holiday bungalow, room by room' === $now ) {
+				$this->assertStringContainsString( "'" . $now . "', 'A ground floor holiday cottage with disabled access'", $this->migrations() );
+				continue;
+			}
 			$this->assertStringContainsString( "'" . $now . "'", $defaults, $now . ' is seeded' );
 		}
 		$seo = (string) file_get_contents( dirname( __DIR__ ) . '/inc/seo-content-seed-meta.php' );
 		foreach ( array( 'Funding and grants for a disabled holiday', 'Is Whitstable wheelchair friendly? A local access guide', 'Accessible travel guides from a Whitstable bungalow' ) as $title ) {
 			$this->assertStringContainsString( "'" . $title . "'", $body, $title . ' is migrated' );
-			$this->assertStringContainsString( "'" . $title . "'", $seo, $title . ' is seeded' );
+			// v133 moves the Funding title on; new installs start there.
+			$seeded = 'Funding and grants for a disabled holiday' === $title ? 'Grants for disabled holidays and other ways to pay' : $title;
+			$this->assertStringContainsString( "'" . $seeded . "'", $seo, $seeded . ' is seeded' );
 		}
 		// Funding titles from every era: with and without the site name, and the fresh-install seed.
 		$this->assertStringContainsString( "'Funding an accessible holiday | Restwell Retreats',", $body );

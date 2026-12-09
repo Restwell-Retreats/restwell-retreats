@@ -41,6 +41,8 @@ function restwell_build_csp_directives() {
 		'https://analytics.tiktok.com',
 		// Meta Pixel, consent-gated.
 		'https://connect.facebook.net',
+		// Ahrefs Web Analytics, cookieless.
+		'https://analytics.ahrefs.com',
 	);
 	if ( '' !== $nonce ) {
 		$script_src[] = "'nonce-" . $nonce . "'";
@@ -58,6 +60,7 @@ function restwell_build_csp_directives() {
 		// Meta Pixel config and the PageView beacon (www.facebook.com/tr).
 		'https://connect.facebook.net',
 		'https://www.facebook.com',
+		'https://analytics.ahrefs.com',
 	);
 
 	$directives = array(

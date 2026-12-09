@@ -6,11 +6,11 @@
 
 ## Title
 
-A disabled holiday cottage with a wet room and hoist
+Disabled holiday cottage, UK: wet room, hoists and hospital bed
 
 ## Meta description
 
-Looking for disabled holiday accommodation in the UK? Our Whitstable cottage has a level wet room, a 965mm front door and hoists that take 180kg.
+A disabled holiday cottage in Whitstable, UK, with a level wet room, ceiling and mobile hoists and a hospital-style profiling bed. Every measurement is here.
 
 ## H1 (`acc_heading`)
 

@@ -118,6 +118,11 @@ function restwell_seo_sitewide_handle_save() {
 	$metricool_hash = strtolower( preg_replace( '/[^0-9A-Za-z]/', '', $metricool_hash ) );
 	update_option( 'restwell_metricool_hash', $metricool_hash );
 
+	$ahrefs_key = isset( $_POST['restwell_ahrefs_analytics_key'] )
+		? sanitize_text_field( wp_unslash( $_POST['restwell_ahrefs_analytics_key'] ) )
+		: '';
+	update_option( 'restwell_ahrefs_analytics_key', function_exists( 'restwell_analytics_sanitize_ahrefs_key' ) ? restwell_analytics_sanitize_ahrefs_key( $ahrefs_key ) : '' );
+
 	$tiktok_pixel_id = isset( $_POST['restwell_tiktok_pixel_id'] )
 		? sanitize_text_field( wp_unslash( $_POST['restwell_tiktok_pixel_id'] ) )
 		: '';

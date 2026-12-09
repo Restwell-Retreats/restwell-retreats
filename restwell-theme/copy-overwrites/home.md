@@ -12,11 +12,11 @@
 
 ## Title
 
-Disabled holiday cottage in Whitstable, Kent, care optional
+Disabled holiday cottage by the sea in Whitstable, Kent
 
 ## Meta description
 
-An accessible holiday cottage by the sea in Whitstable, Kent, with a level wet room and hoist. It sleeps five, and home care is there if you want it.
+A disabled holiday cottage by the sea in Whitstable, Kent, with a level wet room and ceiling hoist. It sleeps five, and home care is there if you want it.
 
 ## H1 (`hero_heading`)
 

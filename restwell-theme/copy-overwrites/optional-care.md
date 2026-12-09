@@ -6,15 +6,15 @@
 
 ## Title
 
-Holidays with care in Kent: home care if you want it
+Disabled holidays with carers provided in Whitstable, Kent
 
 ## Meta description
 
-Our holiday bungalow is in Whitstable. Home care comes from our sister company, Continuity of Care Services, rated Good by the CQC. One call arranges both.
+Disabled holidays in Whitstable with carers provided if you want them. Our sister company, Continuity of Care Services, rated Good by the CQC, quotes for care.
 
 ## H1 (`care_heading`)
 
-Holidays with care provided, if you want it
+Disabled holidays with carers provided, if you want them
 
 ## Intro (`care_intro`)
 

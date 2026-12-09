@@ -58,6 +58,34 @@ function restwell_analytics_meta_pixel_id_for_loader() {
 	return 'consent_gated' === restwell_get_analytics_load_mode() ? restwell_analytics_meta_pixel_id_sanitized() : '';
 }
 
+// Ahrefs Web Analytics sets no cookies and stores nothing on the device, so it loads without the consent banner.
+const RESTWELL_AHREFS_ANALYTICS_DEFAULT_KEY = 'fyAaVYq/AXItMPUy4MeeDQ';
+
+function restwell_analytics_sanitize_ahrefs_key( $key ) {
+	$key = trim( (string) $key );
+	return preg_match( '#^[A-Za-z0-9+/=_-]{10,64}$#', $key ) ? $key : '';
+}
+
+// An empty saved value switches it off.
+function restwell_analytics_ahrefs_key_sanitized() {
+	return restwell_analytics_sanitize_ahrefs_key( get_option( 'restwell_ahrefs_analytics_key', RESTWELL_AHREFS_ANALYTICS_DEFAULT_KEY ) );
+}
+
+function restwell_output_ahrefs_analytics() {
+	$key = restwell_analytics_ahrefs_key_sanitized();
+	if ( is_admin() || '' === $key || ! function_exists( 'wp_print_script_tag' ) ) {
+		return;
+	}
+	wp_print_script_tag(
+		array(
+			'src'      => 'https://analytics.ahrefs.com/analytics.js',
+			'data-key' => $key,
+			'async'    => true,
+		)
+	);
+}
+add_action( 'wp_head', 'restwell_output_ahrefs_analytics', 20 );
+
 function restwell_analytics_use_footer_loader() {
 	if ( 'head' === restwell_get_analytics_load_mode() ) {
 		return false;

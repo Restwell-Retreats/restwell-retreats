@@ -42,7 +42,7 @@ $prop_paras = static function ( $text ) {
 	);
 };
 
-$restwell_prop_heading = $prop_heading( 'prop_hero_heading', 'Inside the accessible holiday bungalow, room by room' );
+$restwell_prop_heading = $prop_heading( 'prop_hero_heading', 'A ground floor holiday cottage with disabled access' );
 $restwell_prop_intro   = $prop_txt(
 	'prop_hero_subtitle',
 	'Here’s a walk round Restwell, room by room. It’s a wheelchair accessible holiday bungalow on a quiet street in Whitstable, with every room on one level. It has two bedrooms and space for up to five people.'

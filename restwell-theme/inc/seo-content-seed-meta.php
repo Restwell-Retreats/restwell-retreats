@@ -13,24 +13,24 @@ function restwell_get_seo_meta_defaults_by_slug() {
 			'focus_keyphrase'  => 'how to book a stay at restwell',
 		),
 		'home'                  => array(
-			'meta_title'       => 'Disabled holiday cottage in Whitstable, Kent, care optional',
-			'meta_description' => 'An accessible holiday cottage by the sea in Whitstable, Kent, with a level wet room and hoist. It sleeps five, and home care is there if you want it.',
-			'focus_keyphrase'  => 'disabled holiday cottages kent',
+			'meta_title'       => 'Disabled holiday cottage by the sea in Whitstable, Kent',
+			'meta_description' => 'A disabled holiday cottage by the sea in Whitstable, Kent, with a level wet room and ceiling hoist. It sleeps five, and home care is there if you want it.',
+			'focus_keyphrase'  => 'disabled holiday cottages by the sea',
 		),
 		'the-property'          => array(
-			'meta_title'       => 'Wheelchair accessible holiday bungalow in Whitstable',
-			'meta_description' => 'Look round our wheelchair accessible holiday bungalow, room by room: two bedrooms, a level wet room, a kitchen you can wheel under and a level garden.',
-			'focus_keyphrase'  => 'wheelchair accessible holiday bungalow',
+			'meta_title'       => 'Ground floor holiday cottage with disabled access, Whitstable',
+			'meta_description' => 'Look round our holiday cottage with disabled access. Every room is on the ground floor: two bedrooms, a level wet room, a wheel-under kitchen and a garden.',
+			'focus_keyphrase'  => 'holiday cottage with disabled access',
 		),
 		'accessibility'         => array(
-			'meta_title'       => 'A disabled holiday cottage with a wet room and hoist',
-			'meta_description' => 'Looking for disabled holiday accommodation in the UK? Our Whitstable cottage has a level wet room, a 965mm front door and hoists that take 180kg.',
+			'meta_title'       => 'Disabled holiday cottage, UK: wet room, hoists and hospital bed',
+			'meta_description' => 'A disabled holiday cottage in Whitstable, UK, with a level wet room, ceiling and mobile hoists and a hospital-style profiling bed. Every measurement is here.',
 			'focus_keyphrase'  => 'disabled holiday cottage with wet room and hoists',
 		),
 		'who-its-for'           => array(
-			'meta_title'       => 'Respite holidays in Kent for disabled adults and carers',
-			'meta_description' => 'A private adapted bungalow in Whitstable, Kent, that sleeps five. A short break or respite holiday for disabled adults and the people who care for them.',
-			'focus_keyphrase'  => 'respite holidays in kent',
+			'meta_title'       => 'Seaside holidays for disabled adults, older people and carers',
+			'meta_description' => 'Holidays by the sea in Whitstable for disabled adults, older people with limited mobility and their carers. Our private holiday home sleeps five.',
+			'focus_keyphrase'  => 'holidays for disabled adults',
 		),
 		'pricing'               => array(
 			'meta_title'       => 'Accessible holiday prices at Restwell Retreats, Whitstable',
@@ -53,9 +53,9 @@ function restwell_get_seo_meta_defaults_by_slug() {
 			'focus_keyphrase'  => 'restwell faq',
 		),
 		'resources'             => array(
-			'meta_title'       => 'Funding and grants for a disabled holiday',
+			'meta_title'       => 'Grants for disabled holidays and other ways to pay',
 			'meta_description' => 'Holiday grants for disabled adults and carers, plus council and NHS funding. Here’s what each covers, and the paperwork we can send your funder.',
-			'focus_keyphrase'  => 'funding and grants for disabled holidays',
+			'focus_keyphrase'  => 'grants for disabled holidays',
 		),
 		'blog'                  => array(
 			'meta_title'       => 'Accessible travel guides from a Whitstable bungalow',
@@ -68,9 +68,9 @@ function restwell_get_seo_meta_defaults_by_slug() {
 			'focus_keyphrase'  => 'restwell retreats',
 		),
 		'optional-care'         => array(
-			'meta_title'       => 'Holidays with care in Kent: home care if you want it',
-			'meta_description' => 'Our holiday bungalow is in Whitstable. Home care comes from our sister company, Continuity of Care Services, rated Good by the CQC. One call arranges both.',
-			'focus_keyphrase'  => 'holidays with care',
+			'meta_title'       => 'Disabled holidays with carers provided in Whitstable, Kent',
+			'meta_description' => 'Disabled holidays in Whitstable with carers provided if you want them. Our sister company, Continuity of Care Services, rated Good by the CQC, quotes for care.',
+			'focus_keyphrase'  => 'disabled holidays with carers provided',
 		),
 		'guest-guide'                              => array(
 			'meta_title'       => 'Restwell guest guide for confirmed stays',

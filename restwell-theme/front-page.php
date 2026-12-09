@@ -14,8 +14,8 @@ $hero_alt = ( $home_id > 0 && function_exists( 'restwell_page_hero_image_alt' ) 
 	: restwell_theme_image_alt( 'stock/restwell-whitstable-promenade-golden-hour.jpg' );
 
 $hero_heading = function_exists( 'restwell_page_content_text' )
-	? restwell_page_content_text( $home_id, 'hero_heading', 'Accessible holiday cottage in Whitstable, Kent' )
-	: 'Accessible holiday cottage in Whitstable, Kent';
+	? restwell_page_content_text( $home_id, 'hero_heading', 'Disabled holiday cottage by the sea in Whitstable' )
+	: 'Disabled holiday cottage by the sea in Whitstable';
 $hero_intro   = function_exists( 'restwell_page_content_text' )
 	? restwell_page_content_text(
 		$home_id,
