@@ -1,6 +1,3 @@
-/**
- * Restwell Retreats — FAQ filters, explore pills, CTA analytics (vanilla JS).
- */
 (function () {
 	'use strict';
 
@@ -82,11 +79,6 @@
 		}
 	}
 
-	/**
-	 * FAQ category filter tabs.
-	 * Reads data-category on .faq-item <details> elements and toggles visibility
-	 * based on the active .faq-filter-pill[data-filter] button.
-	 */
 	function initFaqTabs() {
 		var filterGroup = document.querySelector('.faq-filter');
 		if (!filterGroup) return;
@@ -129,11 +121,9 @@
 			});
 		});
 
-		// Initialise: "all" active.
 		setActivePill(pills[0]);
 		filterItems('all');
 
-		// Track FAQ expansions on FAQ template lists.
 		if (typeof window.gtag === 'function') {
 			items.forEach(function (item) {
 				item.addEventListener('toggle', function () {
@@ -148,9 +138,6 @@
 		}
 	}
 
-	/**
-	 * Keep aria-expanded in sync on FAQ <details> summaries for assistive tech.
-	 */
 	function initFaqToggleA11y() {
 		var items = document.querySelectorAll('.faq-item');
 		if (!items.length) {
@@ -169,9 +156,7 @@
 	}
 
 
-	/**
-	 * Shared phone validation (mirrors restwell_validate_submission_phone()).
-	 */
+	/* Mirrors restwell_validate_submission_phone(). */
 	function isPlausiblePhone(value) {
 		var v = String(value || '').trim();
 		if (!v) {
@@ -195,9 +180,6 @@
 	}
 
 
-	/**
-	 * FAQ "Ask a question" form: inline validation on blur and submit.
-	 */
 	function initFaqQuestionFormValidation() {
 		var form = document.querySelector('.restwell-faq-question-form');
 		if (!form) return;
@@ -296,10 +278,6 @@
 
 
 
-	/**
-	 * Scroll-depth tracking for content engagement.
-	 * Fires once each at 25%, 50%, 75%, and 90%.
-	 */
 	function initScrollDepthTracking() {
 		if (typeof window.gtag !== 'function') {
 			return;
@@ -340,10 +318,6 @@
 
 
 
-	/**
-	 * GA4: secondary page-view-style events (property, accessibility spec).
-	 * Micro-conversions: tel / mailto (no PII in parameters).
-	 */
 	function initRestwellGa4SecondaryEvents() {
 		if (typeof window.gtag !== 'function') {
 			return;
@@ -356,7 +330,7 @@
 				page_path: path,
 			});
 		}
-		// Access statement only — not /accessibility-policy/.
+		// The access statement only, not /accessibility-policy/.
 		if (pathNorm === '/accessibility') {
 			window.gtag('event', 'accessibility_spec_viewed', {
 				user_type: 'guest',
@@ -390,10 +364,7 @@
 		);
 	}
 
-	/**
-	 * GA4: log CTA clicks when gtag is present (measurement ID from theme SEO settings).
-	 * Event name: restwell_cta_click. Parameter: cta_id (from data-cta).
-	 */
+	/* Event restwell_cta_click, parameter cta_id (from data-cta). */
 	function initRestwellCtaAnalytics() {
 		document.addEventListener(
 			'click',
@@ -485,15 +456,15 @@
 			}
 		}
 
-		// Chrome (header solidify, dropdowns, mobile sheet, FAQ, lightbox)
-		// lives in shared.js. Do not re-bind here — dual handlers fight the concept markup.
+		// Header, dropdowns, mobile sheet, FAQ and lightbox are bound in
+		// shared.js; binding them here too makes the handlers fight.
 		safeInit('initExploreFilter', initExploreFilter);
-		// Legacy FAQ markup (details / .faq-filter-pill) until every template is concept-ported.
+		// Older FAQ markup (details / .faq-filter-pill) that some templates
+		// still use.
 		safeInit('initFaqTabs', initFaqTabs);
 		safeInit('initFaqToggleA11y', initFaqToggleA11y);
 		safeInit('initFaqQuestionFormValidation', initFaqQuestionFormValidation);
 
-		// Non-critical analytics and reveal effects run after the initial paint window.
 		runWhenIdle(function () {
 			safeInit('initRestwellGa4SecondaryEvents', initRestwellGa4SecondaryEvents);
 			safeInit('initRestwellCtaAnalytics', initRestwellCtaAnalytics);

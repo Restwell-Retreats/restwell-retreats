@@ -1,10 +1,6 @@
 <?php
 /**
  * Template Name: Optional Care
- *
- * Optional care template.
- *
- * @package Restwell_Retreats
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -106,14 +102,6 @@ if ( empty( $care_faq_items ) ) {
 	$care_faq_items = array_values( $care_faq_live );
 }
 
-/**
- * Link a known phrase inside already-escaped HTML.
- *
- * @param string $escaped Escaped plain text.
- * @param string $phrase  Phrase to wrap.
- * @param string $url     Absolute or site URL.
- * @return string
- */
 $care_link_phrase = static function ( $escaped, $phrase, $url ) {
 	$needle = esc_html( $phrase );
 	if ( '' === $needle || false === strpos( $escaped, $needle ) ) {
@@ -127,11 +115,7 @@ $care_link_phrase = static function ( $escaped, $phrase, $url ) {
 
 <main id="main-content">
 <?php
-// Built only from sections the rest of the site already uses, so the page
-// doesn't read as a different site: the interior photo hero,
-// the subnav, Who It's For's photo cards and pull quote, How It Works' split
-// with facts and its route of steps. Large photos come from the professional
-// shoot only.
+// Build only from sections the rest of the site already uses.
 get_template_part(
 	'template-parts/concept/photo-hero',
 	null,
@@ -242,7 +226,7 @@ $care_day_photos = array(
 		<h2 id="care-quote-h" class="sr-only"><?php esc_html_e( 'What a support team lead wrote', 'restwell-retreats' ); ?></h2>
 		<figure class="pull-quote">
 		  <span class="pull-quote__mark" aria-hidden="true">&ldquo;</span>
-		  <?php /* Consecutive words from G.G.'s Google review (docs/guest-reviews-bank.md). */ ?>
+		  <?php /* Verbatim from G.G.'s Google review (docs/guest-reviews-bank.md). */ ?>
 		  <blockquote class="pull-quote__text">The setup also works perfectly for support workers. The second bedroom provides a comfortable space for day support, and the adjustable armchair is ideal for a waking night carer, offering great comfort throughout their shift.</blockquote>
 		  <figcaption class="pull-quote__cite">G.G.<span class="pull-quote__role"><?php esc_html_e( 'Support team lead · Google review', 'restwell-retreats' ); ?></span></figcaption>
 		</figure>

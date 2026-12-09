@@ -12,12 +12,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Register CRM exporters for Tools → Export Personal Data.
- *
- * @param array<string, array<string, mixed>> $exporters Exporters.
- * @return array<string, array<string, mixed>>
- */
 function restwell_crm_privacy_register_exporters( array $exporters ): array {
 	$exporters['restwell-crm-enquiries'] = array(
 		'exporter_friendly_name' => __( 'Restwell enquiries', 'restwell-retreats' ),
@@ -35,13 +29,7 @@ function restwell_crm_privacy_register_exporters( array $exporters ): array {
 }
 add_filter( 'wp_privacy_personal_data_exporters', 'restwell_crm_privacy_register_exporters' );
 
-/**
- * Export enquiry rows for an email (includes care/access — this is the subject’s own data).
- *
- * @param string $email_address Email.
- * @param int    $page          Page (unused; small tables).
- * @return array{data: array<int, array<string, mixed>>, done: bool}
- */
+// Includes care/access notes: this is the subject's own data.
 function restwell_crm_privacy_export_enquiries( string $email_address, int $page = 1 ): array {
 	unset( $page );
 	global $wpdb;
@@ -94,13 +82,6 @@ function restwell_crm_privacy_export_enquiries( string $email_address, int $page
 	);
 }
 
-/**
- * Export FAQ rows for an email.
- *
- * @param string $email_address Email.
- * @param int    $page          Page.
- * @return array{data: array<int, array<string, mixed>>, done: bool}
- */
 function restwell_crm_privacy_export_faq( string $email_address, int $page = 1 ): array {
 	unset( $page );
 	global $wpdb;
@@ -145,13 +126,6 @@ function restwell_crm_privacy_export_faq( string $email_address, int $page = 1 )
 	);
 }
 
-/**
- * Export guest-guide rows for an email.
- *
- * @param string $email_address Email.
- * @param int    $page          Page.
- * @return array{data: array<int, array<string, mixed>>, done: bool}
- */
 function restwell_crm_privacy_export_guests( string $email_address, int $page = 1 ): array {
 	unset( $page );
 	global $wpdb;
@@ -196,14 +170,7 @@ function restwell_crm_privacy_export_guests( string $email_address, int $page = 
 	);
 }
 
-/**
- * CRM subject-access export (CSV of matching enquiry rows).
- *
- * Care / accessibility columns are included on purpose: only CRM managers
- * (Administrator / Editor / Author roles granted CRM access) can run this,
- * and SAR fulfilment needs the same special-category notes staff already see
- * on the enquiry screen. Bulk CSV export remains separately gated.
- */
+// Includes care/access columns on purpose: SAR fulfilment needs them, and only CRM managers can run this.
 function restwell_crm_handle_dsr_export(): void {
 	if ( ! restwell_crm_can_manage() ) {
 		wp_die( esc_html__( 'Insufficient permissions.', 'restwell-retreats' ) );

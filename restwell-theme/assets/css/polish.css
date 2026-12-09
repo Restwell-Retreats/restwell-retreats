@@ -1,35 +1,24 @@
-/**
- * Refinements to the established Restwell classic theme.
- * Keep the photo heroes, fonts and coastal palette; improve detail and reflow.
- */
+/* Loaded last in the bundle, so these rules win over shared.css. */
 
-/* Intrinsic widths of long email links/select options must not expand the grid. */
+/* minmax(0, 1fr): long email links and select options must not widen the grid. */
 .layout-sidebar { grid-template-columns: minmax(0, 1fr); }
 .layout-sidebar > *, .sidebar-card, .field, .form-step, fieldset { min-width: 0; }
 .sidebar-card a, .site-footer a, .prose a { overflow-wrap: anywhere; }
 .field input, .field select, .field textarea { min-width: 0; max-width: 100%; }
-/* Steps size to their labels so the connector lines run the full gap between
-   the circles. */
 .step-indicator__item { min-width: 0; flex: 0 1 auto; }
 .step-indicator__connector { min-width: var(--space-2); }
 .multistep,
 .field :is(input, select, textarea),
 .faq-item__trigger {
-  /* Extra room only: html's scroll-padding-top already clears the header,
-     admin bar and --space-3, so this lands them --space-8 under the header. */
+  /* Extra room only: html's scroll-padding-top already clears the header. */
   scroll-margin-top: var(--space-5);
 }
 
-/* Filters scroll in one row on phones like the subnav; each
-   tab still takes focus, and scroll-margin-inline brings it into view. */
-
-/* A little more separation makes a question's expanded state easier to scan. */
 .faq-item__trigger { gap: var(--space-4); }
 .faq-item__icon { flex-shrink: 0; }
 .faq-item.is-open { border-bottom-color: color-mix(in srgb, var(--deep-teal) 28%, transparent); }
 .faq-item__trigger:hover { color: var(--warm-gold-text); }
 
-/* A deliberate form footer. (The contact card colour is set in shared.css.) */
 .form-actions { padding-top: var(--space-3); }
 .field-error { line-height: var(--leading-snug); }
 .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible {
@@ -40,13 +29,12 @@
 .availability-unavailable .section-head { flex: 1 1 28rem; margin-bottom: 0; }
 .availability-unavailable > .btn { flex-shrink: 0; }
 
-/* Ensure prose has a reading measure, and retain visible keyboard outlines. */
 .prose { overflow-wrap: break-word; }
 .site-footer__cookie-settings, .site-footer nav a { min-height: 2.75rem; display: inline-flex; align-items: center; }
 .subnav__list { scroll-padding-inline: var(--space-5); }
 .subnav a:focus-visible { outline-offset: -3px; }
 
-/* Inline links must wrap naturally: WCAG's inline-text target exception applies. */
+/* Inline links wrap: WCAG's inline-text target exception applies. */
 .prose--wide a,
 .content-prose a,
 .lede .text-link,
@@ -56,7 +44,6 @@
   min-height: 0;
 }
 
-/* Give long articles a deliberate reading column and consistent editorial rhythm. */
 .blog-article__inner { max-width: min(70ch, 52rem); }
 .blog-article .blog-meta {
   gap: 0.65rem 1rem;
@@ -77,10 +64,7 @@
 .prose .wp-block-table { max-width: 100%; overflow-x: auto; }
 .prose table { width: 100%; border-collapse: collapse; font-size: 0.9375em; }
 .prose caption { text-align: left; font-weight: 600; color: var(--deep-teal); padding-block: 0.75rem; }
-/* break-word, not anywhere: "anywhere" lowers each cell's minimum width to one
-   letter, so on phones the table squeezed columns and split words mid-word
-   ("Sectio / n", "Emerg / ency"). break-word sizes columns to whole words and
-   only splits a word that can't fit at all. */
+/* break-word, not anywhere: anywhere lets phone tables split words mid-word. */
 .prose :is(th, td) { padding: 0.85rem; text-align: left; vertical-align: top; border-bottom: 1px solid #d5e1e2; overflow-wrap: break-word; }
 .prose thead { background: var(--deep-teal); color: #fff; }
 .prose tbody tr:nth-child(even) { background: var(--bg-subtle); }
@@ -89,12 +73,11 @@
   .prose :is(th, td) { padding: 0.65rem 0.45rem; }
 }
 
-/* Practical arrival information, quick navigation and readable checklists. */
 .gg-jump-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 0 2rem; }
 .gg-jump-links a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.5rem 1rem; border: 1px solid #c9d8da; border-radius: 2rem; color: var(--deep-teal); font-weight: 600; text-decoration: none; }
 .gg-jump-links a:hover { background: var(--bg-subtle); border-color: var(--deep-teal); }
 .gg-cards > li, .gg-cards .info-card { min-width: 0; }
-.gg-cards { align-items: stretch; } /* start left ragged card heights and uneven row gaps */
+.gg-cards { align-items: stretch; }
 .gg-cards > li > .info-card { height: 100%; }
 .gg-cards .info-card { overflow-wrap: anywhere; box-shadow: none; }
 .gg-checklist { padding-left: 1.25rem; list-style: disc; }
@@ -105,7 +88,7 @@
 .gg-contact h3 { margin-bottom: 0.5rem; }
 .gg-contact p { margin-bottom: 0; max-width: 60ch; }
 .gg-contact .btn { flex-shrink: 0; }
-/* Extra room on top of html's scroll-padding-top (header + --space-3). */
+/* Extra room on top of html's scroll-padding-top. */
 .gg-cards h3[id] { scroll-margin-top: var(--space-16); }
 .otp-box { gap: clamp(0.25rem, 1.5vw, 0.75rem); }
 .otp-box input { min-width: 0; width: min(2.75rem, 13%); }
@@ -129,15 +112,6 @@
 .gg-preview-note { padding-block: 1rem; }
 .gg-preview-note .lede { margin: 0; font-size: 0.875rem; }
 
-/* -------------------------------------------------------------------------- */
-/* Finishing pass: titles, reading measure, post-hero air                     */
-/* -------------------------------------------------------------------------- */
-
-/*
- * Interior photo heroes keep the coastal treatment. A slightly smaller title,
- * using the full copy column, keeps long H1s on one line from tablet up
- * without covering more of the photo.
- */
 .hero.hero--interior .hero__text h1 {
   max-width: 100%;
   font-size: var(--type-h1-interior);
@@ -158,8 +132,7 @@
   /* The intro's width is shared with every section (shared.css). */
 }
 
-/* Body copy: about 70–75 characters. Measured in em (--measure-text), not ch:
-   70ch of Inter runs about 88 characters a line. */
+/* Use --measure-text, not ch: 70ch of Inter runs too wide. */
 .prose,
 .prose--wide {
   max-width: min(var(--measure-text), 100%);
@@ -168,12 +141,10 @@
   max-width: min(var(--measure-text), 100%);
 }
 
-/* Stop the first editorial heading stacking h2 margin-top on section padding. */
 .prose > :first-child {
   margin-top: 0;
 }
 
-/* Quiet hover on linked cards only — static cards stay still. */
 a.info-card,
 a.path-card {
   transition: border-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease, transform var(--duration-fast) ease;
@@ -192,12 +163,11 @@ a.path-card:hover {
   }
 }
 
-/* Keep dropdown copy readable over light hero photos (WCAG 1.4.3). */
 .nav__dropdown {
   background: rgb(12, 35, 42);
 }
 
-/* Skip link must appear for :focus as well as :focus-visible (WCAG 2.4.1). */
+/* Show on :focus too, not just :focus-visible (WCAG 2.4.1). */
 .skip-link:focus {
   transform: translateY(0);
   outline: 3px solid var(--deep-teal);
@@ -206,9 +176,7 @@ a.path-card:hover {
   box-shadow: 0 0 0 7px var(--white), 0 10px 28px rgba(9, 26, 32, 0.14);
 }
 
-/* Header enquire chip matches the 2.75rem tap target used elsewhere. Drop
-   the base .btn block padding so it sits at exactly the menu toggle's
-   height instead of 51px beside a 44px circle. */
+/* Drop the block padding so the chip matches the 44px menu toggle. */
 .site-header .btn {
   min-height: 2.75rem;
   padding-block: 0;
@@ -217,12 +185,7 @@ a.path-card:hover {
   min-height: 2.75rem;
 }
 
-/*
- * Phones: keep on-this-page chips in one scrolling row. Wrapped into
- * three sticky rows, they cover headings while you read.
- * WP's admin bar is not sticky below 783px — it scrolls away. A fixed header
- * that still clears 46px leaves a gap of page copy above the logo.
- */
+/* WP's admin bar scrolls away below 783px, so the header needn't clear it. */
 @media screen and (max-width: 782px) {
   .admin-bar .site-header {
     top: calc(var(--banner-h) + var(--admin-bar-header-shift, var(--wp-admin--admin-bar--height, 46px)));
@@ -234,8 +197,7 @@ a.path-card:hover {
     top: calc(var(--header-offset) + var(--admin-bar-header-shift, var(--wp-admin--admin-bar--height, 46px)));
   }
   /* The bar has scrolled away by the time a jump lands, so clear only the
-     header, as for guests. The shift is read when the jump starts, at the top
-     of the page, so adding it landed every jump 46px low. */
+     header. */
   html:has(> body.admin-bar) {
     scroll-padding-top: calc(var(--banner-h) + var(--header-offset) + var(--subnav-h) + var(--space-3));
   }
@@ -282,18 +244,9 @@ a.path-card:hover {
   }
 }
 
-/* The fixed back-to-top FAB (.scroll-top) is transient: it only appears after
- * one viewport of scrolling and fades out at the top, so copy never needs a
- * permanent gutter reserved for it — an 80px right inset would leave a ~265px
- * column that rags every band-teal paragraph on phones. Long full-width CTAs that
- * must clear the FAB get breathing room from their own --band-teal-actions-mt.
- */
+/* No FAB gutter: the back-to-top button is transient, and a permanent inset
+   rags every paragraph. */
 
-/*
- * Phones: short paragraphs ragged into 4-word lines inside the band. Let the
- * browser favour a cleaner break over exact filling (progressive: ignored
- * where unsupported).
- */
 @media (max-width: 767px) {
   .band-teal__stack .lede,
   .band-teal__stack h2 {
@@ -301,12 +254,6 @@ a.path-card:hover {
   }
 }
 
-
-
-/*
- * Photo heroes on phones: one copy column. The two buttons sit side by side
- * so they don't take a whole extra row under the intro.
- */
 @media (max-width: 767px) {
   .hero:not(.hero--interior) h1 {
     font-size: clamp(1.9rem, 1.15rem + 3.6vw, 2.45rem);
@@ -321,7 +268,6 @@ a.path-card:hover {
   }
   .hero__ctas {
     flex-direction: row;
-    /* Phone-wide; on a large phone the pair would otherwise span 600px+. */
     max-width: 26rem;
   }
   .hero__ctas .btn {
@@ -350,7 +296,6 @@ a.path-card:hover {
   }
 }
 
-/* Mosaic lead photo: bias the crop toward the room, not the ceiling. */
 .gallery__item:first-child img {
   object-position: center 70%;
 }
@@ -371,11 +316,6 @@ html.has-cookie-banner body {
   }
 }
 
-/*
- * Interior photo heroes on pale rooms (pricing living room) use the heavy
- * scrim so type stays readable over cream walls. Balance the H1 so
- * “What a stay here costs” does not leave “here costs” as an orphan.
- */
 .hero.hero--interior .hero__text h1 {
   text-wrap: balance;
 }
@@ -386,21 +326,14 @@ html.has-cookie-banner body {
   }
 }
 
-/* Pricing: crop to the furniture, not the floor; hold crumbs over the window.
-   The hero keeps the shared place height so its title sits level with the
-   other interior pages. */
 @media (max-width: 767px) {
   .page-template-template-pricing .hero__media-img {
     object-position: 40% 16%;
   }
 }
 
-/* =========================================================================
-   FAQ accordions. Questions in the serif at a readable size, generous rows,
-   and a bare plus that folds into a minus when open. The answer eases in on
-   the question's left edge instead of jumping. Here, not in shared.css, because the bundle loads polish.css last
-   and its gold hover would otherwise win.
-   ========================================================================= */
+/* Here, not in shared.css: polish.css loads last, so its gold hover would
+   otherwise win. */
 .faq-item__trigger {
   align-items: center;
   gap: var(--space-6);
@@ -468,6 +401,4 @@ html.has-cookie-banner body {
   .faq-item__icon { width: 2rem; height: 2rem; }
   .faq-item__panel { padding-right: 0; }
 }
-/* Stacked (below 900px) the two halves of a split list are one list: both
-   full width. Each shrank to its own text, so their rules ended 100px apart. */
 .faq-list--split > .faq-list__col { align-self: stretch; width: 100%; }

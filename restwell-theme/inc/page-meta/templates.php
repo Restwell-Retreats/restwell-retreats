@@ -1,17 +1,8 @@
 <?php
-/**
- * Page content field schema: remaining public and legal templates.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * How It Works page.
- */
 function restwell_get_how_it_works_field_definitions() {
 	$faq_count = function_exists( 'restwell_get_how_it_works_faq_defaults' )
 		? max( 1, count( restwell_get_how_it_works_faq_defaults() ) )
@@ -99,9 +90,6 @@ function restwell_get_how_it_works_field_definitions() {
 	);
 }
 
-/**
- * Accessibility page.
- */
 function restwell_get_accessibility_field_definitions() {
 	$faq = array(
 		'acc_faq_label'   => restwell_field( __( 'Section eyebrow label', 'restwell-retreats' ) ),
@@ -168,10 +156,7 @@ function restwell_get_accessibility_field_definitions() {
 	);
 }
 
-/**
- * FAQ page. Pairs faq_1_q, faq_1_a ... faq_15_q, faq_15_a.
- * Categories: about | booking | care | local | funding
- */
+/** Categories: about | booking | care | local | funding. */
 function restwell_get_faq_field_definitions() {
 	$faq_section = array();
 	for ( $i = 1; $i <= 15; $i++ ) {
@@ -218,9 +203,6 @@ function restwell_get_faq_field_definitions() {
 	);
 }
 
-/**
- * Pricing page field definitions.
- */
 function restwell_get_pricing_field_definitions() {
 	$faq = array(
 		'pricing_faq_label'   => restwell_field( __( 'FAQ section eyebrow', 'restwell-retreats' ) ),
@@ -270,9 +252,6 @@ function restwell_get_pricing_field_definitions() {
 	);
 }
 
-/**
- * Resources / Funding & support page.
- */
 function restwell_get_resources_field_definitions() {
 	return array(
 		'Header' => array(
@@ -306,9 +285,6 @@ function restwell_get_resources_field_definitions() {
 	);
 }
 
-/**
- * Enquire page.
- */
 function restwell_get_enquire_field_definitions() {
 	return array(
 		'Header' => array(
@@ -331,9 +307,6 @@ function restwell_get_enquire_field_definitions() {
 	);
 }
 
-/**
- * Who It's For page.
- */
 function restwell_get_who_its_for_field_definitions() {
 	return array(
 		'Header' => array(
@@ -406,9 +379,6 @@ function restwell_get_who_its_for_field_definitions() {
 	);
 }
 
-/**
- * Whitstable guide page.
- */
 function restwell_get_whitstable_guide_field_definitions() {
 	return array(
 		'Header' => array(
@@ -443,7 +413,7 @@ function restwell_get_whitstable_guide_field_definitions() {
 			'wg_related_intro'           => restwell_field( __( 'Related reading intro', 'restwell-retreats' ), 'textarea' ),
 			'wg_eating_heading'          => restwell_field( __( 'Eating out heading', 'restwell-retreats' ) ),
 		),
-		// Eight event slots (inc/whats-on.php). Past events hide themselves.
+		// Past events hide themselves.
 		'What’s on' => function_exists( 'restwell_whats_on_field_definitions' ) ? restwell_whats_on_field_definitions() : array(),
 		'CTA' => array(
 			'wg_cta_heading'         => restwell_field( __( 'CTA heading', 'restwell-retreats' ) ),
@@ -458,11 +428,6 @@ function restwell_get_whitstable_guide_field_definitions() {
 	);
 }
 
-/**
- * Page Content Fields shared by Privacy Policy, Terms & Conditions, and Website Accessibility Policy.
- *
- * @return array<string, array<string, array{label:string,type:string}>>
- */
 function restwell_get_legal_policy_field_definitions() {
 	return array(
 		'Hero & summary' => array(
@@ -477,11 +442,6 @@ function restwell_get_legal_policy_field_definitions() {
 	);
 }
 
-/**
- * Optional care page.
- *
- * @return array<string, array<string, array{label:string,type:string}>>
- */
 function restwell_get_care_field_definitions() {
 	$faq = array(
 		'care_faq_label'   => restwell_field( __( 'Section eyebrow label', 'restwell-retreats' ) ),
@@ -556,11 +516,6 @@ function restwell_get_care_field_definitions() {
 	);
 }
 
-/**
- * Our Story page.
- *
- * @return array<string, array<string, array{label:string,type:string}>>
- */
 function restwell_get_our_story_field_definitions() {
 	return array(
 		'Header' => array(

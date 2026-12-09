@@ -9,15 +9,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// 4. STATUS HELPERS
-// ─────────────────────────────────────────────────────────────────────────────
-
-/**
- * Return the defined lead statuses with label and badge colour.
- *
- * @return array<string, array{label: string, color: string}>
- */
 function restwell_crm_statuses(): array {
 	return array(
 		'new'       => array(
@@ -43,12 +34,6 @@ function restwell_crm_statuses(): array {
 	);
 }
 
-/**
- * Render a coloured status badge.
- *
- * @param string $status Status slug.
- * @return string HTML span.
- */
 function restwell_crm_status_badge( string $status ): string {
 	$statuses = restwell_crm_statuses();
 	$label    = $statuses[ $status ]['label'] ?? ucfirst( $status );
@@ -61,12 +46,6 @@ function restwell_crm_status_badge( string $status ): string {
 	);
 }
 
-/**
- * Return SLA badge HTML for stale "new" leads.
- *
- * @param object $row Enquiry row.
- * @return string
- */
 function restwell_crm_sla_badge( object $row ): string {
 	if ( 'new' !== (string) $row->status || empty( $row->submitted_at ) ) {
 		return '';

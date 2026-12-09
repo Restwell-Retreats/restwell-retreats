@@ -1,10 +1,4 @@
 <?php
-/**
- * Blog single template (dynamic post fields).
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -81,8 +75,6 @@ while ( have_posts() ) :
 		<div class="blog-article__main">
 		<p class="blog-meta">
 			<?php
-			// The category chip looked like a button but did nothing; it now
-			// opens that topic's article list, like the topic chips on the blog.
 			$category_url = $category !== '' && function_exists( 'restwell_get_primary_category_id' ) ? get_category_link( restwell_get_primary_category_id( $entry_id ) ) : '';
 			?>
 			<?php if ( $category !== '' && $category_url && ! is_wp_error( $category_url ) ) : ?>
@@ -103,7 +95,6 @@ while ( have_posts() ) :
 			<?php echo $post_body; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the_content output, restructured in restwell_enhance_post_html(). ?>
 		</div>
 		<?php
-		// The note dates the research to when the guide was last checked.
 		$note_updated = $modified > $published;
 		get_template_part(
 			'template-parts/post-research-note',
@@ -129,8 +120,6 @@ while ( have_posts() ) :
 	<?php
 endwhile;
 
-// Three related posts: same category first, then the most recent, never the
-// current post or a noindex post.
 $related_exclude = array( get_queried_object_id() );
 if ( function_exists( 'restwell_get_noindex_post_slugs' ) ) {
 	foreach ( restwell_get_noindex_post_slugs() as $noindex_slug ) {

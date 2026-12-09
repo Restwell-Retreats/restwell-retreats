@@ -1,10 +1,6 @@
 <?php
 /**
  * Template Name: Whitstable Guide
- *
- * Whitstable Guide template.
- *
- * @package Restwell_Retreats
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -38,7 +34,7 @@ $wg_spot_src = static function ( $n, $fallback_path ) use ( $restwell_wg_id ) {
 };
 
 $restwell_wg_heading = $wg_txt( 'wg_heading', 'Is Whitstable wheelchair friendly?' );
-// Pages seeded before the current wording still hold the old H1 in meta.
+// Older pages store an outdated H1 in meta.
 if ( 'What a day out from the bungalow is actually like' === $restwell_wg_heading ) {
 	$restwell_wg_heading = 'Is Whitstable wheelchair friendly?';
 }
@@ -153,8 +149,7 @@ get_template_part(
 	</section>
 
 	<?php
-	// Getting around: the detail lives in the three local guides each card
-	// links to. The cards keep the old section anchors so existing links land.
+	// The cards keep the section anchors so existing links still land.
 	$wg_guide_urls = array();
 	foreach ( array( 'accessible-parking-whitstable-tankerton', 'changing-places-toilets-kent-coast-days-out', 'accessible-train-travel-whitstable-kent' ) as $wg_guide_slug ) {
 		$wg_guide_post                   = get_page_by_path( $wg_guide_slug, OBJECT, 'post' );
@@ -294,7 +289,7 @@ get_template_part(
 		  <p class="lede"><?php echo esc_html( $wg_towns_body ); ?></p>
 		</header>
 		<ul class="card-grid card-grid--2" role="list">
-		  <?php // Herne Bay is here because the printed Welcome Guide's coast QR (page 15) promises routes "along to Tankerton and Herne Bay". No parking prices or bus frequencies, as both can change. ?>
+		  <?php // Herne Bay: the printed Welcome Guide's coast QR promises it. No parking prices or bus times, as both change. ?>
 		  <li id="herne-bay"><article class="media-card">
 					   <img src="<?php echo esc_url( restwell_theme_image_url( 'stock/restwell-whitstable-beach-huts-pier-view.jpg' ) ); ?>" alt="Painted beach huts on a grassy slope above the sea, with a pier in the distance" width="640" height="480" loading="lazy" />
 			<h3>Herne Bay</h3>
@@ -330,11 +325,7 @@ get_template_part(
 	</section>
 
 	<?php
-	// What's on: up to six events from the eight slots in this
-	// page's "What’s on" tab, soonest first, then the listings for planning
-	// further ahead, which always show. An event hides itself the day after it
-	// ends (inc/whats-on.php), so with every slot empty or past only the links
-	// show. No Event schema: these are other organisers' events.
+	// Events hide the day after they end (inc/whats-on.php). No Event schema: they are other organisers' events.
 	$wg_events = function_exists( 'restwell_whats_on_events' ) ? restwell_whats_on_events( $restwell_wg_id ) : array();
 	$wg_ahead  = array(
 		array( 'Visit Canterbury events', 'https://www.canterbury.co.uk/events', __( 'Canterbury, Whitstable and Herne Bay', 'restwell-retreats' ) ),
@@ -353,8 +344,7 @@ get_template_part(
 		<ul class="card-grid whats-on__events" role="list">
 			<?php foreach ( $wg_events as $wg_event ) : ?>
 				<?php
-				// One <time> per date, built from escaped values; a range reads "11–13 Sep".
-				// The name comes first for screen readers; CSS shows the date tile above it.
+				// Name first for screen readers; CSS shows the date tile above it.
 				$wg_event_dates = array();
 				foreach ( restwell_whats_on_date_parts( $wg_event ) as $wg_event_part ) {
 					$wg_event_dates[] = '<time datetime="' . esc_attr( $wg_event_part['iso'] ) . '">' . esc_html( $wg_event_part['label'] ) . '</time>';
@@ -484,8 +474,6 @@ get_template_part(
 	$mid_cta_secondary_label = $wg_txt( 'wg_cta_secondary_label', __( 'See the bungalow', 'restwell-retreats' ) );
 	$mid_cta_secondary_url   = $wg_txt( 'wg_cta_secondary_url', restwell_nav_resolve_page_url( 'the-property' ) );
 
-	// Further reading sits above the closing CTA, as on Funding & Support, so the
-	// teal CTA runs straight into the teal footer. The FAQ above is band-subtle.
 	if ( function_exists( 'restwell_render_pillar_related_guides' ) ) {
 		restwell_render_pillar_related_guides(
 			'whitstable-area-guide',

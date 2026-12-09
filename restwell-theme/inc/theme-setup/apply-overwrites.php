@@ -1,21 +1,12 @@
 <?php
 /**
- * Apply copy-overwrites/ markdown briefs into WordPress page meta (runtime).
- *
- * Briefs are the editorial source. Page content meta is what templates render.
- *
- * @package Restwell_Retreats
+ * Copies copy-overwrites/ briefs into page meta. The briefs are the source; templates read the meta.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Map copy-overwrites filename (no .md) to WP page slug.
- *
- * @return array<string, string>
- */
 function restwell_copy_overwrite_slug_map(): array {
 	return array(
 		'home'                  => 'home',
@@ -35,13 +26,6 @@ function restwell_copy_overwrite_slug_map(): array {
 	);
 }
 
-/**
- * First non-empty paragraph after a markdown heading, until the next heading.
- *
- * @param string $markdown File contents.
- * @param string $heading  Heading text without leading hashes.
- * @return string
- */
 function restwell_copy_overwrite_section_text( string $markdown, string $heading ): string {
 	$pattern = '/^##\s+' . preg_quote( $heading, '/' ) . '\b[^\n]*$/im';
 	if ( ! preg_match( $pattern, $markdown, $m, PREG_OFFSET_CAPTURE ) ) {
@@ -80,12 +64,6 @@ function restwell_copy_overwrite_section_text( string $markdown, string $heading
 	return trim( implode( ' ', $buffer ) );
 }
 
-/**
- * Parse Title, Meta description, and H1 from a copy-overwrites markdown file.
- *
- * @param string $path Absolute path to the .md file.
- * @return array{title:string,meta_description:string,h1:string}
- */
 function restwell_parse_copy_overwrite_file( string $path ): array {
 	$empty = array(
 		'title'            => '',
@@ -103,12 +81,6 @@ function restwell_parse_copy_overwrite_file( string $path ): array {
 	);
 }
 
-/**
- * Page-content meta key that holds the H1 for a setup slug.
- *
- * @param string $slug Page slug.
- * @return string Empty when this brief has no H1 meta mapping.
- */
 function restwell_copy_overwrite_h1_meta_key( string $slug ): string {
 	$map = array(
 		'home'                  => 'hero_heading',
@@ -127,15 +99,6 @@ function restwell_copy_overwrite_h1_meta_key( string $slug ): string {
 	return isset( $map[ $slug ] ) ? $map[ $slug ] : '';
 }
 
-/**
- * Write a post meta value when empty, or when overwrite is requested.
- *
- * @param int    $post_id             Page ID.
- * @param string $key                 Meta key.
- * @param string $value               New value.
- * @param bool   $overwrite_existing  Replace a non-empty value.
- * @return bool True when a write happened.
- */
 function restwell_copy_overwrite_maybe_write_meta( int $post_id, string $key, string $value, bool $overwrite_existing ): bool {
 	if ( '' === $value ) {
 		return false;
@@ -148,15 +111,6 @@ function restwell_copy_overwrite_maybe_write_meta( int $post_id, string $key, st
 	return true;
 }
 
-/**
- * Apply copy-overwrites briefs to matching published pages.
- *
- * Empty SEO / H1 fields are filled. Existing values are replaced only when
- * $overwrite_existing is true (Theme Setup “overwrite SEO” checkbox).
- *
- * @param bool $overwrite_existing Whether to replace non-empty meta.
- * @return array<string, mixed> Counts for Theme Setup output.
- */
 function restwell_apply_copy_overwrites( bool $overwrite_existing = false ): array {
 	$result = array(
 		'pages_touched'  => 0,

@@ -9,29 +9,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Shared mailbox for new enquiry and FAQ question notifications.
- *
- * Always hello@ — not configurable from the CRM dashboard (avoids diverted mail).
- *
- * @return string
- */
+// Always hello@ and not configurable, so mail cannot be diverted.
 function restwell_get_submission_notify_email(): string {
 	return 'hello@restwellretreats.co.uk';
 }
 
-/**
- * Client IP for rate limiting.
- *
- * REMOTE_ADDR is the only trustworthy value by default. When the site runs
- * behind a known reverse proxy/CDN, each visitor shares that proxy's
- * REMOTE_ADDR and one bucket would throttle every guest. Define
- * RESTWELL_TRUSTED_PROXY in wp-config.php to opt in to the proxy-supplied
- * client IP (left-most X-Forwarded-For / CF-Connecting-IP), which is only safe
- * once the proxy is confirmed to set or overwrite it.
- *
- * @return string
- */
+// REMOTE_ADDR unless RESTWELL_TRUSTED_PROXY is defined; trust proxy headers only once the proxy overwrites them.
 function restwell_form_client_ip(): string {
 	if ( defined( 'RESTWELL_TRUSTED_PROXY' ) && RESTWELL_TRUSTED_PROXY ) {
 		foreach ( array( 'HTTP_CF_CONNECTING_IP', 'HTTP_X_FORWARDED_FOR' ) as $header ) {
@@ -46,28 +29,7 @@ function restwell_form_client_ip(): string {
 	return isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown';
 }
 
-/**
- * Soft rate limit by IP to reduce abuse (transient-backed).
- *
- * @param string $bucket Form identifier (e.g. 'enquire', 'faq').
- * @param int    $max    Max submissions per window.
- * @param int    $window Seconds.
- * @return bool True if limit exceeded (block).
- */
-/**
- * Whether a public form's nonce lets the submission through.
- *
- * A signed-out visitor's nonce is the same for everyone and lasts about a
- * day, while the page cache keeps the form's HTML for a week. So a real
- * visitor on a cached page would fail the check ("Security check failed")
- * and the enquiry would be lost. Signed-out visitors are therefore let
- * through; the honeypot, timing and rate-limit checks still apply. A
- * signed-in user's nonce is personal, so theirs must verify.
- *
- * @param string $nonce  Posted nonce value.
- * @param string $action Nonce action.
- * @return bool
- */
+// Signed-out visitors pass: the page cache outlives their shared nonce. Signed-in users must verify.
 function restwell_public_form_nonce_ok( string $nonce, string $action ): bool {
 	if ( wp_verify_nonce( $nonce, $action ) ) {
 		return true;
@@ -86,15 +48,6 @@ function restwell_form_rate_limit_exceeded( string $bucket, int $max = 12, int $
 	return false;
 }
 
-/**
- * Send wp_mail with one immediate retry (covers transient SMTP glitches).
- *
- * @param string|string[] $to      Recipient(s).
- * @param string          $subject Subject line.
- * @param string          $body    Message body.
- * @param string|string[] $headers Headers.
- * @return bool True if WordPress reported success at least once.
- */
 function restwell_wp_mail_with_retry( $to, string $subject, string $body, $headers ): bool {
 	$ok = wp_mail( $to, $subject, $body, $headers );
 	if ( ! $ok ) {
@@ -103,15 +56,7 @@ function restwell_wp_mail_with_retry( $to, string $subject, string $body, $heade
 	return $ok;
 }
 
-/**
- * Reply-To header using the address only (no visitor display name).
- *
- * Display names in Reply-To are a header-injection vector and confuse staff
- * clients when the name contains commas or non-ASCII.
- *
- * @param string $email Sanitised address.
- * @return string Header line or empty when the address is invalid.
- */
+// Address only: display names in Reply-To invite header injection.
 function restwell_mail_reply_to_header( string $email ): string {
 	$email = sanitize_email( $email );
 	if ( ! is_email( $email ) ) {
@@ -120,13 +65,6 @@ function restwell_mail_reply_to_header( string $email ): string {
 	return 'Reply-To: ' . $email;
 }
 
-/**
- * Allow-listed staff notification subject: short prefix plus optional numeric id.
- *
- * @param string $kind enquiry|urgent_enquiry|enquiry_save_failed|faq|faq_save_failed|stale_enquiry|urgent_stale_enquiry.
- * @param int    $id   Row id (0 when unknown).
- * @return string
- */
 function restwell_mail_staff_subject( string $kind, int $id = 0 ): string {
 	$kind      = sanitize_key( $kind );
 	$templates = array(
@@ -148,9 +86,6 @@ function restwell_mail_staff_subject( string $kind, int $id = 0 ): string {
 	return sprintf( $template, max( 0, $id ) );
 }
 
-/**
- * Log wp_mail failures for hosting diagnostics (no PII in message body).
- */
 function restwell_log_wp_mail_failed( WP_Error $error ): void {
 	if ( ! defined( 'WP_DEBUG' ) || ! WP_DEBUG ) {
 		return;
@@ -162,12 +97,6 @@ function restwell_log_wp_mail_failed( WP_Error $error ): void {
 }
 add_action( 'wp_mail_failed', 'restwell_log_wp_mail_failed' );
 
-/**
- * Sanitise and validate a required phone number from a public form submission.
- *
- * @param string $raw Raw POST value.
- * @return array{phone:string,error:string} Sanitised phone and British-English error (empty on success).
- */
 function restwell_validate_submission_phone( string $raw ): array {
 	$phone = sanitize_text_field( $raw );
 
@@ -199,12 +128,6 @@ function restwell_validate_submission_phone( string $raw ): array {
 	);
 }
 
-/**
- * If the browser sent a "form opened at" Unix timestamp, reject instant bot posts.
- *
- * @param string $raw Unix timestamp string from hidden field (may be empty for no-JS users).
- * @return bool True if submission should be rejected as automated.
- */
 function restwell_form_timing_suspicious( string $raw ): bool {
 	$raw = trim( $raw );
 	if ( '' === $raw ) {
@@ -218,6 +141,5 @@ function restwell_form_timing_suspicious( string $raw ): bool {
 	if ( $opened > $now || ( $now - $opened ) > DAY_IN_SECONDS ) {
 		return true;
 	}
-	// Faster than ~2 seconds from first paint to submit is treated as non-human.
 	return ( $now - $opened ) < 2;
 }

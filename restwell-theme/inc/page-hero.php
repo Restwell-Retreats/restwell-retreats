@@ -1,21 +1,9 @@
 <?php
-/**
- * Page hero helpers: Featured image as source of truth for photo heroes + OG.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Whether the current view uses a full photo hero (transparent nav over media).
- *
- * Compact interiors (guest guide, 404, singles) keep a solid header.
- *
- * @return bool
- */
+/** Photo heroes get a transparent nav over the image; compact pages keep a solid header. */
 function restwell_page_has_photo_hero() {
 	if ( is_front_page() ) {
 		return true;
@@ -60,12 +48,6 @@ function restwell_page_has_photo_hero() {
 	return is_page_template( $photo );
 }
 
-/**
- * Template slug / context → Page content hero meta key.
- *
- * @param WP_Post|null $post Page post.
- * @return string Meta key or empty.
- */
 function restwell_page_hero_meta_key( $post = null ) {
 	if ( ! $post instanceof WP_Post ) {
 		return '';
@@ -97,11 +79,6 @@ function restwell_page_hero_meta_key( $post = null ) {
 	return isset( $map[ $template ] ) ? $map[ $template ] : '';
 }
 
-/**
- * All known page hero meta keys (for OG fallbacks).
- *
- * @return string[]
- */
 function restwell_page_hero_meta_keys_all() {
 	return array(
 		'hero_media_id',
@@ -121,12 +98,6 @@ function restwell_page_hero_meta_keys_all() {
 	);
 }
 
-/**
- * Resolve attachment ID for a page hero: Featured → template hero meta → 0.
- *
- * @param int $post_id Page ID.
- * @return int
- */
 function restwell_page_hero_attachment_id( $post_id = 0 ) {
 	$post_id = absint( $post_id );
 	if ( $post_id < 1 ) {
@@ -150,12 +121,6 @@ function restwell_page_hero_attachment_id( $post_id = 0 ) {
 	return 0;
 }
 
-/**
- * Theme asset path for a page hero (OG map), or empty.
- *
- * @param int $post_id Page ID.
- * @return string Path relative to assets/images/ (e.g. bungalow/foo.jpg).
- */
 function restwell_page_hero_stock_filename( $post_id = 0 ) {
 	$post_id = absint( $post_id );
 	if ( $post_id < 1 || ! function_exists( 'restwell_get_default_og_stock_filename_map' ) ) {
@@ -174,7 +139,6 @@ function restwell_page_hero_stock_filename( $post_id = 0 ) {
 		$slug = 'blog';
 	}
 
-	// Optional care page may use optional-care slug.
 	if ( $slug === 'care-during-your-stay' && isset( $map['optional-care'] ) ) {
 		$slug = 'optional-care';
 	}
@@ -182,12 +146,6 @@ function restwell_page_hero_stock_filename( $post_id = 0 ) {
 	return ( $slug !== '' && isset( $map[ $slug ] ) ) ? (string) $map[ $slug ] : '';
 }
 
-/**
- * Absolute filesystem path for a theme image relative path.
- *
- * @param string $rel Path relative to assets/images/, or bare stock basename.
- * @return string Absolute path or empty.
- */
 function restwell_theme_image_abs_path( $rel ) {
 	$rel = ltrim( str_replace( '\\', '/', (string) $rel ), '/' );
 	if ( $rel === '' || false !== strpos( $rel, '..' ) ) {
@@ -201,8 +159,7 @@ function restwell_theme_image_abs_path( $rel ) {
 		return $path;
 	}
 
-	// Release zips ship only the Opt WebPs (tools/build-release-zips.sh), so
-	// fall back to the widest one: opt/<stem>.webp or opt/<stem>-<w>w.webp.
+	// Release zips ship only the Opt WebPs, so fall back to the widest opt/<stem>-<w>w.webp.
 	$stem   = pathinfo( $rel, PATHINFO_FILENAME );
 	$opt    = dirname( $path ) . '/opt/';
 	$best   = is_readable( $opt . $stem . '.webp' ) ? $opt . $stem . '.webp' : '';
@@ -217,15 +174,7 @@ function restwell_theme_image_abs_path( $rel ) {
 	return $best;
 }
 
-/**
- * Absolute URL for the page hero image (attachment or theme asset fallback).
- *
- * Prefers the restwell-hero size when available so large uploads stay sharp
- * without shipping a multi‑megabyte original to the browser.
- *
- * @param int $post_id Page ID.
- * @return string
- */
+/** Uses the restwell-hero size so large uploads don't ship a multi-megabyte original. */
 function restwell_page_hero_image_url( $post_id = 0 ) {
 	$post_id = absint( $post_id );
 	$att_id  = restwell_page_hero_attachment_id( $post_id );
@@ -254,16 +203,7 @@ function restwell_page_hero_image_url( $post_id = 0 ) {
 	return restwell_theme_image_url( 'stock/restwell-whitstable-coastline-panorama.webp' );
 }
 
-/**
- * Default hero eyebrow for interior pages that don't set their own label.
- *
- * Every interior hero carries an eyebrow, the page's short name
- * (“Accessibility”, “How it works”, “Our story”). A page's own *_label meta
- * still wins.
- *
- * @param int $post_id Page ID (0 for archives, search and 404).
- * @return string
- */
+/** A page's own *_label meta still wins. */
 function restwell_page_hero_default_eyebrow( $post_id = 0 ) {
 	if ( is_search() ) {
 		return __( 'Search', 'restwell-retreats' );
@@ -289,13 +229,7 @@ function restwell_page_hero_default_eyebrow( $post_id = 0 ) {
 	return isset( $map[ $slug ] ) ? $map[ $slug ] : '';
 }
 
-/**
- * Theme-bundled image path → visitor-facing alt text.
- *
- * Keys are paths relative to assets/images/. Lookup also matches basename.
- *
- * @return array<string, string>
- */
+/** Keys are paths under assets/images/; lookup also matches the basename. */
 function restwell_theme_image_alt_map() {
 	return array(
 		'journey/victoria-walker-full.webp'                         => __( 'Victoria Walker cutting the ribbon at the Restwell Retreats bungalow', 'restwell-retreats' ),
@@ -353,14 +287,7 @@ function restwell_theme_image_alt_map() {
 	);
 }
 
-/**
- * Alt text from assets/images/media-metadata.csv, keyed by lower-case file stem.
- *
- * The CSV ships in the media zip with the photos, so alt text arrives with
- * the photos it describes.
- *
- * @return array<string, string>
- */
+/** The CSV ships in the media zip, so alt text arrives with its photos. */
 function restwell_theme_image_csv_alts() {
 	$alts = array();
 	foreach ( restwell_theme_image_csv_rows() as $stem => $row ) {
@@ -371,11 +298,6 @@ function restwell_theme_image_csv_alts() {
 	return $alts;
 }
 
-/**
- * Rows of assets/images/media-metadata.csv, keyed by lower-case file stem.
- *
- * @return array<string, array{alt_text:string, title:string, caption:string, description:string}>
- */
 function restwell_theme_image_csv_rows() {
 	static $rows = null;
 	if ( null !== $rows ) {
@@ -409,11 +331,6 @@ function restwell_theme_image_csv_rows() {
 	return $rows;
 }
 
-/**
- * Alt text set in Media → Library, keyed by lower-case file stem.
- *
- * @return array<string, string>
- */
 function restwell_media_library_alts() {
 	static $alts = null;
 	if ( null !== $alts ) {
@@ -448,27 +365,13 @@ function restwell_media_library_alts() {
 	return $alts;
 }
 
-/**
- * File stems to look a photo up by: as given, then without a size suffix
- * (-1024x640, -2400w) and without WordPress's duplicate number (-1).
- *
- * @param string $rel Path, basename or URL.
- * @return string[]
- */
 function restwell_image_alt_lookup_stems( $rel ) {
 	$stem = strtolower( pathinfo( (string) wp_parse_url( (string) $rel, PHP_URL_PATH ), PATHINFO_FILENAME ) );
 	$bare = (string) preg_replace( '/-(?:\d+x\d+|\d+w)$/', '', $stem );
 	return array_values( array_filter( array_unique( array( $stem, $bare, (string) preg_replace( '/-\d$/', '', $bare ) ) ) ) );
 }
 
-/**
- * Give Media Library items their details from media-metadata.csv: alt text
- * (or the theme map's), title, caption and description. Only empty fields
- * are filled, plus a title that is still the upload's file name, so anything
- * set in wp-admin is kept.
- *
- * @return int Items changed.
- */
+/** Fills only empty fields, plus a title still equal to the upload's file name, so wp-admin edits are kept. */
 function restwell_fill_media_library_alts() {
 	$ids = get_posts(
 		array(
@@ -493,8 +396,6 @@ function restwell_fill_media_library_alts() {
 			}
 		}
 
-		// Title, caption and description: only while still empty, or while the
-		// title is still the file name WordPress gave it on upload.
 		$row = array();
 		foreach ( restwell_image_alt_lookup_stems( $file ) as $key ) {
 			if ( isset( $rows[ $key ] ) ) {
@@ -528,16 +429,7 @@ function restwell_fill_media_library_alts() {
 	return $done;
 }
 
-/**
- * Visitor-facing alt for a theme image path.
- *
- * Alt text set in Media → Library wins, then media-metadata.csv, then the map
- * above. A Media Library URL works too.
- *
- * @param string $rel     Path relative to assets/images/, a basename or a URL.
- * @param bool   $library Whether to look in the Media Library first.
- * @return string
- */
+/** Media Library alt wins, then media-metadata.csv, then the map above. */
 function restwell_theme_image_alt( $rel, $library = true ) {
 	$rel = ltrim( str_replace( '\\', '/', (string) $rel ), '/' );
 	if ( $rel === '' ) {
@@ -575,13 +467,6 @@ function restwell_theme_image_alt( $rel, $library = true ) {
 	return '';
 }
 
-/**
- * Apply mapped theme alt to a Media Library attachment when alt is empty.
- *
- * @param int    $att_id Attachment ID.
- * @param string $rel    Optional path relative to assets/images/.
- * @return string Alt written or already present.
- */
 function restwell_maybe_set_attachment_alt_from_theme_map( $att_id, $rel = '' ) {
 	$att_id = absint( $att_id );
 	if ( $att_id < 1 ) {
@@ -606,14 +491,7 @@ function restwell_maybe_set_attachment_alt_from_theme_map( $att_id, $rel = '' ) 
 	return $alt;
 }
 
-/**
- * Visitor-facing alt for a Media Library image.
- *
- * Prefers Media Library alt, then theme stock map, then a non-filename title.
- *
- * @param int $attachment_id Attachment ID.
- * @return string
- */
+/** Media Library alt, then the theme map, then a title that isn't a file name. */
 function restwell_attachment_image_alt( $attachment_id ) {
 	$attachment_id = absint( $attachment_id );
 	if ( $attachment_id < 1 ) {
@@ -647,13 +525,6 @@ function restwell_attachment_image_alt( $attachment_id ) {
 	return '';
 }
 
-/**
- * Alt text for a page photo hero (attachment, stock map, then heading).
- *
- * @param int    $post_id Page ID.
- * @param string $heading Fallback heading text.
- * @return string
- */
 function restwell_page_hero_image_alt( $post_id = 0, $heading = '' ) {
 	$post_id = absint( $post_id );
 	$heading = trim( wp_strip_all_tags( (string) $heading ) );
@@ -686,14 +557,7 @@ function restwell_page_hero_image_alt( $post_id = 0, $heading = '' ) {
 	return __( 'Accessible holiday bungalow in Whitstable', 'restwell-retreats' );
 }
 
-/**
- * Keep Featured image, template hero meta, and og_image_id aligned.
- *
- * Prefers Featured when set; otherwise uses hero meta or og_image_id.
- *
- * @param int $post_id Page ID.
- * @return int Attachment ID written (0 if none).
- */
+/** Featured image wins; otherwise hero meta, then og_image_id. */
 function restwell_sync_page_hero_image_trio( $post_id ) {
 	$post_id = absint( $post_id );
 	if ( $post_id < 1 || 'page' !== get_post_type( $post_id ) ) {
@@ -736,29 +600,16 @@ function restwell_sync_page_hero_image_trio( $post_id ) {
 	return $id;
 }
 
-/**
- * After Page content fields save, sync hero image trio.
- *
- * @param int $post_id Post ID.
- */
 function restwell_sync_page_hero_after_content_save( $post_id ) {
 	restwell_sync_page_hero_image_trio( (int) $post_id );
 }
 add_action( 'save_post_page', 'restwell_sync_page_hero_after_content_save', 30 );
 
-/**
- * When Featured image is set/removed in the editor, keep hero + OG in sync.
- *
- * @param int $meta_id    Unused.
- * @param int $post_id    Post ID.
- * @param string $meta_key Meta key.
- * @param mixed $meta_value Meta value.
- */
 function restwell_sync_page_hero_on_thumbnail_meta( $meta_id, $post_id, $meta_key, $meta_value ) {
 	if ( '_thumbnail_id' !== $meta_key || 'page' !== get_post_type( $post_id ) ) {
 		return;
 	}
-	// Avoid recursion loops from set_post_thumbnail inside sync.
+	// set_post_thumbnail() inside the sync fires this hook again.
 	static $busy = false;
 	if ( $busy ) {
 		return;
@@ -770,12 +621,6 @@ function restwell_sync_page_hero_on_thumbnail_meta( $meta_id, $post_id, $meta_ke
 add_action( 'updated_post_meta', 'restwell_sync_page_hero_on_thumbnail_meta', 20, 4 );
 add_action( 'added_post_meta', 'restwell_sync_page_hero_on_thumbnail_meta', 20, 4 );
 
-/**
- * Find an existing Media Library attachment for a theme asset relative path.
- *
- * @param string $rel Path relative to assets/images/ (or bare basename).
- * @return int Attachment ID or 0.
- */
 function restwell_find_stock_attachment_id( $rel ) {
 	$rel = ltrim( str_replace( '\\', '/', (string) $rel ), '/' );
 	if ( $rel === '' ) {
@@ -803,7 +648,7 @@ function restwell_find_stock_attachment_id( $rel ) {
 		return (int) $query->posts[0];
 	}
 
-	// Legacy: basename-only meta from earlier stock webp seed.
+	// Older seeds stored the basename only.
 	$base = basename( $rel );
 	if ( $base !== $rel ) {
 		$query = new WP_Query(
@@ -827,13 +672,7 @@ function restwell_find_stock_attachment_id( $rel ) {
 	return 0;
 }
 
-/**
- * Prepare a theme image for upload: downscale very large sources to ~2400px
- * at high JPEG quality so heroes stay sharp without multi‑MB originals.
- *
- * @param string $path Absolute source path.
- * @return array{path:string,name:string,cleanup:bool}|null
- */
+/** Downscales very large sources to about 2400px. */
 function restwell_prepare_theme_image_for_sideload( $path ) {
 	$path = (string) $path;
 	if ( ! is_readable( $path ) ) {
@@ -884,12 +723,6 @@ function restwell_prepare_theme_image_for_sideload( $path ) {
 	);
 }
 
-/**
- * Sideload a theme image into the Media Library (idempotent).
- *
- * @param string $rel Path relative to assets/images/ (or bare stock basename).
- * @return int Attachment ID or 0.
- */
 function restwell_sideload_stock_image( $rel ) {
 	$rel = ltrim( str_replace( '\\', '/', (string) $rel ), '/' );
 	if ( $rel === '' || false !== strpos( $rel, '..' ) ) {
@@ -971,12 +804,6 @@ function restwell_sideload_stock_image( $rel ) {
 	return $att_id;
 }
 
-/**
- * Resolve page ID for an OG stock map slug.
- *
- * @param string $slug Map key (home, blog, accessibility, …).
- * @return int
- */
 function restwell_page_id_for_stock_slug( $slug ) {
 	$slug = (string) $slug;
 	if ( 'home' === $slug ) {
@@ -1000,12 +827,6 @@ function restwell_page_id_for_stock_slug( $slug ) {
 	return $page ? (int) $page->ID : 0;
 }
 
-/**
- * Whether a page’s Featured image is a prior low-res stock webp seed.
- *
- * @param int $post_id Page ID.
- * @return bool
- */
 function restwell_page_featured_is_legacy_stock_webp( $post_id ) {
 	$thumb = (int) get_post_thumbnail_id( $post_id );
 	if ( $thumb < 1 ) {
@@ -1015,16 +836,10 @@ function restwell_page_featured_is_legacy_stock_webp( $post_id ) {
 	if ( $source === '' ) {
 		return false;
 	}
-	// Bare basename .webp or stock/*.webp from the first seed pass.
+	// Earlier seeds were bare .webp or stock/*.webp.
 	return (bool) preg_match( '/\.webp$/i', $source );
 }
 
-/**
- * Normalise a theme image relative path for stock-source comparison.
- *
- * @param string $rel Path relative to assets/images/, or bare basename.
- * @return string e.g. stock/foo.jpg
- */
 function restwell_normalise_stock_rel( $rel ) {
 	$rel = ltrim( str_replace( '\\', '/', (string) $rel ), '/' );
 	if ( $rel === '' ) {
@@ -1036,13 +851,6 @@ function restwell_normalise_stock_rel( $rel ) {
 	return $rel;
 }
 
-/**
- * Whether a page’s Featured image already matches the mapped stock source.
- *
- * @param int    $post_id Page ID.
- * @param string $rel     Map path relative to assets/images/.
- * @return bool
- */
 function restwell_page_featured_matches_stock_rel( $post_id, $rel ) {
 	$thumb = (int) get_post_thumbnail_id( $post_id );
 	if ( $thumb < 1 ) {
@@ -1056,18 +864,10 @@ function restwell_page_featured_matches_stock_rel( $post_id, $rel ) {
 	if ( $source !== '' && $source === $target ) {
 		return true;
 	}
-	// Same attachment already sideloaded for this path.
 	$mapped_att = restwell_find_stock_attachment_id( $target );
 	return ( $mapped_att > 0 && $mapped_att === $thumb );
 }
 
-/**
- * Sideload hero map images and assign Featured/hero/OG.
- *
- * @param bool $force_replace When true, replace Featured when it does not match the map target
- *                            (or is a legacy soft stock webp).
- * @return array{assigned:int,skipped:int,failed:int,replaced:int}
- */
 function restwell_seed_page_hero_stock_images( $force_replace = false ) {
 	$result = array(
 		'assigned'  => 0,

@@ -26,11 +26,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Inner SVG markup for each icon, keyed by Lucide name.
- *
- * @return array<string, string>
- */
 function restwell_icon_paths() {
 	return array(
 		'house' => '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
@@ -73,14 +68,6 @@ function restwell_icon_paths() {
 	);
 }
 
-/**
- * An icon as an inline SVG: decorative, so hidden from assistive technology.
- * Strokes use currentColor; size it with CSS (the .icon class is 1.5rem).
- *
- * @param string $name  Lucide icon name.
- * @param string $class Extra classes.
- * @return string SVG markup, or '' for an unknown name.
- */
 function restwell_icon( $name, $class = '' ) {
 	$paths = restwell_icon_paths();
 	if ( ! isset( $paths[ $name ] ) ) {
@@ -90,12 +77,6 @@ function restwell_icon( $name, $class = '' ) {
 	return '<svg class="' . esc_attr( $classes ) . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $paths[ $name ] . '</svg>';
 }
 
-/**
- * Echo an icon (see restwell_icon()).
- *
- * @param string $name  Lucide icon name.
- * @param string $class Extra classes.
- */
 function restwell_the_icon( $name, $class = '' ) {
 	echo restwell_icon( $name, $class ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG paths from the generated table; the class is escaped.
 }

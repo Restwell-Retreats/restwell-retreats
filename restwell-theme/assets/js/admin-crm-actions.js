@@ -1,24 +1,9 @@
-/**
- * Restwell CRM — inline status-change UI for the enquiries list.
- *
- * Clicking a `.rw-status-badge[data-enquiry-id]` element replaces it with an
- * inline <select> populated from `rwCrmActions.statuses`. On change the new
- * status is sent to the `restwell_lead_action` AJAX endpoint and the badge is
- * updated with the HTML returned by the server.
- *
- * No jQuery. Vanilla fetch() + FormData only.
- */
+/* Inline status change on the CRM enquiries list (restwell_lead_action AJAX). */
 /* global rwCrmActions */
 
 ( function () {
 	'use strict';
 
-	/**
-	 * Build a <select> element pre-populated with all CRM statuses.
-	 *
-	 * @param {string} currentStatus - The enquiry's current status key.
-	 * @returns {HTMLSelectElement}
-	 */
 	function buildSelect( currentStatus ) {
 		var select = document.createElement( 'select' );
 		select.className = 'rw-status-inline-select';
@@ -37,11 +22,6 @@
 		return select;
 	}
 
-	/**
-	 * Announce status changes to the list summary live region (mobile).
-	 *
-	 * @param {string} message - Status text for screen readers.
-	 */
 	function announceStatusChange( message ) {
 		var live = document.querySelector( '.rw-enquiries-summary' );
 		if ( ! live || ! message ) {
@@ -50,22 +30,11 @@
 		live.textContent = message;
 	}
 
-	/**
-	 * Toggle saving state on the badge wrapper.
-	 *
-	 * @param {HTMLElement} wrapper - The `.rw-status-badge` wrapper element.
-	 * @param {boolean}     saving  - Whether a save is in flight.
-	 */
 	function setSavingState( wrapper, saving ) {
 		wrapper.classList.toggle( 'rw-status-badge--loading', saving );
 		wrapper.setAttribute( 'aria-busy', saving ? 'true' : 'false' );
 	}
 
-	/**
-	 * Re-append the mobile status hint after AJAX badge refresh.
-	 *
-	 * @param {HTMLElement} wrapper - The `.rw-status-badge` wrapper element.
-	 */
 	function restoreMobileStatusHint( wrapper ) {
 		if ( ! wrapper.closest( '.rw-enquiry-card' ) ) {
 			return;
@@ -80,12 +49,6 @@
 		wrapper.appendChild( hint );
 	}
 
-	/**
-	 * Show a brief inline error message beside the badge wrapper.
-	 *
-	 * @param {HTMLElement} wrapper - The `.rw-status-badge` wrapper element.
-	 * @param {string}      message - Error text to display.
-	 */
 	function showInlineError( wrapper, message ) {
 		var existing = wrapper.querySelector( '.rw-status-error' );
 		if ( existing ) {
@@ -100,19 +63,12 @@
 		}, 4000 );
 	}
 
-	/**
-	 * Wire up inline status-change behaviour on a single badge wrapper.
-	 *
-	 * @param {HTMLElement} wrapper - Element with class `rw-status-badge` and a
-	 *                                `data-enquiry-id` attribute.
-	 */
 	function initBadge( wrapper ) {
 		var enquiryId = wrapper.getAttribute( 'data-enquiry-id' );
 		if ( ! enquiryId ) {
 			return;
 		}
 
-		// Store the original badge HTML so we can restore it on error.
 		var originalHTML = wrapper.innerHTML;
 		var statusKey = wrapper.getAttribute( 'data-status-key' ) || '';
 
@@ -120,7 +76,6 @@
 		wrapper.setAttribute( 'tabindex', '0' );
 
 		function openStatusSelect() {
-			// Skip if a select is already open.
 			if ( wrapper.querySelector( '.rw-status-inline-select' ) ) {
 				return;
 			}
@@ -139,7 +94,6 @@
 
 			var select = buildSelect( statusKey );
 
-			// Replace badge content with the select.
 			wrapper.innerHTML = '';
 			wrapper.appendChild( select );
 			select.focus();
@@ -147,12 +101,10 @@
 			select.addEventListener( 'change', function onChange() {
 				var newStatus = select.value;
 				if ( newStatus === statusKey ) {
-					// No change — restore original.
 					wrapper.innerHTML = originalHTML;
 					return;
 				}
 
-				// Disable the select while the request is in flight.
 				select.disabled = true;
 				setSavingState( wrapper, true );
 
@@ -174,7 +126,6 @@
 					.then( function ( data ) {
 						setSavingState( wrapper, false );
 						if ( data.success && data.data && data.data.updated_status_html ) {
-							// Update original HTML reference so subsequent clicks see new state.
 							originalHTML = data.data.updated_status_html;
 							statusKey = data.data.updated_status || newStatus;
 							wrapper.setAttribute( 'data-status-key', statusKey );
@@ -204,15 +155,13 @@
 					} );
 			} );
 
-			// Pressing Escape cancels the interaction (not while saving).
 			select.addEventListener( 'keydown', function ( e ) {
 				if ( e.key === 'Escape' && ! select.disabled ) {
 					wrapper.innerHTML = originalHTML;
 				}
 			} );
 
-			// Clicking outside cancels — but not while a save request is in flight
-			// (select is disabled), otherwise blur races the fetch and resets the UI.
+			// Not while saving: blur would race the fetch and reset the UI.
 			select.addEventListener( 'blur', function () {
 				setTimeout( function () {
 					if ( select.disabled ) {
@@ -240,9 +189,6 @@
 		} );
 	}
 
-	/**
-	 * Select-all checkbox for the bulk-actions table.
-	 */
 	function initBulkSelectAll() {
 		var selectAll = document.getElementById( 'cb-select-all' );
 		if ( ! selectAll ) {
@@ -255,9 +201,7 @@
 		} );
 	}
 
-	/**
-	 * Hide the inactive list layout from assistive tech (both exist in the DOM).
-	 */
+	/* Both layouts are in the DOM; hide the inactive one from assistive tech. */
 	function syncListLayoutA11y() {
 		var desktop = document.querySelector( '.rw-enquiries-desktop' );
 		var cards = document.querySelector( '.rw-enquiries-cards' );

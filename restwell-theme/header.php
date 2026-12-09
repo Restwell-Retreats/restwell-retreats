@@ -1,17 +1,10 @@
 <?php
-/**
- * Header template — site chrome (shared.css / shared.js).
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 $enquire_url = function_exists( 'restwell_nav_resolve_page_url' ) ? restwell_nav_resolve_page_url( 'enquire' ) : home_url( '/enquire/' );
 $header_class = 'site-header';
-// Solid chrome when there is no photo hero to fade over (policies, guest guide, etc.).
 $photo_hero = function_exists( 'restwell_page_has_photo_hero' ) && restwell_page_has_photo_hero();
 if ( ! is_front_page() && ! $photo_hero ) {
 	$header_class .= ' is-solid';

@@ -1,39 +1,22 @@
 <?php
 /**
  * Template Name: Guest Arrival Guide
- *
- * Email-gated arrival information delivered via a 6-digit OTP.
- *
- * Flow:
- *  1. Email form       - guest enters their email address.
- *  2. OTP form         - if approved, a one-time code is emailed and entered here.
- *  3. Guide content    - session-gated, full arrival information.
- *
- * @package Restwell_Retreats
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// Prevent the browser and any proxy from caching this page.
 nocache_headers();
 
-// Session is started in inc/guest-guide.php on `template_redirect` (priority 1),
-// scoped to this template only. Session is live before any output is sent.
-
-// -------------------------------------------------------------------------
-// Form processing
-// -------------------------------------------------------------------------
+// The session starts in inc/guest-guide.php on template_redirect.
 
 $gg_error = '';
 $notice   = '';
 
-// 30-minute OTP TTL, mirroring `restwell_send_guide_otp()` in inc/guest-guide.php.
-// Anywhere we display "expires in N minutes" or detect expiry, this is the source of truth.
+// Must match restwell_send_guide_otp() in inc/guest-guide.php.
 const RESTWELL_GG_OTP_TTL_SECONDS = 30 * MINUTE_IN_SECONDS;
 
-// ---------- Step 1: email submitted ----------------------------------------
 if (
 	isset( $_POST['restwell_gg_step'], $_POST['restwell_gg_nonce'] ) &&
 	'email' === $_POST['restwell_gg_step'] &&
@@ -47,9 +30,7 @@ if (
 	if ( '' === $submitted_email || ! is_email( $submitted_email ) ) {
 		$gg_error = __( 'Please enter a valid email address.', 'restwell-retreats' );
 	} else {
-		// Anti-enumeration: ONE generic response for unknown, unapproved, and
-		// throttled emails. Always advance to the OTP step with the same copy;
-		// only send mail when the address is approved and under rate limits.
+		// Anti-enumeration: one response for unknown, unapproved and throttled emails.
 		$ip_blocked = restwell_form_rate_limit_exceeded( 'guide_otp', 5, HOUR_IN_SECONDS );
 		$approved   = restwell_is_approved_email( $submitted_email );
 
@@ -59,7 +40,7 @@ if (
 
 		$mail_failed = false;
 		if ( ! $ip_blocked && $approved ) {
-			// Per-email throttle only runs when we are about to send (it increments).
+			// Check the per-email throttle only when sending: the check increments it.
 			if ( ! restwell_guide_otp_email_throttled( $submitted_email ) ) {
 				if ( ! restwell_send_guide_otp( $submitted_email ) ) {
 					$mail_failed = true;
@@ -68,7 +49,6 @@ if (
 		}
 
 		if ( $mail_failed ) {
-			// Real delivery failure: do not leave the guest waiting on a code that never sent.
 			unset( $_SESSION['gg_pending_email'], $_SESSION['gg_otp_sent'] );
 			$gg_error = restwell_guide_otp_mail_failed_message();
 		} else {
@@ -81,10 +61,6 @@ if (
 	}
 }
 
-// ---------- Step 1b: resend code (no re-typing email) ----------------------
-// Issued from the OTP form, reuses the email already in session. Subject to
-// the same per-IP and per-email throttles as a fresh request, so a guest who
-// hammers it gets the same friendly throttle message rather than an inbox flood.
 if (
 	isset( $_POST['restwell_gg_step'], $_POST['restwell_gg_nonce'] ) &&
 	'resend' === $_POST['restwell_gg_step'] &&
@@ -96,8 +72,6 @@ if (
 	$pending_email = isset( $_SESSION['gg_pending_email'] ) ? (string) $_SESSION['gg_pending_email'] : '';
 
 	if ( '' === $pending_email ) {
-		// Session lost (cookie cleared, server restart) — gracefully bounce
-		// them back to the email-entry step rather than silently failing.
 		$gg_error = __( 'Your session has expired. Please enter your email again.', 'restwell-retreats' );
 		unset( $_SESSION['gg_pending_email'], $_SESSION['gg_otp_sent'] );
 	} else {
@@ -118,7 +92,7 @@ if (
 			unset( $_SESSION['gg_pending_email'], $_SESSION['gg_otp_sent'] );
 			$gg_error = restwell_guide_otp_mail_failed_message();
 		} else {
-			// Same notice whether a code was issued or not (anti-enumeration).
+			// Same notice whether or not a code was sent (anti-enumeration).
 			if ( $sent ) {
 				$_SESSION['gg_otp_sent'] = time();
 			}
@@ -131,7 +105,6 @@ if (
 	}
 }
 
-// ---------- Step 2: OTP submitted ------------------------------------------
 if (
 	isset( $_POST['restwell_gg_step'], $_POST['restwell_gg_nonce'] ) &&
 	'otp' === $_POST['restwell_gg_step'] &&
@@ -156,11 +129,7 @@ if (
 	} elseif ( ! preg_match( '/^\d{6}$/', $submitted_code ) ) {
 		$gg_error = __( 'Enter all six digits from your email.', 'restwell-retreats' );
 	} elseif ( restwell_form_rate_limit_exceeded( 'guide_otp_verify', 10, HOUR_IN_SECONDS ) ) {
-		// Brute-force guard: 10 verification attempts per IP per hour. Code is
-		// 6 digits (1,000,000 combinations); 10 attempts/hour caps any guesser
-		// at well below feasible brute-force range while still leaving room
-		// for a real guest's typos. Same generic message as a wrong code so
-		// the limit itself isn't useful information to an attacker.
+		// Same message as a wrong code, so the limit tells an attacker nothing.
 		$gg_error = __( 'Too many attempts. Please wait a little while and try again, or request a new code.', 'restwell-retreats' );
 	} elseif ( restwell_verify_guide_otp( $pending_email, $submitted_code ) ) {
 		if ( PHP_SESSION_ACTIVE === session_status() ) {
@@ -174,7 +143,6 @@ if (
 	}
 }
 
-// ---------- "I've read the guide" confirmation ------------------------------
 if (
 	! empty( $_POST['restwell_gg_step'] ) && 'confirm_read' === $_POST['restwell_gg_step']
 	&& isset( $_POST['restwell_gg_nonce'] )
@@ -194,14 +162,12 @@ if (
 	exit;
 }
 
-// ---------- Reset -----------------------------------------------------------
 if ( isset( $_GET['gg_reset'] ) && '1' === $_GET['gg_reset'] ) {
 	unset( $_SESSION['gg_verified'], $_SESSION['gg_verified_email'], $_SESSION['gg_pending_email'], $_SESSION['gg_otp_sent'] );
 	wp_safe_redirect( get_permalink() );
 	exit;
 }
 
-// ---------- Determine current UI state -------------------------------------
 $admin_bypass  = is_user_logged_in() && current_user_can( 'manage_options' );
 // Preview must not create a guest session that survives administrator logout.
 // Re-check approval so withdrawn guest access takes effect on the next request.
@@ -215,10 +181,6 @@ $otp_sent      = ! empty( $pending_email );
 $show_otp_form = $otp_sent && ! $is_verified;
 $show_email_form = ! $is_verified && ! $otp_sent;
 
-// Honest "expires in N minutes" countdown. The static "30 minutes" line was
-// only true at issuance — by the time a guest actually reads the page (often
-// minutes later after switching apps for the email), it's misleading.
-// `$_SESSION['gg_otp_sent']` is the unix timestamp from `restwell_send_guide_otp`.
 $otp_remaining_minutes = 0;
 $otp_expired           = false;
 if ( $show_otp_form && ! empty( $_SESSION['gg_otp_sent'] ) ) {
@@ -231,10 +193,6 @@ if ( $show_otp_form && ! empty( $_SESSION['gg_otp_sent'] ) ) {
 		$otp_remaining_minutes = (int) ceil( $remaining / MINUTE_IN_SECONDS );
 	}
 }
-
-// -------------------------------------------------------------------------
-// Meta field retrieval
-// -------------------------------------------------------------------------
 
 $pid = get_the_ID();
 

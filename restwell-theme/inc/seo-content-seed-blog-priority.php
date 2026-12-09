@@ -1,20 +1,9 @@
 <?php
-/**
- * Priority blog post seeding and HTML (posts 1–7 cluster).
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * The priority guides: slug, title, excerpt, SEO meta, body and category.
- * Shared by the seeder and by migrations that refresh seeded posts.
- *
- * @return array<int, array<string, string>>
- */
+/** Shared by the seeder and by migrations that refresh seeded posts. */
 function restwell_get_priority_blog_post_articles(): array {
 	return array(
 		array(
@@ -182,12 +171,6 @@ function restwell_get_priority_blog_post_articles(): array {
 	);
 }
 
-/**
- * Seed priority blog posts. Pass $force = true to overwrite existing content.
- *
- * @param array $result Result array with optional key blog_posts_seeded.
- * @param bool  $force  Overwrite existing post content and meta.
- */
 function restwell_seed_priority_blog_posts( array &$result, bool $force = false ) {
 	if ( ! isset( $result['blog_posts_seeded'] ) ) {
 		$result['blog_posts_seeded'] = array();
@@ -221,7 +204,6 @@ function restwell_seed_priority_blog_posts( array &$result, bool $force = false 
 			if ( ! $force ) {
 				continue;
 			}
-			// Force-update existing post content and meta.
 			$post_id = (int) $existing_posts[0];
 			$updated = wp_update_post(
 				array(
@@ -244,7 +226,7 @@ function restwell_seed_priority_blog_posts( array &$result, bool $force = false 
 			continue;
 		}
 
-		// Resolve or create the category term (slugs match inc/blog-categories.php).
+		// Slugs match inc/blog-categories.php.
 		$cat_id = 0;
 		$defs   = function_exists( 'restwell_get_blog_category_definitions' ) ? restwell_get_blog_category_definitions() : array();
 		$slug   = isset( $article['category_slug'] ) ? sanitize_title( $article['category_slug'] ) : '';
@@ -307,9 +289,6 @@ function restwell_seed_priority_blog_posts( array &$result, bool $force = false 
 	}
 }
 
-/**
- * @return string
- */
 function restwell_get_blog_post_beaches_kent_html() {
 	$whitstable = esc_url( home_url( '/whitstable-area-guide/' ) );
 	$home       = esc_url( home_url( '/' ) );
@@ -404,9 +383,6 @@ function restwell_get_blog_post_beaches_kent_html() {
 <p>Whitstable makes a good base for all of these, and Thanet and Folkestone are close enough for a day trip. If you need somewhere to stay, see <a href=\"{$home}\">our accessible holiday home in Whitstable</a>, which is ten minutes from the seafront.</p>";
 }
 
-/**
- * @return string
- */
 function restwell_get_blog_post_direct_payments_html() {
 	$funding = esc_url( home_url( '/funding-and-support/' ) );
 	$care    = esc_url( home_url( '/optional-care/' ) );
@@ -493,9 +469,6 @@ function restwell_get_blog_post_direct_payments_html() {
 <p>If it helps, we can send you a written quote for the bungalow to show your council. <a href=\"{$enquire}\">Ask us for a quote for your funder</a>, and tell us the dates you have in mind.</p>";
 }
 
-/**
- * @return string
- */
 function restwell_get_blog_post_revitalise_html() {
 	$funding = esc_url( home_url( '/funding-and-support/' ) );
 	$care    = esc_url( home_url( '/optional-care/' ) );
@@ -562,9 +535,6 @@ function restwell_get_blog_post_revitalise_html() {
 <p>If you're not sure what would suit you now, we're happy to talk it through. <a href=\"{$enquire}\">Ask us whether the bungalow would suit you</a>, and we'll give you a straight answer.</p>";
 }
 
-/**
- * @return string
- */
 function restwell_get_blog_post_self_catering_checklist_html() {
 	$enquire       = esc_url( home_url( '/enquire/' ) );
 	$statement     = esc_url( home_url( '/how-to-read-holiday-cottage-access-statement/' ) );
@@ -680,12 +650,6 @@ function restwell_get_blog_post_self_catering_checklist_html() {
 <p>A good owner won't mind how many questions you ask. If you'd like to ask us yours, <a href=\"{$enquire}\">send us your questions about the bungalow</a>.</p>";
 }
 
-/**
- * Respite for carers (Batch D, 26 Oct 2026): the carer's assessment, kinds of
- * break, who pays, Carer's Allowance and taking a holiday together.
- *
- * @return string
- */
 function restwell_get_blog_post_carers_respite_html() {
 	$funding   = esc_url( home_url( '/funding-and-support/' ) );
 	$dp        = esc_url( home_url( '/direct-payment-holiday-accommodation/' ) );
@@ -790,12 +754,7 @@ function restwell_get_blog_post_carers_respite_html() {
 <p>If your council or a charity needs a written quote for the stay, we can send one. <a href=\"{$enquire}\">Tell us your dates and who's coming</a>, and we'll help with the paperwork.</p>";
 }
 
-/**
- * A self-catering packing list for an accessible UK holiday (Batch F, 26 Oct
- * 2026). Lists what Restwell provides; keep it in step with the equipment list.
- *
- * @return string
- */
+/** Lists what Restwell provides; keep in step with the equipment list. */
 function restwell_get_blog_post_pack_accessible_self_catering_html() {
 	$enquire = esc_url( home_url( '/enquire/' ) );
 	$hire    = esc_url( home_url( '/hire-mobility-scooter-equipment-uk-holiday/' ) );
@@ -864,12 +823,6 @@ function restwell_get_blog_post_pack_accessible_self_catering_html() {
 <p>If you're not sure whether to bring something, <a href=\"{$enquire}\">ask us what's at the bungalow</a>, and we'll let you know.</p>";
 }
 
-/**
- * Blue Badge parking in Whitstable (Batch E, 26 Oct 2026): council car parks,
- * the camera car parks that need a badge registered, street rules and Tankerton.
- *
- * @return string
- */
 function restwell_get_blog_post_accessible_parking_whitstable_html() {
 	$area    = esc_url( home_url( '/whitstable-area-guide/' ) );
 	$train   = esc_url( home_url( '/accessible-train-travel-whitstable-kent/' ) );
@@ -938,12 +891,7 @@ function restwell_get_blog_post_accessible_parking_whitstable_html() {
 <h2>Closing</h2>
 <p>If you're planning a stay, <a href=\"{$enquire}\">ask us about parking and arriving</a>, and we'll help with the details.</p>";
 }
-/**
- * One-time: fix outbound links in the Revitalise blog post that return 403 to crawlers (Semrush / bot UAs).
- *
- * Replaces DisabledHolidays.com (Cloudflare challenge), accessable.co.uk (403), and tourismforall.org.uk (301 to trade)
- * with crawlable equivalents. Runs once per site; safe if the post was never seeded.
- */
+/** Swaps outbound links that block crawlers (403 or Cloudflare challenge) for crawlable ones. Runs once. */
 function restwell_migrate_revitalise_post_external_links_v2() {
 	if ( wp_installing() ) {
 		return;
@@ -987,7 +935,7 @@ function restwell_migrate_revitalise_post_external_links_v2() {
 		$updated = str_replace( $from, $to, $updated );
 	}
 
-	// Fallback if editors changed whitespace or rel order but left legacy domains.
+	// Catches links whose whitespace or rel order was edited.
 	if ( false !== strpos( $updated, 'disabledholidays.com' ) ) {
 		$updated = str_replace( 'https://www.disabledholidays.com', 'https://www.euansguide.com', $updated );
 		$updated = str_replace( 'DisabledHolidays.com', 'Euan&#8217;s Guide', $updated );

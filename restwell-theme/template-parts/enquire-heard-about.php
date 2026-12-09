@@ -1,9 +1,5 @@
 <?php
 /**
- * Optional “How did you hear about us?” fields for enquiry forms.
- *
- * @package Restwell_Retreats
- *
  * @param array $args {
  *     @type string $id_prefix Unique prefix for element ids (e.g. enq, availability).
  *     @type string $selected  Current slug.

@@ -1,12 +1,4 @@
 <?php
-/**
- * CRM include entry (theme).
- *
- * Loaded from functions.php. Modules live in inc/crm/.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }

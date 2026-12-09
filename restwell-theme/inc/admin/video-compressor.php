@@ -1,40 +1,12 @@
 <?php
-/**
- * Media Library video compressor.
- *
- * Adds a "Compress for web" button to MP4 attachment detail panels in the
- * Media Library. When clicked, it uses system FFmpeg to produce a compressed
- * H.264 MP4 and a VP9 WebM, then registers both as new WordPress attachments.
- *
- * Loaded only when is_admin() is true (see functions.php).
- *
- * @package Restwell_Retreats
- */
+/** Media Library "Compress for web": system FFmpeg makes an H.264 MP4 and a VP9 WebM. Admin only. */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Transient key for the single-flight video encode lock.
- */
 const RESTWELL_VIDEO_COMPRESS_LOCK = 'restwell_video_compress_lock';
 
-// ---------------------------------------------------------------------------
-// 1. Attachment detail field — "Compress for web" button
-// ---------------------------------------------------------------------------
-
-/**
- * Add the "Compress for web" custom field to MP4 attachment detail panels.
- *
- * Hooked to `attachment_fields_to_edit`. Returns the unmodified $form_fields
- * for any attachment that is not video/mp4 or when the current user cannot
- * upload files.
- *
- * @param array   $form_fields Existing attachment form fields.
- * @param WP_Post $post        Attachment post object.
- * @return array Modified form fields.
- */
 function restwell_video_compressor_attachment_fields( $form_fields, $post ) {
 	if ( 'video/mp4' !== get_post_mime_type( $post->ID ) ) {
 		return $form_fields;
@@ -44,9 +16,7 @@ function restwell_video_compressor_attachment_fields( $form_fields, $post ) {
 		return $form_fields;
 	}
 
-	// On non-AJAX requests, restrict to the Media Library screen only.
-	// During admin-ajax.php calls get_current_screen() returns null — allow
-	// through so the detail panel loaded via the Media Library JS still renders.
+	// get_current_screen() is null during admin-ajax, which loads this panel in the Media Library.
 	if ( ! wp_doing_ajax() && function_exists( 'get_current_screen' ) ) {
 		$screen = get_current_screen();
 		if ( $screen && 'upload' !== $screen->base ) {
@@ -91,15 +61,6 @@ function restwell_video_compressor_attachment_fields( $form_fields, $post ) {
 }
 add_filter( 'attachment_fields_to_edit', 'restwell_video_compressor_attachment_fields', 10, 2 );
 
-// ---------------------------------------------------------------------------
-// 2. Script enqueue — Media Library (upload) screen only
-// ---------------------------------------------------------------------------
-
-/**
- * Enqueue the video compressor JS on the Media Library screen.
- *
- * @param string $hook_suffix Current admin page hook.
- */
 function restwell_video_compressor_enqueue_scripts( $hook_suffix ) {
 	if ( 'upload' !== $hook_suffix ) {
 		return;
@@ -136,26 +97,8 @@ function restwell_video_compressor_enqueue_scripts( $hook_suffix ) {
 }
 add_action( 'admin_enqueue_scripts', 'restwell_video_compressor_enqueue_scripts' );
 
-// ---------------------------------------------------------------------------
-// 3. AJAX handler
-// ---------------------------------------------------------------------------
-
-/**
- * Find the FFmpeg binary on the server.
- *
- * Order: filter override, then known absolute paths (no shell PATH lookup).
- * Use the `restwell_ffmpeg_path` filter to point at a custom binary.
- *
- * @return string|false Absolute path to ffmpeg, or false if not found.
- */
+/** Known absolute paths only, no shell PATH lookup; the restwell_ffmpeg_path filter overrides. */
 function restwell_video_compressor_find_ffmpeg() {
-	/**
-	 * Filter the absolute path to the ffmpeg binary.
-	 *
-	 * Return a non-empty string to skip auto-detection.
-	 *
-	 * @param string|false $path Absolute path, or false to use built-in candidates.
-	 */
 	$filtered = apply_filters( 'restwell_ffmpeg_path', false );
 	if ( is_string( $filtered ) && '' !== $filtered && is_executable( $filtered ) ) {
 		return $filtered;
@@ -176,18 +119,7 @@ function restwell_video_compressor_find_ffmpeg() {
 	return false;
 }
 
-/**
- * Register a compressed video file as a WordPress attachment.
- *
- * If an attachment whose `_wp_attached_file` meta matches the relative path
- * of $file_path already exists, that attachment is updated in place rather
- * than creating a duplicate entry.
- *
- * @param string $file_path   Absolute path to the new file.
- * @param int    $original_id Post ID of the source attachment.
- * @param string $mime_type   MIME type (video/mp4 or video/webm).
- * @return int|WP_Error New or updated attachment post ID, or WP_Error on failure.
- */
+/** Updates an existing attachment with the same file path rather than adding a duplicate. */
 function restwell_video_compressor_register_output( $file_path, $original_id, $mime_type ) {
 	require_once ABSPATH . 'wp-admin/includes/image.php';
 	require_once ABSPATH . 'wp-admin/includes/media.php';
@@ -198,7 +130,6 @@ function restwell_video_compressor_register_output( $file_path, $original_id, $m
 	$original_post = get_post( $original_id );
 	$parent_id     = $original_post ? $original_post->post_parent : 0;
 
-	// Check for an existing attachment with this relative path to avoid duplicates.
 	$existing = get_posts(
 		array(
 			'post_type'      => 'attachment',
@@ -239,11 +170,6 @@ function restwell_video_compressor_register_output( $file_path, $original_id, $m
 	return $attachment_id;
 }
 
-/**
- * Acquire a simple site-wide encode lock (one compression at a time).
- *
- * @return bool True when this request holds the lock.
- */
 function restwell_video_compressor_acquire_lock(): bool {
 	if ( false !== get_transient( RESTWELL_VIDEO_COMPRESS_LOCK ) ) {
 		return false;
@@ -252,21 +178,11 @@ function restwell_video_compressor_acquire_lock(): bool {
 	return true;
 }
 
-/**
- * Release the site-wide encode lock.
- */
 function restwell_video_compressor_release_lock(): void {
 	delete_transient( RESTWELL_VIDEO_COMPRESS_LOCK );
 }
 
-/**
- * Handle AJAX video compression.
- *
- * Validates the request, runs FFmpeg to produce a compressed MP4 and WebM,
- * registers both as WordPress attachments, and returns JSON.
- */
 function restwell_video_compressor_handle_ajax() {
-	// Capability gate.
 	if ( ! current_user_can( 'upload_files' ) ) {
 		wp_send_json(
 			array(
@@ -277,7 +193,6 @@ function restwell_video_compressor_handle_ajax() {
 		);
 	}
 
-	// Attachment ID.
 	$attachment_id = absint( $_POST['attachment_id'] ?? 0 );
 	if ( ! $attachment_id ) {
 		wp_send_json(
@@ -289,7 +204,6 @@ function restwell_video_compressor_handle_ajax() {
 		);
 	}
 
-	// Nonce.
 	if ( ! check_ajax_referer( 'restwell_compress_video_' . $attachment_id, 'nonce', false ) ) {
 		wp_send_json(
 			array(
@@ -332,7 +246,6 @@ function restwell_video_compressor_handle_ajax() {
 	}
 	register_shutdown_function( 'restwell_video_compressor_release_lock' );
 
-	// Confirm it is a video/mp4 attachment.
 	if ( 'video/mp4' !== get_post_mime_type( $attachment_id ) ) {
 		wp_send_json(
 			array(
@@ -343,7 +256,6 @@ function restwell_video_compressor_handle_ajax() {
 		);
 	}
 
-	// Resolve and validate source path (uploads directory only).
 	$source = get_attached_file( $attachment_id );
 	if ( ! $source || ! is_readable( $source ) ) {
 		wp_send_json(
@@ -374,7 +286,6 @@ function restwell_video_compressor_handle_ajax() {
 		set_time_limit( 120 );
 	}
 
-	// Find FFmpeg.
 	$ffmpeg = restwell_video_compressor_find_ffmpeg();
 	if ( ! $ffmpeg ) {
 		wp_send_json(
@@ -389,7 +300,7 @@ function restwell_video_compressor_handle_ajax() {
 	$dir      = dirname( $real_source );
 	$basename = pathinfo( $real_source, PATHINFO_FILENAME );
 
-	// Avoid compressing already-compressed outputs into -web-web.* chains.
+	// Stops -web-web.* chains.
 	if ( preg_match( '/-web$/i', $basename ) ) {
 		wp_send_json(
 			array(
@@ -405,7 +316,6 @@ function restwell_video_compressor_handle_ajax() {
 
 	$original_size_mb = file_exists( $real_source ) ? round( filesize( $real_source ) / 1048576, 2 ) : 0;
 
-	// --- MP4 compression ------------------------------------------------
 	$mp4_cmd  = escapeshellarg( $ffmpeg );
 	$mp4_cmd .= ' -y';
 	$mp4_cmd .= ' -i ' . escapeshellarg( $real_source );
@@ -433,7 +343,6 @@ function restwell_video_compressor_handle_ajax() {
 		);
 	}
 
-	// --- WebM compression -----------------------------------------------
 	$webm_cmd  = escapeshellarg( $ffmpeg );
 	$webm_cmd .= ' -y';
 	$webm_cmd .= ' -i ' . escapeshellarg( $real_source );
@@ -451,7 +360,6 @@ function restwell_video_compressor_handle_ajax() {
 
 	if ( 0 !== $webm_exit_code || ! file_exists( $webm_output ) ) {
 		error_log( 'restwell_compress_video: WebM compression failed (exit ' . $webm_exit_code . ') for attachment ' . $attachment_id );
-		// MP4 succeeded but WebM failed — still surface the error clearly.
 		wp_send_json(
 			array(
 				'success' => false,
@@ -461,7 +369,6 @@ function restwell_video_compressor_handle_ajax() {
 		);
 	}
 
-	// --- Register both outputs in the Media Library ---------------------
 	$mp4_id = restwell_video_compressor_register_output( $mp4_output, $attachment_id, 'video/mp4' );
 	if ( is_wp_error( $mp4_id ) ) {
 		error_log( 'restwell_compress_video: wp_insert_attachment (mp4) failed: ' . $mp4_id->get_error_message() );

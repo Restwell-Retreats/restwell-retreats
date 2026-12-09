@@ -11,9 +11,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once __DIR__ . '/seo-sitewide-render.php';
 
-/**
- * Register Site-wide under the SEO menu.
- */
 function restwell_seo_sitewide_register_menu() {
 	add_submenu_page(
 		'restwell-seo',
@@ -26,9 +23,6 @@ function restwell_seo_sitewide_register_menu() {
 }
 add_action( 'admin_menu', 'restwell_seo_sitewide_register_menu', 20 );
 
-/**
- * Save site-wide SEO options.
- */
 function restwell_seo_sitewide_handle_save() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		wp_die( esc_html__( 'You do not have permission to change these settings.', 'restwell-retreats' ), '', array( 'response' => 403 ) );
@@ -212,13 +206,6 @@ function restwell_seo_sitewide_handle_save() {
 }
 add_action( 'admin_post_restwell_save_seo_sitewide', 'restwell_seo_sitewide_handle_save' );
 
-/**
- * Whether a field id should be highlighted from checklist issues.
- *
- * @param string                           $field_id Field HTML id.
- * @param array<int, array{field?:string}> $issues   Issues.
- * @return bool
- */
 function restwell_seo_sitewide_field_has_issue( string $field_id, array $issues ): bool {
 	foreach ( $issues as $issue ) {
 		if ( isset( $issue['field'] ) && $issue['field'] === $field_id ) {
@@ -228,14 +215,6 @@ function restwell_seo_sitewide_field_has_issue( string $field_id, array $issues 
 	return false;
 }
 
-/**
- * Open a site-wide field row.
- *
- * @param string $field_id Field id (for flagging + jump links).
- * @param string $label    Label text.
- * @param array  $issues   Checklist issues.
- * @param string $for_id   Optional label for= id (defaults to field_id).
- */
 function restwell_seo_sitewide_field_open( string $field_id, string $label, array $issues, string $for_id = '' ): void {
 	$for_id = $for_id !== '' ? $for_id : $field_id;
 	$class  = 'rw-seo-field';
@@ -251,9 +230,6 @@ function restwell_seo_sitewide_field_open( string $field_id, string $label, arra
 	echo '<div class="rw-seo-field__control">';
 }
 
-/**
- * Close a site-wide field row.
- */
 function restwell_seo_sitewide_field_close(): void {
 	echo '</div></div>';
 }

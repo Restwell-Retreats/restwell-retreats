@@ -1,12 +1,4 @@
 <?php
-/**
- * Pricing page cross-links (Job 11 hub outbound links).
- *
- * Expects query var `restwell_pricing_cross_links`.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }

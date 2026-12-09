@@ -9,15 +9,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// 9. ENQUIRY DETAIL / EDIT VIEW
-// ─────────────────────────────────────────────────────────────────────────────
-
-/**
- * Render the single-enquiry detail page.
- *
- * @param int $id Enquiry row ID.
- */
 function restwell_crm_enquiry_detail( int $id ) {
 	global $wpdb;
 	$table = $wpdb->prefix . RESTWELL_CRM_TABLE;
@@ -32,16 +23,13 @@ function restwell_crm_enquiry_detail( int $id ) {
 	$back_url = admin_url( 'admin.php?page=restwell-enquiries' );
 	$notes    = restwell_crm_get_notes( $id );
 
-	// Build mailto with subject pre-filled.
 	$mailto = 'mailto:' . rawurlencode( $row->email ) . '?subject=' . rawurlencode( 'Re: Your Restwell Retreats Enquiry' );
 
-	// Format follow-up datetime for the datetime-local input (YYYY-MM-DDTHH:MM).
 	$follow_up_value = '';
 	if ( ! empty( $row->follow_up_at ) ) {
 		$follow_up_value = wp_date( 'Y-m-d\TH:i', strtotime( $row->follow_up_at ) );
 	}
 
-	// Promote-to-guest URL.
 	$promote_url = add_query_arg(
 		array(
 			'page'               => 'restwell-guest-guide',
@@ -122,8 +110,6 @@ function restwell_crm_enquiry_detail( int $id ) {
 			<div class="notice notice-error is-dismissible">
 				<p>
 					<?php
-					// Two distinct error reasons get two distinct messages so staff
-					// know exactly what to fix without guessing.
 					if ( 'order' === $stay_dates_error ) {
 						esc_html_e( 'End date must be on or after the start date.', 'restwell-retreats' );
 					} else {
@@ -171,13 +157,6 @@ function restwell_crm_enquiry_detail( int $id ) {
 	<?php
 }
 
-/**
- * Left column of the enquiry detail view: contact info, guest-guide link,
- * booking summary, editable stay-dates form, and the free-text fields.
- *
- * @param object $row         Enquiry row from the database.
- * @param string $promote_url "Add to Guest Guide" prefilled URL.
- */
 function restwell_crm_render_enquiry_main( $row, string $promote_url ) {
 	?>
 			<div class="rw-detail-layout__main">
@@ -249,12 +228,7 @@ function restwell_crm_render_enquiry_main( $row, string $promote_url ) {
 								$contact_fields[ __( 'Health-data consent', 'restwell-retreats' ) ] = esc_html__( 'Yes — care/accessibility notes', 'restwell-retreats' );
 							}
 						}
-						// Preferred dates aren't in this read-only block — they get
-						// their own editable panel below so staff can update them without
-						// needing a separate edit screen. Guests and funding stay read-only:
-						// guest count edits are rare and would warrant their own UX, and
-						// funding type drives downstream comms so we don't want it changing
-						// silently from the detail page.
+						// Dates have their own editable panel below. Funding stays read-only because it drives later emails.
 						$booking_fields = array(
 							__( 'Number of guests', 'restwell-retreats' ) => esc_html( $row->num_guests ),
 							__( 'Funding type', 'restwell-retreats' )    => esc_html( function_exists( 'restwell_enquiry_funding_label' ) ? restwell_enquiry_funding_label( (string) $row->funding_type ) : $row->funding_type ),
@@ -414,18 +388,7 @@ function restwell_crm_render_enquiry_main( $row, string $promote_url ) {
 						</table>
 
 						<?php
-						/*
-						 * Editable stay-dates panel.
-						 *
-						 * Standalone form with native HTML5 date inputs (the device's own
-						 * picker — no JS-driven calendar widget to fight with screen readers
-						 * or break on mobile). Empty inputs are valid and clear the dates.
-						 *
-						 * The handler `restwell_crm_handle_update_stay_dates()` writes a
-						 * "Stay dates updated: {old} → {new}" entry to the activity log on
-						 * every change, so this is auditable without staff having to
-						 * remember to leave a note.
-						 */
+						// Native date inputs, no JS picker. Empty clears the dates; the handler logs every change.
 						$stay_from = $row->date_from ? esc_attr( $row->date_from ) : '';
 						$stay_to   = $row->date_to ? esc_attr( $row->date_to ) : '';
 						?>
@@ -519,17 +482,6 @@ function restwell_crm_render_enquiry_main( $row, string $promote_url ) {
 	<?php
 }
 
-/**
- * Right column of the enquiry detail view: status/follow-up form, staff
- * notes, activity log, and the quick-contact / promote / post-stay actions.
- *
- * @param object $row              Enquiry row from the database.
- * @param array  $notes            Activity log rows for this enquiry.
- * @param array  $statuses         Status slug => info map.
- * @param string $follow_up_value  Follow-up date formatted for datetime-local input.
- * @param string $mailto           Pre-filled mailto: link.
- * @param string $promote_url      "Add to Guest Guide" prefilled URL.
- */
 function restwell_crm_render_enquiry_sidebar( $row, array $notes, array $statuses, string $follow_up_value, string $mailto, string $promote_url ) {
 	?>
 			<div class="rw-detail-layout__sidebar">
@@ -733,13 +685,6 @@ function restwell_crm_render_enquiry_sidebar( $row, array $notes, array $statuse
 	<?php
 }
 
-/**
- * Delete button at the foot of the details column. On a phone the sidebar
- * moves above the details, so this still comes last; on desktop it stays
- * clear of the sticky sidebar.
- *
- * @param object $row Enquiry row from the database.
- */
 function restwell_crm_render_enquiry_delete( $row ) {
 	$delete_confirm = "return confirm('"
 		. esc_js( __( 'Delete this enquiry and its activity log? This cannot be undone.', 'restwell-retreats' ) )

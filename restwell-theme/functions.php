@@ -1,10 +1,4 @@
 <?php
-/**
- * Restwell Retreats theme functions and definitions.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -20,9 +14,7 @@ require_once get_template_directory() . '/inc/enqueue.php';
 require_once get_template_directory() . '/inc/concept-surfaces.php';
 require_once get_template_directory() . '/inc/faq.php';
 require_once get_template_directory() . '/inc/faq-question-handler.php';
-// Media Library gallery helpers (carousel, JSON-LD, admin alt notices). Concept pages that
-// only use shared.js [data-gallery] still load this file; keep it — helpers are called from
-// property/accessibility/SEO paths, not from the concept lightbox markup itself.
+// Still needed: property, accessibility and SEO code call these helpers.
 require_once get_template_directory() . '/inc/gallery.php';
 require_once get_template_directory() . '/inc/property-facts.php';
 require_once get_template_directory() . '/inc/pricing.php';
@@ -63,8 +55,7 @@ require_once get_template_directory() . '/inc/smtp-config.php';
 require_once get_template_directory() . '/inc/social-profiles.php';
 require_once get_template_directory() . '/inc/theme-setup.php';
 require_once get_template_directory() . '/inc/seo/seo-keyword-map.php';
-// CRM (enquiries, FAQ inbox, mail) lives in the theme. Removing the old
-// mu-plugin does not drop rw_enquiries / related tables.
+// Removing the CRM does not drop the rw_enquiries tables.
 require_once get_template_directory() . '/inc/crm.php';
 require_once get_template_directory() . '/inc/services/bootstrap.php';
 require_once get_template_directory() . '/inc/tldr.php';
@@ -76,14 +67,10 @@ if ( is_admin() ) {
 	require_once get_template_directory() . '/inc/admin/video-compressor.php';
 }
 
-// Disable Gutenberg block editor - use classic editor
 add_filter( 'use_block_editor_for_post', '__return_false' );
 add_filter( 'use_widgets_block_editor', '__return_false' );
 add_filter( 'xmlrpc_enabled', '__return_false' );
 
-/**
- * Declare theme support and register nav menu.
- */
 function restwell_theme_setup() {
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'title-tag' );
@@ -105,19 +92,13 @@ function restwell_theme_setup() {
 		)
 	);
 
-	// Responsive theme images: cap hero/CTA width for smaller files + richer srcset (regenerate after deploy: wp media regenerate).
+	// After changing sizes, run wp media regenerate on the live site.
 	add_image_size( 'restwell-hero', 1920, 0 );
 	add_image_size( 'restwell-cta-bg', 1920, 0 );
 	add_image_size( 'restwell-property', 1920, 0 );
 }
 add_action( 'after_setup_theme', 'restwell_theme_setup' );
 
-/**
- * Prefer sharper JPEG/WebP intermediates for hero crops (default WP quality is ~82).
- *
- * @param int $quality Compression quality 0–100.
- * @return int
- */
 function restwell_image_editor_quality( $quality ) {
 	$quality = (int) $quality;
 	return max( $quality, 90 );
@@ -125,21 +106,10 @@ function restwell_image_editor_quality( $quality ) {
 add_filter( 'jpeg_quality', 'restwell_image_editor_quality' );
 add_filter( 'wp_editor_set_quality', 'restwell_image_editor_quality' );
 
-/**
- * Whether this request is a production environment (wp_get_environment_type).
- *
- * @return bool
- */
 function restwell_is_production_environment() {
 	return function_exists( 'wp_get_environment_type' ) && 'production' === wp_get_environment_type();
 }
 
-/**
- * Send security headers on every front-end response.
- *
- * nosniff / X-Frame-Options / Referrer-Policy / Permissions-Policy apply on HTTP and HTTPS.
- * HSTS is SSL-only. CSP: see inc/csp.php (report-only until a clean week on production HTTPS).
- */
 function restwell_send_security_headers() {
 	if ( function_exists( 'header_remove' ) ) {
 		header_remove( 'X-Powered-By' );

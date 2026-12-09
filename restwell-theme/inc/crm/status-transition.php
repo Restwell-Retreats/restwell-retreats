@@ -9,24 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// UNIFIED STATUS TRANSITION
-// ─────────────────────────────────────────────────────────────────────────────
-
-/**
- * Apply a status change to a single enquiry.
- *
- * This is the canonical implementation of "what does it mean to transition
- * status X to Y?" — timestamps, activity note, and booking email all live here.
- * Every entry point (detail form, bulk, AJAX) must delegate to this function
- * rather than re-implementing the rules.
- *
- * @param int    $id         Enquiry ID.
- * @param string $new_status Target status key (must exist in restwell_crm_statuses()).
- * @param string $context    Caller context: 'detail', 'ajax', or 'bulk'.
- *                           Booking confirmation email is suppressed when context = 'bulk'.
- * @return bool True if the update succeeded, false otherwise.
- */
+// Every entry point (detail, bulk, AJAX) must go through here. Bulk never sends the booking email.
 function restwell_crm_apply_status_change( int $id, string $new_status, string $context = 'detail' ): bool {
 	$statuses = restwell_crm_statuses();
 	if ( ! isset( $statuses[ $new_status ] ) ) {
@@ -44,7 +27,6 @@ function restwell_crm_apply_status_change( int $id, string $new_status, string $
 	$update_data    = array( 'status' => $new_status );
 	$update_formats = array( '%s' );
 
-	// Set first-touch lifecycle timestamps only when the column is still NULL.
 	if ( 'contacted' === $new_status && empty( $current->contacted_at ) ) {
 		$update_data['contacted_at'] = current_time( 'mysql' );
 		$update_formats[]            = '%s';
@@ -68,7 +50,6 @@ function restwell_crm_apply_status_change( int $id, string $new_status, string $
 		return false;
 	}
 
-	// Auto-log to activity log when status actually changed.
 	if ( $current->status !== $new_status ) {
 		$old_label = $statuses[ $current->status ]['label'] ?? ucfirst( $current->status );
 		$new_label = $statuses[ $new_status ]['label'] ?? ucfirst( $new_status );

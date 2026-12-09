@@ -1,19 +1,8 @@
 <?php
-/**
- * Hub page HTML seeds (Who It's For, Whitstable guide).
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * HTML post_content for Who It's For page.
- *
- * @return string
- */
 function restwell_get_who_its_for_page_html() {
 	$enquire = esc_url( home_url( '/enquire/' ) );
 	$acc     = esc_url( home_url( '/accessibility/' ) );
@@ -36,11 +25,6 @@ function restwell_get_who_its_for_page_html() {
 <p>Eligibility depends on your package and local authority. Start with our <a href="' . $res . '">Funding &amp; support</a> page, then <a href="' . $enquire . '">get in touch</a> to discuss your situation.</p>';
 }
 
-/**
- * HTML post_content for Whitstable area guide page.
- *
- * @return string
- */
 function restwell_get_whitstable_guide_page_html() {
 	$prop = esc_url( home_url( '/the-property/' ) );
 	$enq  = esc_url( home_url( '/enquire/' ) );
@@ -54,13 +38,7 @@ function restwell_get_whitstable_guide_page_html() {
 <p><a href="' . $prop . '">Back to the property</a> · <a href="' . $enq . '">Book your stay</a></p>';
 }
 
-/**
- * Seed HTML content for hub pages and blog archive excerpt (idempotent unless $force).
- *
- * @param array<string, int> $created_ids Page title => post ID.
- * @param bool               $force       Overwrite existing post_content / excerpt.
- * @param array              $result      Result array (hub_seeded key).
- */
+/** Leaves existing content alone unless $force. */
 function restwell_seed_hub_pages_content( array $created_ids, $force, array &$result ) {
 	if ( ! isset( $result['hub_seeded'] ) ) {
 		$result['hub_seeded'] = array();

@@ -1,19 +1,8 @@
 <?php
-/**
- * Concept surface helpers: body class restwell-concept for shared.css pages.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Page templates / surfaces on the theme's own CSS system (no Tailwind).
- *
- * @return string[]
- */
 function restwell_concept_page_templates() {
 	return array(
 		'front-page',
@@ -39,11 +28,6 @@ function restwell_concept_page_templates() {
 	);
 }
 
-/**
- * Whether the current request should render with shared.css only (no Tailwind).
- *
- * @return bool
- */
 function restwell_is_concept_surface() {
 	static $cached = null;
 	if ( null !== $cached ) {
@@ -94,12 +78,6 @@ function restwell_is_concept_surface() {
 	return $cached;
 }
 
-/**
- * Body classes for interior density (shared.css) and concept surfaces.
- *
- * @param string[] $classes Body classes.
- * @return string[]
- */
 function restwell_concept_body_class( $classes ) {
 	if ( ! is_front_page() ) {
 		$classes[] = 'page--interior';

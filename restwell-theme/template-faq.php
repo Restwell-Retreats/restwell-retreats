@@ -1,10 +1,6 @@
 <?php
 /**
  * Template Name: FAQ
- *
- * FAQ template.
- *
- * @package Restwell_Retreats
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -48,7 +44,6 @@ get_template_part(
 			),
 		),
 		'post_id'    => (int) get_queried_object_id(),
-		// A photo hero like the other inside pages.
 		'image_url'  => restwell_theme_image_url( 'bungalow/WHIT-SEAFRONT-4-LS.jpg' ),
 		'image_alt'  => __( 'Beach huts along the green Tankerton slopes above the sea', 'restwell-retreats' ),
 	)

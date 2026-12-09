@@ -1,30 +1,17 @@
 <?php
 /**
- * Theme setup: one-time content migrations on init/admin.
- *
- * Bootstrap: hooks are registered only while restwell_schema_version is below
- * RESTWELL_SCHEMA_VERSION. v1–v28 live in migrations-archive-v1-v28.php
- * (loaded when schema < 29). v29–v31 live in migrations-archive-v29-v31.php
- * (loaded when schema < 32).
- *
- * @package Restwell_Retreats
+ * One-time content migrations. Hooks register only while restwell_schema_version
+ * is below RESTWELL_SCHEMA_VERSION; v1–v31 live in the migrations-archive files.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Current content-migration schema generation.
- *
- * Bump when adding new restwell_migrate_* callbacks that must run on existing sites.
- */
+/** Bump when adding a migration that must run on existing sites. */
 const RESTWELL_SCHEMA_VERSION = 132;
 
 
-/**
- * Load frozen v1–v28 migration bodies when this site has not reached schema 29.
- */
 function restwell_maybe_load_legacy_content_migrations(): void {
 	static $loaded = false;
 	if ( $loaded ) {
@@ -38,9 +25,6 @@ function restwell_maybe_load_legacy_content_migrations(): void {
 }
 
 
-/**
- * Load frozen v29–v31 migration bodies when this site has not reached schema 32.
- */
 function restwell_maybe_load_spent_migrations_v29_v31(): void {
 	static $loaded = false;
 	if ( $loaded ) {
@@ -54,11 +38,6 @@ function restwell_maybe_load_spent_migrations_v29_v31(): void {
 }
 
 
-/**
- * Fill empty guest-guide SEO title and meta description from copy-overwrites/guest-guide.md.
- *
- * The page stays noindex; this is for the SEO admin fields and social fallbacks, not ranking.
- */
 function restwell_migrate_guest_guide_meta_v32() {
 	if ( get_option( 'restwell_guest_guide_meta_v32', '' ) === '1' ) {
 		return;
@@ -76,9 +55,6 @@ function restwell_migrate_guest_guide_meta_v32() {
 	update_option( 'restwell_guest_guide_meta_v32', '1', false );
 }
 
-/**
- * Public name for /pricing/ is now Pricing & dates (nav, WP title, hero label).
- */
 function restwell_migrate_pricing_dates_label_v33() {
 	if ( get_option( 'restwell_pricing_dates_label_v33', '' ) === '1' ) {
 		return;
@@ -103,12 +79,6 @@ function restwell_migrate_pricing_dates_label_v33() {
 	update_option( 'restwell_pricing_dates_label_v33', '1', false );
 }
 
-/**
- * Refresh How It Works step/care/FAQ/CTA meta from the live template copy.
- *
- * Wiring those fields previously left short seed strings in post meta while the
- * PHP template had richer hardcoded copy. Replace known stale values only.
- */
 function restwell_migrate_hiw_wired_copy_v34() {
 	if ( get_option( 'restwell_hiw_wired_copy_v34', '' ) === '1' ) {
 		return;
@@ -157,7 +127,6 @@ function restwell_migrate_hiw_wired_copy_v34() {
 		if ( $current === $next ) {
 			continue;
 		}
-		// Empty stored intro/label: always prefer the rich default when wiring went live.
 		if ( '' === $current || in_array( $current, $stale_values, true ) ) {
 			update_post_meta( $page_id, $key, $next );
 		}
@@ -166,13 +135,6 @@ function restwell_migrate_hiw_wired_copy_v34() {
 	update_option( 'restwell_hiw_wired_copy_v34', '1', false );
 }
 
-/**
- * Align FAQ + How It Works mid-CTA meta with the concept-template copy.
- *
- * After those CTAs were wired to Page Content, older seed strings stayed in
- * post meta ("Still have a question?", "Start with a conversation."). Replace
- * known stale values only so editor-customised wording is preserved.
- */
 function restwell_migrate_mid_cta_concept_copy_v35() {
 	if ( get_option( 'restwell_mid_cta_concept_copy_v35', '' ) === '1' ) {
 		return;
@@ -234,13 +196,6 @@ function restwell_migrate_mid_cta_concept_copy_v35() {
 	update_option( 'restwell_mid_cta_concept_copy_v35', '1', false );
 }
 
-/**
- * Seed empty mid-page Page Content keys for Care, Our Story, and How It Works.
- *
- * New arrival/care-type/care/story fields ship with PHP fallbacks; this only
- * writes defaults into empty post meta so editors see the live copy in WP Admin.
- * Non-empty meta is never overwritten.
- */
 function restwell_migrate_midpage_meta_seed_v36() {
 	if ( get_option( 'restwell_midpage_meta_seed_v36', '' ) === '1' ) {
 		return;
@@ -309,13 +264,6 @@ function restwell_migrate_midpage_meta_seed_v36() {
 	update_option( 'restwell_midpage_meta_seed_v36', '1', false );
 }
 
-/**
- * Seed empty Accessibility mid-page meta and Care how-step fields (empty keys only).
- *
- * Room/gallery/destination and care payment-step fields ship with PHP fallbacks;
- * this only writes defaults into empty post meta so editors see the live copy in WP Admin.
- * Non-empty meta is never overwritten.
- */
 function restwell_migrate_acc_care_steps_seed_v37() {
 	if ( get_option( 'restwell_acc_care_steps_seed_v37', '' ) === '1' ) {
 		return;
@@ -373,12 +321,6 @@ function restwell_migrate_acc_care_steps_seed_v37() {
 	update_option( 'restwell_acc_care_steps_seed_v37', '1', false );
 }
 
-/**
- * Seed empty Accessibility Access FAQ meta (empty keys only).
- *
- * FAQ fields ship with PHP fallbacks; this only writes defaults into empty
- * post meta so editors see the live copy in WP Admin. Non-empty meta is never overwritten.
- */
 function restwell_migrate_acc_faq_seed_v38() {
 	if ( get_option( 'restwell_acc_faq_seed_v38', '' ) === '1' ) {
 		return;
@@ -410,13 +352,6 @@ function restwell_migrate_acc_faq_seed_v38() {
 	update_option( 'restwell_acc_faq_seed_v38', '1', false );
 }
 
-/**
- * Seed empty Who It's For mid-body Page Content meta (empty keys only).
- *
- * Audience, kit captions, funding routes, and CTA fields ship with PHP
- * fallbacks; this only writes defaults into empty post meta so editors see
- * the live copy in WP Admin. Non-empty meta is never overwritten.
- */
 function restwell_migrate_wif_midbody_seed_v39() {
 	if ( get_option( 'restwell_wif_midbody_seed_v39', '' ) === '1' ) {
 		return;
@@ -438,7 +373,6 @@ function restwell_migrate_wif_midbody_seed_v39() {
 		if ( 0 !== strpos( $key, 'wif_' ) ) {
 			continue;
 		}
-		// Hero fields already seeded by earlier migrations / copy-overwrites.
 		if ( in_array( $key, array( 'wif_heading', 'wif_intro', 'wif_label', 'wif_hero_image_id' ), true ) ) {
 			continue;
 		}
@@ -452,12 +386,6 @@ function restwell_migrate_wif_midbody_seed_v39() {
 	update_option( 'restwell_wif_midbody_seed_v39', '1', false );
 }
 
-/**
- * Seed empty Property room-tour / care / location / gallery / CTA meta (empty keys only).
- *
- * Room bands now read from Page Content; this only writes defaults into empty
- * post meta so editors see the live copy in WP Admin. Non-empty meta is never overwritten.
- */
 function restwell_migrate_property_room_tour_seed_v40() {
 	if ( get_option( 'restwell_property_room_tour_seed_v40', '' ) === '1' ) {
 		return;
@@ -510,13 +438,6 @@ function restwell_migrate_property_room_tour_seed_v40() {
 	update_option( 'restwell_property_room_tour_seed_v40', '1', false );
 }
 
-/**
- * Seed empty Whitstable guide + Funding & support mid-page meta (empty keys only).
- *
- * Section heads, bodies, spotlight slots, related guides, and funding route
- * fields ship with PHP fallbacks; this only writes defaults into empty post
- * meta so editors see the live copy in WP Admin. Non-empty meta is never overwritten.
- */
 function restwell_migrate_wg_resources_seed_v41() {
 	if ( get_option( 'restwell_wg_resources_seed_v41', '' ) === '1' ) {
 		return;
@@ -570,13 +491,6 @@ function restwell_migrate_wg_resources_seed_v41() {
 	update_option( 'restwell_wg_resources_seed_v41', '1', false );
 }
 
-/**
- * Seed empty homepage care/FAQ chrome and pricing narrative section meta (empty keys only).
- *
- * Care band, FAQ chrome, and pricing rates/payment/care-rates intros ship with
- * PHP fallbacks; this only writes defaults into empty post meta so editors see
- * the live copy in WP Admin. Non-empty meta is never overwritten.
- */
 function restwell_migrate_home_pricing_chrome_seed_v42() {
 	if ( get_option( 'restwell_home_pricing_chrome_seed_v42', '' ) === '1' ) {
 		return;
@@ -652,12 +566,6 @@ function restwell_migrate_home_pricing_chrome_seed_v42() {
 	update_option( 'restwell_home_pricing_chrome_seed_v42', '1', false );
 }
 
-/**
- * Seed empty Accessibility key-measurement and fit-checker chrome (empty keys only).
- *
- * Door gauge millimetre values stay in the template (JS data attributes); this
- * only seeds the visitor-facing labels/copy editors change most often.
- */
 function restwell_migrate_acc_fit_stats_seed_v43() {
 	if ( get_option( 'restwell_acc_fit_stats_seed_v43', '' ) === '1' ) {
 		return;
@@ -698,13 +606,6 @@ function restwell_migrate_acc_fit_stats_seed_v43() {
 	update_option( 'restwell_acc_fit_stats_seed_v43', '1', false );
 }
 
-/**
- * Replace Funding page plain-text fields that still hold raw HTML blobs.
- *
- * Older seeds stored markup (lists/anchors) in `res_grants_body` /
- * `res_complaints_body`. The template renders those with esc_html(), so visitors
- * saw literal tags. Reset only when the stored value still contains tags.
- */
 function restwell_migrate_resources_html_plain_v44() {
 	if ( get_option( 'restwell_resources_html_plain_v44', '' ) === '1' ) {
 		return;
@@ -738,13 +639,6 @@ function restwell_migrate_resources_html_plain_v44() {
 	update_option( 'restwell_resources_html_plain_v44', '1', false );
 }
 
-/**
- * Push Accessibility room-by-room bodies from the equipment register brief.
- *
- * Overwrites the six room body keys (and intro) so live WP meta picks up
- * Geberit WC, Oxford Midi, AAL RS4, NEFF oven, and outdoor door widths.
- * Headings are left alone if already set.
- */
 function restwell_migrate_acc_room_register_v45() {
 	if ( get_option( 'restwell_acc_room_register_v45', '' ) === '1' ) {
 		return;
@@ -776,12 +670,6 @@ function restwell_migrate_acc_room_register_v45() {
 	update_option( 'restwell_acc_room_register_v45', '1', false );
 }
 
-/**
- * Trim Accessibility bedroom/wet-room bodies and reset the room eyebrow.
- *
- * Summary bullets sit above a --- separator; kit detail renders in a
- * disclosure. Eyebrow becomes "Access statement" (not "The property").
- */
 function restwell_migrate_acc_room_trim_v46() {
 	if ( get_option( 'restwell_acc_room_trim_v46', '' ) === '1' ) {
 		return;
@@ -809,12 +697,6 @@ function restwell_migrate_acc_room_trim_v46() {
 	update_option( 'restwell_acc_room_trim_v46', '1', false );
 }
 
-/**
- * Design-audit P1: hero USP lede + unify primary CTA to Enquire.
- *
- * Also strips trailing period from pricing mid-CTA and points secondary
- * at #availability.
- */
 function restwell_migrate_design_audit_cta_usp_v47() {
 	if ( get_option( 'restwell_design_audit_cta_usp_v47', '' ) === '1' ) {
 		return;
@@ -863,9 +745,6 @@ function restwell_migrate_design_audit_cta_usp_v47() {
 	update_option( 'restwell_design_audit_cta_usp_v47', '1', false );
 }
 
-/**
- * Hero lede: owner line, no em dash, SEO kit nouns retained.
- */
 function restwell_migrate_home_hero_lede_v48() {
 	if ( get_option( 'restwell_home_hero_lede_v48', '' ) === '1' ) {
 		return;
@@ -888,9 +767,6 @@ function restwell_migrate_home_hero_lede_v48() {
 	update_option( 'restwell_home_hero_lede_v48', '1', false );
 }
 
-/**
- * Strip em dash from home hero lede (owner: no em dash in on-page copy).
- */
 function restwell_migrate_home_hero_lede_no_emdash_v49() {
 	if ( get_option( 'restwell_home_hero_lede_no_emdash_v49', '' ) === '1' ) {
 		return;
@@ -913,9 +789,6 @@ function restwell_migrate_home_hero_lede_no_emdash_v49() {
 	update_option( 'restwell_home_hero_lede_no_emdash_v49', '1', false );
 }
 
-/**
- * Clarify home care is arranged/quoted separately (not free / not in bungalow rate).
- */
 function restwell_migrate_care_not_free_copy_v50() {
 	if ( get_option( 'restwell_care_not_free_copy_v50', '' ) === '1' ) {
 		return;
@@ -940,9 +813,6 @@ function restwell_migrate_care_not_free_copy_v50() {
 	update_option( 'restwell_care_not_free_copy_v50', '1', false );
 }
 
-/**
- * Hero composition copy + mid-CTA labels (Enquire; strip trailing periods on H2s).
- */
 function restwell_migrate_hero_midcta_craft_v51() {
 	if ( get_option( 'restwell_hero_midcta_craft_v51', '' ) === '1' ) {
 		return;
@@ -996,9 +866,6 @@ function restwell_migrate_hero_midcta_craft_v51() {
 	update_option( 'restwell_hero_midcta_craft_v51', '1', false );
 }
 
-/**
- * Design-audit: SEO H1 (accessible holidays Whitstable) + care-panel tease copy.
- */
 function restwell_migrate_hero_seo_h1_v52() {
 	if ( get_option( 'restwell_hero_seo_h1_v52', '' ) === '1' ) {
 		return;
@@ -1042,9 +909,6 @@ function restwell_migrate_hero_seo_h1_v52() {
 	update_option( 'restwell_hero_seo_h1_v52', '1', false );
 }
 
-/**
- * Continuity wording: “home care from Continuity”, not “Optional Continuity care”.
- */
 function restwell_migrate_continuity_wording_v53() {
 	if ( get_option( 'restwell_continuity_wording_v53', '' ) === '1' ) {
 		return;
@@ -1084,17 +948,6 @@ function restwell_migrate_continuity_wording_v53() {
 	update_option( 'restwell_continuity_wording_v53', '1', false );
 }
 
-/**
- * Design/IA: de-duplicate the access page.
- *
- * /accessibility/ was repeating itself — door widths in four places, hoist and
- * bed specs in three, "ask us for a measurement" in six — and its room-by-room
- * photo walk was a second copy of the /the-property/ tour. The tour and the
- * feature gallery are gone and their route facts live once in the equipment
- * register, so their meta is retired here. FAQ 10 -> 4: the generic "what
- * should I check" questions were near-duplicates of each other and belong in
- * the planned blog master guide, not on the property's own access page.
- */
 function restwell_migrate_acc_deduplicate_v54() {
 	if ( get_option( 'restwell_acc_deduplicate_v54', '' ) === '1' ) {
 		return;
@@ -1107,7 +960,6 @@ function restwell_migrate_acc_deduplicate_v54() {
 	}
 	$page_id = (int) $page->ID;
 
-	// Nothing renders these any more and no admin field edits them.
 	$retired = array(
 		'acc_room_label',
 		'acc_room_heading',
@@ -1148,7 +1000,6 @@ function restwell_migrate_acc_deduplicate_v54() {
 		$a_key = 'acc_faq_' . $n . '_a';
 		$existing_q = (string) get_post_meta( $page_id, $q_key, true );
 		$existing_a = (string) get_post_meta( $page_id, $a_key, true );
-		// Seed empty slots; replace known pre-dedupe SEO copy; leave editor customisations.
 		if ( '' === trim( $existing_q ) || restwell_migrate_acc_faq_is_legacy_v54( $existing_q ) ) {
 			update_post_meta( $page_id, $q_key, $pair['q'] );
 		}
@@ -1157,7 +1008,6 @@ function restwell_migrate_acc_deduplicate_v54() {
 		}
 	}
 
-	// The retired questions would otherwise sit in the database as orphans.
 	for ( $n = 5; $n <= 10; $n++ ) {
 		delete_post_meta( $page_id, 'acc_faq_' . $n . '_q' );
 		delete_post_meta( $page_id, 'acc_faq_' . $n . '_a' );
@@ -1166,19 +1016,12 @@ function restwell_migrate_acc_deduplicate_v54() {
 	update_option( 'restwell_acc_deduplicate_v54', '1', false );
 }
 
-/**
- * Whether accessibility FAQ meta still holds the pre-v54 SEO-style copy.
- *
- * @param string $text Question or answer text.
- * @return bool
- */
 function restwell_migrate_acc_faq_is_legacy_v54( string $text ): bool {
 	$text = trim( $text );
 	if ( '' === $text ) {
 		return false;
 	}
-	// Question/answer openings from the old 10-item SEO set only.
-	// Do not list strings that are also the post-v54 FAQ copy (e.g. FAQ 2’s question).
+	// The old 10-item set only: never list strings the current FAQ also uses.
 	$legacy_starts = array(
 		'Can I find a holiday cottage with a ceiling hoist',
 		'What should I check before booking a hoist-equipped',
@@ -1211,10 +1054,6 @@ function restwell_migrate_acc_faq_is_legacy_v54( string $text ): bool {
 	return false;
 }
 
-/**
- * Refresh stored privacy policy HTML so it matches current GDPR wording
- * (FAQ collection, email-handled rights, no automated full-record wipe).
- */
 function restwell_migrate_privacy_gdpr_align_v55() {
 	if ( get_option( 'restwell_privacy_gdpr_align_v55', '' ) === '1' ) {
 		return;
@@ -1242,10 +1081,6 @@ function restwell_migrate_privacy_gdpr_align_v55() {
 	update_option( 'restwell_privacy_gdpr_align_v55', '1', false );
 }
 
-/**
- * Our Story copy: pick the clearer guest-facing beats from the 2026-09-11 draft
- * without flattening the Welcome Guide voice (hook line, “don’t have to trust us”).
- */
 function restwell_migrate_our_story_copy_v56() {
 	if ( get_option( 'restwell_our_story_copy_v56', '' ) === '1' ) {
 		return;
@@ -1278,10 +1113,6 @@ function restwell_migrate_our_story_copy_v56() {
 	update_option( 'restwell_our_story_copy_v56', '1', false );
 }
 
-/**
- * Drop stored privacy HTML that predates processor / transfer wording so the
- * theme fallback (current UK GDPR notice) is used.
- */
 function restwell_migrate_privacy_gdpr_processors_v57() {
 	if ( get_option( 'restwell_privacy_gdpr_processors_v57', '' ) === '1' ) {
 		return;
@@ -1317,9 +1148,6 @@ function restwell_migrate_privacy_gdpr_processors_v57() {
 	update_option( 'restwell_privacy_gdpr_processors_v57', '1', false );
 }
 
-/**
- * Our Story build lede: OTs viewed the house; profiling bed was one of the changes.
- */
 function restwell_migrate_our_story_ot_bed_v58() {
 	if ( get_option( 'restwell_our_story_ot_bed_v58', '' ) === '1' ) {
 		return;
@@ -1347,9 +1175,6 @@ function restwell_migrate_our_story_ot_bed_v58() {
 	update_option( 'restwell_our_story_ot_bed_v58', '1', false );
 }
 
-/**
- * Our Story companies note: drop the sarcastic “doesn’t pretend / we’re a house” line.
- */
 function restwell_migrate_our_story_cqc_note_v59() {
 	if ( get_option( 'restwell_our_story_cqc_note_v59', '' ) === '1' ) {
 		return;
@@ -1377,9 +1202,6 @@ function restwell_migrate_our_story_cqc_note_v59() {
 	update_option( 'restwell_our_story_cqc_note_v59', '1', false );
 }
 
-/**
- * Re-apply the companies note after v59 wrote a stale string.
- */
 function restwell_migrate_our_story_cqc_note_v60() {
 	if ( get_option( 'restwell_our_story_cqc_note_v60', '' ) === '1' ) {
 		return;
@@ -1407,9 +1229,6 @@ function restwell_migrate_our_story_cqc_note_v60() {
 	update_option( 'restwell_our_story_cqc_note_v60', '1', false );
 }
 
-/**
- * Shorten accessibility FAQ sling answer — full explanation lives in #equip-slings.
- */
 function restwell_migrate_acc_sling_faq_v61() {
 	if ( get_option( 'restwell_acc_sling_faq_v61', '' ) === '1' ) {
 		return;
@@ -1433,11 +1252,6 @@ function restwell_migrate_acc_sling_faq_v61() {
 	update_option( 'restwell_acc_sling_faq_v61', '1', false );
 }
 
-/**
- * Give the funding/resources page the same SEO baseline as the other public
- * templates. Its legacy slug is funding-and-support, while the editor title
- * is intentionally “Resources”.
- */
 function restwell_migrate_resources_seo_v63() {
 	if ( get_option( 'restwell_resources_seo_v63', '' ) === '1' ) {
 		return;
@@ -1451,9 +1265,6 @@ function restwell_migrate_resources_seo_v63() {
 	update_option( 'restwell_resources_seo_v63', '1', false );
 }
 
-/**
- * Refresh stored privacy HTML so the TikTok Pixel page-view wording is used.
- */
 function restwell_migrate_privacy_tiktok_pixel_v64() {
 	if ( get_option( 'restwell_privacy_tiktok_pixel_v64', '' ) === '1' ) {
 		return;
@@ -1482,9 +1293,6 @@ function restwell_migrate_privacy_tiktok_pixel_v64() {
 	update_option( 'restwell_privacy_tiktok_pixel_v64', '1', false );
 }
 
-/**
- * Refresh stored privacy HTML so TikTok SubmitForm wording is used.
- */
 function restwell_migrate_privacy_tiktok_submitform_v65() {
 	if ( get_option( 'restwell_privacy_tiktok_submitform_v65', '' ) === '1' ) {
 		return;
@@ -1503,13 +1311,6 @@ function restwell_migrate_privacy_tiktok_submitform_v65() {
 	update_option( 'restwell_privacy_tiktok_submitform_v65', '1', false );
 }
 
-/**
- * Trash empty duplicate Theme Setup pages left by the old init race
- * (a second /accessibility/, terms-and-conditions-2). Only a page that shares
- * the template, carries the same slug or a "-N" suffix of it, has no body
- * content, and is not the page get_page_by_path() resolves is trashed, so
- * nothing with real content is touched. Trash, not delete: it can be restored.
- */
 function restwell_migrate_dedupe_theme_pages_v66() {
 	if ( get_option( 'restwell_dedupe_theme_pages_v66', '' ) === '1' ) {
 		return;
@@ -1553,11 +1354,6 @@ function restwell_migrate_dedupe_theme_pages_v66() {
 	update_option( 'restwell_dedupe_theme_pages_v66', '1', false );
 }
 
-/**
- * Replace stored page descriptions longer than 160 characters with the
- * shortened copy-overwrites text, so the head tag is never trimmed mid-sentence
- * (audit I10). Shorter stored values are left alone.
- */
 function restwell_migrate_meta_description_length_v67() {
 	if ( get_option( 'restwell_meta_description_length_v67', '' ) === '1' ) {
 		return;
@@ -1580,11 +1376,6 @@ function restwell_migrate_meta_description_length_v67() {
 	update_option( 'restwell_meta_description_length_v67', '1', false );
 }
 
-/**
- * Stored legal HTML: drop the street address from the Terms (audit I02) and
- * replace generated "Last updated: <Month Year>" stamps with the fixed dates
- * (audit I40). Edits in place, so any other wording an editor changed survives.
- */
 function restwell_migrate_legal_address_dates_v68() {
 	if ( get_option( 'restwell_legal_address_dates_v68', '' ) === '1' ) {
 		return;
@@ -1615,13 +1406,6 @@ function restwell_migrate_legal_address_dates_v68() {
 	update_option( 'restwell_legal_address_dates_v68', '1', false );
 }
 
-/**
- * House-style punctuation (decided 1 Oct 2026, audit I38): sentence dashes in
- * Restwell copy become colons, commas or full stops; wording otherwise
- * unchanged. Source files carry the same pairs; this updates stored copies.
- *
- * @return array<string, string>
- */
 function restwell_house_style_dash_pairs(): array {
 	return array(
 		'you rent as a holiday — the whole house is yours' => 'you rent as a holiday: the whole house is yours',
@@ -1680,11 +1464,7 @@ function restwell_house_style_dash_pairs(): array {
 	);
 }
 
-/**
- * Apply restwell_house_style_dash_pairs() to stored page/post meta, post
- * titles, excerpts and content, and category descriptions. Exact phrases
- * only, and serialised meta is skipped so lengths never break.
- */
+/** Exact phrases only; serialised meta is skipped so stored lengths stay valid. */
 function restwell_migrate_house_style_dashes_v70() {
 	if ( get_option( 'restwell_house_style_dashes_v70', '' ) === '1' ) {
 		return;
@@ -1736,11 +1516,6 @@ function restwell_migrate_house_style_dashes_v70() {
 	update_option( 'restwell_house_style_dashes_v70', '1', false );
 }
 
-/**
- * Human post title tags (drafted 2 Oct 2026 for approval, audit I18; record in
- * copy-overwrites/post-titles.md). Replaces a stored meta_title only while it
- * still holds the old keyword string, with or without a brand suffix.
- */
 function restwell_migrate_post_title_tags_v71() {
 	if ( get_option( 'restwell_post_title_tags_v71', '' ) === '1' ) {
 		return;
@@ -1784,11 +1559,6 @@ function restwell_migrate_post_title_tags_v71() {
 	update_option( 'restwell_post_title_tags_v71', '1', false );
 }
 
-/**
- * Approved meta descriptions (owner sign-off 3 Oct 2026, audit I10). Swaps a
- * stored description only while it still holds the old seeded wording, so a
- * hand-edited value is left alone. Source: copy-overwrites/<page>.md.
- */
 function restwell_migrate_approved_meta_descriptions_v72() {
 	if ( get_option( 'restwell_approved_meta_descriptions_v72', '' ) === '1' ) {
 		return;
@@ -1823,11 +1593,6 @@ function restwell_migrate_approved_meta_descriptions_v72() {
 	update_option( 'restwell_approved_meta_descriptions_v72', '1', false );
 }
 
-/**
- * Post title tags approved 3 Oct 2026 (audit I18). The blog seeder wrote the
- * old keyword titles back after v71 had run, so run the v71 swap again now
- * that the seed carries the approved titles. Hand-edited tags are still kept.
- */
 function restwell_migrate_post_title_tags_v73() {
 	if ( get_option( 'restwell_post_title_tags_v73', '' ) === '1' ) {
 		return;
@@ -1837,12 +1602,6 @@ function restwell_migrate_post_title_tags_v73() {
 	update_option( 'restwell_post_title_tags_v73', '1', false );
 }
 
-/**
- * Our Story "Who does what" section: stop saying the same three things twice.
- * Invoicing, Victoria's role and the CQC link were each repeated across the
- * lede, the points and the note. Swaps a stored value only while it still holds
- * the old seeded wording, so a hand-edited value is left alone.
- */
 function restwell_migrate_our_story_companies_dedupe_v74() {
 	if ( get_option( 'restwell_our_story_companies_dedupe_v74', '' ) === '1' ) {
 		return;
@@ -1872,11 +1631,8 @@ function restwell_migrate_our_story_companies_dedupe_v74() {
 }
 
 /**
- * Whether a theme photo is really on disk. In a two-zip deploy the images go
- * up a few minutes after the theme, so the photo migrations wait for them.
- *
- * @param string $rel Path under assets/images/.
- * @return bool
+ * In a two-zip deploy the images arrive minutes after the theme, so photo
+ * migrations wait until the file is really on disk.
  */
 function restwell_theme_photo_ready( $rel ) {
 	clearstatcache();
@@ -1889,14 +1645,6 @@ function restwell_theme_photo_ready( $rel ) {
 	return is_readable( $path ) && filesize( $path ) > 0 && false !== @getimagesize( $path ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 }
 
-/**
- * Whether a photo migration should wait: its photos aren't on disk yet, or a
- * failed sideload asked it to try again later.
- *
- * @param string   $flag The migration's option flag.
- * @param string[] $rels Paths under assets/images/.
- * @return bool
- */
 function restwell_photo_migration_waiting( $flag, array $rels ) {
 	if ( (int) get_option( $flag . '_next', 0 ) > time() ) {
 		return true;
@@ -1909,13 +1657,7 @@ function restwell_photo_migration_waiting( $flag, array $rels ) {
 	return false;
 }
 
-/**
- * A photo swap whose sideload failed tries again ten minutes later, up to six
- * times (an hour), rather than being marked done with nothing swapped. Spacing
- * the tries means a slow media upload can't use them all up.
- *
- * @param string $flag The migration's option flag.
- */
+/** A failed sideload retries ten minutes later, up to six times, so a slow upload can't use them all up. */
 function restwell_retry_photo_migration( $flag ) {
 	$tries = (int) get_option( $flag . '_tries', 0 ) + 1;
 	update_option( $flag . '_tries', $tries, false );
@@ -1925,19 +1667,10 @@ function restwell_retry_photo_migration( $flag ) {
 	}
 }
 
-/**
- * Daylight heroes for Who It's For and How It Works (13 Oct 2026). The dusk
- * beach-hut slope and the patterned bedroom went near-black under the hero
- * scrim; the garden shots from the photoshoot read as the house in the sun.
- * Replaces a Featured image only while it is still the photo the theme seeded,
- * so a hero the owner picked by hand is left alone.
- */
 function restwell_migrate_daylight_heroes_v75() {
 	if ( get_option( 'restwell_daylight_heroes_v75', '' ) === '1' ) {
 		return;
 	}
-	// Wait for the photo (23 Oct 2026): in a two-zip deploy the theme can go
-	// live minutes before its images, and a swap skipped then never retries.
 	if ( restwell_photo_migration_waiting( 'restwell_daylight_heroes_v75', array( 'bungalow/GRDEN-3-LS.jpg', 'bungalow/GRDEN-4-LS.jpg' ) ) ) {
 		return;
 	}
@@ -1975,12 +1708,6 @@ function restwell_migrate_daylight_heroes_v75() {
 	}
 }
 
-/**
- * Care copy corrected by the owner (13 Oct 2026): Continuity quote the care, and
- * the site must not claim care is invoiced, quoted or arranged "separately", or
- * describe split invoices. Swaps those exact sentences inside any stored page
- * field, so the rest of a hand-edited value is kept.
- */
 function restwell_migrate_care_quote_wording_v76() {
 	if ( get_option( 'restwell_care_quote_wording_v76', '' ) === '1' ) {
 		return;
@@ -2010,7 +1737,6 @@ function restwell_migrate_care_quote_wording_v76() {
 		'Continuity is a separate company that invoices the care and holds the CQC rating;' => 'Continuity quote for the care and hold the CQC rating;',
 		'If you’d like professional care while you’re here, that comes separately from our sister company.' => 'If you’d like professional care while you’re here, that comes from our sister company, Continuity.',
 		'Split invoices, if a grant only covers part' => '',
-		// Guests gave input; they did not design it.
 		'Shaped by guests'                            => 'Shaped with guests',
 	);
 	$pages = get_posts(
@@ -2035,10 +1761,6 @@ function restwell_migrate_care_quote_wording_v76() {
 	update_option( 'restwell_care_quote_wording_v76', '1', false );
 }
 
-/**
- * The NEFF oven door slides in under the oven; it doesn't fold (owner, 13 Oct
- * 2026). "Tucks away" says so without repeating "Slide & Hide".
- */
 function restwell_migrate_oven_door_wording_v77() {
 	if ( get_option( 'restwell_oven_door_wording_v77', '' ) === '1' ) {
 		return;
@@ -2069,20 +1791,10 @@ function restwell_migrate_oven_door_wording_v77() {
 	update_option( 'restwell_oven_door_wording_v77', '1', false );
 }
 
-/**
- * Optional care rewritten in the Welcome Guide voice (14 Oct 2026, owner: "the
- * copywriting could undergo desperate improvement"), its hero moved from the
- * living room to the accessible bedroom, and lines that implied care is free
- * ("the bungalow costs the same either way") removed site-wide. Each field is replaced only while
- * it still holds the theme's previous default, so hand-edited copy is kept;
- * the Featured image only while it is still the photo the theme seeded.
- */
 function restwell_migrate_care_copy_v78() {
 	if ( get_option( 'restwell_care_copy_v78', '' ) === '1' ) {
 		return;
 	}
-	// Wait for the photo (23 Oct 2026): in a two-zip deploy the theme can go
-	// live minutes before its images, and a swap skipped then never retries.
 	if ( restwell_photo_migration_waiting( 'restwell_care_copy_v78', array( 'bungalow/BD2-2-LS.jpg' ) ) ) {
 		return;
 	}
@@ -2237,8 +1949,6 @@ function restwell_migrate_care_copy_v78() {
 			update_post_meta( $page_id, $key, $pair[1] );
 		}
 	}
-	// Care is never implied free (owner, 14 Oct 2026): price-sameness lines
-	// beside care or carers come out of any stored page field.
 	$sentences = array(
 		'How you manage your care is entirely up to you. The bungalow rate stays exactly the same whichever you choose:' => 'How you manage your care is entirely up to you:',
 		'How you manage care is up to you, and the bungalow rate stays the same whichever you choose:' => 'How you manage care is up to you:',
@@ -2283,12 +1993,6 @@ function restwell_migrate_care_copy_v78() {
 	}
 }
 
-/**
- * Optional care rebuilt from the site's own sections (14 Oct 2026): the fields
- * the page keeps take their new copy, each only while it still holds the
- * previous default (the v78 copy, or the original heading), so hand-edited
- * copy is kept. New fields read their theme defaults.
- */
 function restwell_migrate_care_copy_v79() {
 	if ( get_option( 'restwell_care_copy_v79', '' ) === '1' ) {
 		return;
@@ -2347,12 +2051,8 @@ function restwell_migrate_care_copy_v79() {
 }
 
 /**
- * Replace stored page copy that still equals an old seed.
- *
- * Both sides are compared on normalised line endings (wp-admin saves textarea
- * paragraphs with \r\n), and a value Victoria or Ellie has edited is left alone.
- *
- * @param array<string, array<string, array{0: string, 1: string}>> $pages Page slug => meta key => [ old, new ].
+ * Replace stored page copy only while it still equals the old seed. Line
+ * endings are normalised first: wp-admin saves textarea paragraphs with \r\n.
  */
 function restwell_replace_stale_page_copy( array $pages ): void {
 	if ( ! function_exists( 'restwell_page_id_for_stock_slug' ) ) {
@@ -2375,12 +2075,6 @@ function restwell_replace_stale_page_copy( array $pages ): void {
 	}
 }
 
-/**
- * 15 Oct 2026 copy pass: shorter wording where a page was saying too much
- * (the door checker's lede, the property's bedroom paragraphs). A stored value
- * is replaced only while it still equals the old seed, so a line Victoria or
- * Ellie has edited in wp-admin is left alone.
- */
 function restwell_migrate_page_copy_v80() {
 	if ( get_option( 'restwell_page_copy_v80', '' ) === '1' ) {
 		return;
@@ -2436,11 +2130,6 @@ function restwell_migrate_page_copy_v80() {
 	restwell_replace_stale_page_copy( $pages );
 }
 
-/**
- * 15 Oct 2026, readability pass two (Flesch 70 across the pages): long
- * sentences split and long words swapped on the homepage, property and Our
- * Story. Same rule as v80: only a value that still equals the old seed.
- */
 function restwell_migrate_page_copy_v81() {
 	if ( get_option( 'restwell_page_copy_v81', '' ) === '1' ) {
 		return;
@@ -2555,21 +2244,10 @@ function restwell_migrate_page_copy_v81() {
 	restwell_replace_stale_page_copy( $pages );
 }
 
-/**
- * 15 Oct 2026: Our Story opens on the finished bungalow, not the generic Kent
- * brick house it was seeded with.
- *
- * Only an untouched seed is replaced: the page's Featured image must still be
- * the sideloaded stock brick house (its _restwell_stock_source says so), and
- * the hero field must be empty or already equal to it. A photograph Victoria
- * or Ellie chose in wp-admin is left alone.
- */
 function restwell_migrate_our_story_hero_v82() {
 	if ( get_option( 'restwell_our_story_hero_v82', '' ) === '1' ) {
 		return;
 	}
-	// Wait for the photo (23 Oct 2026): in a two-zip deploy the theme can go
-	// live minutes before its images, and a swap skipped then never retries.
 	if ( restwell_photo_migration_waiting( 'restwell_our_story_hero_v82', array( 'bungalow/accessible-holiday-whitstable.png' ) ) ) {
 		return;
 	}
@@ -2586,7 +2264,6 @@ function restwell_migrate_our_story_hero_v82() {
 	}
 	$thumb = (int) get_post_thumbnail_id( $page_id );
 	if ( $thumb < 1 ) {
-		// No Featured image: the theme default (now the bungalow) already applies.
 		return;
 	}
 	$source = restwell_normalise_stock_rel( (string) get_post_meta( $thumb, '_restwell_stock_source', true ) );
@@ -2606,17 +2283,6 @@ function restwell_migrate_our_story_hero_v82() {
 	restwell_sync_page_hero_image_trio( $page_id );
 }
 
-/**
- * 16 Oct 2026: trash empty duplicate Home and Blog pages.
- *
- * The first-request race that v66 cleaned up also made a second /home/ and a
- * /blog-2/, and v66 skips pages without a template, which is exactly these
- * two. They showed in the SEO admin bar as an identical H1, a near-duplicate
- * title and two orphans. The page set as the front page or the posts page is
- * always kept; another published page is trashed only if its slug is "home"
- * or "blog" (or that with a "-N" suffix), it has the same title, no body
- * content and no page template. Trash, not delete, so it can be restored.
- */
 function restwell_migrate_dedupe_home_blog_v83() {
 	if ( get_option( 'restwell_dedupe_home_blog_v83', '' ) === '1' ) {
 		return;
@@ -2660,15 +2326,6 @@ function restwell_migrate_dedupe_home_blog_v83() {
 	}
 }
 
-/**
- * 17 Oct 2026, copy brief batch 1 (Home, The Property, Accessibility), as
- * approved by Ellie: plainer headings that name what is in each room, flowing
- * sentences, the missing bedroom count on Home, the wet room photo described
- * correctly (no fold-down seat), the hoist's full-room coverage stated once and
- * consistently, the destination block's unverifiable claims softened, and the
- * three titles and meta descriptions. Same rule as v80 and v81: a stored value
- * is replaced only while it still equals the shipped seed.
- */
 function restwell_migrate_batch1_copy_v84() {
 	if ( get_option( 'restwell_batch1_copy_v84', '' ) === '1' ) {
 		return;
@@ -2869,17 +2526,6 @@ function restwell_migrate_batch1_copy_v84() {
 	restwell_replace_stale_page_copy( $pages );
 }
 
-/**
- * 19 Oct 2026, copy brief batch 2 (Pricing, How It Works, FAQ, Enquire), as
- * approved by Ellie: plain headings, one "We aim to reply within 48 hours"
- * promise, the one-night minimum stay on Pricing and the FAQ, the FAQ's first
- * answer no longer saying Restwell is "both" a bungalow and a respite centre,
- * the duplicate respite question swapped for the minimum stay, full-room hoist
- * coverage, care described as optional with a Continuity quote (never
- * "separately"), "Ask us about a stay" on Enquire, and the four titles and
- * meta descriptions. Same rule as v84: a stored value is replaced only while
- * it still equals the shipped seed.
- */
 function restwell_migrate_batch2_copy_v85() {
 	if ( get_option( 'restwell_batch2_copy_v85', '' ) === '1' ) {
 		return;
@@ -3162,14 +2808,6 @@ function restwell_migrate_batch2_copy_v85() {
 	restwell_replace_stale_page_copy( $pages );
 }
 
-/**
- * 19 Oct 2026, blog index readability, as approved by Ellie: each post summary
- * rewritten as one plain sentence or two (the index read at Flesch 52), a
- * shorter blog intro and meta description, and the FAQ's direct payments
- * answer corrected to match the funding guidance (they usually pay for care,
- * and whether they cover the stay is up to the council). Each value is
- * replaced only while it still equals the shipped seed, so wp-admin edits stay.
- */
 function restwell_migrate_blog_summaries_v86() {
 	if ( get_option( 'restwell_blog_summaries_v86', '' ) === '1' ) {
 		return;
@@ -3299,17 +2937,6 @@ function restwell_migrate_blog_summaries_v86() {
 	);
 }
 
-/**
- * 19 Oct 2026, copy brief batch 3 (Who It's For, Optional Care, Funding &
- * Support). Ellie asked for these to be decided and applied without a
- * separate sign-off, under the same rules as batches 1 and 2: no staccato
- * fragments, no soft headings, the hoist described as covering the whole
- * bedroom, the funding detail (capital limits, "same rate") left to the
- * Funding and Pricing pages, the unverified "councils can't ban holidays"
- * line replaced with what the guidance says, and care described as optional
- * with a Continuity quote. Same rule as v84: a stored value is replaced only
- * while it still equals the shipped seed.
- */
 function restwell_migrate_batch3_copy_v87() {
 	if ( get_option( 'restwell_batch3_copy_v87', '' ) === '1' ) {
 		return;
@@ -3507,17 +3134,6 @@ function restwell_migrate_batch3_copy_v87() {
 	);
 }
 
-/**
- * 19 Oct 2026, copy brief batch 4 (Our Story, Whitstable), decided and applied
- * under the same rules as batches 1 to 3: plain headings in place of clever
- * ones ("Nothing very complicated", "...what to expect underfoot"), full
- * sentences in place of fragments, no SEO notes in visible copy, Dreamland
- * described by its access schemes rather than "a park you can use in a
- * wheelchair", and the banned words "bespoke" and "unlocks" taken out of the
- * direct payments guide. Page copy is replaced only while it still equals the
- * shipped seed; the post's phrases are swapped only where the exact old phrase
- * is still present, so any other edits to the post are kept.
- */
 function restwell_migrate_batch4_copy_v88() {
 	if ( get_option( 'restwell_batch4_copy_v88', '' ) === '1' ) {
 		return;
@@ -3630,15 +3246,6 @@ function restwell_migrate_batch4_copy_v88() {
 	}
 }
 
-/**
- * 19 Oct 2026: the Pricing FAQ now renders the pricing_faq_{N} fields, so an
- * edit in wp-admin reaches the page. Those fields still held the five
- * questions seeded in August, one of them saying "the rate is identical" next
- * to care. Each slot moves to the four questions the page has shown since
- * Batch 2, and the old deposit question is cleared. A question and its answer
- * move together, and only while both still equal the old seed, so a pair
- * Victoria or Ellie has edited is never split.
- */
 function restwell_migrate_pricing_faq_v89() {
 	if ( get_option( 'restwell_pricing_faq_v89', '' ) === '1' ) {
 		return;
@@ -3711,13 +3318,6 @@ function restwell_migrate_pricing_faq_v89() {
 	restwell_replace_stale_page_copy( array( 'pricing' => $fields ) );
 }
 
-/**
- * 19 Oct 2026: the Pricing FAQ eyebrow and heading now read their wp-admin
- * fields. Those still held the July seeds, "FAQ" and "Common questions about
- * pricing", so they move to the "Money questions" and "Questions about
- * prices" the page has shown since Batch 2. Same rule as v85: a stored value
- * is replaced only while it still equals the old seed.
- */
 function restwell_migrate_pricing_faq_heading_v90() {
 	if ( get_option( 'restwell_pricing_faq_heading_v90', '' ) === '1' ) {
 		return;
@@ -3733,13 +3333,6 @@ function restwell_migrate_pricing_faq_heading_v90() {
 	);
 }
 
-/**
- * Home call-to-action labels, shorter (19 Oct 2026): the owner asked for
- * shorter buttons. "Look inside the bungalow" (hero and closing band),
- * "Have a proper look round the rooms" (the bungalow section) and "What home
- * care here actually looks like" (the care card). Same rule as
- * v85: a stored value is replaced only while it still equals the old seed.
- */
 function restwell_migrate_home_cta_labels_v91() {
 	if ( get_option( 'restwell_home_cta_labels_v91', '' ) === '1' ) {
 		return;
@@ -3757,12 +3350,6 @@ function restwell_migrate_home_cta_labels_v91() {
 	);
 }
 
-/**
- * Pricing rates intro, shorter (21 Oct 2026): the owner asked for a shorter
- * line. The day ranges are already in the rates, and care has its own
- * section further down the page. Same rule as v85: a stored value is replaced
- * only while it still equals the old seed.
- */
 function restwell_migrate_pricing_rates_intro_v92() {
 	if ( get_option( 'restwell_pricing_rates_intro_v92', '' ) === '1' ) {
 		return;
@@ -3780,13 +3367,6 @@ function restwell_migrate_pricing_rates_intro_v92() {
 	);
 }
 
-/**
- * Our Story, plainer words (21 Oct 2026): the two-company redesign cut the
- * page's shortest sentences and left it at Flesch 69.6, under the 70 aim.
- * "Accommodation" becomes "the bungalow" and "is accountable for" becomes
- * "answers for". Same rule as v85: a stored value is replaced only while it
- * still equals the old seed.
- */
 function restwell_migrate_our_story_plain_words_v93() {
 	if ( get_option( 'restwell_our_story_plain_words_v93', '' ) === '1' ) {
 		return;
@@ -3808,12 +3388,6 @@ function restwell_migrate_our_story_plain_words_v93() {
 	);
 }
 
-/**
- * Our Story, how the bungalow was built (22 Oct 2026): the owner picked the
- * teal card with shorter words. The intro loses its last sentence and each
- * date gets one short line. Same rule as v85: a stored value is replaced
- * only while it still equals the old seed.
- */
 function restwell_migrate_our_story_build_card_v94() {
 	if ( get_option( 'restwell_our_story_build_card_v94', '' ) === '1' ) {
 		return;
@@ -3847,12 +3421,6 @@ function restwell_migrate_our_story_build_card_v94() {
 	);
 }
 
-/**
- * Shorter intros (22 Oct 2026, owner's notes): Who It's For's audience intro
- * ran to three lines at the intro width, and the Whitstable days-out intro
- * left three words on a second line. Same rule as v85: a stored value is
- * replaced only while it still equals the old seed.
- */
 function restwell_migrate_short_intros_v95() {
 	if ( get_option( 'restwell_short_intros_v95', '' ) === '1' ) {
 		return;
@@ -3876,12 +3444,6 @@ function restwell_migrate_short_intros_v95() {
 	);
 }
 
-/**
- * Optional Care, shorter hero and day intro (22 Oct 2026, owner's notes): the
- * hero ran to four lines, and the day intro left three words on a second
- * line. Same rule as v85: a stored value is replaced only while it still
- * equals the old seed.
- */
 function restwell_migrate_care_intros_v96() {
 	if ( get_option( 'restwell_care_intros_v96', '' ) === '1' ) {
 		return;
@@ -3903,27 +3465,12 @@ function restwell_migrate_care_intros_v96() {
 	);
 }
 
-/**
- * A post body's text, normalised for comparison: tags stripped, entities
- * decoded, curly quotes straightened and whitespace collapsed. Two bodies with
- * the same fingerprint read the same, whatever their links point to.
- *
- * @param string $html Post content.
- * @return string md5 of the normalised text.
- */
 function restwell_post_text_fingerprint( $html ) {
 	$text = html_entity_decode( wp_strip_all_tags( (string) $html ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
 	$text = str_replace( array( "\u{2019}", "\u{2018}", "\u{201C}", "\u{201D}", "\r\n", "\r" ), array( "'", "'", '"', '"', "\n", "\n" ), $text );
 	return md5( trim( (string) preg_replace( '/\s+/u', ' ', $text ) ) );
 }
 
-/**
- * Batch A (23 Oct 2026): the five kept guides rewritten to the October SEO
- * blueprint (docs/seo-blueprint-2026-10-22.md), with new titles, excerpts and
- * SEO meta. A body is replaced only while its text still matches the shipped
- * seed (the fingerprints below), and each other field only while it still
- * equals its old seeded value, so anything edited in wp-admin is kept.
- */
 function restwell_migrate_batch_a_posts_v97() {
 	if ( get_option( 'restwell_batch_a_posts_v97', '' ) === '1' ) {
 		return;
@@ -4010,13 +3557,7 @@ function restwell_migrate_batch_a_posts_v97() {
 	}
 }
 
-/**
- * Publish the five kept guides where they don't exist yet (23 Oct 2026). The
- * live site never ran Theme Setup, so it had no posts at all. Only these five
- * are created (the other seeded guides stay off live), and a guide is skipped
- * if a post with its slug exists in any state, trash included, so one that
- * was deliberately removed isn't brought back.
- */
+/** Skips a guide whose slug exists in any state, trash included, so a removed guide isn't brought back. */
 function restwell_migrate_publish_kept_guides_v98() {
 	if ( get_option( 'restwell_publish_kept_guides_v98', '' ) === '1' ) {
 		return;
@@ -4091,15 +3632,6 @@ function restwell_migrate_publish_kept_guides_v98() {
 	}
 }
 
-/**
- * Batch B (23 Oct 2026): the core pages rewritten to the October SEO blueprint
- * (docs/seo-blueprint-2026-10-22.md). It brings in the section 4 titles, metas
- * and H1s, the H2 fixes, plain words on Home, The Property, Optional Care, Our
- * Story and Funding, and no sentence over 20 words on any main page. Each field
- * lists every older value it may still hold (the fresh-install seeds as well as
- * earlier migrations), and a stored value is replaced only while it equals one
- * of them, so anything edited in wp-admin is kept.
- */
 function restwell_migrate_page_copy_batch_b_v99() {
 	if ( get_option( 'restwell_page_copy_batch_b_v99', '' ) === '1' ) {
 		return;
@@ -4709,12 +4241,6 @@ function restwell_migrate_page_copy_batch_b_v99() {
 	}
 }
 
-/**
- * Batch B SEO pass (23 Oct 2026): each main page's intro now carries its
- * blueprint keyword in plain words, and the admin focus keyphrases match the
- * blueprint primaries (docs/seo-blueprint-2026-10-22.md, section 1). As in
- * v99, a stored value is replaced only while it equals the old one.
- */
 function restwell_migrate_page_seo_batch_b_v100() {
 	if ( get_option( 'restwell_page_seo_batch_b_v100', '' ) === '1' ) {
 		return;
@@ -4764,14 +4290,6 @@ function restwell_migrate_page_seo_batch_b_v100() {
 	restwell_replace_stale_page_copy( $changes );
 }
 
-/**
- * Batch C (23 Oct 2026): the three legal pages in plain English, with the SEO
- * blueprint's titles, metas and H1s (docs/seo-blueprint-2026-10-22.md). The
- * bodies live in inc/theme-setup/legal-content.php; a stored copy is dropped
- * only while it is still built from our September wording, as v55 and v64 did,
- * so the new text shows. Other fields move only while they hold the shipped
- * value, so anything edited in wp-admin is kept.
- */
 function restwell_migrate_legal_plain_english_v101() {
 	if ( get_option( 'restwell_legal_plain_english_v101', '' ) === '1' ) {
 		return;
@@ -4840,14 +4358,9 @@ function restwell_migrate_legal_plain_english_v101() {
 }
 
 /**
- * Catch-up (23 Oct 2026). The October migrations each swap a field only while
- * it holds the exact wording they expect, so a site whose fields came from an
- * older seed, a different route through the migrations or a pasted brief can
- * be left showing September copy. A rehearsal on a September database left 74
- * fields behind. This brings every page field to the current seed while its
- * stored text is any wording the theme has ever shipped (seed-history.php);
- * text typed in wp-admin matches no fingerprint and is kept. Photos and their
- * captions and alt text are left alone so they keep matching each other.
+ * Moves each page field to the current seed while it holds any wording the theme
+ * has ever shipped (seed-history.php); text typed in wp-admin matches no
+ * fingerprint. Photos, captions and alt text are left alone so they keep matching.
  */
 function restwell_migrate_seed_catch_up_v102() {
 	if ( get_option( 'restwell_seed_catch_up_v102', '' ) === '1' ) {
@@ -4875,8 +4388,7 @@ function restwell_migrate_seed_catch_up_v102() {
 			if ( '' === trim( $stored ) || $fingerprint( $stored ) === $fingerprint( $target ) || ! $is_ours( $key, $stored, $target ) ) {
 				continue;
 			}
-			// A question and its answer move together: if either was edited by
-			// hand, leave both, so an answer never sits under the wrong question.
+			// A question and its answer move together, so an answer never sits under the wrong question.
 			if ( preg_match( '/^(.+_\d+)_(q|a)$/', $key, $m ) ) {
 				$partner = $m[1] . '_' . ( 'q' === $m[2] ? 'a' : 'q' );
 				$theirs  = (string) get_post_meta( $page_id, $partner, true );
@@ -4888,7 +4400,6 @@ function restwell_migrate_seed_catch_up_v102() {
 		}
 	};
 
-	// Page fields: the current seed for each template.
 	$templates = array(
 		'template-property.php'             => 'restwell_get_property_page_defaults',
 		'template-how-it-works.php'         => 'restwell_get_how_it_works_page_defaults',
@@ -4928,7 +4439,6 @@ function restwell_migrate_seed_catch_up_v102() {
 		$catch_up( $front, (array) restwell_get_theme_setup_defaults() );
 	}
 
-	// Titles, metas and keyphrases as the October batches left them.
 	$seo = array(
 		'home' => array(
 			'meta_title' => 'Accessible holiday cottage in Whitstable, Kent, sleeps five',
@@ -5021,13 +4531,6 @@ function restwell_migrate_seed_catch_up_v102() {
 	}
 }
 
-/**
- * 24 Oct 2026: Our Story's "shaped with guests" heading read badly, and its
- * intro listed diagnoses in a 33-word sentence; the heading now names what
- * happened and the intro sorts by need, not condition. The October checks
- * also skipped section intros, so seven more over 20 words a sentence are
- * split here. Each field moves only while it still holds a shipped value.
- */
 function restwell_migrate_our_story_shaped_v103() {
 	if ( get_option( 'restwell_our_story_shaped_v103', '' ) === '1' ) {
 		return;
@@ -5036,7 +4539,6 @@ function restwell_migrate_our_story_shaped_v103() {
 	foreach ( array( 'Planned with disabled people before it opened', 'Designed with the people who’d actually stay' ) as $old ) {
 		restwell_replace_stale_page_copy( array( 'our-story' => array( 'story_shaped_heading' => array( $old, 'Built around what disabled people told us' ) ) ) );
 	}
-	// Section intros over 20 words a sentence, which the October checks missed.
 	foreach (
 		array(
 			array( 'how-it-works' => array( 'hiw_steps_intro' => array( 'There are three steps between your first message and the front door, and you don’t pay anything until we’ve agreed the house fits.', 'There are three steps between your first message and the front door. You don’t pay anything until we’ve agreed the house fits.' ) ) ),
@@ -5063,12 +4565,6 @@ function restwell_migrate_our_story_shaped_v103() {
 	);
 }
 
-/**
- * Our Story, 24 Oct 2026 (2): "Built around what disabled people told us"
- * still talked about guests rather than to them, in report words (transfer,
- * kit, guesswork). Ellie picked the plain, warm version. Each field moves only
- * while it holds one of the shipped versions.
- */
 function restwell_migrate_our_story_shaped_v104() {
 	if ( get_option( 'restwell_our_story_shaped_v104', '' ) === '1' ) {
 		return;
@@ -5082,11 +4578,6 @@ function restwell_migrate_our_story_shaped_v104() {
 	}
 }
 
-/**
- * SEO area check, 24 Oct 2026: three titles left out their focus keyphrase
- * (Our Story, Pricing and the door-widths guide). Each title moves only while
- * it still holds the shipped wording.
- */
 function restwell_migrate_seo_titles_v105() {
 	if ( get_option( 'restwell_seo_titles_v105', '' ) === '1' ) {
 		return;
@@ -5104,11 +4595,6 @@ function restwell_migrate_seo_titles_v105() {
 	}
 }
 
-/**
- * SEO area tips, 24 Oct 2026: fourteen meta descriptions didn't carry their
- * page's focus keyphrase (two of its words, as the SEO screens check). Each
- * moves only while it still holds a shipped value.
- */
 function restwell_migrate_seo_meta_tips_v106() {
 	if ( get_option( 'restwell_seo_meta_tips_v106', '' ) === '1' ) {
 		return;
@@ -5147,13 +4633,6 @@ function restwell_migrate_seo_meta_tips_v106() {
 	}
 }
 
-/**
- * SEO area tips, 24 Oct 2026: the five guides share a Restwell photo of their
- * own instead of the blog-card default. Each photo is copied into the Media
- * Library and set as the guide's share image only (og_image_id), so blog
- * cards and the guide pages look the same. It waits for the photos like v75,
- * and copies one per request so the first load after an upload stays quick.
- */
 function restwell_migrate_guide_share_images_v107() {
 	$flag = 'restwell_guide_share_images_v107';
 	if ( get_option( $flag, '' ) === '1' ) {
@@ -5196,14 +4675,6 @@ function restwell_migrate_guide_share_images_v107() {
 	}
 }
 
-/**
- * SEO area tip, 24 Oct 2026: on a site upgraded from the September build the
- * Funding page shares its seafront photo straight from the theme folder, so
- * the SEO area flags it as having no image of its own. This copies the photo
- * into the Media Library and sets it as the page's featured, hero and share
- * image, as a fresh install does. The template always shows this photo as the
- * hero, so the page looks the same.
- */
 function restwell_migrate_funding_share_image_v108() {
 	$flag = 'restwell_funding_share_image_v108';
 	if ( get_option( $flag, '' ) === '1' ) {
@@ -5229,12 +4700,6 @@ function restwell_migrate_funding_share_image_v108() {
 	}
 }
 
-/**
- * Who It's For's stored body still links to /resources/ on sites set up before
- * the Funding page moved to /funding-and-support/. The template doesn't show
- * the body, but the SEO area reads its links, so point them at the page itself
- * and match a new install.
- */
 function restwell_migrate_who_its_for_funding_links_v109() {
 	$flag = 'restwell_who_its_for_funding_links_v109';
 	if ( get_option( $flag, '' ) === '1' ) {
@@ -5256,13 +4721,6 @@ function restwell_migrate_who_its_for_funding_links_v109() {
 	}
 }
 
-/**
- * SEO area, 24 Oct 2026: the SEO table and the page editor now share one
- * keyphrase rule (every main word, in any order), where the table used to
- * accept any two words and the editor only the exact phrase. Two titles and
- * eleven descriptions were missing a word; these versions carry it. Each value
- * changes only while it still holds the wording it replaces.
- */
 function restwell_migrate_seo_keyphrase_words_v110() {
 	$flag = 'restwell_seo_keyphrase_words_v110';
 	if ( get_option( $flag, '' ) === '1' ) {
@@ -5298,13 +4756,6 @@ function restwell_migrate_seo_keyphrase_words_v110() {
 	}
 }
 
-/**
- * SEO best practice, 24 Oct 2026: each page's main heading (H1) now carries
- * the topic words of its focus keyphrase, and the SEO checks test for it.
- * Ellie chose "Accessible holiday cottage in Kent" for Home so the hero stays
- * on two lines. Each heading changes only while it still holds the wording it
- * replaces; the blog index and the door-widths guide follow their own source.
- */
 function restwell_migrate_keyphrase_headings_v111() {
 	$flag = 'restwell_keyphrase_headings_v111';
 	if ( get_option( $flag, '' ) === '1' ) {
@@ -5351,13 +4802,6 @@ function restwell_migrate_keyphrase_headings_v111() {
 	}
 }
 
-/**
- * 24 Oct 2026: the new keyphrase headings (v111) left three intros repeating
- * their heading word for word. These versions say something new instead, and
- * Who It's For now opens with what Restwell is rather than what it isn't (the
- * care-home point is made in the FAQ, Optional Care and Our Story). Each intro
- * changes only while it still holds the wording it replaces.
- */
 function restwell_migrate_heading_intros_v112() {
 	$flag = 'restwell_heading_intros_v112';
 	if ( get_option( $flag, '' ) === '1' ) {
@@ -5375,14 +4819,6 @@ function restwell_migrate_heading_intros_v112() {
 	}
 }
 
-/**
- * The five kept guides, second pass (24 Oct 2026). On live, v98 found older
- * copies of them (drafts or binned posts from an earlier setup) and skipped
- * them, so the blog stayed empty. Ellie wants them published, so any of the
- * five that isn't live is now published: an older copy is brought back and
- * given the current wording, or the guide is created. v107 then runs again
- * to give each guide its own share photo.
- */
 function restwell_migrate_publish_guides_v113() {
 	$flag = 'restwell_publish_guides_v113';
 	if ( get_option( $flag, '' ) === '1' ) {
@@ -5477,13 +4913,8 @@ function restwell_migrate_publish_guides_v113() {
 }
 
 /**
- * Give rewritten guides their new wording, or publish them (Batch D, E).
- *
- * A published copy changes field by field, and only while the field still
- * holds wording the theme shipped: the body by its text fingerprint, the
- * title, excerpt and SEO fields by their old values. Anything edited in
- * wp-admin stays. A guide that isn't live is published with the new wording,
- * reusing an older draft or binned copy if there is one, as v113 did.
+ * A live guide changes field by field, only while each field still holds wording
+ * the theme shipped. A guide that isn't live is published, reusing an older copy.
  *
  * @param array $was slug => array( 'text', 'title', 'excerpt', 'meta_title',
  *                   'meta_description', 'focus_keyphrase' ), each a list of
@@ -5606,17 +5037,6 @@ function restwell_publish_rewritten_guides( array $was ): bool {
 	return $made;
 }
 
-/**
- * Batch D (26 Oct 2026): three guides rewritten and published, two folded
- * into Optional Care.
- *
- * - Respite for carers, CHC respite care and Care Act 2014 respite get their
- *   new wording, or are published (restwell_publish_rewritten_guides()).
- * - The commissioner checklist and holiday backup plan guides go back to
- *   draft while their text is still ours. Their addresses then redirect to
- *   Optional Care (restwell_redirect_folded_guides()).
- * - Optional Care's professionals card names what a funding panel can check.
- */
 function restwell_migrate_batch_d_posts_v114() {
 	$flag = 'restwell_batch_d_posts_v114';
 	if ( get_option( $flag, '' ) === '1' ) {
@@ -5652,7 +5072,6 @@ function restwell_migrate_batch_d_posts_v114() {
 	);
 	$made = restwell_publish_rewritten_guides( $was );
 
-	// The folded guides: back to draft while they still read as we shipped them.
 	foreach (
 		array(
 			'commissioner-checklist-accessible-respite-stay' => '06580206009bdaaaa85a598e4a239379',
@@ -5687,14 +5106,6 @@ function restwell_migrate_batch_d_posts_v114() {
 	}
 }
 
-/**
- * Set each guide's share photo, one guide per request (Batch D, E). Works like
- * v107: waits for the photos, sets the share image only, and skips a guide
- * that already has a featured or share image.
- *
- * @param string $flag   Migration flag.
- * @param array  $photos Guide slug => theme image path.
- */
 function restwell_set_guide_share_photos( $flag, array $photos ) {
 	if ( get_option( $flag, '' ) === '1' ) {
 		return;
@@ -5729,10 +5140,6 @@ function restwell_set_guide_share_photos( $flag, array $photos ) {
 	}
 }
 
-/**
- * Share photos for the three Batch D guides (26 Oct 2026), the same photos
- * their blog cards use.
- */
 function restwell_migrate_batch_d_share_images_v115() {
 	$flag = 'restwell_batch_d_share_images_v115';
 	restwell_set_guide_share_photos(
@@ -5745,11 +5152,6 @@ function restwell_migrate_batch_d_share_images_v115() {
 	);
 }
 
-/**
- * Batch E (26 Oct 2026): the parking, train, mobility hire and travel
- * insurance guides rewritten and published, each aimed at what people in
- * the UK search for (restwell_publish_rewritten_guides()).
- */
 function restwell_migrate_batch_e_posts_v116() {
 	$flag = 'restwell_batch_e_posts_v116';
 	if ( get_option( $flag, '' ) === '1' ) {
@@ -5800,10 +5202,6 @@ function restwell_migrate_batch_e_posts_v116() {
 	}
 }
 
-/**
- * Share photos for the four Batch E guides (26 Oct 2026), the same photos
- * their blog cards use.
- */
 function restwell_migrate_batch_e_share_images_v117() {
 	$flag = 'restwell_batch_e_share_images_v117';
 	restwell_set_guide_share_photos(
@@ -5817,11 +5215,6 @@ function restwell_migrate_batch_e_share_images_v117() {
 	);
 }
 
-/**
- * Batch F (26 Oct 2026): the quieter-times, fatigue-friendly day and packing
- * guides become the best time to visit Whitstable, wheelchair accessible
- * days out in Kent and a self-catering packing list. Their addresses stay.
- */
 function restwell_migrate_batch_f_posts_v118() {
 	$flag = 'restwell_batch_f_posts_v118';
 	if ( get_option( $flag, '' ) === '1' ) {
@@ -5864,10 +5257,6 @@ function restwell_migrate_batch_f_posts_v118() {
 	}
 }
 
-/**
- * Share photos for the three Batch F guides (26 Oct 2026), the same photos
- * their blog cards use.
- */
 function restwell_migrate_batch_f_share_images_v119() {
 	$flag = 'restwell_batch_f_share_images_v119';
 	restwell_set_guide_share_photos(
@@ -5880,13 +5269,6 @@ function restwell_migrate_batch_f_share_images_v119() {
 	);
 }
 
-/**
- * Subnav words (28 Oct 2026): every "On this page" link now uses words from
- * the heading it jumps to. Our Story's build section shows no label, so its
- * link takes words from its heading, and the Whitstable trips heading names Herne
- * Bay now its card leads the section. Each field changes only while it still
- * holds the wording it replaces.
- */
 function restwell_migrate_subnav_headings_v120() {
 	$flag = 'restwell_subnav_headings_v120';
 	if ( get_option( $flag, '' ) === '1' ) {
@@ -5901,12 +5283,6 @@ function restwell_migrate_subnav_headings_v120() {
 	);
 }
 
-/**
- * Refresh stored privacy HTML so the Meta Pixel wording is used (30 Oct 2026).
- *
- * Same test as v64: a stored copy that still holds the theme's TikTok Pixel
- * wording, without the Meta Pixel, is cleared so the theme default shows.
- */
 function restwell_migrate_privacy_meta_pixel_v121() {
 	$flag = 'restwell_privacy_meta_pixel_v121';
 	if ( get_option( $flag, '' ) === '1' ) {
@@ -5926,17 +5302,6 @@ function restwell_migrate_privacy_meta_pixel_v121() {
 	update_option( $flag, '1', false );
 }
 
-/**
- * SEO lanes (2 Nov 2026): titles and keyphrases now carry what sets the stay
- * apart, an accessible bungalow with optional home care from our sister
- * company, rated Good by the CQC. Optional Care targets "holidays with care",
- * Who It's For "respite holidays in kent", The Property "wheelchair accessible
- * holiday bungalow" and Home "disabled holiday cottages kent"; Home's title
- * names Kent and the care, and five descriptions are rewritten. A field moves
- * only while it holds the old seed
- * or a value an earlier migration wrote (The Property's title and Who It's
- * For's description have more than one), so anything edited in wp-admin is kept.
- */
 function restwell_migrate_seo_usp_lanes_v122() {
 	$flag = 'restwell_seo_usp_lanes_v122';
 	if ( get_option( $flag, '' ) === '1' ) {
@@ -5970,13 +5335,6 @@ function restwell_migrate_seo_usp_lanes_v122() {
 	delete_transient( 'restwell_keyword_cannibalisation_audit' );
 }
 
-/**
- * Keyphrase intros (2 Nov 2026): Who It's For's intro gains a sentence naming
- * a respite holiday in Kent, and The Property's calls the bungalow wheelchair
- * accessible, so each page's opening carries its new v122 keyphrase. Ellie
- * approved both. Each intro changes only while it still holds the wording
- * v112 (Who It's For) or v100 (The Property) left.
- */
 function restwell_migrate_keyphrase_intros_v123() {
 	$flag = 'restwell_keyphrase_intros_v123';
 	if ( get_option( $flag, '' ) === '1' ) {
@@ -5991,16 +5349,7 @@ function restwell_migrate_keyphrase_intros_v123() {
 	);
 }
 
-/**
- * v124: date the October rewrites in the sitemap.
- *
- * The October copy went into page fields, which never moved WordPress's
- * "last modified" date, so the sitemap still said Home, Accessibility, FAQ and
- * the rest last changed in April or May. Every published page last touched
- * before 2 Nov 2026 gets a content stamp of 2 Nov, the 1.1.1 release: the
- * first one known to be live with all the October copy and the v122/v123 SEO
- * wording. Pages changed since then, and fresh installs, keep their own date.
- */
+/** Page-field edits never move post_modified, so stamp a content date for the sitemap. */
 function restwell_migrate_content_modified_backfill_v124() {
 	$flag = 'restwell_content_modified_backfill_v124';
 	if ( get_option( $flag, '' ) === '1' ) {
@@ -6030,17 +5379,6 @@ function restwell_migrate_content_modified_backfill_v124() {
 	}
 }
 
-/**
- * v125 (17 Nov 2026): the privacy policy says enquiries note how people found
- * us, and that accepting analytics lets the browser remember it until the tab
- * closes. Ellie approved both sentences; they ship with enquiry source tracking.
- *
- * A site showing the theme's default policy needs nothing: the default already
- * has them, so only the sitemap date is stamped. A stored copy (edited in
- * wp-admin) keeps every edit: each sentence is added next to the paragraph it
- * belongs with, and the version line moves to 2026-11-17. If the enquiry
- * paragraph it hangs off has been reworded, the copy is left alone.
- */
 function restwell_migrate_privacy_enquiry_source_v125() {
 	$flag = 'restwell_privacy_enquiry_source_v125';
 	if ( get_option( $flag, '' ) === '1' ) {
@@ -6086,12 +5424,6 @@ function restwell_migrate_privacy_enquiry_source_v125() {
 	update_post_meta( $page->ID, 'legal_body_html', wp_slash( $html ) );
 }
 
-/**
- * v126 (7 Dec 2026): in-text links to five guides Google hadn't crawled yet.
- * Ellie approved the sentences and anchors. Each post changes only while it
- * still holds the sentence the link sits in, so edits made in wp-admin are
- * kept. Pages get their links in the templates, so they need nothing here.
- */
 function restwell_migrate_guide_in_text_links_v126() {
 	$flag = 'restwell_guide_in_text_links_v126';
 	if ( get_option( $flag, '' ) === '1' ) {
@@ -6154,14 +5486,6 @@ function restwell_migrate_guide_in_text_links_v126() {
 	}
 }
 
-/**
- * v127 (7 Dec 2026): one line on booking an accessible taxi in the train guide,
- * and the dog line moves out of the property page's "Outside" tab into its
- * own "Dogs" tab. Ellie approved both. The guide changes only while it still
- * holds the paragraph the checklist follows, and the garden text only while
- * it still holds one of our own dog lines, so wp-admin edits are kept. The
- * Property care line also drops "the second bedroom is there for them".
- */
 function restwell_migrate_taxi_checklist_dogs_tab_v127() {
 	$flag = 'restwell_taxi_checklist_dogs_tab_v127';
 	if ( get_option( $flag, '' ) === '1' ) {
@@ -6205,12 +5529,6 @@ function restwell_migrate_taxi_checklist_dogs_tab_v127() {
 	}
 }
 
-/**
- * v128 (7 Dec 2026): publish the guide to holiday cottages with a hoist, and
- * link to it from the packing list's sling line. Ellie approved both. The
- * packing list changes only while it still holds that line, so wp-admin edits
- * are kept.
- */
 function restwell_migrate_hoist_guide_v128() {
 	$flag = 'restwell_hoist_guide_v128';
 	if ( get_option( $flag, '' ) === '1' ) {
@@ -6255,20 +5573,11 @@ function restwell_migrate_hoist_guide_v128() {
 	}
 }
 
-/**
- * v129 (7 Dec 2026): share photo for the hoist guide, the same photo its blog
- * card uses.
- */
 function restwell_migrate_hoist_guide_share_image_v129() {
 	$flag = 'restwell_hoist_guide_share_image_v129';
 	restwell_set_guide_share_photos( $flag, array( 'holiday-cottage-with-hoist' => 'bungalow/BD2-3-LS.jpg' ) );
 }
 
-/**
- * v130 (7 Dec 2026): Media Library photos with no alt text get the alt from
- * media-metadata.csv, which now ships with the theme. Alt text set in
- * wp-admin is kept.
- */
 function restwell_migrate_media_alt_text_v130() {
 	$flag = 'restwell_media_alt_text_v130';
 	if ( get_option( $flag, '' ) === '1' ) {
@@ -6280,14 +5589,6 @@ function restwell_migrate_media_alt_text_v130() {
 	}
 }
 
-/**
- * v131 (7 Dec 2026): the second bedroom isn't kept for a carer, so the pages
- * and guides that promised it now say a carer can stay as one of the five
- * guests. The FAQ's hoist answer links to the hoist guide, and the Home
- * heading names Whitstable. Ellie approved all three. Each field or sentence
- * changes only while it still holds our own wording, so wp-admin edits are
- * kept.
- */
 function restwell_migrate_carer_bedroom_wording_v131() {
 	$flag = 'restwell_carer_bedroom_wording_v131';
 	if ( get_option( $flag, '' ) === '1' ) {
@@ -6366,11 +5667,6 @@ function restwell_migrate_carer_bedroom_wording_v131() {
 	}
 }
 
-/**
- * v132 (7 Dec 2026): Media Library items get their title, caption and
- * description from media-metadata.csv (v130 only filled alt text). Only empty
- * fields are filled, plus a title that is still the file name.
- */
 function restwell_migrate_media_details_v132() {
 	$flag = 'restwell_media_details_v132';
 	if ( get_option( $flag, '' ) === '1' ) {
@@ -6382,11 +5678,7 @@ function restwell_migrate_media_details_v132() {
 	}
 }
 
-/**
- * Migration option flags that must be complete before the schema gate closes.
- *
- * @return string[]
- */
+/** Flags that must be complete before the schema gate closes. */
 function restwell_content_migration_flag_keys(): array {
 	return array(
 		'restwell_home_faq_meta_migrated_v1',
@@ -6553,11 +5845,6 @@ function restwell_content_migration_flag_keys(): array {
 	);
 }
 
-/**
- * Whether every known migration flag is marked complete.
- *
- * @return bool
- */
 function restwell_content_migrations_are_complete(): bool {
 	foreach ( restwell_content_migration_flag_keys() as $option_name ) {
 		if ( get_option( $option_name, '' ) !== '1' ) {
@@ -6567,9 +5854,6 @@ function restwell_content_migrations_are_complete(): bool {
 	return true;
 }
 
-/**
- * Mark the schema current once all migration flags are complete.
- */
 function restwell_maybe_mark_schema_current(): void {
 	if ( (int) get_option( 'restwell_schema_version', 0 ) >= RESTWELL_SCHEMA_VERSION ) {
 		return;
@@ -6581,13 +5865,8 @@ function restwell_maybe_mark_schema_current(): void {
 }
 
 /**
- * Let one request at a time run content migrations.
- *
- * The lock is a row in the options table written with INSERT IGNORE, so the
- * database decides the winner. It is released at the end of the request, and
- * a lock older than five minutes (a request that died) can be taken over.
- *
- * @return bool Whether this request holds the lock.
+ * INSERT IGNORE on an options row lets the database pick one winner. A lock
+ * over five minutes old (a dead request) can be taken over.
  */
 function restwell_claim_content_migration_lock(): bool {
 	global $wpdb;
@@ -6622,25 +5901,17 @@ function restwell_claim_content_migration_lock(): bool {
 	return true;
 }
 
-/**
- * Release the content-migration lock at the end of the request.
- */
 function restwell_release_content_migration_lock(): void {
 	global $wpdb;
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- pairs with the direct INSERT above.
 	$wpdb->delete( $wpdb->options, array( 'option_name' => 'restwell_content_migration_lock' ) );
 }
 
-/**
- * Register content-migration hooks only when the schema is behind.
- */
 function restwell_register_content_migrations(): void {
 	if ( (int) get_option( 'restwell_schema_version', 0 ) >= RESTWELL_SCHEMA_VERSION ) {
 		return;
 	}
-	// Two requests at once would both run a migration and, as v128 did on
-	// 7 Dec 2026, publish the same guide twice. The loser waits for the next
-	// request.
+	// Two requests at once would both run a migration and could publish the same guide twice.
 	if ( ! restwell_claim_content_migration_lock() ) {
 		return;
 	}

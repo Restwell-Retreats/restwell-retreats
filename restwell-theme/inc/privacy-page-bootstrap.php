@@ -1,26 +1,9 @@
 <?php
-/**
- * Privacy policy page bootstrap on theme activation.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Ensure a published page exists at /privacy-policy/.
- *
- * WordPress core auto-creates a default "Privacy Policy" page on every fresh
- * install and leaves it as a draft (post ID 3 in a clean database). A draft
- * page has no public permalink, so footer/nav links to it silently fall back
- * to the `?page_id=` query-string format and 404 for signed-out visitors.
- * This publishes that page (or creates one) so the link always resolves.
- *
- * Runs on theme activation (after_switch_theme) and on init as a safety net,
- * since Playground/staging environments can seed content after activation.
- */
+/** Core leaves its Privacy Policy page as a draft, so links fall back to ?page_id= and 404 for visitors. */
 function restwell_ensure_privacy_policy_page_exists() {
 	if ( get_option( 'restwell_privacy_page_published_v1', '' ) === '1' ) {
 		return;
@@ -61,6 +44,5 @@ function restwell_ensure_privacy_policy_page_exists() {
 }
 add_action( 'after_switch_theme', 'restwell_ensure_privacy_policy_page_exists' );
 add_action( 'admin_init', 'restwell_ensure_privacy_policy_page_exists' );
-// The safety net the docblock promises: a fresh install's first front-end
-// request publishes it too (flagged, so it costs one option read after that).
+// Also on init: Playground and staging can seed content after activation.
 add_action( 'init', 'restwell_ensure_privacy_policy_page_exists', 7 );

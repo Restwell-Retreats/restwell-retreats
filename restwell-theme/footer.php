@@ -1,10 +1,4 @@
 <?php
-/**
- * Footer template — site chrome (partner + legal; mid-cta lives on pages).
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -20,8 +14,6 @@ if ( $footer_cqc_profile_url === '' ) {
 	$footer_cqc_profile_url = 'https://www.cqc.org.uk/location/1-2624556588';
 }
 
-// Listing sites that feature the bungalow ("Find us on"). Add a site here,
-// label then URL, and it joins the footer line in this order.
 $footer_listings = array(
 	array(
 		'label' => __( 'Visit Kent', 'restwell-retreats' ),
@@ -47,7 +39,6 @@ if ( '' === $footer_email || ! is_email( $footer_email ) ) {
 	$footer_email = 'hello@restwellretreats.co.uk';
 }
 
-// Main pages, so phones have a route onward without scrolling back to the menu (audit I34).
 $footer_explore = array();
 foreach (
 	array(
@@ -68,8 +59,7 @@ $terms_url    = function_exists( 'restwell_nav_resolve_page_url' ) ? restwell_na
 $a11y_pol_url = function_exists( 'restwell_nav_resolve_page_url' ) ? restwell_nav_resolve_page_url( 'accessibility-policy' ) : home_url( '/accessibility-policy/' );
 ?>
 <?php
-// Footer columns mirror the header menu's two groups, so the two never
-// disagree; FAQ and Blog (top-level in the header) join "Plan your trip".
+// Mirrors the header menu's two groups; keep the two in step.
 $footer_groups = array();
 if ( function_exists( 'restwell_get_primary_nav_structure' ) ) {
 	$footer_top_links = array();

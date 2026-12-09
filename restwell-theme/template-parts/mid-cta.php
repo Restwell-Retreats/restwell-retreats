@@ -1,15 +1,7 @@
 <?php
 /**
- * Mid-page conversion CTA (teal band).
- *
- * Expected $args (via get_template_part third argument / set_query_var):
- * - heading (string, required)
- * - intro   (string, optional)
- * - primary_label / primary_url (optional; defaults to Enquire)
- * - secondary_label / secondary_url (optional)
- * - section_id (optional HTML id)
- *
- * @package Restwell_Retreats
+ * $args: heading (required), intro, primary_label / primary_url (default Enquire),
+ * secondary_label / secondary_url, section_id.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

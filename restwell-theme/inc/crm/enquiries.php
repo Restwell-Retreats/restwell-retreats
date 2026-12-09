@@ -12,18 +12,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once __DIR__ . '/enquiries-list.php';
 require_once __DIR__ . '/enquiry-detail.php';
 
-// ─────────────────────────────────────────────────────────────────────────────
-// 8. ENQUIRIES LIST PAGE
-// ─────────────────────────────────────────────────────────────────────────────
-
-/**
- * Handle the status/notes/follow-up POST from the enquiry detail view.
- *
- * Redirects and exits on a handled submission; returns (falls through)
- * if the request isn't a matching, nonce-verified POST.
- *
- * @param string $table Enquiries table name (with prefix).
- */
 function restwell_crm_handle_enquiry_detail_post( string $table ) {
 	global $wpdb;
 
@@ -38,8 +26,7 @@ function restwell_crm_handle_enquiry_detail_post( string $table ) {
 	$new_status = sanitize_key( $_POST['rw_status'] );
 	$notes      = isset( $_POST['rw_notes'] ) ? sanitize_textarea_field( wp_unslash( $_POST['rw_notes'] ) ) : '';
 
-	// Parse follow-up date from datetime-local format (YYYY-MM-DDTHH:MM).
-	// Reject anything unparseable rather than writing a malformed DATETIME.
+	// Reject unparseable dates rather than write a malformed DATETIME.
 	$follow_up_raw = isset( $_POST['rw_follow_up'] ) ? sanitize_text_field( wp_unslash( $_POST['rw_follow_up'] ) ) : '';
 	$follow_up_at  = null;
 	if ( '' !== $follow_up_raw ) {
@@ -51,11 +38,8 @@ function restwell_crm_handle_enquiry_detail_post( string $table ) {
 	}
 
 	if ( array_key_exists( $new_status, restwell_crm_statuses() ) ) {
-		// Status transition (timestamps, status-change note, booking email) is
-		// handled entirely by the unified function.
 		restwell_crm_ops_apply_status_change( $id, $new_status, 'detail' );
 
-		// Detail-view-only fields: notes, follow-up date.
 		$wpdb->update(
 			$table,
 			array(
@@ -81,12 +65,6 @@ function restwell_crm_handle_enquiry_detail_post( string $table ) {
 	exit;
 }
 
-/**
- * Handle the bulk status-update or delete POST from the enquiries list view.
- *
- * Redirects and exits on a handled submission; returns (falls through)
- * if the request isn't a matching, nonce-verified POST.
- */
 function restwell_crm_handle_bulk_status_post() {
 	if (
 		! isset( $_POST['rw_bulk_nonce'], $_POST['rw_bulk_action'], $_POST['rw_bulk_ids'] )
@@ -121,12 +99,7 @@ function restwell_crm_handle_bulk_status_post() {
 	exit;
 }
 
-/**
- * Run the Enquiries page POST handlers on load-{$hook_suffix}.
- *
- * This fires before wp-admin prints its header, so the handlers can
- * redirect back with ?updated=1 instead of leaving a blank page.
- */
+// Runs before wp-admin prints its header, so the handlers can redirect.
 function restwell_crm_handle_enquiries_page_posts() {
 	if ( ! restwell_crm_can_manage() ) {
 		return;
@@ -138,9 +111,6 @@ function restwell_crm_handle_enquiries_page_posts() {
 	restwell_crm_handle_bulk_status_post();
 }
 
-/**
- * Render the Enquiries admin page (list and detail views).
- */
 function restwell_crm_enquiries_page() {
 	if ( ! restwell_crm_can_manage() ) {
 		wp_die( esc_html__( 'You do not have permission to view this page.', 'restwell-retreats' ) );
@@ -149,7 +119,6 @@ function restwell_crm_enquiries_page() {
 	global $wpdb;
 	$table = $wpdb->prefix . RESTWELL_CRM_TABLE;
 
-	// ── Single enquiry detail view ───────────────────────────────────────────
 	if ( isset( $_GET['view'] ) ) {
 		restwell_crm_enquiry_detail( absint( wp_unslash( $_GET['view'] ) ) );
 		return;
@@ -183,9 +152,6 @@ function restwell_crm_enquiries_page() {
 	<?php
 }
 
-/**
- * CSV and subject-access export, kept off the main list.
- */
 function restwell_crm_render_enquiries_export_tools(): void {
 	?>
 	<details class="rw-enquiries-tools">

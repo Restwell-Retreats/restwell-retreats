@@ -1,17 +1,12 @@
 <?php
 /**
- * Shared FAQ accordion renderer.
+ * $args:
+ *   id_prefix    string             Prefix for trigger/panel IDs (must be unique per page).
+ *   columns      array<int, array>  Column arrays; each item: q, a (raw HTML), open, cat.
+ *   list_class   string             Optional extra class on .faq-list.
+ *   wrap_columns bool               True renders a .faq-list__col wrapper per column.
  *
- * Expects $args:
- *   id_prefix    string                Prefix for trigger/panel IDs (must be unique per page).
- *   columns      array<int, array>     Array of column arrays; each item: q, a (raw HTML), open, cat.
- *   list_class   string                Optional extra class on .faq-list.
- *   wrap_columns bool                  True renders a .faq-list__col wrapper per column.
- *
- * Answers arrive as ready-to-print HTML and are printed with wp_kses_post().
- * Question text is escaped here; callers pass plain text.
- *
- * @package Restwell_Retreats
+ * Answers are printed with wp_kses_post(); question text is escaped here, so pass plain text.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -29,10 +24,7 @@ $faq_accordion_args = wp_parse_args(
 );
 ?>
 <?php
-// One running number across every column. Callers split the list with
-// array_slice(), which re-keys from 0, so numbering by key restarted in the
-// second column and repeated the first column's ids: two buttons then
-// controlled the same answer.
+// Number across all columns: callers array_slice() the list, which re-keys from 0 and would repeat ids.
 $faq_accordion_n = 0;
 ?>
 <div class="faq-list <?php echo esc_attr( ltrim( $faq_accordion_args['list_class'] ) ); ?>" data-faq-accordion>

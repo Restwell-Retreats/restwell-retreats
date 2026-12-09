@@ -1,6 +1,4 @@
-/* Self-hosted Inter + Lora variable fonts.
-   Paths are relative to this file (assets/css/).
-   Prefer woff2; keep ttf as fallback for older browsers. */
+/* Paths are relative to assets/css/. woff2 first, ttf as fallback. */
 
 @font-face {
   font-family: "Inter";

@@ -1,22 +1,8 @@
 <?php
-/**
- * Guest Guide CRM: invitation preview, add-guest form, CC addresses.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Invitation email preview (not sent).
- *
- * @param array|null $preview_mail Built preview or null.
- * @param array      $preview_ctx  Label / sample flag.
- * @param bool       $preview_open Whether the details element should be open.
- * @param string     $raw_cc       Raw CC option value.
- */
 function restwell_gg_admin_render_email_preview( $preview_mail, $preview_ctx, $preview_open, $raw_cc ) {
 	?>
 		<?php if ( $preview_mail ) : ?>
@@ -74,14 +60,6 @@ function restwell_gg_admin_render_email_preview( $preview_mail, $preview_ctx, $p
 	<?php
 }
 
-/**
- * Add-guest form, optionally prefilled from an enquiry.
- *
- * @param string $admin_post          admin-post.php URL.
- * @param string $prefill_name        Name from enquiry.
- * @param string $prefill_email       Email from enquiry.
- * @param int    $prefill_enquiry_id  Enquiry ID.
- */
 function restwell_gg_admin_render_add_guest_form( $admin_post, $prefill_name, $prefill_email, $prefill_enquiry_id ) {
 	?>
 		<h3 class="rw-subsection-title">
@@ -141,12 +119,6 @@ function restwell_gg_admin_render_add_guest_form( $admin_post, $prefill_name, $p
 	<?php
 }
 
-/**
- * CC address settings form.
- *
- * @param string $admin_post admin-post.php URL.
- * @param string $raw_cc     Current CC option.
- */
 function restwell_gg_admin_render_cc_form( $admin_post, $raw_cc ) {
 	?>
 		<hr class="rw-section-rule" />

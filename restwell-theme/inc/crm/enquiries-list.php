@@ -11,17 +11,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once __DIR__ . '/enquiries-list-ui.php';
 
-/**
- * Parse the enquiries list's $_GET filters/sort/pagination into a single
- * array, and run the counted, paginated query against it.
- *
- * @param string $table Enquiries table name (with prefix).
- * @return array{
- *     status_filter:string, search:string, orderby:string, order:string,
- *     per_page:int, current_page:int, total:int, total_pages:int,
- *     rows:array, counts:array, statuses:array, base_url:string, now_mysql:string
- * }
- */
 function restwell_crm_get_enquiries_list_data( string $table ) {
 	global $wpdb;
 
@@ -34,7 +23,6 @@ function restwell_crm_get_enquiries_list_data( string $table ) {
 	$current_page        = max( 1, isset( $_GET['paged'] ) ? absint( wp_unslash( $_GET['paged'] ) ) : 1 );
 	$offset              = ( $current_page - 1 ) * $per_page;
 
-	// Sortable columns.
 	$allowed_orderby = array( 'submitted_at', 'status', 'name' );
 	$orderby_raw     = isset( $_GET['orderby'] ) ? sanitize_key( wp_unslash( $_GET['orderby'] ) ) : 'submitted_at';
 	$orderby         = in_array( $orderby_raw, $allowed_orderby, true ) ? $orderby_raw : 'submitted_at';
@@ -102,7 +90,6 @@ function restwell_crm_get_enquiries_list_data( string $table ) {
 	$total_pages = (int) ceil( $total / $per_page );
 	$statuses    = restwell_crm_statuses();
 
-	// Status counts for tabs.
 	$counts = array();
 	foreach ( array_keys( $statuses ) as $s ) {
 		$counts[ $s ] = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE status = %s', $table, $s ) );
@@ -129,12 +116,6 @@ function restwell_crm_get_enquiries_list_data( string $table ) {
 	);
 }
 
-/**
- * The filter tabs, search box, and (bulk-action) results table for the
- * enquiries list page.
- *
- * @param array $list Data from {@see restwell_crm_get_enquiries_list_data()}.
- */
 function restwell_crm_render_enquiries_panel( array $list ) {
 	$status_filter = $list['status_filter'];
 	$search        = $list['search'];
@@ -194,7 +175,6 @@ function restwell_crm_render_enquiries_panel( array $list ) {
 		return 'ASC' === $current_order ? 'ascending' : 'descending';
 	};
 	$sort_extras = restwell_crm_list_preserve_args( $list );
-	// Bulk delete asks first; status changes go straight through.
 	$bulk_confirm = "return 'delete' !== this.rw_bulk_action.value || confirm('"
 		. esc_js( __( 'Delete the ticked enquiries and their activity logs? This cannot be undone.', 'restwell-retreats' ) )
 		. "');";

@@ -1,10 +1,4 @@
 <?php
-/**
- * Non-modal cookie banner (consent-gated analytics).
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }

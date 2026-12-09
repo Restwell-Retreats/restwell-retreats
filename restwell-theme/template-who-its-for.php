@@ -1,10 +1,6 @@
 <?php
 /**
  * Template Name: Who It's For
- *
- * Who It's For template.
- *
- * @package Restwell_Retreats
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -144,7 +140,6 @@ $wif_personas = array(
 	),
 );
 
-// One photo and panel id per group for the tabs, in $wif_personas order.
 $wif_persona_tabs = array(
 	array( 'families', 'journey/guest-harbour-beach.jpg', 1620, 1012, __( 'A guest in a powered wheelchair and a companion on Harbour Beach, Whitstable', 'restwell-retreats' ) ),
 	array( 'carers', 'bungalow/BD1-2-LS.jpg', 2400, 1500, __( 'The second double bedroom', 'restwell-retreats' ) ),
@@ -216,7 +211,7 @@ $wif_fund_la_bullets = function_exists( 'restwell_wif_bullet_list' )
 		)
 	)
 	: array();
-// Pages seeded before the current wording still hold last year's figure line in meta.
+// Older pages store an outdated figure line in meta.
 $wif_fund_la_bullets = array_map(
 	static function ( $bullet ) {
 		return 0 === strpos( (string) $bullet, 'Capital limits 2024/25' )
@@ -405,7 +400,7 @@ get_template_part(
 	</section>
 
 	<?php
-	// Optional home care: Keelie and Nikki by name only.
+	// Keelie and Nikki: names only.
 	$wif_care_team = array(
 		array( 'journey/keelie-varney.webp', 1500, 'Keelie Varney' ),
 		array( 'journey/nikki-mackay.webp', 1429, 'Nikki Mackay' ),
@@ -538,7 +533,7 @@ get_template_part(
 			  <div class="faq-item__panel" id="wif-q5-a" role="region" aria-labelledby="wif-q5" hidden>
 				<p>Yes, as long as the door widths, the overnight staffing and the transfers all work before you travel. Start with the measurements and the care rota rather than the photos. This page and our access statement will help you check the fit before you enquire.</p>
 				<?php
-				// Revitalise guests still search for the old centres; the guide says where people go now.
+				// Revitalise guests still search for its centres; the guide says where people go now.
 				$restwell_revitalise_post = get_page_by_path( 'revitalise-alternatives-accessible-holidays', OBJECT, 'post' );
 				if ( $restwell_revitalise_post instanceof WP_Post && 'publish' === $restwell_revitalise_post->post_status ) :
 					?>

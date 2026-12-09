@@ -1,13 +1,5 @@
-/**
- * Restwell Media Import — send the release media zip in pieces.
- *
- * Hosts often cap a single upload below the media zip's size, so the zip goes
- * up in small pieces (rwMediaImport.chunk bytes each), in order, and the last
- * piece unpacks it. Without fetch/Blob support the form posts in one piece.
- *
- * Enqueued only on Media → Restwell Media Import.
- * No jQuery dependency. No third-party libraries.
- */
+/* Sends the media zip in pieces: hosts often cap one upload below its size.
+   Without fetch/Blob the form posts in one piece. */
 /* global rwMediaImport */
 
 ( function () {
@@ -24,11 +16,7 @@
 	var button = form.querySelector( '[type="submit"]' );
 	var status = form.querySelector( '.restwell-media-zip__status' );
 
-	/**
-	 * Random upload id, so two uploads never share a file on the server.
-	 *
-	 * @returns {string}
-	 */
+	/* Random id, so two uploads never share a file on the server. */
 	function uploadId() {
 		var bytes = window.crypto.getRandomValues( new Uint8Array( 16 ) );
 		return Array.prototype.map.call( bytes, function ( b ) {
@@ -36,15 +24,6 @@
 		} ).join( '' );
 	}
 
-	/**
-	 * Send piece `index` and, once it lands, the next one.
-	 *
-	 * @param {File}   file
-	 * @param {string} id
-	 * @param {number} index
-	 * @param {number} total
-	 * @returns {Promise<Object>} The server's result after the last piece.
-	 */
 	function sendPiece( file, id, index, total ) {
 		var size = pieceBytes;
 		var data = new FormData();

@@ -1,14 +1,5 @@
 <?php
-/**
- * House occupancy from a published Outlook ICS feed.
- *
- * The feed URL is a secret (wp-config constant or non-autoloaded option via
- * Restwell → Availability). Event titles, locations, and descriptions are
- * discarded. Only busy/opaque overnight blocks become booked nights on the
- * public calendar.
- *
- * @package Restwell_Retreats
- */
+/** Outlook ICS feed to booked nights. Titles, locations and descriptions are discarded; only busy overnight blocks count. */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -18,11 +9,7 @@ const RESTWELL_OCCUPANCY_CACHE_KEY = 'restwell_occupancy_booked_v2';
 const RESTWELL_OCCUPANCY_CACHE_TTL = HOUR_IN_SECONDS;
 const RESTWELL_OCCUPANCY_MIN_STAY_SECONDS = 21600;
 
-/**
- * ICS feed URL. Constant wins. Never log or print this.
- *
- * @return string
- */
+/** The feed URL is a secret: never log or print it. */
 function restwell_occupancy_feed_url() {
 	if ( defined( 'RESTWELL_ICAL_FEED_URL' ) ) {
 		return restwell_occupancy_sanitize_feed_url( (string) RESTWELL_ICAL_FEED_URL );
@@ -30,12 +17,6 @@ function restwell_occupancy_feed_url() {
 	return restwell_occupancy_sanitize_feed_url( (string) get_option( 'restwell_ical_feed_url', '' ) );
 }
 
-/**
- * Allow only HTTPS Outlook published calendar.ics URLs.
- *
- * @param string $url Raw URL.
- * @return string Empty when rejected.
- */
 function restwell_occupancy_sanitize_feed_url( $url ) {
 	$url = trim( (string) $url );
 	if ( '' === $url ) {
@@ -67,21 +48,10 @@ function restwell_occupancy_sanitize_feed_url( $url ) {
 	return $clean;
 }
 
-/**
- * Whether a public calendar can be attempted.
- *
- * @return bool
- */
 function restwell_occupancy_is_configured() {
 	return '' !== restwell_occupancy_feed_url();
 }
 
-/**
- * Map Windows / ICS TZIDs onto IANA zones. Default London.
- *
- * @param string $tzid ICS TZID.
- * @return DateTimeZone
- */
 function restwell_occupancy_timezone_from_tzid( $tzid ) {
 	$tzid = trim( (string) $tzid );
 	$map  = array(
@@ -98,12 +68,6 @@ function restwell_occupancy_timezone_from_tzid( $tzid ) {
 	}
 }
 
-/**
- * Unfold RFC 5545 folded lines.
- *
- * @param string $raw ICS body.
- * @return string[]
- */
 function restwell_occupancy_unfold_ics_lines( $raw ) {
 	$raw   = str_replace( array( "\r\n", "\r" ), "\n", (string) $raw );
 	$lines = explode( "\n", $raw );
@@ -118,13 +82,6 @@ function restwell_occupancy_unfold_ics_lines( $raw ) {
 	return $out;
 }
 
-/**
- * Parse DTSTART / DTEND into a London DateTime. False on failure.
- *
- * @param string $spec ICS value (may include TZID= in the property name side — pass full right-hand value).
- * @param string $params Property parameters string (e.g. TZID=GMT Standard Time or VALUE=DATE).
- * @return DateTime|false
- */
 function restwell_occupancy_parse_ics_datetime( $spec, $params ) {
 	$spec   = trim( (string) $spec );
 	$params = (string) $params;
@@ -170,12 +127,6 @@ function restwell_occupancy_parse_ics_datetime( $spec, $params ) {
 	return false;
 }
 
-/**
- * Whether an event should occupy the house diary.
- *
- * @param array{busy?:string,transp?:string} $meta Event flags.
- * @return bool
- */
 function restwell_occupancy_event_is_busy( array $meta ) {
 	$busy = isset( $meta['busy'] ) ? strtoupper( (string) $meta['busy'] ) : '';
 	if ( 'FREE' === $busy ) {
@@ -188,13 +139,7 @@ function restwell_occupancy_event_is_busy( array $meta ) {
 	return 'TRANSPARENT' !== $transp;
 }
 
-/**
- * Booked night dates (Y-m-d, Europe/London) from an ICS string.
- * Titles and locations are never returned.
- *
- * @param string $raw ICS body.
- * @return string[] Sorted unique dates.
- */
+/** Titles and locations are never returned. */
 function restwell_occupancy_parse_ics( $raw ) {
 	$lines  = restwell_occupancy_unfold_ics_lines( $raw );
 	$booked = array();
@@ -259,16 +204,7 @@ function restwell_occupancy_parse_ics( $raw ) {
 	return $dates;
 }
 
-/**
- * Nights occupied by a stay. Checkout morning is not a booked night.
- * An all-day or midnight-starting block also holds the previous night
- * (guests would still be in until 11:00 that morning).
- * Events shorter than RESTWELL_OCCUPANCY_MIN_STAY_SECONDS are ignored.
- *
- * @param DateTime $start Inclusive.
- * @param DateTime $end   Exclusive-ish timed end (Outlook checkout 11:00).
- * @return string[]
- */
+/** Checkout morning is not a booked night; an all-day or midnight start also holds the previous night. */
 function restwell_occupancy_nights_for_interval( DateTime $start, DateTime $end ) {
 	if ( $end <= $start ) {
 		return array();
@@ -281,7 +217,6 @@ function restwell_occupancy_nights_for_interval( DateTime $start, DateTime $end 
 	$cursor = clone $start;
 	$cursor->setTimezone( $london );
 	$cursor->setTime( 0, 0, 0 );
-	// A midnight or morning start overlaps the previous night's 11:00 checkout.
 	$cursor->modify( '-1 day' );
 	$last = clone $end;
 	$last->setTimezone( $london );
@@ -305,11 +240,7 @@ function restwell_occupancy_nights_for_interval( DateTime $start, DateTime $end 
 	return $nights;
 }
 
-/**
- * Fetch and cache booked nights. Empty array on failure (caller hides the UI).
- *
- * @return array{ok:bool,dates:string[]}
- */
+/** Empty on failure, and the caller hides the UI. */
 function restwell_get_occupancy_booked() {
 	$cached = get_transient( RESTWELL_OCCUPANCY_CACHE_KEY );
 	if ( is_array( $cached ) && isset( $cached['ok'], $cached['dates'] ) && is_array( $cached['dates'] ) ) {
@@ -359,12 +290,6 @@ function restwell_get_occupancy_booked() {
 	return $payload;
 }
 
-/**
- * Collapse booked ISO nights into inclusive start/end ranges.
- *
- * @param string[] $dates Y-m-d nights.
- * @return array<int,array{start:string,end:string}>
- */
 function restwell_occupancy_booked_ranges( $dates ) {
 	$dates = array_values(
 		array_unique(
@@ -413,13 +338,7 @@ function restwell_occupancy_booked_ranges( $dates ) {
 	return $ranges;
 }
 
-/**
- * Public label for a booked-night range (no year; the month heading owns that).
- *
- * @param string $start Y-m-d.
- * @param string $end   Y-m-d.
- * @return string
- */
+/** No year: the month heading shows it. */
 function restwell_occupancy_format_range_label( $start, $end ) {
 	$tz = new DateTimeZone( 'Europe/London' );
 	$a  = DateTime::createFromFormat( '!Y-m-d', (string) $start, $tz );
@@ -436,12 +355,6 @@ function restwell_occupancy_format_range_label( $start, $end ) {
 	return $a->format( 'j F' ) . ' – ' . $b->format( 'j F' );
 }
 
-/**
- * Strict Y-m-d (public query args for the enquire form).
- *
- * @param mixed $value Raw value.
- * @return string Valid date or empty string.
- */
 function restwell_occupancy_sanitize_ymd( $value ) {
 	$raw = is_string( $value ) ? trim( $value ) : '';
 	if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $raw ) ) {
@@ -454,9 +367,6 @@ function restwell_occupancy_sanitize_ymd( $value ) {
 	return $raw;
 }
 
-/**
- * Drop the occupancy cache (after the feed URL changes).
- */
 function restwell_occupancy_flush_cache() {
 	delete_transient( RESTWELL_OCCUPANCY_CACHE_KEY );
 }

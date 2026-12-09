@@ -1,9 +1,5 @@
 <?php
 /**
- * Blog / search result cards (featured first post + grid + pagination).
- *
- * @package Restwell_Retreats
- *
  * @param array $args {
  *     @type string $empty_message    Shown when the query has no posts.
  *     @type string $empty_blog_url   Optional URL for a “browse the blog” link after empty copy.
@@ -32,7 +28,6 @@ $pagination_aria = (string) $args['pagination_aria'];
 	<section class="section-y band-white">
 	  <div class="container">
 		<?php
-		// Topic links: every category archive is reachable from the blog (audit I31).
 		$topic_terms = ( is_home() || is_category() ) ? get_categories(
 			array(
 				'hide_empty' => true,

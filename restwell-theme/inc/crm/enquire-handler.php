@@ -12,13 +12,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 const RESTWELL_ENQUIRE_NONCE_ACTION = 'restwell_enquire_submit';
 const RESTWELL_ENQUIRE_NONCE_NAME   = 'restwell_enquire_nonce';
 
-/**
- * Validate optional preferred date fields (site timezone “today”).
- *
- * @param string $date_from Y-m-d or empty.
- * @param string $date_to   Y-m-d or empty.
- * @return string[] Error messages (empty if OK).
- */
 function restwell_validate_enquiry_dates( string $date_from, string $date_to ): array {
 	$errors = array();
 	$today  = current_time( 'Y-m-d' );
@@ -47,13 +40,7 @@ function restwell_validate_enquiry_dates( string $date_from, string $date_to ): 
 	return $errors;
 }
 
-/**
- * Validate the optional guest count: whole number, 1 to 5 (the bungalow
- * sleeps five, and safety checks are based on that). Audit I21.
- *
- * @param string $guests Raw value, may be empty.
- * @return string[] Error messages (empty if OK).
- */
+// The bungalow sleeps five, and the safety checks assume that.
 function restwell_validate_enquiry_guests( string $guests ): array {
 	$guests = trim( $guests );
 	if ( '' === $guests ) {
@@ -65,25 +52,7 @@ function restwell_validate_enquiry_guests( string $guests ): array {
 	return array();
 }
 
-/**
- * Render Y-m-d date pair as the human-readable `preferred_dates` string we store
- * on the enquiry row ("12 Mar 2026 - 15 Mar 2026", or "12 Mar 2026" for either
- * a start- or end-only value, or "" if neither is set).
- *
- * Centralising this means the public form (initial submission) and the admin
- * detail page (post-hoc edits) produce byte-identical strings — so the listing
- * column, CSV export, and any future filters never go out of sync.
- *
- * Note: end-only is rendered as a single date because the admin form lets a
- * staff member set just an end date (e.g. "guest is leaving on the 15th, start
- * TBC"). That input never reaches the public form, but if it ever does (custom
- * theme hack, manipulated POST), we still surface it rather than silently
- * dropping the data.
- *
- * @param string $date_from Y-m-d or empty.
- * @param string $date_to   Y-m-d or empty.
- * @return string
- */
+// Shared by the public form and admin edits so the stored strings always match.
 function restwell_format_enquiry_date_range( string $date_from, string $date_to ): string {
 	if ( '' !== $date_from && '' !== $date_to ) {
 		return gmdate( 'j M Y', strtotime( $date_from ) ) . ' - ' . gmdate( 'j M Y', strtotime( $date_to ) );
@@ -97,15 +66,6 @@ function restwell_format_enquiry_date_range( string $date_from, string $date_to 
 	return '';
 }
 
-/**
- * Compact stay dates for the enquiries list.
- *
- * Same-month ranges collapse to "25–27 Sep 2026" so the Dates column can
- * stay on one line. Stored `preferred_dates` is unchanged (export / emails).
- *
- * @param object $row Enquiry row (date_from, date_to, preferred_dates).
- * @return string Empty when there are no dates.
- */
 function restwell_crm_format_list_dates( object $row ): string {
 	$from = isset( $row->date_from ) ? (string) $row->date_from : '';
 	$to   = isset( $row->date_to ) ? (string) $row->date_to : '';
@@ -141,13 +101,6 @@ function restwell_crm_format_list_dates( object $row ): string {
 	return trim( (string) ( $row->preferred_dates ?? '' ) );
 }
 
-/**
- * Redirect back to the enquiry form with validation messages and field values.
- *
- * @param string               $redirect Base URL.
- * @param array<int, string>   $errors   Error strings.
- * @param array<string, mixed> $fields   Raw-ish field values for repopulation.
- */
 function restwell_enquire_redirect_flash( string $redirect, array $errors, array $fields ): void {
 	$key = wp_generate_password( 12, false, false );
 	set_transient(
@@ -162,23 +115,11 @@ function restwell_enquire_redirect_flash( string $redirect, array $errors, array
 	exit;
 }
 
-/**
- * Allowed funding slugs stored on `funding_type` (CRM + email).
- *
- * @return string[]
- */
 function restwell_enquiry_funding_allowed_slugs(): array {
 	return array( '', 'self', 'kcc', 'chc', 'direct' );
 }
 
-/**
- * Normalise a posted funding value to an allowed slug.
- *
- * Accepts canonical slugs and legacy concept-form values (self-funded, etc.).
- *
- * @param string $raw Raw POST value after sanitize_key.
- * @return string One of restwell_enquiry_funding_allowed_slugs().
- */
+// Also accepts legacy concept-form values (self-funded, etc.).
 function restwell_enquiry_normalise_funding( string $raw ): string {
 	$aliases = array(
 		'self-funded'     => 'self',
@@ -195,12 +136,6 @@ function restwell_enquiry_normalise_funding( string $raw ): string {
 	return in_array( $raw, $allowed, true ) ? $raw : '';
 }
 
-/**
- * Map funding slug to readable label for email body and CRM.
- *
- * @param string $slug Form value.
- * @return string
- */
 function restwell_enquiry_funding_label( string $slug ): string {
 	$labels = array(
 		'self'   => __( 'Self-funded', 'restwell-retreats' ),
@@ -215,12 +150,6 @@ function restwell_enquiry_funding_label( string $slug ): string {
 	return $slug;
 }
 
-/**
- * Map contact-preference slug to a readable label for email and CRM.
- *
- * @param string $slug Form value (email|phone|either).
- * @return string
- */
 function restwell_enquiry_contact_pref_label( string $slug ): string {
 	$labels = array(
 		'email'  => __( 'Email', 'restwell-retreats' ),
@@ -230,11 +159,6 @@ function restwell_enquiry_contact_pref_label( string $slug ): string {
 	return isset( $labels[ $slug ] ) ? $labels[ $slug ] : $slug;
 }
 
-/**
- * Optional “how did you hear about us” choices (slug => label).
- *
- * @return array<string, string>
- */
 function restwell_enquiry_heard_about_choices(): array {
 	return array(
 		'google'         => __( 'Google or another search engine', 'restwell-retreats' ),
@@ -247,24 +171,11 @@ function restwell_enquiry_heard_about_choices(): array {
 	);
 }
 
-/**
- * Normalise a posted heard-about slug.
- *
- * @param string $raw Raw POST value after sanitize_key.
- * @return string Allowed slug or empty.
- */
 function restwell_enquiry_normalise_heard_about( string $raw ): string {
 	$allowed = array_keys( restwell_enquiry_heard_about_choices() );
 	return in_array( $raw, $allowed, true ) ? $raw : '';
 }
 
-/**
- * Combine slug + optional “somewhere else” detail for storage.
- *
- * @param string $slug   Allowed slug or empty.
- * @param string $detail Extra words when slug is other.
- * @return string Empty, a slug, or other:detail (max 200 chars).
- */
 function restwell_enquiry_store_heard_about( string $slug, string $detail ): string {
 	$slug   = restwell_enquiry_normalise_heard_about( $slug );
 	$detail = sanitize_text_field( $detail );
@@ -275,12 +186,6 @@ function restwell_enquiry_store_heard_about( string $slug, string $detail ): str
 	return $slug;
 }
 
-/**
- * Map a stored enquiry row to restwell_email_enquiry_notification() input.
- *
- * @param object $row Enquiry row (rw_enquiries columns).
- * @return array<string, mixed>
- */
 function restwell_enquiry_notification_data_from_row( object $row ): array {
 	return array(
 		'id'              => isset( $row->id ) ? absint( $row->id ) : 0,
@@ -302,12 +207,6 @@ function restwell_enquiry_notification_data_from_row( object $row ): array {
 	);
 }
 
-/**
- * Human label for a stored heard-about value.
- *
- * @param string $stored Slug or other:detail.
- * @return string
- */
 function restwell_enquiry_heard_about_label( string $stored ): string {
 	$choices = restwell_enquiry_heard_about_choices();
 	if ( isset( $choices[ $stored ] ) ) {
@@ -327,11 +226,6 @@ function restwell_enquiry_heard_about_label( string $stored ): string {
 	return '';
 }
 
-/**
- * Consume one-shot enquiry flash (validation errors + field values).
- *
- * @return array{errors: string[], fields: array<string, mixed>}|null
- */
 function restwell_enquire_consume_flash(): ?array {
 	if ( ! isset( $_GET['enq_flash'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		return null;
@@ -354,9 +248,6 @@ function restwell_enquire_consume_flash(): ?array {
 	);
 }
 
-/**
- * Process enquiry form POST: validate, save CRM, send emails, redirect.
- */
 function restwell_handle_enquire_submit(): void {
 	if ( ! isset( $_POST['restwell_enquire'] ) || ! isset( $_POST[ RESTWELL_ENQUIRE_NONCE_NAME ] ) ) {
 		return;
@@ -428,8 +319,7 @@ function restwell_handle_enquire_submit(): void {
 	$heard_other  = isset( $_POST['enq_heard_other'] ) ? sanitize_text_field( wp_unslash( $_POST['enq_heard_other'] ) ) : '';
 	$heard_about  = restwell_enquiry_store_heard_about( $heard_slug, $heard_other );
 
-	// Where the enquiry came from (hidden enq_src_* fields). Untrusted: every
-	// value is cleaned, and the label worked out, in restwell_enquiry_source_from_post().
+	// Untrusted: restwell_enquiry_source_from_post() cleans every value and works out the label.
 	$source_post = array();
 	foreach ( array_merge( array( 'enq_src_v' ), array_values( restwell_enquiry_source_post_fields() ) ) as $source_field ) {
 		if ( isset( $_POST[ $source_field ] ) && is_scalar( $_POST[ $source_field ] ) ) {
@@ -505,8 +395,6 @@ function restwell_handle_enquire_submit(): void {
 		$access = '';
 	}
 
-	// Normalise dates for storage: blank invalid pairs already rejected.
-	// Shared helper so admin date edits (crm.php) produce identical strings.
 	$dates = restwell_format_enquiry_date_range( $date_from, $date_to );
 
 	$body = "Name: $name\nEmail: $email\nPhone: $phone\n";
@@ -593,7 +481,6 @@ function restwell_handle_enquire_submit(): void {
 	$is_duplicate = $crm_result['is_duplicate'] ?? false;
 
 	if ( ! $enquiry_id ) {
-		// Rare DB failure: still email staff the payload so nothing is lost.
 		$to = restwell_get_submission_notify_email();
 		// This fires when the database insert failed, so the email may be the
 		// only copy of the enquiry. Degrade to plain text if the template is
@@ -626,8 +513,7 @@ function restwell_handle_enquire_submit(): void {
 	}
 
 	if ( $is_duplicate ) {
-		// Visitor re-submitted the same form within 30 minutes — succeed without
-		// spamming staff or the guest with duplicate emails; surface distinct copy.
+		// Re-submitted within 30 minutes: succeed without sending duplicate emails.
 		restwell_service_enquiry()->record_duplicate_submit( (int) $enquiry_id );
 		wp_safe_redirect(
 			add_query_arg(
@@ -671,9 +557,7 @@ function restwell_handle_enquire_submit(): void {
 		);
 	}
 
-	// One-time conversion token: the thank-you page fires analytics only when it
-	// consumes this, so a reload, back-navigation or shared link never counts a
-	// second enquiry (audit I03). Bot "successes" above never get one.
+	// Single-use token: the thank-you page counts a conversion only when it consumes this, so reloads never count twice.
 	$args = array(
 		'sent' => '1',
 		'ct'   => restwell_issue_conversion_token(),
@@ -689,23 +573,12 @@ function restwell_handle_enquire_submit(): void {
 }
 add_action( 'template_redirect', 'restwell_handle_enquire_submit', 5 );
 
-/**
- * Issue a single-use conversion token (30-minute transient).
- *
- * @return string
- */
 function restwell_issue_conversion_token(): string {
 	$token = wp_generate_password( 20, false, false );
 	set_transient( 'restwell_conv_' . $token, 1, 30 * MINUTE_IN_SECONDS );
 	return $token;
 }
 
-/**
- * Consume the conversion token on this request, once. True only the first
- * time a valid token is seen.
- *
- * @return bool
- */
 function restwell_consume_conversion_token(): bool {
 	static $result = null;
 	if ( null !== $result ) {
@@ -717,12 +590,6 @@ function restwell_consume_conversion_token(): bool {
 	return $result;
 }
 
-/**
- * Redeem a conversion token: true the first time, false ever after.
- *
- * @param string $token Token from the redirect.
- * @return bool
- */
 function restwell_redeem_conversion_token( string $token ): bool {
 	if ( '' === $token || ! get_transient( 'restwell_conv_' . $token ) ) {
 		return false;

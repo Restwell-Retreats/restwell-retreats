@@ -1,10 +1,4 @@
 <?php
-/**
- * Guest Guide bootstrap: private arrival guide, OTP, and CRM guest list.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }

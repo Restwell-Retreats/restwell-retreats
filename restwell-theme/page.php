@@ -1,10 +1,4 @@
 <?php
-/**
- * Default page template (dynamic title + content).
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }

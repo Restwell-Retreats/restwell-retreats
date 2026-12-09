@@ -1,24 +1,9 @@
 <?php
-/**
- * Theme setup: post meta merge helpers.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Merge theme default post meta into a page: overwrite all keys when $force; otherwise only set keys that are not stored yet.
- *
- * Preserves intentional edits and empty values; fills gaps when new defaults are added to the theme.
- *
- * @param int   $post_id  Post ID.
- * @param array $defaults Key => value from a restwell_get_*_defaults() map.
- * @param bool  $force    When true, replace every listed key from defaults.
- * @return int Number of meta keys written.
- */
+/** Without $force, only keys not yet stored are set, so edits and deliberate blanks survive. */
 function restwell_merge_theme_defaults_into_post_meta( $post_id, array $defaults, $force ) {
 	$post_id = (int) $post_id;
 	if ( $post_id < 1 || empty( $defaults ) ) {
@@ -36,17 +21,7 @@ function restwell_merge_theme_defaults_into_post_meta( $post_id, array $defaults
 	return $written;
 }
 
-/**
- * Post meta value, or the default from a theme defaults map when the key has never been saved.
- *
- * Uses metadata_exists so intentionally saved empty strings are preserved. Unseeded pages get
- * the same copy as Theme Setup / restwell_get_*_page_defaults().
- *
- * @param int    $post_id  Post ID.
- * @param string $key      Meta key.
- * @param array  $defaults Key => default from restwell_get_*_page_defaults().
- * @return mixed Stored value or default.
- */
+/** Uses metadata_exists(), so a deliberately saved empty string is kept. */
 function restwell_post_meta_or_default( $post_id, $key, array $defaults ) {
 	$post_id = (int) $post_id;
 	if ( $post_id < 1 ) {
@@ -64,14 +39,6 @@ function restwell_post_meta_or_default( $post_id, $key, array $defaults ) {
 	return $value;
 }
 
-/**
- * Resolve a stored URL or path; empty stored values fall back to the theme default (same as old `?:` for URLs).
- *
- * @param int    $post_id  Post ID.
- * @param string $key      Meta key.
- * @param array  $defaults Map from restwell_get_*_page_defaults().
- * @return string Absolute URL (not escaped).
- */
 function restwell_post_meta_url( $post_id, $key, array $defaults ) {
 	$post_id = (int) $post_id;
 	$def     = trim( (string) ( $defaults[ $key ] ?? '' ) );
@@ -93,7 +60,3 @@ function restwell_post_meta_url( $post_id, $key, array $defaults ) {
 	}
 	return home_url( $raw );
 }
-
-/**
- * Default meta for The Property page.
- */

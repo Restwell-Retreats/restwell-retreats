@@ -1,17 +1,8 @@
-/**
- * Shared behaviours: mobile nav, desktop nav dropdowns, FAQ accordion,
- * gallery lightbox, interior/home header solidify.
- */
 (function () {
   'use strict';
 
-  /* ---------- Scrollbar width ----------
-   * 100vw includes the scrollbar gutter (html reserves it with
-   * scrollbar-gutter: stable), so photos that bleed to the page edge
-   * (--bleed) overshot it by half the gutter. Expose the gutter's width so
-   * the CSS can take it off; without script the sections still clip. The
-   * body's width is the real layout width either way.
-   */
+  /* 100vw includes the scrollbar gutter; expose its width so --bleed can
+     subtract it. */
   function setScrollbarWidth() {
     var bar = window.innerWidth - document.body.clientWidth;
     document.documentElement.style.setProperty('--scrollbar-w', Math.max(0, bar) + 'px');
@@ -19,10 +10,6 @@
   setScrollbarWidth();
   window.addEventListener('resize', setScrollbarWidth, { passive: true });
 
-  /* ---------- Gallery lightbox ----------
-   * Supports multiple [data-gallery] roots on one page (e.g. room tours +
-   * equipment gallery). Slides are scoped to the gallery that opened.
-   */
   var galleries = document.querySelectorAll('[data-gallery]');
   var lightbox = document.getElementById('gallery-lightbox');
   if (galleries.length && lightbox) {
@@ -37,9 +24,8 @@
     var lastFocus = null;
 
     function collectSlides(galleryRoot) {
-      /* Primary openers (.gallery__open img) plus non-tabbable extras
-         (img[data-gallery-slide]) keep lightbox sets complete without
-         focusable nodes inside aria-hidden / visually-hidden stores. */
+      /* Non-tabbable extras (img[data-gallery-slide]) complete the set without
+         focusable nodes inside hidden stores. */
       return Array.prototype.map.call(
         galleryRoot.querySelectorAll('.gallery__open img, img[data-gallery-slide]'),
         function (img) {
@@ -114,8 +100,6 @@
       if (event.target === lightbox) closeLightbox();
     });
 
-    /* Touch: a mostly horizontal swipe moves between photos. Vertical
-       gestures are left alone so the page can't be scrolled by accident. */
     var touchStartX = null;
     var touchStartY = null;
     lightbox.addEventListener('touchstart', function (event) {
@@ -147,11 +131,8 @@
     });
   }
 
-  /* ---------- FAQ accordion ----------
-   * Instant open/close (no height animation). Mid-animation cancels were
-   * leaving panels stuck closed/open on the FAQ page; class + hidden is enough.
-   * Bind every [data-faq-accordion] root — pages can have more than one.
-   */
+  /* No height animation: cancelled animations left panels stuck. Bind every
+     [data-faq-accordion] root. */
   function setFaqItemOpen(item, isOpen) {
     if (!item) return;
     var trigger = item.querySelector('.faq-item__trigger');
@@ -166,7 +147,6 @@
       } else {
         panel.setAttribute('hidden', '');
       }
-      /* Clear any leftover inline styles from the previous animated version. */
       panel.style.height = '';
       panel.style.opacity = '';
       panel.style.overflow = '';
@@ -194,8 +174,7 @@
 
   document.querySelectorAll('[data-faq-accordion]').forEach(bindFaqAccordion);
 
-  /* A link to a question (#faq-q3, e.g. from the FAQ hero) opens its answer:
-     any topic filter is cleared first so the question is showing. */
+  /* Clear any topic filter first so the linked question is showing. */
   function openFaqFromHash() {
     var id = window.location.hash.slice(1);
     if (!id) return;
@@ -216,7 +195,6 @@
   openFaqFromHash();
   window.addEventListener('hashchange', openFaqFromHash);
 
-  /* ---------- FAQ category pills ---------- */
   var pillRoot = document.querySelector('[data-faq-filters]');
   var faqRootForFilters = pillRoot
     ? (pillRoot.closest('section') || document).querySelector('[data-faq-accordion]')
@@ -240,22 +218,20 @@
         if (show) visible.push(item);
         setFaqItemOpen(item, false);
       });
-      /* Two static columns in markup — rebalance visible items so one column
-         does not go blank while the other keeps every match. */
+      /* Two static columns in markup: rebalance so one column doesn't go
+         blank. */
       if (faqCols.length === 2) {
         var mid = Math.ceil(visible.length / 2);
         visible.forEach(function (item, i) {
           faqCols[i < mid ? 0 : 1].appendChild(item);
         });
       }
-      /* Open the first visible item so a filtered view isn't a wall of +. */
       if (visible.length) {
         setFaqItemOpen(visible[0], true);
       }
     });
   }
 
-  /* ---------- Wheelchair-width fit-check ---------- */
   var fitCheck = document.querySelector('[data-fit-check]');
   if (fitCheck) {
     var fitNumber = fitCheck.querySelector('[data-fit-number]');
@@ -305,9 +281,8 @@
         var result = gauge.querySelector('[data-fit-result]');
         var name = gauge.getAttribute('data-fit-name');
 
-        // No upper clamp: the fill is the chair sitting in the opening, so a
-        // chair wider than the door has to overhang the jamb marks. Clamped
-        // to 100% it sat flush inside the aperture and read as a perfect fit.
+        // No upper clamp: a chair wider than the door must overhang the jamb
+        // marks.
         fill.style.width = (fitWidth / doorWidth) * 100 + '%';
         fill.textContent = formatLength(fitWidth);
         if (spec) spec.textContent = formatLength(doorWidth);
@@ -351,14 +326,12 @@
       });
     };
 
-    // Typing re-renders the answer without rewriting the field under the cursor.
     fitNumber.addEventListener('input', function () {
       var raw = parseFloat(fitNumber.value);
       if (isNaN(raw)) return;
       fitWidth = toMm(raw);
       renderFit(true);
     });
-    // On leaving the field, show the (clamped) value that was used.
     fitNumber.addEventListener('change', function () {
       var raw = parseFloat(fitNumber.value);
       if (!isNaN(raw)) fitWidth = toMm(raw);
@@ -391,7 +364,6 @@
     renderFit();
   }
 
-  /* ---------- Desktop dropdowns (The Bungalow, Plan your trip) ---------- */
   var dropdownItems = Array.prototype.slice.call(
     document.querySelectorAll('.nav__item--has-dropdown')
   );
@@ -449,7 +421,6 @@
     });
   }
 
-  /* ---------- Mobile nav + header solidify ---------- */
   var toggle = document.querySelector('.nav-toggle');
   var panel = document.getElementById('mobile-nav');
   var header = document.querySelector('.site-header');
@@ -458,7 +429,6 @@
     && !document.body.classList.contains('has-photo-hero');
 
   if (toggle && panel && header) {
-    // The mobile sheet covers the page: keep keyboard focus on visible controls.
     var menuBackground = [];
     function setMenuBackground(inert) {
       if (inert) {
@@ -494,11 +464,8 @@
         header.classList.add('is-solid');
         return;
       }
-      /*
-       * Solidify when hero copy is about to pass under the fixed header —
-       * same probe on mobile and desktop. Use the visible copy, not
-       * .hero__content (its padding-top sits under the header at rest).
-       */
+      /* Probe the visible copy, not .hero__content: its padding-top sits under
+         the header at rest. */
       var probe = hero
         ? (hero.querySelector('.hero__text') || hero.querySelector('.hero__content'))
         : null;
@@ -583,11 +550,8 @@
     updateHeaderScrollAway();
   }
 
-  /*
-   * WP's admin bar is position:absolute below 783px and scrolls away.
-   * A fixed header that always clears 46px then leaves a gap of page copy
-   * above the logo. Shift only while the bar is still in view.
-   */
+  /* WP's admin bar scrolls away below 783px; shift the header only while the
+     bar is in view. */
   (function syncMobileAdminBarHeader() {
     var root = document.documentElement;
     var mq = window.matchMedia('(max-width: 782px)');
@@ -611,7 +575,6 @@
     updateAdminBarShift();
   })();
 
-  /* ---------- Soft scroll reveal ---------- */
   var revealNodes = document.querySelectorAll('[data-reveal]');
   if (revealNodes.length) {
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -620,11 +583,8 @@
         node.classList.add('is-inview');
       });
     } else {
-      /* threshold requires that fraction of the ELEMENT's own height to be
-         visible, not the viewport's — a tall mobile-stacked section (e.g. a
-         3-card grid) can sit visibly on screen yet never reach 15% of its
-         own height, leaving it permanently opacity:0. threshold:0 fires on
-         any overlap instead, so height no longer matters. */
+      /* threshold 0: a tall stacked section may never show 15% of its own
+         height. */
       var revealObserver = new IntersectionObserver(
         function (entries) {
           entries.forEach(function (entry) {
@@ -641,11 +601,7 @@
     }
   }
 
-  /*
-   * Horizontal-only: element.scrollIntoView() also moves the page, so a
-   * focused/active chip would yank the document. Keep the chip inside the
-   * scroller with a little inset so labels aren't clipped at the edge.
-   */
+  /* Horizontal only: scrollIntoView() would also move the page. */
   function scrollChipIntoScroller(el) {
     if (!el || !el.closest) return;
     var scroller = el.closest('.subnav__list, .pill-tabs');
@@ -660,7 +616,6 @@
     }
   }
 
-  /* ---------- Sticky TOC scroll-spy ---------- */
   var tocRoot = document.querySelector('[data-toc]');
   if (tocRoot) {
     var tocLinks = Array.prototype.slice.call(tocRoot.querySelectorAll('a[href^="#"]'));
@@ -698,11 +653,7 @@
         var header = document.querySelector('.site-header');
         var headerH = header ? header.offsetHeight : 0;
         var subnavH = tocRoot.offsetHeight || 0;
-        /*
-         * Reading line ~1/3 down the viewport (never above sticky chrome).
-         * Activates the section you're looking at, not only once its top
-         * kisses the header — short bands were losing to the previous item.
-         */
+        /* Reading line about a third down, never above the sticky chrome. */
         return Math.max(headerH + subnavH + 8, window.innerHeight * 0.33);
       }
 
@@ -765,13 +716,8 @@
         tocRoot.classList.toggle('is-at-end', list.scrollLeft + list.clientWidth >= list.scrollWidth - 2);
       }
 
-      /*
-       * The subnav has no bounded containing block (its tab sections are
-       * plain <main> siblings alongside whatever follows, e.g. a mid-cta),
-       * so native sticky release never happens. Hide it once the last
-       * tracked section has scrolled fully past, so it can't overlap
-       * unrelated content below.
-       */
+      /* The subnav has no bounded containing block, so sticky never releases;
+         hide it past the last section. */
       function syncSubnavVisibility() {
         var header = document.querySelector('.site-header');
         var headerH = header ? header.offsetHeight : 0;
@@ -825,7 +771,6 @@
     }
   }
 
-  /* ---------- OTP code inputs (guest guide) ---------- */
   var otpGroups = document.querySelectorAll('[data-otp-group]');
   if (otpGroups.length) {
     otpGroups.forEach(function (group) {
@@ -889,7 +834,6 @@
     });
   }
 
-  /* ---------- Guest guide keysafe reveal + print ---------- */
   var keysafeBtn = document.getElementById('gg-keysafe-reveal');
   var keysafeVal = document.getElementById('gg-keysafe-value');
   if (keysafeBtn && keysafeVal) {
@@ -912,7 +856,6 @@
     });
   });
 
-  /* ---------- Multi-step enquiry form ---------- */
   var multistep = document.querySelector('[data-multistep]');
   if (multistep) {
     var msForm = multistep.querySelector('[data-multistep-form]');
@@ -928,13 +871,8 @@
       })[0];
     }
 
-    /*
-     * Marks every failing [required] field in the panel — red border/outline
-     * plus its paired .field-error (via aria-describedby) un-hidden — rather
-     * than relying only on the browser's reportValidity() bubble, which is
-     * inconsistent across browsers and easy to miss on a checkbox.
-     * Returns the first invalid field, or null if the panel is clean.
-     */
+    /* Mark every failing field ourselves: reportValidity() is inconsistent and
+       easy to miss on a checkbox. */
     function msFieldError(input) {
       var wrapper = input && input.closest ? input.closest('.field') : null;
       return wrapper ? wrapper.querySelector('.field-error') : null;
@@ -960,11 +898,8 @@
       if (errorEl) errorEl.hidden = true;
     }
 
-    /*
-     * A departure must come after the arrival: [data-after-field] names the
-     * field it has to follow. Set as a custom validity so checkValidity() and
-     * the inline error treat it like any other constraint (audit I21).
-     */
+    /* Custom validity, so checkValidity() and the inline error treat the date
+       order like any constraint. */
     function msSyncDateOrder() {
       Array.prototype.slice.call((msForm || multistep).querySelectorAll('[data-after-field]')).forEach(function (input) {
         var start = msNamed(input.getAttribute('data-after-field'));
@@ -977,8 +912,8 @@
       if (!panel) return null;
       msSyncHealthConsentRequired();
       msSyncDateOrder();
-      // Every constrained field, not only [required]: min/max on guests and the
-      // date order would otherwise pass step 2 unchecked (audit I21).
+      // Every constrained field, not only [required], or min/max and the date
+      // order pass unchecked.
       var fields = Array.prototype.slice.call(panel.querySelectorAll('input, select, textarea')).filter(function (input) {
         return input.willValidate && input.type !== 'hidden';
       });
@@ -1004,7 +939,6 @@
       }
       if (input && input.type === 'date') {
         msSyncDateOrder();
-        // Changing the arrival can fix or break the departure; re-check it.
         var dependant = (msForm || multistep).querySelector('[data-after-field="' + input.name + '"]');
         if (dependant && dependant.closest('.field') && dependant.closest('.field').classList.contains('is-invalid') && dependant.checkValidity()) {
           dependant.closest('.field').classList.remove('is-invalid');
@@ -1111,8 +1045,7 @@
     }
   }
 
-  /* Access statement rooms are collapsible; print every one so the paper copy
-     is the whole register, then restore what the reader had open. */
+  /* Print every room, then restore what the reader had open. */
   var accRooms = document.querySelectorAll('details.acc-register, details.acc-room');
   if (accRooms.length) {
     var accRoomsWereOpen = [];
@@ -1132,8 +1065,6 @@
     });
   }
 
-  /* A link to a room or item inside the collapsed access register (#equip-wet-room)
-     should land on it, so open the closed <details> around the target. */
   function openDetailsAround(hash) {
     if (!hash || hash.length < 2) {
       return;
@@ -1159,20 +1090,12 @@
     });
   }
 
-  /* Keep focused chips in view inside horizontally scrolling subnav / FAQ filters. */
   document.addEventListener('focusin', function (event) {
     scrollChipIntoScroller(event.target);
   });
 
-  /* ---------- Sharper cover-cropped photos ----------
-   * sizes="auto" tells the browser the box's width, but a photo cropped with
-   * object-fit: cover into a box taller than its own shape shows only part of
-   * its width, so it needs more pixels than the box is wide (a 16:10 room shot
-   * in a 700x650 box needs ~1040px, and auto picked the 800w file). Set sizes
-   * to the width the crop really needs: before a lazy photo loads, and again
-   * once it has loaded and its real shape is known, but only if the file it
-   * got is visibly short, so a photo downloads at most one more time.
-   */
+  /* Cover-cropped photos need more pixels than the box is wide, which
+     sizes="auto" misses. Download at most once more. */
   function srcsetWidth(img) {
     var current = img.currentSrc;
     var found = 0;
@@ -1191,8 +1114,8 @@
     var boxW = img.clientWidth;
     var boxH = img.clientHeight;
     if (!boxW || !boxH) return;
-    /* The file's real shape once it has loaded; the width/height attributes
-       before that (some templates give 4:3 attributes to 16:10 files). */
+    /* Some templates give 4:3 attributes to 16:10 files, so use the real shape
+       once loaded. */
     var ratio = img.naturalWidth && img.naturalHeight
       ? img.naturalWidth / img.naturalHeight
       : parseFloat(img.getAttribute('width')) / parseFloat(img.getAttribute('height'));
@@ -1215,10 +1138,7 @@
     if (img && img.tagName === 'IMG' && img.srcset) fitCoverSize(img);
   }, true);
 
-  /* Tabs ([data-tabs], Funding routes): the panels are stacked in the markup
-     and the tab list ships hidden, so without script every route shows. With
-     it, one panel at a time; arrow keys, Home and End move between tabs, and
-     a link to a panel's id (#nhs) opens that tab. */
+  /* Without script every panel shows: the tab list ships hidden. */
   Array.prototype.forEach.call(document.querySelectorAll('[data-tabs]'), function (root) {
     var list = root.querySelector('[role="tablist"]');
     if (!list) return;

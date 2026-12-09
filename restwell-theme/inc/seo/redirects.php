@@ -9,9 +9,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * 301 redirect legacy /contact/ to the enquire page (single contact surface).
- */
 function restwell_redirect_contact_to_enquire() {
 	if ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
 		return;
@@ -33,9 +30,6 @@ function restwell_redirect_contact_to_enquire() {
 }
 add_action( 'template_redirect', 'restwell_redirect_contact_to_enquire', 20 );
 
-/**
- * 301 redirect legacy carers guide slug to canonical post URL (theme + seed use carers-respite-holiday-guide).
- */
 function restwell_redirect_legacy_carers_guide_slug() {
 	if ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
 		return;
@@ -51,13 +45,7 @@ function restwell_redirect_legacy_carers_guide_slug() {
 }
 add_action( 'template_redirect', 'restwell_redirect_legacy_carers_guide_slug', 21 );
 
-/**
- * Guides folded into Optional Care (Batch D): their addresses
- * point at the section that now holds the advice. Only on a 404, so a guide
- * someone republishes in wp-admin still shows.
- *
- * @return array<string, string> slug => path on this site
- */
+// Folded guides 301 to the section now holding the advice. Only on a 404, so a republished guide still shows.
 function restwell_folded_guide_redirects() {
 	return array(
 		'commissioner-checklist-accessible-respite-stay' => '/optional-care/#for-professionals',
@@ -65,9 +53,6 @@ function restwell_folded_guide_redirects() {
 	);
 }
 
-/**
- * 301 a folded guide's address to its new home.
- */
 function restwell_redirect_folded_guides() {
 	if ( is_admin() || ! is_404() ) {
 		return;
@@ -82,11 +67,7 @@ function restwell_redirect_folded_guides() {
 }
 add_action( 'template_redirect', 'restwell_redirect_folded_guides', 22 );
 
-/**
- * 301 redirect any ?page_id=3 request (orphaned WP sample content) to the homepage.
- * The link source is stored in the WP database (menu/post content) and cannot be removed
- * from the theme, but this redirect prevents the 404 from appearing in crawlers.
- */
+// ?page_id=3 is orphaned sample content still linked from the database.
 function restwell_redirect_page_id_orphan() {
 	if ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
 		return;
@@ -100,10 +81,6 @@ function restwell_redirect_page_id_orphan() {
 }
 add_action( 'template_redirect', 'restwell_redirect_page_id_orphan', 5 );
 
-/**
- * 301 redirect the defunct /accessible-beaches-kent-coast/ slug to the canonical slug.
- * Theme templates were updated to use the correct slug; this covers any external/cached links.
- */
 function restwell_redirect_accessible_beaches_old_slug() {
 	if ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
 		return;
@@ -119,9 +96,6 @@ function restwell_redirect_accessible_beaches_old_slug() {
 }
 add_action( 'template_redirect', 'restwell_redirect_accessible_beaches_old_slug', 22 );
 
-/**
- * 301 /resources/ to the live Funding & Support URL.
- */
 function restwell_redirect_resources_to_funding() {
 	if ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
 		return;
@@ -147,9 +121,6 @@ function restwell_redirect_resources_to_funding() {
 }
 add_action( 'template_redirect', 'restwell_redirect_resources_to_funding', 20 );
 
-/**
- * 301 /news/ to the posts page when that slug is not itself a published page.
- */
 function restwell_redirect_news_to_blog() {
 	if ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
 		return;
@@ -176,16 +147,7 @@ function restwell_redirect_news_to_blog() {
 }
 add_action( 'template_redirect', 'restwell_redirect_news_to_blog', 20 );
 
-/**
- * Enforce the canonical host (www vs apex) by 301-redirecting the alternate variant.
- *
- * Reads the WP home URL to determine the canonical host. If the current request uses
- * the other variant (e.g. www when home is apex, or apex when home is www) it issues
- * a 301 to the canonical host, preserving path and query string.
- *
- * Note: a server-level redirect (nginx/Apache) is preferred for performance; this
- * acts as a PHP-level safety net when the server configuration cannot be changed.
- */
+// PHP fallback for www vs apex; a server-level redirect is better where the host allows it.
 function restwell_redirect_to_canonical_host() {
 	if ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
 		return;
@@ -198,17 +160,15 @@ function restwell_redirect_to_canonical_host() {
 		return;
 	}
 
-	// Detect the current request host.
 	$current_host = isset( $_SERVER['HTTP_HOST'] ) ? strtolower( sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) ) : '';
 	if ( $current_host === '' || $current_host === $canonical_host ) {
-		return; // already on the canonical host.
+		return;
 	}
 
-	// Only act when the difference is purely www vs no-www.
 	$canonical_no_www = preg_replace( '/^www./', '', $canonical_host );
 	$current_no_www   = preg_replace( '/^www./', '', $current_host );
 	if ( $canonical_no_www !== $current_no_www ) {
-		return; // different domain altogether — don't touch.
+		return;
 	}
 
 	$scheme  = ( isset( $_SERVER['HTTPS'] ) && 'off' !== $_SERVER['HTTPS'] ) ? 'https' : 'http';
@@ -221,12 +181,7 @@ function restwell_redirect_to_canonical_host() {
 }
 add_action( 'template_redirect', 'restwell_redirect_to_canonical_host', 1 );
 
-/**
- * Redirect legacy /privacy-policy/ to the configured privacy policy page when needed.
- *
- * Uses the queried privacy policy page ID instead of comparing URL strings (which could
- * mismatch scheme, trailing slashes, or subdirectory home URLs and cause endless 301s).
- */
+// Compares page IDs, not URL strings, which can differ and loop 301s.
 function restwell_redirect_privacy_policy_to_configured_page() {
 	if ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
 		return;
@@ -236,7 +191,6 @@ function restwell_redirect_privacy_policy_to_configured_page() {
 		return;
 	}
 
-	// Already displaying the policy page — no redirect (avoids 301 loops vs string URL compares).
 	if ( is_page( $policy_page_id ) ) {
 		return;
 	}
@@ -260,9 +214,6 @@ function restwell_redirect_privacy_policy_to_configured_page() {
 }
 add_action( 'template_redirect', 'restwell_redirect_privacy_policy_to_configured_page', 23 );
 
-/**
- * Redirect public author archives to home to reduce user-enumeration surface.
- */
 function restwell_redirect_author_archives() {
 	if ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
 		return;
@@ -274,39 +225,18 @@ function restwell_redirect_author_archives() {
 }
 add_action( 'template_redirect', 'restwell_redirect_author_archives', 22 );
 
-/**
- * Missing static files get a real 404, not a 301 to the homepage (audit I32).
- *
- * redirect_canonical() "guesses" a destination for any 404 three or more path
- * segments deep, which sent a missing stylesheet or image to the homepage with
- * a 301: a soft 404 that hides broken asset references. Only file extensions
- * are excluded; .txt and .xml stay with WordPress (robots.txt, llms.txt,
- * sitemaps are real routes).
- *
- * @param string|false $redirect_url  Proposed redirect.
- * @param string       $requested_url Requested URL.
- * @return string|false
- */
+// Missing static files get a real 404: redirect_canonical() would 301 them to the home page. .txt and .xml stay with WordPress (robots, llms, sitemaps).
 function restwell_no_canonical_redirect_for_missing_assets( $redirect_url, $requested_url ) {
 	return restwell_is_static_asset_path( (string) wp_parse_url( (string) $requested_url, PHP_URL_PATH ) ) ? false : $redirect_url;
 }
 add_filter( 'redirect_canonical', 'restwell_no_canonical_redirect_for_missing_assets', 10, 2 );
 
-/**
- * Whether a request path names a static file. The web server serves files that
- * exist, so one reaching WordPress is missing.
- *
- * @param string $path URL path.
- * @return bool
- */
+// The web server serves files that exist, so a file path reaching WordPress is missing.
 function restwell_is_static_asset_path( $path ) {
 	return (bool) preg_match( '/\.(?:css|js|mjs|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|pdf|zip)$/i', $path );
 }
 
-/**
- * WordPress can parse a missing deep asset path as the front page and serve it
- * with a 200; force the 404 so it is neither a redirect nor a soft 404.
- */
+// WordPress can serve a missing deep asset path as the front page with a 200.
 function restwell_404_missing_static_assets() {
 	$path = (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '', PHP_URL_PATH );
 	if ( '' === $path || ! restwell_is_static_asset_path( $path ) ) {

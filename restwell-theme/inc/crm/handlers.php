@@ -9,17 +9,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// 6. ADMIN POST HANDLERS
-// ─────────────────────────────────────────────────────────────────────────────
-
-/**
- * Blank care and accessibility columns unless a privileged sensitive export was requested.
- *
- * @param array<int, array<string, mixed>> $rows Enquiry rows as associative arrays.
- * @param bool                             $include_sensitive True when the operator opted in and is allowed to.
- * @return array<int, array<string, mixed>>
- */
 function restwell_crm_redact_sensitive_export_rows( array $rows, bool $include_sensitive ): array {
 	if ( $include_sensitive ) {
 		return $rows;
@@ -36,17 +25,7 @@ function restwell_crm_redact_sensitive_export_rows( array $rows, bool $include_s
 	return $rows;
 }
 
-/**
- * Make one CSV cell safe to open in Excel, Numbers or Google Sheets.
- *
- * Guests type names and messages, so a cell could start with = + - @ (or a
- * tab / carriage return) and run as a formula when staff open the export.
- * Such text gets a leading apostrophe so it shows as text. Plain numbers
- * (e.g. +447700900123) are left alone.
- *
- * @param mixed $value Cell value.
- * @return mixed
- */
+// Text starting = + - @ (or tab/CR) gets a leading apostrophe so spreadsheets do not run it; plain numbers are left alone.
 function restwell_crm_csv_safe_cell( $value ) {
 	if ( ! is_string( $value ) || '' === $value || is_numeric( $value ) ) {
 		return $value;
@@ -57,22 +36,10 @@ function restwell_crm_csv_safe_cell( $value ) {
 	return $value;
 }
 
-/**
- * Apply restwell_crm_csv_safe_cell() to every cell in a row.
- *
- * @param array<int|string, mixed> $row CSV row.
- * @return array<int|string, mixed>
- */
 function restwell_crm_csv_safe_row( array $row ): array {
 	return array_map( 'restwell_crm_csv_safe_cell', $row );
 }
 
-/**
- * Accept a Y-m-d date from an export form field.
- *
- * @param mixed $raw Posted value.
- * @return string Valid Y-m-d or empty string.
- */
 function restwell_crm_sanitize_export_ymd( $raw ): string {
 	$raw = sanitize_text_field( (string) wp_unslash( $raw ) );
 	$dt  = DateTimeImmutable::createFromFormat( '!Y-m-d', $raw );
@@ -82,12 +49,6 @@ function restwell_crm_sanitize_export_ymd( $raw ): string {
 	return $raw;
 }
 
-/**
- * Stream enquiries as a UTF-8 CSV download.
- *
- * Optional submitted_from / submitted_to (Y-m-d, inclusive, site timezone)
- * limit rows by submitted_at. Blank dates export every enquiry.
- */
 function restwell_crm_handle_export_csv() {
 	if ( ! restwell_crm_can_manage() ) {
 		wp_die( esc_html__( 'Insufficient permissions.', 'restwell-retreats' ) );
@@ -111,9 +72,7 @@ function restwell_crm_handle_export_csv() {
 	$from_at = $from ? $from . ' 00:00:00' : '';
 	$to_at   = $to ? ( new DateTimeImmutable( $to ) )->modify( '+1 day' )->format( 'Y-m-d' ) . ' 00:00:00' : '';
 
-	// Explicit column list — avoids pulling unexpected columns added by future migrations.
-	// Each date bound is always in the SQL and switched on by a 1/0 flag, so the query
-	// stays one fixed string that $wpdb->prepare() fills in whole.
+	// Explicit columns. Each date bound is switched by a 1/0 flag so the query stays one fixed prepared string.
 	$rows = $wpdb->get_results(
 		$wpdb->prepare(
 			'SELECT id, submitted_at, name, email, phone,
@@ -146,7 +105,6 @@ function restwell_crm_handle_export_csv() {
 	}
 
 	$rows = restwell_crm_redact_sensitive_export_rows( $rows, $include_sensitive );
-	// Enquiries from before source tracking (or sent without the script) read "Unknown".
 	foreach ( $rows as &$export_row ) {
 		$export_row['source_label'] = restwell_enquiry_source_display_label( $export_row );
 	}
@@ -166,7 +124,7 @@ function restwell_crm_handle_export_csv() {
 		$export_log = array();
 	}
 	$export_log[] = $export_log_entry;
-	update_option( 'restwell_crm_export_log', array_slice( $export_log, -200 ) ); // keep last 200 entries
+	update_option( 'restwell_crm_export_log', array_slice( $export_log, -200 ) );
 
 	$filename = 'restwell-enquiries';
 	if ( $from && $to && $from === $to ) {
@@ -203,9 +161,6 @@ function restwell_crm_handle_export_csv() {
 }
 add_action( 'admin_post_restwell_crm_export_csv', 'restwell_crm_handle_export_csv' );
 
-/**
- * Send a one-line test to the notify address (or admin email) so SMTP / Mailpit can be proved.
- */
 function restwell_crm_handle_send_test_mail(): void {
 	if ( ! restwell_crm_can_manage() ) {
 		wp_die( esc_html__( 'Insufficient permissions.', 'restwell-retreats' ) );
@@ -262,9 +217,6 @@ function restwell_crm_handle_send_test_mail(): void {
 }
 add_action( 'admin_post_restwell_crm_send_test_mail', 'restwell_crm_handle_send_test_mail' );
 
-/**
- * Send the post-stay follow-up email for a booked or closed enquiry.
- */
 function restwell_crm_handle_send_post_stay() {
 	if ( ! restwell_crm_can_manage() ) {
 		wp_die( esc_html__( 'Insufficient permissions.', 'restwell-retreats' ) );
@@ -304,9 +256,6 @@ function restwell_crm_handle_send_post_stay() {
 }
 add_action( 'admin_post_restwell_crm_send_post_stay', 'restwell_crm_handle_send_post_stay' );
 
-/**
- * Resend one enquiry’s staff notification to the shared notify inbox.
- */
 function restwell_crm_handle_resend_enquiry_notification(): void {
 	if ( ! restwell_crm_can_manage() ) {
 		wp_die( esc_html__( 'Insufficient permissions.', 'restwell-retreats' ) );
@@ -388,9 +337,6 @@ function restwell_crm_handle_resend_enquiry_notification(): void {
 }
 add_action( 'admin_post_restwell_crm_resend_enquiry_notification', 'restwell_crm_handle_resend_enquiry_notification' );
 
-/**
- * Save the notification email setting.
- */
 function restwell_crm_handle_save_settings() {
 	if ( ! restwell_crm_can_manage() ) {
 		wp_die( esc_html__( 'Insufficient permissions.', 'restwell-retreats' ) );
@@ -475,9 +421,6 @@ function restwell_crm_handle_save_settings() {
 }
 add_action( 'admin_post_restwell_save_settings', 'restwell_crm_handle_save_settings' );
 
-/**
- * Add a note to the enquiry activity log.
- */
 function restwell_crm_handle_add_note() {
 	if ( ! restwell_crm_can_manage() ) {
 		wp_die( esc_html__( 'Insufficient permissions.', 'restwell-retreats' ) );
@@ -505,23 +448,7 @@ function restwell_crm_handle_add_note() {
 }
 add_action( 'admin_post_restwell_crm_add_note', 'restwell_crm_handle_add_note' );
 
-/**
- * Update an enquiry's stay dates from the detail page.
- *
- * Why this exists separately from the public enquiry form's validation:
- * - Admins are allowed to set dates in the past (cleaning up historical records,
- *   logging arrival info after the fact, etc.). The public-form rule that
- *   "preferred dates can't be in the past" doesn't apply to staff.
- * - Admins are allowed to clear dates entirely (a guest changes their mind,
- *   or the original submission was a typo). Empty string → NULL in the DB,
- *   and `preferred_dates` gets recomputed to "" in lockstep.
- * - Every change is recorded as an automated note ("Stay dates updated:
- *   {old} → {new}") so the activity log stays an honest audit trail.
- *
- * Re-uses `restwell_format_enquiry_date_range()` so the human-readable
- * `preferred_dates` string the rest of the CRM displays stays byte-identical
- * to what the public form would have written.
- */
+// Unlike the public form, staff may set past dates or clear them; every change is logged.
 function restwell_crm_handle_update_stay_dates(): void {
 	if ( ! restwell_crm_can_manage() ) {
 		wp_die( esc_html__( 'Insufficient permissions.', 'restwell-retreats' ) );
@@ -544,9 +471,7 @@ function restwell_crm_handle_update_stay_dates(): void {
 		admin_url( 'admin.php' )
 	);
 
-	// Format check: empty is fine (= clear the field), but anything non-empty
-	// must be a valid Y-m-d. We deliberately *don't* reject past dates here —
-	// see the docblock above.
+	// Past dates are allowed here on purpose.
 	$valid_ymd = static function ( string $d ): bool {
 		return '' === $d || (bool) preg_match( '/^\d{4}-\d{2}-\d{2}$/', $d );
 	};
@@ -562,8 +487,6 @@ function restwell_crm_handle_update_stay_dates(): void {
 	global $wpdb;
 	$table = $wpdb->prefix . RESTWELL_CRM_TABLE;
 
-	// Read current values so we can (a) skip a no-op write, and (b) write a
-	// "before → after" entry in the activity log.
 	$existing = $wpdb->get_row(
 		$wpdb->prepare( 'SELECT date_from, date_to FROM %i WHERE id = %d', $table, $enquiry_id )
 	);
@@ -574,7 +497,6 @@ function restwell_crm_handle_update_stay_dates(): void {
 	$old_to   = (string) $existing->date_to;
 
 	if ( $old_from === $date_from && $old_to === $date_to ) {
-		// Nothing changed — don't pollute the activity log with empty diffs.
 		wp_safe_redirect( add_query_arg( 'stay_dates_unchanged', '1', $redirect_base ) );
 		exit;
 	}
@@ -582,8 +504,7 @@ function restwell_crm_handle_update_stay_dates(): void {
 	$wpdb->update(
 		$table,
 		array(
-			// Empty becomes NULL in the column (it's `date DEFAULT NULL`); $wpdb
-			// passes NULL through regardless of the format string for that slot.
+			// Empty becomes NULL (the column is date DEFAULT NULL).
 			'date_from'       => '' === $date_from ? null : $date_from,
 			'date_to'         => '' === $date_to ? null : $date_to,
 			'preferred_dates' => restwell_format_enquiry_date_range( $date_from, $date_to ),
@@ -607,15 +528,6 @@ function restwell_crm_handle_update_stay_dates(): void {
 }
 add_action( 'admin_post_restwell_crm_update_stay_dates', 'restwell_crm_handle_update_stay_dates' );
 
-/**
- * Keep a linked guest-guide row in step with enquiry contact edits.
- *
- * @param int    $enquiry_id Enquiry ID.
- * @param string $old_email  Email stored before the edit.
- * @param string $name       New name.
- * @param string $email      New email.
- * @return string '' if none or updated, 'conflict' if the new email belongs to another guest.
- */
 function restwell_crm_sync_guest_guide_contact( int $enquiry_id, string $old_email, string $name, string $email ): string {
 	if ( ! defined( 'RESTWELL_GUESTS_TABLE' ) ) {
 		return '';
@@ -670,13 +582,6 @@ function restwell_crm_sync_guest_guide_contact( int $enquiry_id, string $old_ema
 	return '';
 }
 
-/**
- * Save name, email, and phone from the enquiry detail screen.
- *
- * Typos (ggmail.co.uk, missing digits) are the usual reason. Each change is
- * written to the activity log. A linked guest-guide row is updated to match
- * unless the new email is already used on another guest.
- */
 function restwell_crm_handle_update_contact(): void {
 	if ( ! restwell_crm_can_manage() ) {
 		wp_die( esc_html__( 'Insufficient permissions.', 'restwell-retreats' ) );
@@ -803,9 +708,6 @@ function restwell_crm_handle_update_contact(): void {
 }
 add_action( 'admin_post_restwell_crm_update_contact', 'restwell_crm_handle_update_contact' );
 
-/**
- * Handle inline lead quick-actions from the enquiries list.
- */
 function restwell_crm_handle_lead_action() {
 	if ( ! restwell_crm_can_manage() ) {
 		wp_send_json_error(
@@ -854,7 +756,6 @@ function restwell_crm_handle_lead_action() {
 			);
 		}
 
-		// Delegate to the unified function — it handles timestamps, note, and booking email.
 		$ok = restwell_crm_ops_apply_status_change( $lead_id, $new_status, 'ajax' );
 
 		if ( ! $ok ) {
@@ -895,9 +796,6 @@ function restwell_crm_handle_lead_action() {
 }
 add_action( 'wp_ajax_restwell_lead_action', 'restwell_crm_handle_lead_action' );
 
-/**
- * One-time: stop autoloading Mailchimp credentials already stored in the DB.
- */
 function restwell_crm_disable_mailchimp_option_autoload() {
 	if ( get_option( 'restwell_mailchimp_autoload_fixed_v1', '' ) === '1' ) {
 		return;

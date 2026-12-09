@@ -1,12 +1,5 @@
-/**
- * Deferred / consent-gated loading for GA4, Metricool, TikTok Pixel and Meta Pixel (front-end only).
- *
- * Theme first-party cookie `restwell_cookie_consent` = JSON `{ "v": 1, "analytics": true|false }`
- * is the only consent source when loadMode is consent_gated. The Meta Pixel loads
- * in consent_gated mode only (PHP sends no metaPixelId otherwise).
- *
- * @package Restwell_Retreats
- */
+/* Consent-gated loading for GA4, Metricool, TikTok and Meta. In consent_gated
+   mode the restwell_cookie_consent cookie is the only consent source. */
 (function () {
 	'use strict';
 
@@ -17,9 +10,7 @@
 	var tiktokLoaded = false;
 	var metaLoaded = false;
 
-	/**
-	 * @return {boolean|null} true/false when set, null when absent or unreadable.
-	 */
+	/* Returns true or false when set, null when absent or unreadable. */
 	function restwellFirstPartyAnalyticsConsent() {
 		try {
 			if (!document.cookie) {
@@ -261,13 +252,8 @@
 		flushTikTokQueue();
 	}
 
-	/**
-	 * Meta (Facebook) Pixel: init and PageView, nothing else yet.
-	 *
-	 * Meta's usual <noscript> image fallback is left out on purpose: it would
-	 * send a page view on load, before the visitor makes any cookie choice,
-	 * and it cannot wait for Accept analytics.
-	 */
+	/* No <noscript> image fallback: it would send a page view before any
+	   cookie choice. */
 	function loadMeta(pixelId) {
 		if (metaLoaded) {
 			// Accepted again after a reject on this page.

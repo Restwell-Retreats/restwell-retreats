@@ -1,12 +1,6 @@
 <?php
 /**
- * Single post: "About this guide" note under the article. Says the guide
- * reflects our research on the date it was last checked, that details may
- * have changed or be wrong, and asks readers to send corrections or additions.
- *
- * Expects $args: 'date' (display), 'datetime' (W3C), 'title' (post title).
- *
- * @package Restwell_Retreats
+ * $args: 'date' (display), 'datetime' (W3C), 'title' (post title).
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

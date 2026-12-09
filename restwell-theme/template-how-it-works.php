@@ -1,10 +1,6 @@
 <?php
 /**
  * Template Name: How It Works
- *
- * How It Works template.
- *
- * @package Restwell_Retreats
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -28,14 +24,6 @@ $restwell_hiw_eyebrow = function_exists( 'restwell_page_content_text' )
 	? restwell_page_content_text( $restwell_hiw_id, 'hiw_label', '' )
 	: '';
 
-/**
- * Prefer live template copy when stored meta still holds known short seeds.
- *
- * @param string   $value Current meta/default value.
- * @param string   $live  Preferred live copy.
- * @param string[] $stale Known outdated strings.
- * @return string
- */
 $restwell_hiw_prefer_live = static function ( $value, $live, array $stale = array() ) {
 	$value = trim( (string) $value );
 	$live  = (string) $live;
@@ -326,8 +314,6 @@ get_template_part(
 	</nav>
 
 	<?php
-	// Enquire, confirm, arrive: a photo per step. The house for the enquiry,
-	// the bedroom set up for you, the front door for arrival.
 	$hiw_step_photos = array(
 		array( 'bungalow/EX-1-LS.jpg', 1920, 1200 ),
 		array( 'bungalow/BD2-2-LS.jpg', 2400, 1500 ),
@@ -406,8 +392,7 @@ get_template_part(
 	</section>
 
 	<?php
-	// Adding care: Keelie and Nikki are named under their photos, with no role
-	// claim, because others answer care calls.
+	// Keelie and Nikki: names only, no role claim, because others answer care calls.
 	$hiw_care_team = array(
 		array( 'journey/keelie-varney.webp', 1500, 'Keelie Varney' ),
 		array( 'journey/nikki-mackay.webp', 1429, 'Nikki Mackay' ),

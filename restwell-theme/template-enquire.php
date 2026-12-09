@@ -1,10 +1,6 @@
 <?php
 /**
  * Template Name: Enquire
- *
- * Enquire template.
- *
- * @package Restwell_Retreats
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -33,14 +29,6 @@ if ( empty( $enq_fields ) && function_exists( 'restwell_occupancy_sanitize_ymd' 
 	$enq_get_to = isset( $_GET['enq_date_to'] ) ? restwell_occupancy_sanitize_ymd( wp_unslash( $_GET['enq_date_to'] ) ) : '';
 }
 
-/**
- * Repopulate a posted field after validation flash.
- *
- * @param string               $key     Field key in flash array.
- * @param array<string, mixed> $fields  Flash fields.
- * @param string               $default Default when absent.
- * @return string
- */
 $enq_val = static function ( string $key, array $fields, string $default = '' ): string {
 	if ( ! array_key_exists( $key, $fields ) ) {
 		return $default;
@@ -86,7 +74,7 @@ $enq_urgent_body     = function_exists( 'restwell_page_content_text' )
 	? restwell_page_content_text( $restwell_enq_id, 'enq_success_urgent_body', $enq_urgent_body_default )
 	: $enq_urgent_body_default;
 
-// Saved Page content can still hold the old “working days” seed; guest copy is 48 hours.
+// Stored copy may still say “working days”; guest copy is 48 hours.
 if ( 0 === strcasecmp( trim( $enq_success_heading ), 'Thank you. We have your enquiry.' ) ) {
 	$enq_success_heading = $enq_success_heading_default;
 }

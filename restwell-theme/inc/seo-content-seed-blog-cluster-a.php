@@ -1,20 +1,8 @@
 <?php
-/**
- * Additional seeded blog post HTML (cluster A: posts 1–6 of 12).
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * CHC respite care (Batch D, 26 Oct 2026): what NHS Continuing Healthcare
- * pays for while a family carer has a break, and what it doesn't on holiday.
- *
- * @return string
- */
 function restwell_get_blog_post_chc_respite_holiday_accommodation_html() {
 	$funding = esc_url( home_url( '/funding-and-support/' ) );
 	$care    = esc_url( home_url( '/optional-care/' ) );
@@ -107,12 +95,7 @@ function restwell_get_blog_post_chc_respite_holiday_accommodation_html() {
 <p>We can send a written quote for the stay as well. <a href=\"{$enquire}\">Ask us for a quote for your ICB</a>, with the dates you have in mind.</p>";
 }
 
-/**
- * Mobility scooter and wheelchair hire in Whitstable (Batch E, 26 Oct 2026).
- * Prices are as checked on 26 Oct 2026; recheck them before each copy pass.
- *
- * @return string
- */
+/** Hire prices: recheck before each copy pass. */
 function restwell_get_blog_post_hire_mobility_equipment_uk_html() {
 	$train     = esc_url( home_url( '/accessible-train-travel-whitstable-kent/' ) );
 	$enquire   = esc_url( home_url( '/enquire/' ) );
@@ -182,12 +165,6 @@ function restwell_get_blog_post_hire_mobility_equipment_uk_html() {
 <p>Not sure <a href=\"/what-to-pack-accessible-self-catering-uk/\">what to bring</a>? <a href=\"{$enquire}\">Ask us about the equipment at the bungalow</a>, and we'll tell you what's here.</p>";
 }
 
-/**
- * Is Whitstable station step-free? (Batch E, 26 Oct 2026): the two platform
- * entrances, Passenger Assist, scooters on Southeastern and the railcard.
- *
- * @return string
- */
 function restwell_get_blog_post_accessible_train_whitstable_kent_html() {
 	$area    = esc_url( home_url( '/whitstable-area-guide/' ) );
 	$parking = esc_url( home_url( '/accessible-parking-whitstable-tankerton/' ) );
@@ -265,12 +242,7 @@ function restwell_get_blog_post_accessible_train_whitstable_kent_html() {
 <p>If you'd like help planning the trip, <a href=\"{$enquire}\">tell us your dates and how you're travelling</a>. We'll share what we know.</p>";
 }
 
-/**
- * Travel insurance for a UK holiday if you’re disabled (Batch E, 26 Oct 2026).
- * Quotes Restwell’s cancellation terms; keep it in step with legal-content.php.
- *
- * @return string
- */
+/** Quotes the cancellation terms; keep in step with legal-content.php. */
 function restwell_get_blog_post_travel_insurance_disability_uk_html() {
 	$enquire = esc_url( home_url( '/enquire/' ) );
 	$hire    = esc_url( home_url( '/hire-mobility-scooter-equipment-uk-holiday/' ) );
@@ -341,12 +313,7 @@ function restwell_get_blog_post_travel_insurance_disability_uk_html() {
 <p>Need our terms or a quote to show your insurer? <a href=\"{$enquire}\">Ask us about your dates</a>, and we'll send them over.</p>";
 }
 
-/**
- * Respite under the Care Act 2014 (Batch D, 26 Oct 2026). The slug is the
- * older personal budget guide's, kept so existing links still work.
- *
- * @return string
- */
+/** The slug is the older personal budget guide's, kept so existing links still work. */
 function restwell_get_blog_post_personal_budget_short_break_html() {
 	$funding = esc_url( home_url( '/funding-and-support/' ) );
 	$dp      = esc_url( home_url( '/direct-payment-holiday-accommodation/' ) );
@@ -426,13 +393,6 @@ function restwell_get_blog_post_personal_budget_short_break_html() {
 <p>We can also send a written quote for the bungalow. <a href=\"{$enquire}\">Tell us your dates and who the quote is for</a>, and we'll get it to you.</p>";
 }
 
-/**
- * Holiday cottages with a hoist (7 Dec 2026): ceiling or mobile hoist, track
- * coverage, weight limits, slings, LOLER checks and the questions to ask
- * before booking. Ellie approved the copy.
- *
- * @return string
- */
 function restwell_get_blog_post_holiday_cottage_hoist_html() {
 	$access    = esc_url( home_url( '/accessibility/' ) );
 	$statement = esc_url( home_url( '/how-to-read-holiday-cottage-access-statement/' ) );

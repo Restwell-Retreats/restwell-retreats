@@ -1,22 +1,9 @@
 /**
- * Enquiry source: where did this visit come from?
- *
- * Loaded on every page. On arrival it reads the UTM tags, whether an fbclid or
- * gclid was present (yes/no only), the landing path and the referrer's domain,
- * then copies them into the hidden enq_src_* fields on either enquiry form
- * (template-parts/enquire-source-fields.php).
- *
- * Storage and consent (UK PECR covers sessionStorage as well as cookies):
- *   - The visit is only kept in sessionStorage after the visitor accepts
- *     analytics on the cookie banner, so it can survive moving from /pricing/
- *     to /enquire/. sessionStorage ends when the tab closes; nothing persists.
- *   - Without consent nothing is stored. A form sent from the page they
- *     arrived on still gets that page's address and referrer, which needs no
- *     storage. After moving to another page the enquiry shows as "Unknown".
- *   - Rejecting analytics later clears anything stored.
- *
- * Every value is untrusted on the server (inc/crm/enquiry-source.php), which
- * also builds the readable Source label.
+ * Copies the visit's source (UTMs, click-ID yes/no, landing path, referrer
+ * domain) into the hidden enq_src_* fields on the enquiry forms.
+ * PECR covers sessionStorage too: store only after the visitor accepts
+ * analytics, and clear it if they reject.
+ * The server (inc/crm/enquiry-source.php) treats every value as untrusted.
  */
 (function () {
 	'use strict';
@@ -26,9 +13,8 @@
 	var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 	var MAX_LEN = 300;
 
-	// enqueue.php adds data-consent-gated="0" only when the site is set to load
-	// analytics without a banner. Anything else (including a missing attribute)
-	// is treated as gated, so the safe default is "ask first".
+	// Anything but data-consent-gated="0" (even a missing attribute) is
+	// treated as gated.
 	var script = document.currentScript;
 	var gated = !(script && script.getAttribute('data-consent-gated') === '0');
 
@@ -105,11 +91,8 @@
 		}
 	}
 
-	/**
-	 * What this page view tells us. kind is "campaign" (tags, click IDs or an
-	 * outside referrer), "direct" (no referrer at all) or "internal" (came from
-	 * another page on this site, so it says nothing about the original source).
-	 */
+	/* kind: campaign (tags, click IDs or an outside referrer), direct (no
+	   referrer) or internal (says nothing about the original source). */
 	function readThisPage() {
 		var params = new URLSearchParams(window.location.search);
 		var record = { v: '1' };
@@ -141,7 +124,6 @@
 	var page = readThisPage();
 	var stored = readStored();
 	var current = null;
-	// Saved when the visitor accepts analytics on this page view.
 	var toStore = null;
 
 	if (page.kind === 'campaign') {
@@ -153,7 +135,6 @@
 		current = stored || page.record;
 		toStore = stored ? null : page.record;
 	} else {
-		// Moving between our own pages: only a stored arrival is known.
 		current = stored;
 	}
 	store(toStore);
@@ -164,8 +145,8 @@
 		}
 		var flags = document.querySelectorAll('input[data-enq-src="v"]');
 		Array.prototype.forEach.call(flags, function (flag) {
-			// A value already here came back from the server after a failed
-			// submit: that is the original source, so leave the whole set alone.
+			// A value here came back after a failed submit: it's the original
+			// source, so leave the set alone.
 			if (flag.value || !flag.form) {
 				return;
 			}

@@ -9,14 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// 1. DATABASE SETUP
-// ─────────────────────────────────────────────────────────────────────────────
-
-/**
- * Create or upgrade all CRM tables when the DB version changes.
- * Also runs a one-time migration of Guest Guide data from wp_options → rw_guests.
- */
+// Runs when the DB version changes; also moves legacy Guest Guide data out of wp_options.
 function restwell_crm_maybe_create_table() {
 	if ( get_option( 'restwell_crm_db_version' ) === RESTWELL_CRM_DB_VERSION ) {
 		return;
@@ -27,7 +20,6 @@ function restwell_crm_maybe_create_table() {
 
 	require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 
-	// ── rw_enquiries ─────────────────────────────────────────────────────────
 	$enq_table = $wpdb->prefix . RESTWELL_CRM_TABLE;
 	dbDelta(
 		"CREATE TABLE {$enq_table} (
@@ -83,7 +75,6 @@ function restwell_crm_maybe_create_table() {
 	) {$charset_collate};"
 	);
 
-	// ── rw_enquiry_notes ─────────────────────────────────────────────────────
 	$notes_table = $wpdb->prefix . RESTWELL_NOTES_TABLE;
 	dbDelta(
 		"CREATE TABLE {$notes_table} (
@@ -97,7 +88,6 @@ function restwell_crm_maybe_create_table() {
 	) {$charset_collate};"
 	);
 
-	// ── rw_guests ────────────────────────────────────────────────────────────
 	$guests_table = $wpdb->prefix . RESTWELL_GUESTS_TABLE;
 	dbDelta(
 		"CREATE TABLE {$guests_table} (
@@ -116,7 +106,6 @@ function restwell_crm_maybe_create_table() {
 	) {$charset_collate};"
 	);
 
-	// ── rw_faq_submissions (FAQ page questions; survives email failures) ─────
 	$faq_table = $wpdb->prefix . RESTWELL_FAQ_TABLE;
 	dbDelta(
 		"CREATE TABLE {$faq_table} (
@@ -154,7 +143,7 @@ function restwell_crm_maybe_create_table() {
 		)
 	);
 
-	// ── One-time migration: restwell_guests option → rw_guests ───────────────
+	// One-time migration from the restwell_guests option.
 	$legacy_guests = get_option( 'restwell_guests', array() );
 	if ( is_array( $legacy_guests ) && ! empty( $legacy_guests ) ) {
 		foreach ( $legacy_guests as $g ) {

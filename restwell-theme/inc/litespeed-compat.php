@@ -1,23 +1,10 @@
 <?php
-/**
- * LiteSpeed Cache compatibility: keep theme CSS/JS on stable URLs.
- *
- * When Page Optimization combines/minifies resources, Google Rich Results Test and some
- * crawlers intermittently fail to fetch generated bundles. Excluding this theme’s /assets/
- * tree from JS/CSS optimization preserves standard enqueue URLs (still cacheable by LSCache).
- *
- * @package Restwell_Retreats
- */
+/** Keeps theme assets out of LiteSpeed's JS/CSS combining: Rich Results Test and some crawlers fail to fetch its bundles. */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Path fragment for this theme’s asset directory (matches LiteSpeed “JS/CSS Excludes” format).
- *
- * @return string
- */
 function restwell_litespeed_theme_assets_uri_fragment() {
 	$dir         = wp_normalize_path( get_template_directory() );
 	$content_dir = wp_normalize_path( WP_CONTENT_DIR );
@@ -28,10 +15,6 @@ function restwell_litespeed_theme_assets_uri_fragment() {
 	return '/wp-content/themes/' . get_template() . '/assets/';
 }
 
-/**
- * @param string|string[] $excludes Existing excludes from plugin settings.
- * @return string|string[]
- */
 function restwell_litespeed_optimize_js_excludes( $excludes ) {
 	if ( ! is_array( $excludes ) ) {
 		$excludes = array_filter( array( (string) $excludes ) );
@@ -43,10 +26,6 @@ function restwell_litespeed_optimize_js_excludes( $excludes ) {
 	return $excludes;
 }
 
-/**
- * @param string|string[] $excludes Existing excludes from plugin settings.
- * @return string|string[]
- */
 function restwell_litespeed_optimize_css_excludes( $excludes ) {
 	return restwell_litespeed_optimize_js_excludes( $excludes );
 }

@@ -1,10 +1,6 @@
 <?php
 /**
  * Template Name: Pricing
- *
- * Pricing template.
- *
- * @package Restwell_Retreats
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -78,14 +74,6 @@ $pricing_faq_intro   = $pricing_txt(
 	__( 'What the bungalow price covers, how care is charged, and what changes when a council or the NHS pays.', 'restwell-retreats' )
 );
 
-/**
- * Turn a phrase inside already-escaped copy into an internal text link.
- *
- * @param string $escaped Escaped HTML text.
- * @param string $phrase  Visible phrase to wrap.
- * @param string $url     Destination URL.
- * @return string
- */
 $pricing_link_phrase = static function ( $escaped, $phrase, $url ) {
 	$needle = esc_html( $phrase );
 	if ( '' === $needle || false === strpos( $escaped, $needle ) ) {
@@ -142,8 +130,6 @@ get_template_part(
 		  <?php endif; ?>
 		</header>
 		<?php
-		// Rates: off-peak and peak as two columns. Example stays and the peak
-		// dates sit behind one tap, like the care rates.
 		$rate_seasons = array(
 			'off_peak' => array( __( 'Off-peak', 'restwell-retreats' ), __( 'Most of the year', 'restwell-retreats' ) ),
 			'peak'     => array( __( 'Peak', 'restwell-retreats' ), __( 'School holidays', 'restwell-retreats' ) ),
@@ -167,8 +153,6 @@ get_template_part(
 		  <?php endforeach; ?>
 		</div>
 		<?php
-		// Peak dates: grouped by the year they start, one year under each season
-		// column so the section stays balanced.
 		$peak_by_year = array();
 		foreach ( restwell_get_peak_ranges_display() as $peak_range ) {
 			$peak_by_year[ $peak_range['year'] ][] = $peak_range;
@@ -252,9 +236,7 @@ $care_from_hour  = empty( $care_hourly ) ? 0 : min( wp_list_pluck( $care_hourly,
 $care_from_night = empty( $care_nights ) ? 0 : min( wp_list_pluck( $care_nights, 'weekday_from' ) );
 ?>
 		<?php
-		// Care guide rates: two headline prices, one line on what costs more,
-		// and every rate and note behind "See every rate", because the full
-		// list is a very long wall of figures.
+		// Every rate sits behind “See every rate”: the full list is a long wall of figures.
 		?>
 		<div class="care-index">
 		  <div class="care-index__copy">
@@ -311,7 +293,6 @@ $care_from_night = empty( $care_nights ) ? 0 : min( wp_list_pluck( $care_nights,
 				<dl>
 					<?php
 					foreach ( $pricing['care']['notes'] as $_care_note ) :
-						// A short label above each note so the terms can be scanned; unmatched notes just have none.
 						$_care_label = '';
 						if ( false !== stripos( $_care_note, 'one-off' ) ) {
 							$_care_label = __( 'Set-up fee', 'restwell-retreats' );

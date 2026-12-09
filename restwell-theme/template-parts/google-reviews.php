@@ -1,17 +1,11 @@
 <?php
 /**
- * Google reviews section for the front page.
- *
  * $args:
- *   fallbacks array<int, array{quote:string,name:string,role:string}> Current on-page quotes (copy source of truth).
- *   curated   bool  Show the fallbacks even when live reviews are available (Our Story's chosen three).
- *   photos    array<int, array{0:string,1:int,2:int}> Two real photos set among the quotes (path, width, height).
+ *   fallbacks array<int, array{quote:string,name:string,role:string}> Current on-page quotes.
+ *   curated   bool  Show the fallbacks even when live reviews are available.
+ *   photos    array<int, array{0:string,1:int,2:int}> Two photos set among the quotes (path, width, height).
  *
- * Renders live Google reviews when the Places API returns them; otherwise
- * re-renders the exact static quotes already on the page. Never empty.
- * Review text is the guest’s words. Do not rewrite for house style.
- *
- * @package Restwell_Retreats
+ * Review text is the guest’s words. Do not rewrite it for house style.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -73,9 +67,6 @@ if ( empty( $review_cards ) ) {
 			<h2 id="testimonials-h"><?php echo esc_html( $reviews_heading ); ?></h2>
 		</header>
 		<?php
-		// A wall, not a row: the first review large on a gold
-		// card, the rest on white cards, with two real photos set among them.
-		// Three or more reviews fill the grid; fewer stack without photos.
 		$review_cards  = array_values(
 			array_filter(
 				$review_cards,
@@ -108,7 +99,6 @@ if ( empty( $review_cards ) ) {
 					</blockquote>
 				</article>
 				<?php
-				// Photo one sits beside the lead, photo two after the third review.
 				$review_photo_i = 0 === $review_i ? 0 : ( 2 === $review_i ? 1 : -1 );
 				if ( $review_photo_i >= 0 && isset( $review_photos[ $review_photo_i ] ) ) :
 					$review_photo = $review_photos[ $review_photo_i ];

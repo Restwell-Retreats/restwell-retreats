@@ -1,9 +1,5 @@
 <?php
 /**
- * Legal policy photo hero + HTML body (Privacy, Terms, Website accessibility).
- *
- * @package Restwell_Retreats
- *
  * @param array $args {
  *     @type int    $post_id     Page ID for hero image resolution.
  *     @type string $eyebrow     Optional eyebrow (legal_label).
@@ -53,8 +49,6 @@ get_template_part(
 	)
 );
 
-// Contents list for long documents (Terms has 18 sections, audit I46): give
-// each H2 an id and list them above the body. Wording is untouched.
 $legal_body = wp_kses_post( (string) $args['body_html'] );
 $legal_toc  = array();
 if ( preg_match_all( '/<h2(\s[^>]*)?>(.*?)<\/h2>/is', $legal_body, $legal_heads ) >= 6 ) {

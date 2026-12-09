@@ -2,16 +2,7 @@
 /**
  * Branded HTML email templates for Restwell Retreats.
  *
- * Every public function returns a two-element array:
- *   [ 'subject' => string, 'body' => string, 'headers' => array ]
- * ready to be passed directly to wp_mail().
- *
- * Design tokens (matching restwell-theme/assets/css/shared.css):
- *   Deep teal   #1B4D5C   (--deep-teal)
- *   Warm gold   #D4A853   (--warm-gold)
- *   Driftwood   #E8DFD0   (--driftwood; email header accent, replaces retired sea-glass)
- *   Soft sand   #F5EDE0   (--soft-sand)
- *   Muted grey  #3A5A63   (--muted-grey)
+ * Each builder returns [ 'subject', 'body', 'headers' ] for wp_mail().
  *
  * @package Restwell_CRM
  */
@@ -20,21 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// ---------------------------------------------------------------------------
-// Internal helpers
-// ---------------------------------------------------------------------------
-
-/**
- * Headers for every email sent to a guest.
- *
- * Guests see hello@ as the sender, not WordPress's default wordpress@, which
- * nobody reads. SPF and DMARC cover the whole domain, so the address makes no
- * difference to delivery. Staff notifications keep wordpress@ because they are
- * delivered to hello@ itself. Reply-To stays as well, so replies still reach
- * hello@ if an SMTP setting ever overrides the sender.
- *
- * @return string[]
- */
+// Guests see hello@ as the sender. Staff mail keeps wordpress@ because it is delivered to hello@ itself.
 function restwell_email_guest_headers(): array {
 	$site = wp_strip_all_tags( (string) get_bloginfo( 'name' ) );
 	$site = '' !== $site ? str_replace( array( "\r", "\n", '<', '>', '"' ), '', $site ) : 'Restwell Retreats';
@@ -45,21 +22,12 @@ function restwell_email_guest_headers(): array {
 	);
 }
 
-/**
- * Inline table reset Outlook (Word) needs. CSS collapse alone is not enough.
- *
- * @return string
- */
+// Outlook (Word) needs these inline table resets; CSS collapse alone is not enough.
 function restwell_email_table_reset_style(): string {
 	return 'border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;';
 }
 
-/**
- * Conditional-comment head block so Windows Outlook uses 96 DPI and Arial.
- *
- * @param bool $serif_headings Whether h1 should be Georgia instead of Arial.
- * @return string
- */
+// Conditional-comment head so Windows Outlook uses 96 DPI and Arial.
 function restwell_email_mso_head_styles( bool $serif_headings = false ): string {
 	$h1 = $serif_headings
 		? '  h1 { font-family: Georgia, "Times New Roman", serif !important; }'
@@ -75,12 +43,7 @@ function restwell_email_mso_head_styles( bool $serif_headings = false ): string 
 <![endif]-->';
 }
 
-/**
- * Ghost table that forces a pixel width in Word. Fluid CSS is ignored there.
- *
- * @param int $width Pixel width of the card.
- * @return string
- */
+// Ghost table forces a pixel width in Word, which ignores fluid CSS.
 function restwell_email_mso_width_open( int $width = 600 ): string {
 	$width = max( 320, absint( $width ) );
 	return '<!--[if mso]>
@@ -88,26 +51,13 @@ function restwell_email_mso_width_open( int $width = 600 ): string {
 <![endif]-->';
 }
 
-/**
- * Close the MSO ghost table opened by restwell_email_mso_width_open().
- *
- * @return string
- */
 function restwell_email_mso_width_close(): string {
 	return '<!--[if mso]>
 </td></tr></table>
 <![endif]-->';
 }
 
-/**
- * Inset panel. Padding and background live on the td so Outlook keeps them.
- *
- * @param string $inner_html Escaped inner HTML.
- * @param string $bg         Hex background.
- * @param string $align      CSS text-align.
- * @param string $extra      Extra td CSS (e.g. a left border).
- * @return string
- */
+// Padding and background sit on the td so Outlook keeps them.
 function restwell_email_panel( string $inner_html, string $bg = '#F5EDE0', string $align = 'left', string $extra = '' ): string {
 	$bg    = esc_attr( $bg );
 	$align = in_array( $align, array( 'left', 'center', 'right' ), true ) ? $align : 'left';
@@ -122,13 +72,6 @@ function restwell_email_panel( string $inner_html, string $bg = '#F5EDE0', strin
 </table>';
 }
 
-/**
- * Wrap arbitrary HTML body content in the shared Restwell email shell.
- *
- * @param string $content  Inner HTML to drop into the body section.
- * @param string $preview  Short preview-text string (hidden pre-header).
- * @return string          Full HTML email document.
- */
 function restwell_email_wrap( string $content, string $preview = '' ): string {
 	$font_base  = function_exists( 'restwell_crm_theme_asset_uri' ) ? restwell_crm_theme_asset_uri() : get_template_directory_uri();
 	$site       = wp_strip_all_tags( (string) get_bloginfo( 'name' ) );
@@ -228,14 +171,6 @@ function restwell_email_wrap( string $content, string $preview = '' ): string {
 </html>';
 }
 
-/**
- * Welcome Guide–style shell for guest email (logo, gold rule, no teal banner stack).
- *
- * @param string $content      Inner HTML.
- * @param string $preview      Preheader text.
- * @param bool   $show_welcome Print "Welcome to" above the logo (the arrival guide invite).
- * @return string Full HTML email document.
- */
 function restwell_email_wrap_welcome( string $content, string $preview = '', bool $show_welcome = true ): string {
 	$welcome = $show_welcome
 		? '<p style="margin:0 0 14px 0;font-family:Georgia,\'Times New Roman\',serif;font-size:16px;font-weight:normal;letter-spacing:0.04em;color:#3A5A63;line-height:1.3;">' . esc_html__( 'Welcome to', 'restwell-retreats' ) . '</p>'
@@ -317,13 +252,6 @@ function restwell_email_wrap_welcome( string $content, string $preview = '', boo
 </html>';
 }
 
-/**
- * Render a full-width teal banner (used as the first element inside the body cell).
- *
- * @param string $label   Small uppercase eyebrow label.
- * @param string $heading Main heading text.
- * @return string HTML snippet.
- */
 function restwell_email_banner( string $label, string $heading ): string {
 	return '<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin:0 0 24px 0;border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;">
   <tr>
@@ -335,12 +263,6 @@ function restwell_email_banner( string $label, string $heading ): string {
 </table>';
 }
 
-/**
- * Open serif heading with a short gold rule, for the logo-on-white shell.
- *
- * @param string $heading Heading text.
- * @return string HTML snippet.
- */
 function restwell_email_heading( string $heading ): string {
 	return '<h1 style="margin:8px 0 0 0;font-family:Georgia,\'Times New Roman\',serif;font-size:30px;font-weight:normal;color:#1B4D5C;line-height:1.25;mso-line-height-rule:exactly;">' . esc_html( $heading ) . '</h1>
 <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="56" style="margin:18px 0 28px 0;' . restwell_email_table_reset_style() . '">
@@ -348,15 +270,6 @@ function restwell_email_heading( string $heading ): string {
 </table>';
 }
 
-/**
- * Render a CTA button (centred).
- *
- * @param string $url       Destination URL.
- * @param string $label     Button text.
- * @param string $color     Background colour (hex). Defaults to deep teal.
- * @param bool   $copy_link Print the "Or copy this link" line under the button.
- * @return string HTML snippet.
- */
 function restwell_email_button( string $url, string $label, string $color = '#1B4D5C', bool $copy_link = true ): string {
 	$url   = esc_url( $url );
 	$label = esc_html( $label );
@@ -380,12 +293,6 @@ function restwell_email_button( string $url, string $label, string $color = '#1B
 </p>';
 }
 
-/**
- * Render a key-value info row (light sand background).
- *
- * @param array<string,string> $rows Associative array of label => value.
- * @return string HTML snippet.
- */
 function restwell_email_info_table( array $rows ): string {
 	$html = '<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin:20px 0;border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;">';
 	$i    = 0;
@@ -401,11 +308,6 @@ function restwell_email_info_table( array $rows ): string {
 	return $html;
 }
 
-/**
- * Shared sign-off block.
- *
- * @return string HTML snippet.
- */
 function restwell_email_signoff(): string {
 	$site = wp_strip_all_tags( (string) get_bloginfo( 'name' ) );
 	return '<p style="margin:28px 0 0 0;font-family:Georgia,\'Times New Roman\',serif;font-size:16px;color:#1B4D5C;line-height:1.7;">
@@ -414,18 +316,6 @@ function restwell_email_signoff(): string {
 </p>';
 }
 
-// ---------------------------------------------------------------------------
-// 1. Enquiry acknowledgement
-// ---------------------------------------------------------------------------
-
-/**
- * Build the HTML enquiry acknowledgement email sent to the person who enquired.
- *
- * @param string $name    Enquirer's name.
- * @param string $email   Enquirer's email address.
- * @param bool   $urgent  Whether the enquiry was marked urgent.
- * @return array{ subject: string, body: string, headers: string[] }
- */
 function restwell_email_enquiry_ack( string $name, string $email, bool $urgent = false ): array {
 	$site       = wp_strip_all_tags( (string) get_bloginfo( 'name' ) );
 	$first_name = explode( ' ', trim( $name ) )[0];
@@ -475,16 +365,7 @@ function restwell_email_enquiry_ack( string $name, string $email, bool $urgent =
 	);
 }
 
-/**
- * Build the internal enquiry notification email for staff.
- *
- * Every field is listed, blank or not, so staff can see what the guest left
- * out without opening the CRM. The same layout serves the first send, the
- * CRM resend ('resent') and the fallback when the CRM save fails ('save_failed').
- *
- * @param array<string, mixed> $data Enquiry data and CRM id.
- * @return array{ subject: string, body: string, headers: string[] }
- */
+// Lists every field, blank or not, so staff can see what the guest left out.
 function restwell_email_enquiry_notification( array $data ): array {
 	$id          = isset( $data['id'] ) ? absint( $data['id'] ) : 0;
 	$name        = isset( $data['name'] ) ? (string) $data['name'] : '';
@@ -612,12 +493,6 @@ function restwell_email_enquiry_notification( array $data ): array {
 	);
 }
 
-/**
- * Send the staff enquiry notification to the shared notify inbox.
- *
- * @param array<string, mixed> $data Payload for restwell_email_enquiry_notification().
- * @return bool Whether wp_mail reported success at least once.
- */
 function restwell_send_enquiry_staff_notification( array $data ): bool {
 	$to = function_exists( 'restwell_get_submission_notify_email' )
 		? restwell_get_submission_notify_email()
@@ -632,21 +507,8 @@ function restwell_send_enquiry_staff_notification( array $data ): bool {
 	return (bool) wp_mail( $to, $mail['subject'], $mail['body'], $mail['headers'] );
 }
 
-// ---------------------------------------------------------------------------
-// 2. Guest Guide invitation
-// ---------------------------------------------------------------------------
-
-/**
- * Build the guest guide invitation email sent when a guest is added.
- *
- * @param string $email     Guest's email address.
- * @param string $name      Guest's display name (optional).
- * @param string $guide_url URL of the guest guide page.
- * @param array  $cc_list   Array of CC email addresses.
- * @return array{ subject: string, body: string, headers: string[] }
- */
 function restwell_email_guest_guide_invite( string $email, string $name, string $guide_url, array $cc_list = array() ): array {
-	// Prefer theme builder when available (Playground mounts theme live; keeps preview = send).
+	// Prefer the theme builder so the admin preview matches what is sent.
 	if ( function_exists( 'restwell_theme_email_guest_guide_invite' ) ) {
 		return restwell_theme_email_guest_guide_invite( $email, $name, $guide_url, $cc_list );
 	}
@@ -725,17 +587,6 @@ function restwell_email_guest_guide_invite( string $email, string $name, string 
 	);
 }
 
-// ---------------------------------------------------------------------------
-// 3. One-time access code (OTP)
-// ---------------------------------------------------------------------------
-
-/**
- * Build the guest guide OTP email.
- *
- * @param string $email Guest's email address.
- * @param string $code  6-digit OTP code.
- * @return array{ subject: string, body: string, headers: string[] }
- */
 function restwell_email_otp( string $email, string $code ): array {
 	$site    = wp_strip_all_tags( (string) get_bloginfo( 'name' ) );
 	$subject = $site . ' | ' . __( 'Your guest guide access code', 'restwell-retreats' );
@@ -783,18 +634,6 @@ function restwell_email_otp( string $email, string $code ): array {
 	);
 }
 
-// ---------------------------------------------------------------------------
-// 4. Booking confirmation
-// ---------------------------------------------------------------------------
-
-/**
- * Build the booking confirmation email sent to a guest when their status
- * first transitions to "Booked" in the CRM.
- *
- * @param string $name  Guest's display name.
- * @param string $email Guest's email address.
- * @return array{ subject: string, body: string, headers: string[] }
- */
 function restwell_email_booking_confirmed( string $name, string $email ): array {
 	$site       = wp_strip_all_tags( (string) get_bloginfo( 'name' ) );
 	$first_name = $name ? explode( ' ', trim( $name ) )[0] : 'there';
@@ -830,22 +669,6 @@ function restwell_email_booking_confirmed( string $name, string $email ): array 
 	);
 }
 
-// ---------------------------------------------------------------------------
-// 5. Post-stay thank you
-// ---------------------------------------------------------------------------
-
-/**
- * Build the post-stay "thank you for staying" email.
- *
- * This function returns the compiled email array. Call it after a guest's
- * departure date - you can hook it to a cron job or trigger it manually
- * from the Guest Guide admin once departure tracking is in place.
- *
- * @param string $email      Guest's email address.
- * @param string $name       Guest's display name.
- * @param string $stay_dates Optional human-readable stay dates (e.g. "14-17 April 2025").
- * @return array{ subject: string, body: string, headers: string[] }
- */
 function restwell_email_post_stay( string $email, string $name, string $stay_dates = '' ): array {
 	$site       = wp_strip_all_tags( (string) get_bloginfo( 'name' ) );
 	$enquire    = esc_url( home_url( '/enquire/' ) );
@@ -860,7 +683,6 @@ function restwell_email_post_stay( string $email, string $name, string $stay_dat
 		? restwell_email_info_table( array( __( 'Stay', 'restwell-retreats' ) => esc_html( $stay_dates ) ) )
 		: '';
 
-	// One focal point: the review request in a sand panel. Coming back is an inline link.
 	$review_panel = restwell_email_panel(
 		'<p style="margin:0 0 6px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#3A5A63;">How was your stay?</p>
         <p style="margin:0;font-family:Georgia,\'Times New Roman\',serif;font-size:20px;color:#1B4D5C;line-height:1.4;">A sentence or two helps other guests decide if the bungalow suits them.</p>'
@@ -893,14 +715,6 @@ function restwell_email_post_stay( string $email, string $name, string $stay_dat
 	);
 }
 
-/**
- * Convenience wrapper - send the post-stay thank you with one retry.
- *
- * @param string $email      Guest's email address.
- * @param string $name       Guest's display name.
- * @param string $stay_dates Optional human-readable stay dates.
- * @return bool Whether mail reported success at least once.
- */
 function restwell_send_post_stay_email( string $email, string $name, string $stay_dates = '' ): bool {
 	$mail = restwell_email_post_stay( $email, $name, $stay_dates );
 	if ( function_exists( 'restwell_wp_mail_with_retry' ) ) {

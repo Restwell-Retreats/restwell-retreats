@@ -1,22 +1,10 @@
 <?php
-/**
- * Accessibility equipment register: the single source for the accessibility
- * page (template-accessibility.php) and the downloadable access statement PDF
- * (inc/access-statement.php). Change kit here, then rebuild the PDF with
- * tools/build-access-statement.mjs.
- *
- * @package Restwell_Retreats
- */
+/** Single source for the accessibility page and the access statement; rebuild the PDF with tools/build-access-statement.mjs after edits. */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Every piece of kit and access feature; `group` ties each to a room.
- *
- * @return array<int, array<string, mixed>>
- */
 function restwell_accessibility_equipment() {
 	return array(
 		array(
@@ -216,12 +204,7 @@ function restwell_accessibility_equipment() {
 	);
 }
 
-/**
- * Rooms (chapters) the equipment is grouped under. `facts`, when set, are the
- * figures on the room's glance card in place of the first three item figures.
- *
- * @return array<string, array{title: string, lede: string, facts?: array<int, array{value: string, label: string}>}>
- */
+/** `facts`, when set, replace the first three item figures on the room's glance card. */
 function restwell_accessibility_equipment_groups() {
 	return array(
 		'getting-in' => array(

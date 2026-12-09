@@ -1,26 +1,8 @@
 <?php
-/**
- * Guest Guide OTP send, verify, throttle, and email mask.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// =============================================================================
-// Helpers: approved-email check
-// =============================================================================
-
-/**
- * Check whether an email address belongs to a guest in the guest list.
- *
- * Comparison is case-insensitive.
- *
- * @param string $email Raw email address submitted by the user.
- * @return bool True when the email is on the guest list.
- */
 function restwell_is_approved_email( $email ): bool {
 	global $wpdb;
 	$table = $wpdb->prefix . RESTWELL_GUESTS_TABLE;
@@ -30,28 +12,7 @@ function restwell_is_approved_email( $email ): bool {
 	return $count > 0;
 }
 
-// =============================================================================
-// Helpers: OTP
-// =============================================================================
-
-/**
- * Per-email issuance throttle for OTP requests.
- *
- * Complements the per-IP throttle (`restwell_form_rate_limit_exceeded()`):
- * the IP guard stops a single attacker, this guard stops a distributed
- * email-bomb attack on one specific guest's inbox. Capped at 5 issuances
- * per hour per email by default — well above what a real guest needs even
- * with retries, far below what an attacker would need for abuse.
- *
- * Counter increments on every call (matching the per-IP helper's contract),
- * so simply *checking* the throttle uses a slot. Always call this immediately
- * before issuing an OTP, never speculatively.
- *
- * @param string $email  Email address (will be lower-cased / trimmed for keying).
- * @param int    $max    Max issuances per window. Default 5.
- * @param int    $window Window length in seconds. Default 1 hour.
- * @return bool True when the limit has been exceeded (caller must block).
- */
+/** Per-email cap on top of the per-IP one, against email-bombing one guest. Each call uses a slot, so call it only right before sending. */
 function restwell_guide_otp_email_throttled( string $email, int $max = 5, int $window = HOUR_IN_SECONDS ): bool {
 	$key   = 'rw_otp_email_' . md5( strtolower( trim( $email ) ) );
 	$count = (int) get_transient( $key );
@@ -62,30 +23,11 @@ function restwell_guide_otp_email_throttled( string $email, int $max = 5, int $w
 	return false;
 }
 
-/**
- * HMAC hash for a guest-guide OTP (never store the raw code).
- *
- * @param string $code Six-digit OTP.
- * @return string
- */
 function restwell_guide_otp_hash( string $code ): string {
 	return hash_hmac( 'sha256', $code, wp_salt( 'auth' ) );
 }
 
-/**
- * Generate a 6-digit OTP, persist a hash as a 30-minute WordPress transient,
- * and send the plaintext code to the guest via wp_mail().
- *
- * Note: this function does NOT enforce rate limits. Callers are responsible
- * for checking `restwell_form_rate_limit_exceeded( 'guide_otp', ... )` and
- * `restwell_guide_otp_email_throttled()` before calling, so that legitimate
- * non-public callers (admin tooling, future cron jobs) can bypass throttles.
- *
- * On mail failure the transient is removed so a undelivered code cannot be used.
- *
- * @param string $email Verified approved email address.
- * @return bool True when the message was accepted by wp_mail().
- */
+/** Does not rate-limit: callers check both throttles first. Clears the code if mail fails. */
 function restwell_send_guide_otp( $email ) {
 	$code = str_pad( (string) wp_rand( 0, 999999 ), 6, '0', STR_PAD_LEFT );
 	$key  = 'restwell_guide_otp_' . md5( strtolower( trim( $email ) ) );
@@ -110,11 +52,6 @@ function restwell_send_guide_otp( $email ) {
 	return true;
 }
 
-/**
- * User-facing copy when OTP email delivery fails.
- *
- * @return string
- */
 function restwell_guide_otp_mail_failed_message(): string {
 	return sprintf(
 		/* translators: %s: phone number */
@@ -123,18 +60,7 @@ function restwell_guide_otp_mail_failed_message(): string {
 	);
 }
 
-/**
- * Verify a submitted OTP code against the stored transient hash.
- *
- * Uses hash_equals() for timing-safe comparison. Deletes the transient on a
- * successful match to prevent reuse, and after five wrong codes, so guesses
- * spread across many IP addresses can't wear the per-IP limit down. Accepts legacy plaintext transients from
- * before hashed storage so in-flight codes still work after deploy.
- *
- * @param string $email Email address used when the OTP was generated.
- * @param string $code  Raw code submitted by the user.
- * @return bool True when the code matches and has not expired.
- */
+/** Clears the code after five wrong tries, so guesses spread across IPs can't wear down the per-IP limit. */
 function restwell_verify_guide_otp( $email, $code ) {
 	$key    = 'restwell_guide_otp_' . md5( strtolower( trim( $email ) ) );
 	$stored = get_transient( $key );
@@ -168,14 +94,6 @@ function restwell_verify_guide_otp( $email, $code ) {
 	return true;
 }
 
-/**
- * Return a partially-masked email address suitable for display.
- *
- * Example: jane.smith@example.com → ja**********@example.com
- *
- * @param string $email Raw email address.
- * @return string Masked email, or the original value if it cannot be parsed.
- */
 function restwell_mask_guide_email( $email ) {
 	$parts = explode( '@', $email, 2 );
 
@@ -189,10 +107,6 @@ function restwell_mask_guide_email( $email ) {
 
 	return $visible . $stars . '@' . $parts[1];
 }
-
-// =============================================================================
-// Meta box: Guest Arrival Guide Content
-// =============================================================================
 
 define( 'RESTWELL_GG_NONCE_ACTION', 'restwell_guest_guide_meta_save' );
 define( 'RESTWELL_GG_NONCE_NAME', 'restwell_gg_nonce' );

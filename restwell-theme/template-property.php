@@ -1,10 +1,6 @@
 <?php
 /**
  * Template Name: The Property
- *
- * The Property template.
- *
- * @package Restwell_Retreats
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -100,7 +96,7 @@ $prop_garden_paras   = $prop_paras(
 	)
 );
 
-// Dogs: its own tab, for "dog friendly cottage Kent" searches.
+// Its own tab, for “dog friendly cottage Kent” searches.
 $prop_dogs_heading = $prop_heading( 'prop_dogs_heading', 'Dog-friendly, with an enclosed garden' );
 $prop_dogs_paras   = $prop_paras(
 	$prop_txt(
@@ -117,7 +113,7 @@ $prop_care_body    = $prop_txt(
 	'prop_care_body',
 	'If someone in your group needs help with personal care, our sister company, Continuity, can come into the bungalow. They’ll give you a quote once you’ve talked through what’s needed. Plenty of guests bring their own carer.'
 );
-// Pages seeded before the current wording still hold the old line in meta.
+// Older pages store an outdated line in meta.
 if ( 'Home care from Continuity can be added on the same enquiry, and they’ll quote for it. Bring your own carer if you prefer.' === $prop_care_body ) {
 	$prop_care_body = 'If someone in your group needs help with personal care, our sister company, Continuity, can come into the bungalow. They’ll give you a quote once you’ve talked through what’s needed. Plenty of guests bring their own carer.';
 }
@@ -168,20 +164,16 @@ get_template_part(
 	</nav>
 
 	<?php
-	// Room by room: one section with the rooms as tabs, a large photo and a
-	// white card over its corner. Uses the [data-tabs] script in shared.js: without
-	// it every room is shown in turn. Each panel keeps its old id, so links to
-	// #wetroom or #garden still open that room.
+	// Each panel keeps its section id, so #wetroom or #garden links still open that room.
 	$prop_wetroom_link = static function ( $para ) {
-		// The spec belongs to /accessibility/: link the phrase that points there.
+		// The full spec belongs on /accessibility/, so link there.
 		return str_replace(
 			esc_html__( 'makes, models and safe working loads', 'restwell-retreats' ),
 			'<a class="text-link" href="' . esc_url( restwell_nav_resolve_page_url( 'accessibility' ) ) . '">' . esc_html__( 'makes, models and safe working loads', 'restwell-retreats' ) . '</a>',
 			esc_html( $para )
 		);
 	};
-	// WiFi is listed in the LodgingBusiness amenities, so it has to be on the
-	// page too (audit I17). Wording is verbatim from copy-overwrites/the-property.md.
+	// WiFi is in the LodgingBusiness amenities, so it must be on the page too.
 	if ( false === stripos( implode( ' ', $prop_living_paras ), 'wifi' ) ) {
 		$prop_living_paras[] = __( 'There’s free high-speed WiFi throughout, which matters more than people admit when someone in the party needs to keep an eye on work or a hospital app.', 'restwell-retreats' );
 	}
@@ -311,7 +303,7 @@ get_template_part(
 	</section>
 
 	<?php
-	// Optional care: Keelie and Nikki's photos are published with consent.
+	// Keelie and Nikki's photos are published with consent.
 	$prop_care_team = array(
 		array( 'journey/keelie-varney.webp', 1500, 'Keelie Varney' ),
 		array( 'journey/nikki-mackay.webp', 1429, 'Nikki Mackay' ),

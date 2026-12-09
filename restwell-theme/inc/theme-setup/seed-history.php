@@ -1,13 +1,10 @@
 <?php
 /**
- * Fingerprints of every value the theme has shipped for each page field
- * (first 16 hex characters of the md5 of the trimmed, LF-normalised text),
- * collected from git history on 23 Oct 2026. Migration v102 uses them to
- * tell our own past wording from text someone typed in wp-admin.
+ * Fingerprints (first 16 hex characters of the md5 of the trimmed, LF-normalised
+ * text) of every value the theme has shipped for each page field. Migration v102
+ * uses them to tell our own wording from text typed in wp-admin.
  *
  * Generated; do not edit by hand.
- *
- * @package Restwell_Retreats
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

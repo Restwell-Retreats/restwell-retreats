@@ -1,27 +1,10 @@
 <?php
-/**
- * Pillar ↔ cluster internal linking map (single source of truth).
- *
- * Relationships are derived from post categories (see inc/blog-categories.php).
- * Do not hardcode post IDs here.
- *
- * @package Restwell_Retreats
- */
+/** Pillar and cluster links come from post categories; never hardcode post IDs here. */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Pillar page slug => cluster category slug.
- *
- * - The Property → accessible-holidays (Property & suitability)
- * - Resources → funding-care (Care funding & respite)
- * - Whitstable Area Guide → kent-coast (Kent & coast)
- * - news-updates (News & sector updates) links up to The Property (see restwell_get_pillar_for_category).
- *
- * @return array<string, string>
- */
 function restwell_get_pillar_cluster_map() {
 	return array(
 		'the-property'          => 'accessible-holidays',
@@ -30,11 +13,6 @@ function restwell_get_pillar_cluster_map() {
 	);
 }
 
-/**
- * Display titles for pillar hubs.
- *
- * @return array<string, string>
- */
 function restwell_get_pillar_titles() {
 	return array(
 		'the-property'          => __( 'The Property', 'restwell-retreats' ),
@@ -43,19 +21,13 @@ function restwell_get_pillar_titles() {
 	);
 }
 
-/**
- * Resolve which pillar owns a blog category.
- *
- * @param string $category_slug Category slug.
- * @return string Pillar page slug, or empty string when unmapped.
- */
 function restwell_get_pillar_for_category( $category_slug ) {
 	$category_slug = sanitize_title( (string) $category_slug );
 	if ( '' === $category_slug ) {
 		return '';
 	}
 
-	// News & sector updates (Revitalise alternatives) link up to The Property.
+	// news-updates has no pillar of its own; it links up to The Property.
 	if ( 'news-updates' === $category_slug ) {
 		return 'the-property';
 	}
@@ -70,12 +42,6 @@ function restwell_get_pillar_for_category( $category_slug ) {
 	return '';
 }
 
-/**
- * Category slug owned by a pillar (empty when unknown).
- *
- * @param string $pillar_slug Pillar page slug.
- * @return string
- */
 function restwell_get_cluster_category_for_pillar( $pillar_slug ) {
 	$pillar_slug = sanitize_title( (string) $pillar_slug );
 	if ( 'resources' === $pillar_slug ) {
@@ -85,12 +51,6 @@ function restwell_get_cluster_category_for_pillar( $pillar_slug ) {
 	return isset( $map[ $pillar_slug ] ) ? $map[ $pillar_slug ] : '';
 }
 
-/**
- * Permalink for a published page by path slug, or empty when missing.
- *
- * @param string $slug Page path slug.
- * @return string
- */
 function restwell_get_published_page_url( $slug ) {
 	$slug = sanitize_title( (string) $slug );
 	if ( '' === $slug ) {
@@ -106,12 +66,6 @@ function restwell_get_published_page_url( $slug ) {
 	return '';
 }
 
-/**
- * Pillar permalink (falls back to home_url path when the page is not yet seeded).
- *
- * @param string $pillar_slug Pillar page slug.
- * @return string
- */
 function restwell_get_pillar_url( $pillar_slug ) {
 	$pillar_slug = sanitize_title( (string) $pillar_slug );
 	$url         = restwell_get_published_page_url( $pillar_slug );
@@ -124,13 +78,6 @@ function restwell_get_pillar_url( $pillar_slug ) {
 	return '';
 }
 
-/**
- * Published posts in a pillar's cluster category.
- *
- * @param string $pillar_slug Pillar page slug (e.g. the-property).
- * @param int    $limit       Max posts (0 = no limit).
- * @return WP_Post[]
- */
 function restwell_get_cluster_posts( $pillar_slug, $limit = 0 ) {
 	$pillar_slug = sanitize_title( (string) $pillar_slug );
 	$cat_slug    = restwell_get_cluster_category_for_pillar( $pillar_slug );
@@ -168,12 +115,6 @@ function restwell_get_cluster_posts( $pillar_slug, $limit = 0 ) {
 	return is_array( $posts ) ? $posts : array();
 }
 
-/**
- * Primary (non-Uncategorized) category for a post.
- *
- * @param int $post_id Post ID.
- * @return WP_Term|null
- */
 function restwell_get_post_cluster_term( $post_id ) {
 	$post_id = absint( $post_id );
 	if ( ! $post_id ) {
@@ -191,13 +132,6 @@ function restwell_get_post_cluster_term( $post_id ) {
 	return null;
 }
 
-/**
- * Sibling posts in the same cluster (exclude current).
- *
- * @param int $post_id Post ID.
- * @param int $limit   Number of siblings (default 3).
- * @return WP_Post[]
- */
 function restwell_get_cluster_sibling_posts( $post_id, $limit = 3 ) {
 	$post_id = absint( $post_id );
 	$limit   = max( 1, absint( $limit ) );
@@ -233,11 +167,6 @@ function restwell_get_cluster_sibling_posts( $post_id, $limit = 3 ) {
 	return is_array( $posts ) ? $posts : array();
 }
 
-/**
- * Conversion page link rows (pricing / dates / enquire) when the page is published.
- *
- * @return array<int, array{url: string, label: string, slug: string}>
- */
 function restwell_get_conversion_link_items() {
 	$defs = array(
 		array(
@@ -263,8 +192,7 @@ function restwell_get_conversion_link_items() {
 				? restwell_nav_resolve_page_url( 'enquire' )
 				: home_url( '/enquire/' );
 		}
-		// Keep reserved Job 11 / dates destinations discoverable once published;
-		// until then only emit enquire so we do not invent pages or soft-404 links.
+		// Skip unpublished destinations rather than emit soft-404 links.
 		if ( '' === $url ) {
 			continue;
 		}
@@ -278,11 +206,6 @@ function restwell_get_conversion_link_items() {
 	return $items;
 }
 
-/**
- * Cross-links shown on the pricing page (Job 11) once that page exists.
- *
- * @return array<int, array{url: string, label: string}>
- */
 function restwell_get_pricing_cross_link_items() {
 	$rows = array(
 		array(
@@ -312,7 +235,6 @@ function restwell_get_pricing_cross_link_items() {
 		),
 	);
 
-	// Funding cluster guides also belong on the pricing hub.
 	$funding_posts = restwell_get_cluster_posts( 'funding-and-support' );
 	foreach ( $funding_posts as $post ) {
 		if ( ! $post instanceof WP_Post ) {
@@ -331,7 +253,7 @@ function restwell_get_pricing_cross_link_items() {
 		} else {
 			$url = restwell_get_published_page_url( $row['slug'] );
 			if ( '' === $url && ! empty( $row['slug'] ) ) {
-				// Known pillars / conversion: allow path fallback for seeded hubs.
+				// Known hubs get a path fallback before they are seeded.
 				$known = array( 'the-property', 'accessibility', 'how-it-works', 'funding-and-support', 'resources', 'enquire' );
 				if ( in_array( $row['slug'], $known, true ) ) {
 					$url = function_exists( 'restwell_nav_resolve_page_url' )
@@ -352,12 +274,6 @@ function restwell_get_pricing_cross_link_items() {
 	return $items;
 }
 
-/**
- * Sibling pillar link rows with varied anchors (exclude current pillar).
- *
- * @param string $current_pillar_slug Current pillar slug.
- * @return array<int, array{url: string, label: string}>
- */
 function restwell_get_sibling_pillar_link_items( $current_pillar_slug = '' ) {
 	$current_pillar_slug = sanitize_title( (string) $current_pillar_slug );
 	$titles              = restwell_get_pillar_titles();
@@ -386,18 +302,10 @@ function restwell_get_sibling_pillar_link_items( $current_pillar_slug = '' ) {
 	return $items;
 }
 
-/**
- * Echo the Related guides module for a pillar page.
- *
- * @param string               $pillar_slug Pillar page slug.
- * @param array<string, mixed> $args        Optional: heading, intro, show_siblings, show_conversion.
- * @return void
- */
 function restwell_render_pillar_related_guides( $pillar_slug, $args = array() ) {
 	$pillar_slug = sanitize_title( (string) $pillar_slug );
 	$posts       = restwell_get_cluster_posts( $pillar_slug );
 
-	// News & sector updates (e.g. Revitalise alternatives) also list on The Property.
 	if ( 'the-property' === $pillar_slug ) {
 		$seen = array();
 		foreach ( $posts as $p ) {
@@ -448,12 +356,6 @@ function restwell_render_pillar_related_guides( $pillar_slug, $args = array() ) 
 	get_template_part( 'template-parts/related-guides' );
 }
 
-/**
- * Echo Part of + sibling cluster links on a single post.
- *
- * @param int $post_id Post ID.
- * @return void
- */
 function restwell_render_post_cluster_links( $post_id ) {
 	$post_id = absint( $post_id );
 	if ( ! $post_id ) {
@@ -471,7 +373,6 @@ function restwell_render_post_cluster_links( $post_id ) {
 
 	$siblings = restwell_get_cluster_sibling_posts( $post_id, 3 );
 
-	// Funding cluster posts also need conversion reachability.
 	$conversion = array();
 	if ( $term && 'funding-care' === $term->slug ) {
 		$conversion = restwell_get_conversion_link_items();
@@ -493,11 +394,6 @@ function restwell_render_post_cluster_links( $post_id ) {
 	get_template_part( 'template-parts/post-cluster-links' );
 }
 
-/**
- * Echo pricing page cross-links (for Job 11 template or page.php injection).
- *
- * @return void
- */
 function restwell_render_pricing_cross_links() {
 	$items = restwell_get_pricing_cross_link_items();
 	if ( empty( $items ) ) {
@@ -507,13 +403,7 @@ function restwell_render_pricing_cross_links() {
 	get_template_part( 'template-parts/pricing-cross-links' );
 }
 
-/**
- * Inject pricing cross-links when viewing a published /pricing/ page that does
- * not use template-pricing.php (legacy fallback).
- *
- * @param string $content Post content.
- * @return string
- */
+/** Fallback for a /pricing/ page that doesn't use template-pricing.php. */
 function restwell_append_pricing_cross_links( $content ) {
 	if ( is_admin() || ! is_singular( 'page' ) || ! in_the_loop() || ! is_main_query() ) {
 		return $content;
@@ -532,14 +422,7 @@ function restwell_append_pricing_cross_links( $content ) {
 }
 add_filter( 'the_content', 'restwell_append_pricing_cross_links', 25 );
 
-/**
- * Whether a published page/post should be excluded from the orphan audit.
- *
- * Guest Guide stays noindex by design; deliberately hidden URLs are not orphans.
- *
- * @param WP_Post $post Post object.
- * @return bool
- */
+/** Guest Guide is noindex by design, so it is not an orphan. */
 function restwell_orphan_audit_exclude_post( $post ) {
 	if ( ! $post instanceof WP_Post ) {
 		return true;
@@ -553,12 +436,6 @@ function restwell_orphan_audit_exclude_post( $post ) {
 	return false;
 }
 
-/**
- * Normalise an internal URL to a comparable path key (trailing slash, no query/hash).
- *
- * @param string $url Absolute or root-relative URL.
- * @return string Path with trailing slash, or empty when external/invalid.
- */
 function restwell_orphan_audit_path_key( $url ) {
 	$url = trim( (string) $url );
 	if ( '' === $url || 0 === strpos( $url, '#' ) || 0 === strpos( $url, 'mailto:' ) || 0 === strpos( $url, 'tel:' ) ) {
@@ -598,13 +475,6 @@ function restwell_orphan_audit_path_key( $url ) {
 	return trailingslashit( $path );
 }
 
-/**
- * Collect inbound path keys from a blob of HTML.
- *
- * @param string               $html HTML.
- * @param array<string, bool>  $into Map path => true (by reference).
- * @return void
- */
 function restwell_orphan_audit_collect_hrefs( $html, &$into ) {
 	if ( ! is_string( $html ) || '' === $html ) {
 		return;
@@ -620,17 +490,10 @@ function restwell_orphan_audit_collect_hrefs( $html, &$into ) {
 	}
 }
 
-/**
- * Structural inbound links declared by the pillar/cluster architecture and nav.
- *
- * These count as non-orphan sources (home, nav, pillars). Sitemap alone does not.
- *
- * @return array<string, bool> path key => true
- */
+/** The sitemap alone does not count as an inbound link. */
 function restwell_orphan_audit_structural_inbound() {
 	$inbound = array();
 
-	// Primary navigation + footer explore list.
 	if ( function_exists( 'restwell_get_primary_nav_links' ) ) {
 		foreach ( restwell_get_primary_nav_links() as $item ) {
 			if ( empty( $item['url'] ) ) {
@@ -643,7 +506,7 @@ function restwell_orphan_audit_structural_inbound() {
 		}
 	}
 
-	// Legal footer destinations (real links in footer.php).
+	// Hardcoded: footer.php links these directly.
 	foreach ( array( 'faq', 'privacy-policy', 'terms-and-conditions', 'accessibility-policy' ) as $slug ) {
 		$url = '';
 		if ( function_exists( 'restwell_nav_resolve_page_url' ) ) {
@@ -662,7 +525,6 @@ function restwell_orphan_audit_structural_inbound() {
 		}
 	}
 
-	// Home → three pillars (and conversion when published).
 	foreach ( array_keys( restwell_get_pillar_cluster_map() ) as $pillar_slug ) {
 		$key = restwell_orphan_audit_path_key( restwell_get_pillar_url( $pillar_slug ) );
 		if ( '' !== $key ) {
@@ -676,7 +538,6 @@ function restwell_orphan_audit_structural_inbound() {
 		}
 	}
 
-	// Pillar → cluster posts + category archive + sibling pillars + conversion.
 	foreach ( array_keys( restwell_get_pillar_cluster_map() ) as $pillar_slug ) {
 		foreach ( restwell_get_cluster_posts( $pillar_slug ) as $post ) {
 			if ( ! $post instanceof WP_Post ) {
@@ -697,7 +558,6 @@ function restwell_orphan_audit_structural_inbound() {
 		}
 	}
 
-	// news-updates posts → linked from The Property related module via explicit list.
 	$news = get_term_by( 'slug', 'news-updates', 'category' );
 	if ( $news && ! is_wp_error( $news ) ) {
 		$news_q = new WP_Query(
@@ -732,7 +592,6 @@ function restwell_orphan_audit_structural_inbound() {
 		}
 	}
 
-	// Footer blog category links (archives are non-orphan sources for posts in the loop).
 	if ( function_exists( 'restwell_get_footer_blog_categories' ) ) {
 		foreach ( restwell_get_footer_blog_categories( 10 ) as $term ) {
 			if ( ! $term instanceof WP_Term ) {
@@ -745,7 +604,6 @@ function restwell_orphan_audit_structural_inbound() {
 		}
 	}
 
-	// Blog index.
 	$posts_page_id = (int) get_option( 'page_for_posts' );
 	if ( $posts_page_id ) {
 		$key = restwell_orphan_audit_path_key( get_permalink( $posts_page_id ) );
@@ -759,7 +617,6 @@ function restwell_orphan_audit_structural_inbound() {
 		}
 	}
 
-	// Pricing cross-links when that page exists.
 	$pricing = get_page_by_path( 'pricing', OBJECT, 'page' );
 	if ( $pricing && 'publish' === $pricing->post_status ) {
 		foreach ( restwell_get_pricing_cross_link_items() as $item ) {
@@ -773,14 +630,6 @@ function restwell_orphan_audit_structural_inbound() {
 	return $inbound;
 }
 
-/**
- * Dev-only orphan audit: published pages/posts with zero inbound internal links.
- *
- * A URL in wp-sitemap.xml with no inbound link is still an orphan. Guest Guide
- * (noindex) is excluded. Sources include navigation, pillar modules, and body HTML.
- *
- * @return array{ok: bool, orphans: array<int, array{id: int, type: string, path: string, title: string}>, checked: int}
- */
 function restwell_orphan_audit() {
 	$inbound = restwell_orphan_audit_structural_inbound();
 
@@ -804,7 +653,6 @@ function restwell_orphan_audit() {
 		restwell_orphan_audit_collect_hrefs( (string) $post->post_content, $inbound );
 	}
 
-	// Front page is never an orphan.
 	$inbound[ restwell_orphan_audit_path_key( home_url( '/' ) ) ] = true;
 
 	$orphans = array();
@@ -815,7 +663,6 @@ function restwell_orphan_audit() {
 		if ( restwell_orphan_audit_exclude_post( $post ) ) {
 			continue;
 		}
-		// Front page.
 		if ( (int) get_option( 'page_on_front' ) === (int) $post->ID ) {
 			continue;
 		}
@@ -843,12 +690,7 @@ function restwell_orphan_audit() {
 	);
 }
 
-/**
- * Drop both cached SEO audits when pages change or the front / posts page is
- * set, so the admin bar never reports something that has already been fixed.
- * (On a fresh install the front page showed as the orphan /home/ for five
- * minutes: the audit ran before page_on_front was set and was cached.)
- */
+/** Clears both cached audits so the admin bar never reports something already fixed. */
 function restwell_flush_seo_audits() {
 	delete_transient( 'restwell_orphan_audit' );
 	delete_transient( 'restwell_keyword_cannibalisation_audit' );
@@ -862,13 +704,6 @@ foreach ( array( 'page_on_front', 'page_for_posts', 'show_on_front' ) as $restwe
 	add_action( 'update_option_' . $restwell_seo_audit_option, 'restwell_flush_seo_audits' );
 }
 
-/**
- * Drop both SEO admin-bar audits when the front page or posts page changes.
- *
- * Each audit is cached for five minutes. Computed on a fresh install before
- * the front page was set, the orphan audit listed /home/ (the front page
- * itself) for those five minutes.
- */
 function restwell_flush_seo_audit_caches() {
 	delete_transient( 'restwell_orphan_audit' );
 	delete_transient( 'restwell_keyword_cannibalisation_audit' );
@@ -877,11 +712,6 @@ add_action( 'update_option_show_on_front', 'restwell_flush_seo_audit_caches' );
 add_action( 'update_option_page_on_front', 'restwell_flush_seo_audit_caches' );
 add_action( 'update_option_page_for_posts', 'restwell_flush_seo_audit_caches' );
 
-/**
- * Whether the orphan audit may run (WP_DEBUG or administrators only).
- *
- * @return bool
- */
 function restwell_orphan_audit_may_run() {
 	if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
 		return true;
@@ -889,11 +719,6 @@ function restwell_orphan_audit_may_run() {
 	return is_user_logged_in() && current_user_can( 'manage_options' );
 }
 
-/**
- * Cache and log orphan audit results for admins / WP_DEBUG.
- *
- * @return void
- */
 function restwell_orphan_audit_maybe_report() {
 	if ( ! restwell_orphan_audit_may_run() ) {
 		return;
@@ -932,12 +757,6 @@ function restwell_orphan_audit_maybe_report() {
 add_action( 'admin_init', 'restwell_orphan_audit_maybe_report', 45 );
 add_action( 'wp', 'restwell_orphan_audit_maybe_report', 45 );
 
-/**
- * Admin-bar summary for the orphan audit.
- *
- * @param WP_Admin_Bar $wp_admin_bar Admin bar.
- * @return void
- */
 function restwell_orphan_audit_admin_bar( $wp_admin_bar ) {
 	if ( ! restwell_orphan_audit_may_run() ) {
 		return;
@@ -994,11 +813,6 @@ function restwell_orphan_audit_admin_bar( $wp_admin_bar ) {
 }
 add_action( 'admin_bar_menu', 'restwell_orphan_audit_admin_bar', 101 );
 
-/**
- * News & updates posts to surface on The Property (Revitalise alternatives cluster).
- *
- * @return WP_Post[]
- */
 function restwell_get_news_updates_posts_for_property() {
 	$term = get_term_by( 'slug', 'news-updates', 'category' );
 	if ( ! $term || is_wp_error( $term ) ) {
@@ -1028,15 +842,7 @@ function restwell_get_news_updates_posts_for_property() {
 	return is_array( $posts ) ? $posts : array();
 }
 
-/**
- * Hub page each seeded guide falls back to while it is unpublished.
- *
- * All nineteen guides are linked from pages (FAQ answers, funding links, Who
- * it's for cards). Production has no posts yet, so those links 404ed (audit
- * I01). Until a guide is published, links to it point at its hub instead.
- *
- * @return array<string, string> guide slug => hub page slug
- */
+/** Pages link to every guide; until a guide is published, its links point at its hub instead of 404ing. */
 function restwell_get_guide_hub_fallbacks() {
 	$hubs = array(
 		'whitstable-area-guide' => array(
@@ -1074,12 +880,6 @@ function restwell_get_guide_hub_fallbacks() {
 	return $map;
 }
 
-/**
- * Point links at unpublished guides to their hub page.
- *
- * @param string $html Page HTML.
- * @return string
- */
 function restwell_reroute_unpublished_guide_links( $html ) {
 	if ( false === stripos( $html, '<a' ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
 		return $html;
@@ -1123,17 +923,7 @@ function restwell_reroute_unpublished_guide_links( $html ) {
 add_filter( 'restwell_front_html', 'restwell_reroute_unpublished_guide_links' );
 
 
-/**
- * Link known phrases inside text that has already been escaped.
- *
- * Page fields hold plain text, so in-text links to the guides are added when
- * the page is drawn. Each phrase is linked once, and a phrase that has been
- * reworded in wp-admin is left as plain text.
- *
- * @param string                $escaped_html Text already passed through esc_html().
- * @param array<string, string> $links        Phrase => relative URL.
- * @return string
- */
+/** Each phrase links once; a phrase reworded in wp-admin stays plain text. */
 function restwell_link_phrases( $escaped_html, array $links ) {
 	foreach ( $links as $phrase => $url ) {
 		$needle = esc_html( $phrase );
@@ -1147,13 +937,7 @@ function restwell_link_phrases( $escaped_html, array $links ) {
 	return $escaped_html;
 }
 
-/**
- * Retired paths that 301 elsewhere. Links in stored content (post bodies seeded
- * before the rename) are rewritten to the final URL so no internal link goes
- * through a redirect (audit I12). The 301s themselves stay for old inbound links.
- *
- * @return array<string, string> old path => page slug
- */
+/** Stored links are rewritten so none go through a redirect; the 301s stay for old inbound links. */
 function restwell_get_retired_link_paths() {
 	return array(
 		'resources' => 'funding-and-support',
@@ -1162,12 +946,6 @@ function restwell_get_retired_link_paths() {
 	);
 }
 
-/**
- * Rewrite internal links to retired paths.
- *
- * @param string $html Page HTML.
- * @return string
- */
 function restwell_rewrite_retired_internal_links( $html ) {
 	if ( false === stripos( $html, '<a' ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
 		return $html;

@@ -1,12 +1,8 @@
 <?php
 /**
- * Bing Webmaster REST (JSON) client.
- *
- * SOAP and POX were retired 31 August 2026. Restwell only calls
- * https://ssl.bing.com/webmaster/api.svc/json/{Operation}
+ * Bing Webmaster REST (JSON) client. SOAP and POX are retired: use the JSON API only.
  *
  * @package Restwell_Retreats
- * @see https://www.bing.com/webmasters/help/soap-pox-api-deprecation-s0appox01
  * @see https://learn.microsoft.com/en-us/bingwebmaster/api-protocols
  */
 
@@ -14,28 +10,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * JSON REST base. Do not use /soap or /pox.
- */
+// JSON only: the /soap and /pox endpoints are retired.
 const RESTWELL_BING_WEBMASTER_JSON_BASE = 'https://ssl.bing.com/webmaster/api.svc/json/';
 
-/**
- * Sanitize a Bing Webmaster API key (user-level, not the msvalidate.01 token).
- *
- * @param mixed $key Raw key.
- * @return string
- */
+// The user-level API key, not the msvalidate.01 token.
 function restwell_bing_webmaster_sanitize_api_key( $key ) {
 	$key = is_string( $key ) ? $key : '';
 	$clean = preg_replace( '/[^0-9A-Za-z]/', '', $key );
 	return is_string( $clean ) ? $clean : '';
 }
 
-/**
- * API key from wp-config, environment, or non-autoloaded option.
- *
- * @return string
- */
 function restwell_bing_webmaster_api_key() {
 	$key = '';
 	if ( defined( 'RESTWELL_BING_WEBMASTER_API_KEY' ) ) {
@@ -51,22 +35,10 @@ function restwell_bing_webmaster_api_key() {
 	return restwell_bing_webmaster_sanitize_api_key( $key );
 }
 
-/**
- * Whether a Bing Webmaster API key is available.
- *
- * @return bool
- */
 function restwell_bing_webmaster_is_configured() {
 	return restwell_bing_webmaster_api_key() !== '';
 }
 
-/**
- * Build a JSON REST URL. Operation names are letters only (GetUserSites, SubmitUrlBatch).
- *
- * @param string               $operation Method name.
- * @param array<string,string> $query     Extra query args (siteUrl, etc). apikey is appended.
- * @return string
- */
 function restwell_bing_webmaster_build_url( $operation, $query = array() ) {
 	$operation = preg_replace( '/[^A-Za-z]/', '', (string) $operation );
 	$url       = RESTWELL_BING_WEBMASTER_JSON_BASE . $operation;
@@ -84,12 +56,7 @@ function restwell_bing_webmaster_build_url( $operation, $query = array() ) {
 	return $url . '?' . http_build_query( $params, '', '&', PHP_QUERY_RFC3986 );
 }
 
-/**
- * Unwrap WCF JSON `{ "d": ... }` and ignore `__type` metadata.
- *
- * @param mixed $decoded Decoded JSON.
- * @return mixed
- */
+// Unwraps WCF JSON { "d": ... } and ignores __type metadata.
 function restwell_bing_webmaster_unwrap_payload( $decoded ) {
 	if ( ! is_array( $decoded ) ) {
 		return $decoded;
@@ -103,12 +70,6 @@ function restwell_bing_webmaster_unwrap_payload( $decoded ) {
 	return $decoded;
 }
 
-/**
- * Site URLs from GetUserSites payload.
- *
- * @param mixed $payload Unwrapped payload.
- * @return string[]
- */
 function restwell_bing_webmaster_extract_site_urls( $payload ) {
 	$urls = array();
 	if ( is_array( $payload ) && isset( $payload['Url'] ) ) {
@@ -134,12 +95,6 @@ function restwell_bing_webmaster_extract_site_urls( $payload ) {
 	return array_values( array_unique( $urls ) );
 }
 
-/**
- * Origin URL with trailing slash (Bing’s usual siteUrl form).
- *
- * @param string $url Raw URL.
- * @return string
- */
 function restwell_bing_webmaster_normalize_site_url( $url ) {
 	$url   = trim( (string) $url );
 	$parts = restwell_bing_webmaster_parse_url( $url );
@@ -158,12 +113,7 @@ function restwell_bing_webmaster_normalize_site_url( $url ) {
 	return $scheme . '://' . $host . rtrim( $path, '/' ) . '/';
 }
 
-/**
- * Parse a URL (wp_parse_url in WordPress, parse_url in unit tests).
- *
- * @param string $url URL.
- * @return array<string,mixed>|false
- */
+// wp_parse_url in WordPress, parse_url in unit tests.
 function restwell_bing_webmaster_parse_url( $url ) {
 	if ( function_exists( 'wp_parse_url' ) ) {
 		return wp_parse_url( $url );
@@ -171,12 +121,6 @@ function restwell_bing_webmaster_parse_url( $url ) {
 	return parse_url( $url );
 }
 
-/**
- * Host without a leading www.
- *
- * @param string $host Host.
- * @return string
- */
 function restwell_bing_webmaster_bare_host( $host ) {
 	$host = strtolower( (string) $host );
 	if ( strpos( $host, 'www.' ) === 0 ) {
@@ -185,13 +129,7 @@ function restwell_bing_webmaster_bare_host( $host ) {
 	return $host;
 }
 
-/**
- * Pick the Bing-verified site URL that matches this WordPress home URL.
- *
- * @param string   $home      home_url().
- * @param string[] $site_urls Verified site URLs from Bing (use their spelling).
- * @return string Empty if none match.
- */
+// Returns Bing's own spelling of the matching site URL.
 function restwell_bing_webmaster_match_verified_site( $home, $site_urls ) {
 	$home_n = restwell_bing_webmaster_normalize_site_url( $home );
 	if ( $home_n === '' || ! is_array( $site_urls ) ) {
@@ -222,12 +160,6 @@ function restwell_bing_webmaster_match_verified_site( $home, $site_urls ) {
 	return '';
 }
 
-/**
- * JSON-encode a REST body.
- *
- * @param array<string,mixed> $data Data.
- * @return string
- */
 function restwell_bing_webmaster_json_encode( $data ) {
 	if ( function_exists( 'wp_json_encode' ) ) {
 		$json = wp_json_encode( $data );
@@ -237,14 +169,7 @@ function restwell_bing_webmaster_json_encode( $data ) {
 	return is_string( $json ) ? $json : '{}';
 }
 
-/**
- * Call one JSON REST operation. Never logs the full URL (it contains the key).
- *
- * @param string               $operation Method name.
- * @param array<string,string> $query     GET params besides apikey.
- * @param array<string,mixed>|null $body  POST body, or null for GET.
- * @return mixed|WP_Error Unwrapped payload.
- */
+// Never log the full URL: it contains the API key.
 function restwell_bing_webmaster_request( $operation, $query = array(), $body = null ) {
 	if ( ! restwell_bing_webmaster_is_configured() ) {
 		return new WP_Error(
@@ -319,11 +244,6 @@ function restwell_bing_webmaster_request( $operation, $query = array(), $body = 
 	return restwell_bing_webmaster_unwrap_payload( $data );
 }
 
-/**
- * Last connection / sitemap status (no secrets).
- *
- * @return array{ok:bool,key_ok:bool,site_url:string,checked_at:int,message:string}
- */
 function restwell_bing_webmaster_get_status() {
 	$stored = get_option( 'restwell_bing_webmaster_status', array() );
 	$out    = array(
@@ -344,22 +264,10 @@ function restwell_bing_webmaster_get_status() {
 	return $out;
 }
 
-/**
- * Persist status without autoload.
- *
- * @param array{ok:bool,key_ok:bool,site_url:string,checked_at:int,message:string} $status Status.
- */
 function restwell_bing_webmaster_store_status( $status ) {
 	update_option( 'restwell_bing_webmaster_status', $status, false );
 }
 
-/**
- * Explain a valid key on a host Bing does not list (typical on restwell.local).
- *
- * @param string   $home      home_url().
- * @param string[] $site_urls Bing properties.
- * @return string
- */
 function restwell_bing_webmaster_host_mismatch_message( $home, $site_urls ) {
 	$listed = implode( ', ', array_slice( (array) $site_urls, 0, 3 ) );
 	return sprintf(
@@ -370,12 +278,6 @@ function restwell_bing_webmaster_host_mismatch_message( $home, $site_urls ) {
 	);
 }
 
-/**
- * GetUserSites, match this home URL, submit wp-sitemap.xml.
- *
- * @param bool $submit_sitemap Whether to SubmitFeed after a match.
- * @return array{ok:bool,key_ok:bool,site_url:string,checked_at:int,message:string}
- */
 function restwell_bing_webmaster_refresh_status( $submit_sitemap = true ) {
 	$now = time();
 	if ( ! restwell_bing_webmaster_is_configured() ) {
@@ -452,12 +354,6 @@ function restwell_bing_webmaster_refresh_status( $submit_sitemap = true ) {
 	return $status;
 }
 
-/**
- * Submit the WordPress sitemap index as a Bing feed.
- *
- * @param string $site_url Optional verified site URL.
- * @return true|WP_Error
- */
 function restwell_bing_webmaster_submit_sitemap( $site_url = '' ) {
 	if ( $site_url === '' ) {
 		$site_url = restwell_bing_webmaster_get_status()['site_url'];
@@ -481,12 +377,6 @@ function restwell_bing_webmaster_submit_sitemap( $site_url = '' ) {
 	return true;
 }
 
-/**
- * Notify Bing that a URL changed (JSON SubmitUrl).
- *
- * @param string $url Absolute URL.
- * @return true|WP_Error
- */
 function restwell_bing_webmaster_submit_url( $url ) {
 	$url = function_exists( 'esc_url_raw' ) ? esc_url_raw( $url ) : $url;
 	if ( $url === '' || ! restwell_bing_webmaster_is_configured() ) {
@@ -529,13 +419,6 @@ function restwell_bing_webmaster_submit_url( $url ) {
 	return true;
 }
 
-/**
- * Ping Bing when a public page or post is published or updated while live.
- *
- * @param string  $new_status New status.
- * @param string  $old_status Old status.
- * @param WP_Post $post       Post.
- */
 function restwell_bing_webmaster_on_status( $new_status, $old_status, $post ) {
 	unset( $old_status );
 	if ( 'publish' !== $new_status || ! restwell_bing_webmaster_is_configured() ) {
@@ -562,9 +445,6 @@ function restwell_bing_webmaster_on_status( $new_status, $old_status, $post ) {
 	restwell_bing_webmaster_submit_url( $permalink );
 }
 
-/**
- * Daily sitemap resubmit.
- */
 function restwell_bing_webmaster_daily() {
 	if ( ! restwell_bing_webmaster_is_configured() ) {
 		return;
@@ -572,9 +452,6 @@ function restwell_bing_webmaster_daily() {
 	restwell_bing_webmaster_refresh_status( true );
 }
 
-/**
- * Schedule the daily Bing REST sync.
- */
 function restwell_bing_webmaster_schedule_cron() {
 	if ( ! function_exists( 'wp_next_scheduled' ) || ! function_exists( 'wp_schedule_event' ) ) {
 		return;

@@ -1,22 +1,9 @@
 <?php
-/**
- * Front-end performance helpers: responsive image sizes, LCP preload, fallbacks.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Pick a registered image size when its file exists; otherwise fall back so older uploads still render.
- *
- * @param int    $attachment_id Attachment ID.
- * @param string $preferred     Preferred size name (e.g. restwell-hero).
- * @param string ...$fallbacks  Additional size names to try before full.
- * @return string Size name for wp_get_attachment_image / src.
- */
+/** Falls back when a size file is missing, so older uploads still render. */
 function restwell_pick_attachment_size( $attachment_id, $preferred, ...$fallbacks ) {
 	$attachment_id = (int) $attachment_id;
 	if ( $attachment_id <= 0 ) {
@@ -35,7 +22,6 @@ function restwell_pick_attachment_size( $attachment_id, $preferred, ...$fallback
 			return $fb;
 		}
 	}
-	// Common theme / WP sizes.
 	foreach ( array( 'large', 'medium_large', 'medium' ) as $fb ) {
 		if ( ! empty( $sizes[ $fb ] ) ) {
 			return $fb;
@@ -44,14 +30,7 @@ function restwell_pick_attachment_size( $attachment_id, $preferred, ...$fallback
 	return 'full';
 }
 
-/**
- * Regenerate WordPress intermediate sizes for every image attachment so new theme sizes
- * (e.g. restwell-hero, restwell-cta-bg, restwell-property) exist in metadata. Intended for admin Theme Setup.
- *
- * May be slow on very large media libraries; use the skip option or WP-CLI `wp media regenerate` instead.
- *
- * @return array{processed:int, errors:int, skipped:bool, error_samples:string[]}
- */
+/** Slow on large libraries; WP-CLI `wp media regenerate` is the alternative. */
 function restwell_regenerate_all_image_subsizes() {
 	$result = array(
 		'processed'      => 0,
@@ -110,12 +89,6 @@ function restwell_regenerate_all_image_subsizes() {
 	return $result;
 }
 
-/**
- * Preload the front-page hero image for LCP.
- *
- * Prefers the resolved page hero URL (Featured / stock map), then falls back
- * to the theme coastline stock asset.
- */
 function restwell_preload_front_page_hero_image() {
 	if ( ! is_front_page() ) {
 		return;
@@ -173,18 +146,7 @@ function restwell_preload_front_page_hero_image() {
 }
 add_action( 'wp_head', 'restwell_preload_front_page_hero_image', 1 );
 
-/**
- * Keep LiteSpeed Cache's lazy loading off the hero photos.
- *
- * LiteSpeed swaps every <img> for a placeholder and loads the real photo
- * from JavaScript. On the hero, which is the largest thing on the first
- * screen, that holds back the main photo until the script runs. Heroes carry
- * data-no-lazy="1"; these filters add the class as well, in case the
- * attribute is not honoured by the installed version.
- *
- * @param array $excludes Class names or URL fragments LiteSpeed skips.
- * @return array
- */
+/** LiteSpeed lazy-loads every <img> from JavaScript, which holds back the hero photo. The class is added in case data-no-lazy is ignored. */
 function restwell_litespeed_skip_hero_lazyload( $excludes ) {
 	$excludes   = is_array( $excludes ) ? $excludes : array();
 	$excludes[] = 'hero__media-img';
@@ -192,16 +154,7 @@ function restwell_litespeed_skip_hero_lazyload( $excludes ) {
 }
 add_filter( 'litespeed_media_lazy_img_cls_excludes', 'restwell_litespeed_skip_hero_lazyload' );
 
-/**
- * Home: hold Chrome's first paint until the hero and the start of the
- * at-a-glance strip have arrived.
- *
- * The hero text sits at the foot of the hero. On a slow connection Chrome
- * paints it part-way through the HTML, then the buttons and the strip
- * arrive and push it up, and that jump is most of the site's layout shift
- * score. Browsers without rel="expect" ignore the tag, and Chrome stops
- * waiting after a short limit, so it can't hold the page blank.
- */
+/** Stops the Home hero text jumping as the strip arrives on slow connections. Chrome stops waiting after a short limit. */
 function restwell_expect_front_page_glance() {
 	if ( ! is_front_page() ) {
 		return;
@@ -210,10 +163,7 @@ function restwell_expect_front_page_glance() {
 }
 add_action( 'wp_head', 'restwell_expect_front_page_glance', 1 );
 
-/**
- * Small tab icon plus a touch icon, so first visits don't download the
- * 512px original (63 KB) as the only icon offered.
- */
+/** Without these, first visits download the 512px original as the only icon. */
 function restwell_output_media_site_icon() {
 	$base = get_template_directory_uri() . '/assets/';
 	echo '<link rel="icon" href="' . esc_url( $base . 'favicon-48.png' ) . '" sizes="48x48" type="image/png" />' . "\n";
@@ -231,12 +181,6 @@ function restwell_redirect_favicon_request() {
 }
 add_action( 'template_redirect', 'restwell_redirect_favicon_request', 1 );
 
-/**
- * Theme-bundled image URL, preferring a resized WebP under assets/images/.../opt/ when present.
- *
- * @param string $relative Path under assets/images/ (e.g. bungalow/EX-1-LS.jpg).
- * @return string Absolute theme URI.
- */
 function restwell_theme_media_url( string $relative ): string {
 	$filename = wp_basename( wp_parse_url( $relative, PHP_URL_PATH ) );
 	if ( $filename === '' ) {
@@ -312,7 +256,7 @@ function restwell_theme_image_url( string $relative ): string {
 		? 'opt/' . $stem . '.webp'
 		: $dir . '/opt/' . $stem . '.webp';
 
-	// Prefer theme-bundled Opt WebP over Media Library full originals (often multi-MB masters).
+	// Media Library originals are often multi-MB masters.
 	if ( is_readable( $base . $opt_rel ) ) {
 		return get_template_directory_uri() . '/assets/images/' . $opt_rel;
 	}

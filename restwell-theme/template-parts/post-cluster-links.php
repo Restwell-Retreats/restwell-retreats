@@ -1,12 +1,4 @@
 <?php
-/**
- * Single post: Part of [pillar] + sibling cluster guides.
- *
- * Expects query var `restwell_post_cluster_links`.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }

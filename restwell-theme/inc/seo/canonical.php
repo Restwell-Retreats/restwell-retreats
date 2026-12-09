@@ -9,16 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * The supporting "mill" posts that stay noindex, follow.
- *
- * Source of truth: copy-overwrites/mill-posts.md. The five kept guides and the
- * Batch D, E and F rewrites are indexable. The posts below are
- * waiting to be folded into a page, or already were. Enforced in code so a
- * re-seed or a fresh database cannot quietly make them indexable.
- *
- * @return string[]
- */
+// Noindex "mill" posts (source: copy-overwrites/mill-posts.md). Enforced in code so a re-seed cannot make them indexable.
 function restwell_get_noindex_post_slugs() {
 	return array(
 		'accessible-eating-out-whitstable-kent',
@@ -28,12 +19,6 @@ function restwell_get_noindex_post_slugs() {
 	);
 }
 
-/**
- * Whether a post is one of the noindex mill posts.
- *
- * @param int|WP_Post $post Post or ID.
- * @return bool
- */
 function restwell_is_noindex_post( $post ) {
 	$post = get_post( $post );
 	return $post instanceof WP_Post
@@ -41,12 +26,6 @@ function restwell_is_noindex_post( $post ) {
 		&& in_array( $post->post_name, restwell_get_noindex_post_slugs(), true );
 }
 
-/**
- * Indexable published posts in a category (excludes the noindex mill).
- *
- * @param WP_Term $term Category.
- * @return int
- */
 function restwell_count_indexable_posts_in_term( $term ) {
 	static $cache = array();
 	if ( ! $term instanceof WP_Term ) {
@@ -80,9 +59,6 @@ function restwell_count_indexable_posts_in_term( $term ) {
 	return $count;
 }
 
-/**
- * Category archives need at least this many indexable posts to be indexed.
- */
 const RESTWELL_MIN_INDEXABLE_TERM_POSTS = 3;
 
 function restwell_get_canonical_url_for_request() {
@@ -190,11 +166,6 @@ function restwell_get_canonical_url_for_request() {
 	return '';
 }
 
-/**
- * Whether the current singular view should carry noindex.
- *
- * @return bool
- */
 function restwell_is_noindex_singular_request() {
 	if ( ! is_singular() ) {
 		return false;
@@ -210,12 +181,7 @@ function restwell_is_noindex_singular_request() {
 	return restwell_is_noindex_post( $pid );
 }
 
-/**
- * Output <link rel="canonical"> for all indexable views.
- *
- * Core's rel_canonical is removed below so this is the only canonical tag; it
- * also honours meta_canonical, which core's would not.
- */
+// Core's rel_canonical is removed so this is the only canonical tag; it also honours meta_canonical.
 function restwell_output_canonical_and_robots() {
 	$canonical = restwell_get_canonical_url_for_request();
 	if ( $canonical !== '' ) {
@@ -225,15 +191,7 @@ function restwell_output_canonical_and_robots() {
 add_action( 'wp_head', 'restwell_output_canonical_and_robots', 2 );
 remove_action( 'wp_head', 'rel_canonical' );
 
-/**
- * One robots meta tag per page: fold the theme's noindex rules into core's
- * wp_robots output instead of printing a second tag.
- *
- * noindex keeps URLs out of the index; follow allows normal link discovery.
- *
- * @param array $robots Directive map.
- * @return array
- */
+// Fold noindex into core's wp_robots so the page has one robots tag.
 function restwell_robots_noindex_utility_views( $robots ) {
 	// Category archives repeat the blog index, so they're never indexed;
 	// follow lets Google reach the posts through them.

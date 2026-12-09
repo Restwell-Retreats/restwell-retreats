@@ -1,31 +1,10 @@
 <?php
-/**
- * Responsive images: srcset + sizes for theme assets and Media Library URLs.
- *
- * Templates print most images by URL (restwell_theme_image_url(), hero
- * attachment URLs), which bypasses WordPress's srcset pipeline. This module
- * restores it in one place:
- *
- * - restwell_image_srcset( $url ) builds a srcset for a theme Opt WebP (from the
- *   opt/<stem>-<w>w.webp variants made by tools/generate-opt-webp.sh) or for a
- *   Media Library URL (from the attachment's registered sizes).
- * - A front-end output filter adds srcset and sizes to every <img> that has a
- *   resolvable src and no srcset of its own. Templates that know their layout
- *   set an explicit sizes attribute, which the filter keeps.
- *
- * @package Restwell_Retreats
- */
+/** Templates print most images by URL, which skips WordPress's srcset; this adds it back, keeping any explicit sizes. */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Pixel width of a local image file (cached per request).
- *
- * @param string $path Absolute path.
- * @return int
- */
 function restwell_image_file_width( $path ) {
 	static $cache = array();
 	if ( ! isset( $cache[ $path ] ) ) {
@@ -35,12 +14,6 @@ function restwell_image_file_width( $path ) {
 	return $cache[ $path ];
 }
 
-/**
- * srcset for a theme asset Opt WebP URL, or '' when it has no variants.
- *
- * @param string $url Image URL.
- * @return string
- */
 function restwell_theme_image_srcset( $url ) {
 	$base_uri = get_template_directory_uri() . '/assets/images/';
 	$path     = (string) wp_parse_url( $url, PHP_URL_PATH );
@@ -60,8 +33,7 @@ function restwell_theme_image_srcset( $url ) {
 		$candidates[ $opt_width ] = $base_uri . dirname( $rel ) . '/' . $stem . '.webp';
 	}
 	foreach ( (array) glob( $dir . '/' . $stem . '-*w.webp' ) as $variant ) {
-		// The glob's * also matches sibling crops (victoria-walker-full-480w),
-		// which have a different aspect ratio; keep only this image's own widths.
+		// The glob also matches sibling crops with a different aspect ratio; keep only this image's own widths.
 		if ( preg_match( '/^' . preg_quote( $stem, '/' ) . '-(\d+)w\.webp$/', basename( $variant ), $vm ) ) {
 			$w = restwell_image_file_width( $variant );
 			if ( $w > 0 ) {
@@ -80,12 +52,6 @@ function restwell_theme_image_srcset( $url ) {
 	return implode( ', ', $parts );
 }
 
-/**
- * Attachment ID for a Media Library URL, including intermediate-size URLs.
- *
- * @param string $url Image URL.
- * @return int
- */
 function restwell_attachment_id_from_url( $url ) {
 	static $cache = array();
 	if ( isset( $cache[ $url ] ) ) {
@@ -104,19 +70,7 @@ function restwell_attachment_id_from_url( $url ) {
 	return $id;
 }
 
-/**
- * Theme Opt WebP twin of a Media Library image, or ''.
- *
- * Most hero and section photos exist twice: uploaded to the Media Library (so
- * the owner can swap them) and bundled in assets/images/ with WebP width
- * variants. WordPress serves its own JPEG sizes, which ran up to 205 KB for a
- * 768px hero; the twin is the same photo at about half the bytes. Matching is
- * by file stem, so a photo swapped in admin with no theme copy keeps its
- * WordPress sizes.
- *
- * @param string $url Image URL.
- * @return string Theme Opt WebP URL with width variants, or ''.
- */
+/** Theme WebP copy of a library photo, about half the bytes of WordPress's JPEG sizes. Matched by file stem. */
 function restwell_theme_twin_url( $url ) {
 	static $index = null;
 	static $cache = array();
@@ -158,14 +112,11 @@ function restwell_theme_twin_url( $url ) {
 		}
 	}
 	$stem = strtolower( (string) preg_replace( '/-(?:\d+x\d+|scaled)$/i', '', (string) pathinfo( $path, PATHINFO_FILENAME ) ) );
-	// WordPress names a second upload of the same file "<name>-1": the Pricing
-	// and Accessibility heroes were WR-1-LS-1.jpg and LR-2-LS-1.jpg, so they
-	// missed their theme twins and served the 1200px upload full-width.
+	// A second upload of the same file is named "<name>-1".
 	if ( ! isset( $index[ $stem ] ) && preg_match( '/^(.+)-\d$/', $stem, $dup ) && isset( $index[ $dup[1] ] ) ) {
 		$stem = $dup[1];
 	}
-	// Hero sideloads were saved as "<name>-hero" (How It Works served
-	// BD1-2-LS-hero-1920x1200.jpg, a soft upload, instead of its theme twin).
+	// Hero sideloads were saved as "<name>-hero".
 	if ( ! isset( $index[ $stem ] ) && preg_match( '/^(.+)-hero$/', $stem, $hero ) && isset( $index[ $hero[1] ] ) ) {
 		$stem = $hero[1];
 	}
@@ -179,12 +130,6 @@ function restwell_theme_twin_url( $url ) {
 	return $cache[ $url ];
 }
 
-/**
- * srcset for any theme or Media Library image URL, or ''.
- *
- * @param string $url Image URL.
- * @return string
- */
 function restwell_image_srcset( $url ) {
 	$url = (string) $url;
 	if ( '' === $url ) {
@@ -209,16 +154,7 @@ function restwell_image_srcset( $url ) {
 	return '';
 }
 
-/**
- * Default sizes for an image the template gave no sizes for.
- *
- * Heroes (fetchpriority high) span the viewport. Everything else lets
- * browsers that support sizes="auto" use the laid-out width, and falls back to
- * full width on phones and the image's own width attribute above that.
- *
- * @param WP_HTML_Tag_Processor $img Processor positioned on an <img>.
- * @return string
- */
+/** Heroes span the viewport; others use sizes="auto" with a fallback. */
 function restwell_default_image_sizes( $img ) {
 	if ( 'high' === $img->get_attribute( 'fetchpriority' ) ) {
 		return '100vw';
@@ -229,12 +165,6 @@ function restwell_default_image_sizes( $img ) {
 	return $auto . '(max-width: 767px) 100vw, ' . $cap;
 }
 
-/**
- * Add srcset/sizes to <img> tags in a block of HTML.
- *
- * @param string $html HTML.
- * @return string
- */
 function restwell_add_srcset_to_html( $html ) {
 	if ( false === stripos( $html, '<img' ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
 		return $html;
@@ -242,8 +172,7 @@ function restwell_add_srcset_to_html( $html ) {
 	$p = new WP_HTML_Tag_Processor( $html );
 	while ( $p->next_tag( 'img' ) ) {
 		$src = $p->get_attribute( 'src' );
-		// Media Library photo with a theme WebP twin: serve the twin, even over
-		// WordPress's own srcset.
+		// A theme twin wins even over WordPress's own srcset.
 		$twin = is_string( $src ) ? restwell_theme_twin_url( $src ) : '';
 		if ( '' !== $twin ) {
 			$p->set_attribute( 'src', $twin );
@@ -273,10 +202,7 @@ function restwell_add_srcset_to_html( $html ) {
 
 add_filter( 'restwell_front_html', 'restwell_add_srcset_to_html' );
 
-/**
- * Buffer front-end HTML pages and pass them through the `restwell_front_html`
- * filter (srcset here; unpublished-guide links in inc/internal-links.php).
- */
+/** Runs the restwell_front_html filter over front-end pages (srcset, unpublished-guide links). */
 function restwell_start_front_html_buffer() {
 	if ( is_admin() || is_feed() || is_embed() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || is_robots() ) {
 		return;

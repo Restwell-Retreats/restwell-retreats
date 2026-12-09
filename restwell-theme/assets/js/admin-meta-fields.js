@@ -1,8 +1,3 @@
-/**
- * Admin meta fields – tab switching, localStorage persistence, and media upload.
- *
- * @package Restwell_Retreats
- */
 ( function () {
 	var wrapper = document.querySelector( '.restwell-meta-fields' );
 	if ( ! wrapper ) return;
@@ -12,11 +7,6 @@
 	var postId  = wrapper.getAttribute( 'data-post-id' ) || '0';
 	var storeKey = 'restwell_tab_' + postId;
 
-	/**
-	 * Activate a specific section by its panel ID.
-	 *
-	 * @param {string} panelId
-	 */
 	function activateTab( panelId ) {
 		tabs.forEach( function ( t ) {
 			t.classList.remove( 'is-active', 'nav-tab-active' );
@@ -34,7 +24,6 @@
 		if ( matchPanel ) matchPanel.classList.add( 'active' );
 	}
 
-	// Restore persisted tab on load.
 	var saved = '';
 	try {
 		saved = localStorage.getItem( storeKey ) || '';
@@ -43,7 +32,6 @@
 		activateTab( saved );
 	}
 
-	// Handle tab clicks.
 	tabs.forEach( function ( tab ) {
 		tab.addEventListener( 'click', function ( e ) {
 			e.preventDefault();
@@ -55,7 +43,6 @@
 		} );
 	} );
 
-	// Media upload buttons.
 	function initMediaButtons() {
 		if ( typeof wp === 'undefined' || ! wp.media ) return;
 		var parsedPostId = postId ? parseInt( postId, 10 ) : null;
@@ -228,10 +215,7 @@
 		window.addEventListener( 'load', tryInit );
 	}
 
-	/**
-	 * Live required-field highlighting (content completeness).
-	 * SEO keyphrase checks refresh after save (they use saved SEO meta).
-	 */
+	/* SEO keyphrase checks refresh after save (they read saved meta). */
 	function fieldValue( key ) {
 		var box = wrapper.querySelector( '[data-field-key="' + key + '"]' );
 		if ( ! box ) return '';

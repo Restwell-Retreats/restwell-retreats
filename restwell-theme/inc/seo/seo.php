@@ -1,9 +1,6 @@
 <?php
 /**
- * SEO: title override, verification tags, canonical/meta, analytics, and JSON-LD.
- *
- * Social OG/Twitter tags live in inc/seo/seo-social-meta.php (priority 5).
- * Modules load in dependency order below.
+ * SEO module loader. Modules load in dependency order below.
  *
  * @package Restwell_Retreats
  */

@@ -1,6 +1,4 @@
-/**
- * WordPress-only overlays on top of shared.css (logo image in .logo, etc.).
- */
+/* WordPress-only overlays on shared.css. */
 
 .logo {
 	display: inline-flex;
@@ -17,10 +15,7 @@
 	object-fit: contain;
 }
 
-/*
- * Header + footer chrome are always on deep teal / dark scrim. The uploaded
- * long logo is dark — flatten to white so it matches.
- */
+/* The uploaded logo is dark; flatten it to white on the teal chrome. */
 .site-header .logo img,
 .site-header .logo .site-logo__img,
 .site-footer .logo img,
@@ -36,18 +31,14 @@
 	}
 }
 
-/* Footer wordmark uses the same image treatment. */
 .site-footer .logo img,
 .site-footer .logo .site-logo__img {
 	height: 2.5rem;
 	max-width: 11rem;
 }
 
-/*
- * Neutralize legacy Tailwind chrome while unported page bodies still load
- * tailwind.css. Concept markup uses .logo / .nav-toggle / .site-header__inner —
- * kill the old sticky white header / Phosphor menu rules that target removed classes.
- */
+/* Neutralise legacy Tailwind header rules while unported pages still load
+   tailwind.css. */
 .site-header.scrolled {
 	box-shadow: none;
 }
@@ -57,7 +48,6 @@
 	display: none !important;
 }
 
-/* Guest guide (OTP + authenticated cards) — concept chrome helpers */
 .gg-banner {
 	margin: 0 0 var(--space-5);
 	padding: var(--space-3) var(--space-4);

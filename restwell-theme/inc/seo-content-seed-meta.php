@@ -1,24 +1,11 @@
 <?php
-/**
- * SEO meta defaults and apply helpers.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Default meta_title, meta_description, and focus_keyphrase by page/post slug (path without slashes).
- * Titles are human-shaped (40–60 characters). Focus keyphrases are write-toward phrases
- * for admin scoring and are not required to appear verbatim in the title.
- *
- * @return array<string, array{meta_title:string, meta_description:string, focus_keyphrase:string}>
- */
+/** Focus keyphrases are for admin scoring and needn't appear verbatim in the title. */
 function restwell_get_seo_meta_defaults_by_slug() {
 	$name = get_bloginfo( 'name' );
-	// Defaults: 40–60 char human titles. Focus keyphrases stay as write-toward phrases.
 	return array(
 		'how-it-works'          => array(
 			'meta_title'       => 'Booking a stay, from first email to front door',
@@ -198,12 +185,6 @@ function restwell_get_seo_meta_defaults_by_slug() {
 	);
 }
 
-/**
- * SEO defaults for a page ID (by slug, with front page / posts page fallbacks).
- *
- * @param int $post_id Post ID.
- * @return array{meta_title: string, meta_description: string, focus_keyphrase: string}
- */
 function restwell_get_seo_default_meta_for_post_id( $post_id ) {
 	$post_id = absint( $post_id );
 	$empty   = array(
@@ -239,11 +220,7 @@ function restwell_get_seo_default_meta_for_post_id( $post_id ) {
 	return $empty;
 }
 
-/**
- * Apply SEO meta to pages and seeded blog posts when keys are empty (idempotent).
- *
- * @param bool $force Overwrite existing meta_title, meta_description, and focus_keyphrase.
- */
+/** Fills only empty keys unless $force. */
 function restwell_apply_seo_meta_to_pages( $force = false ) {
 	$map = restwell_get_seo_meta_defaults_by_slug();
 

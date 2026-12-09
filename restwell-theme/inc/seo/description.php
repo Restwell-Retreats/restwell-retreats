@@ -22,11 +22,6 @@ function restwell_output_meta_description_tag() {
 }
 add_action( 'wp_head', 'restwell_output_meta_description_tag', 0 );
 
-/**
- * Resolve meta description for the current request.
- *
- * @return string
- */
 function restwell_get_meta_description_for_request() {
 	if ( is_singular() && is_page_template( 'page-guest-guide.php' ) ) {
 		return '';

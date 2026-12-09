@@ -1,7 +1,3 @@
-/**
- * Availability board: month pager (two months wide, one on phones), stay
- * selection drawn as one continuous band, guide total, and the enquiry dialog.
- */
 (function () {
 	'use strict';
 
@@ -169,7 +165,7 @@
 			return long + ' ' + dt.getDate() + ' ' + monthLabel(dt.getFullYear(), dt.getMonth());
 		}
 
-		/* Build one month in the same markup the template renders. */
+		/* Same markup the template renders. */
 		function buildMonth(y, m0) {
 			var daysIn = new Date(y, m0 + 1, 0).getDate();
 			var lead = (new Date(y, m0, 1).getDay() + 6) % 7; /* Mon = 0 */
@@ -297,7 +293,6 @@
 			return !!(startIso && !endIso && iso > startIso && !rangeTouchesBooked(startIso, addDays(iso, -1)));
 		}
 
-		/* One tab stop inside the board; arrow keys move between nights. */
 		function syncTabStop(preferIso) {
 			var buttons = visibleButtons();
 			var current = root.querySelector('button.availability__cell[tabindex="0"]');
@@ -350,7 +345,6 @@
 			});
 		}
 
-		/* Round the band wherever it starts, ends, or wraps onto a new week row. */
 		function capBand() {
 			root.querySelectorAll('.availability__day.is-hope').forEach(function (td) {
 				var prev = td.previousElementSibling;
@@ -373,7 +367,6 @@
 			clearHope();
 			root.classList.remove('is-previewing');
 			markHope(iso, 'is-hope-start');
-			/* Arrival alone is just the coin: no band until a leaving day exists. */
 			var td = dayCell(iso);
 			if (td) td.classList.add('is-hope-solo');
 		}
@@ -388,7 +381,6 @@
 			capBand();
 		}
 
-		/* Repaint after a lazily built month joins the board. */
 		function repaint() {
 			if (startIso && endIso) {
 				paintStay(startIso, endIso, false);
@@ -426,7 +418,6 @@
 			return bucket.count + ' ' + season + kind + ' ' + (bucket.count === 1 ? 'night' : 'nights');
 		}
 
-		/* Breakdown rows only when the stay mixes rates (data-rate per night). */
 		function fillBreakdown(nights, quote) {
 			if (!breakdown) return;
 			breakdown.textContent = '';
@@ -571,8 +562,6 @@
 			paintStay(startIso, lastNight, true);
 		}
 
-		/* Tapping a chosen day again undoes it: the leaving day drops back to
-		   "pick your leaving day"; the arrival day clears the whole stay. */
 		function undoPick(iso) {
 			if (startIso && iso === startIso) {
 				clearStay();
@@ -681,7 +670,6 @@
 			});
 		}
 
-		/* Lets CSS park the back-to-top button while the booking bar is on screen. */
 		if ('IntersectionObserver' in window) {
 			new IntersectionObserver(function (entries) {
 				document.body.classList.toggle('availability-in-view', entries[0].isIntersecting);

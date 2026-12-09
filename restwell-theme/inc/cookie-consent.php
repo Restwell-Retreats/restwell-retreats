@@ -1,9 +1,5 @@
 <?php
-/**
- * First-party cookie consent (PECR): banner, preference cookie, script enqueue.
- *
- * @package Restwell_Retreats
- */
+/** First-party cookie consent (PECR). */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -11,23 +7,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 const RESTWELL_COOKIE_CONSENT_NAME    = 'restwell_cookie_consent';
 const RESTWELL_COOKIE_CONSENT_VERSION = 1;
-const RESTWELL_COOKIE_CONSENT_MAX_AGE = 15552000; // 180 days.
+const RESTWELL_COOKIE_CONSENT_MAX_AGE = 15552000;
 
-/**
- * Whether analytics should wait for the first-party cookie banner.
- *
- * @return bool
- */
 function restwell_cookie_consent_is_gated(): bool {
 	return function_exists( 'restwell_get_analytics_load_mode' )
 		&& 'consent_gated' === restwell_get_analytics_load_mode();
 }
 
-/**
- * Parsed first-party consent cookie, or null when unset / invalid.
- *
- * @return array{v: int, analytics: bool}|null
- */
 function restwell_get_cookie_consent_choice(): ?array {
 	if ( ! isset( $_COOKIE[ RESTWELL_COOKIE_CONSENT_NAME ] ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 		return null;
@@ -46,18 +32,10 @@ function restwell_get_cookie_consent_choice(): ?array {
 	);
 }
 
-/**
- * Whether the visitor has already recorded a cookie choice.
- *
- * @return bool
- */
 function restwell_cookie_consent_has_choice(): bool {
 	return null !== restwell_get_cookie_consent_choice();
 }
 
-/**
- * Enqueue cookie-banner script on the public front end when consent-gated.
- */
 function restwell_enqueue_cookie_consent_script(): void {
 	if ( is_admin() || ! restwell_cookie_consent_is_gated() ) {
 		return;
@@ -82,14 +60,7 @@ function restwell_enqueue_cookie_consent_script(): void {
 }
 add_action( 'wp_enqueue_scripts', 'restwell_enqueue_cookie_consent_script', 20 );
 
-/**
- * Defer cookie-consent.js (same pattern as shared/main).
- *
- * @param string $tag    Script HTML.
- * @param string $handle Handle.
- * @param string $src    Src (unused).
- * @return string
- */
+/** Same defer pattern as shared/main. */
 function restwell_defer_cookie_consent_script( $tag, $handle, $src ) {
 	unset( $src );
 	if ( 'restwell-cookie-consent' !== $handle ) {

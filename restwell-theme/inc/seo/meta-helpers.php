@@ -9,51 +9,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Access statement PDF URL from CRM settings (empty string if not set).
- *
- * @return string Sanitise with esc_url() when printing in HTML attributes.
- */
 function restwell_get_access_statement_url() {
 	return (string) get_option( 'restwell_access_statement_url', '' );
 }
 
-/**
- * Schema.org name for Restwell entities. Never use get_bloginfo('name') here —
- * WP site title can be a short lockup that is wrong for LodgingBusiness.
- *
- * @return string
- */
+// Never get_bloginfo('name'): the site title can be a short lockup.
 function restwell_get_schema_brand_name() {
 	return 'Restwell Retreats';
 }
 
-/**
- * Public phone as shown in templates (spaces allowed).
- *
- * @return string
- */
 function restwell_get_public_phone_number() {
 	$phone = trim( (string) get_option( 'restwell_phone_number', '' ) );
 	return '' !== $phone ? $phone : '01622 809881';
 }
 
-/**
- * Public phone as digits only (schema telephone / tel: href).
- *
- * @return string
- */
 function restwell_get_public_phone_tel() {
 	$digits = preg_replace( '/\D+/', '', restwell_get_public_phone_number() );
 	return ( is_string( $digits ) && '' !== $digits ) ? $digits : '01622809881';
 }
 
-/**
- * Add configured social profile URLs to a schema.org entity as `sameAs`.
- *
- * @param array<string, mixed> $entity JSON-LD object.
- * @return array<string, mixed>
- */
 function restwell_jsonld_with_same_as( array $entity ) {
 	if ( function_exists( 'restwell_get_social_same_as_list' ) ) {
 		$same = restwell_get_social_same_as_list();
@@ -64,16 +38,6 @@ function restwell_jsonld_with_same_as( array $entity ) {
 	return $entity;
 }
 
-// ---------------------------------------------------------------------------
-// 1. Title tag override
-// ---------------------------------------------------------------------------
-
-/**
- * Strip legacy branding suffixes from SEO title values.
- *
- * @param string $title Raw title value.
- * @return string
- */
 function restwell_sanitize_seo_title_text( $title ) {
 	$title = trim( (string) $title );
 	if ( $title === '' ) {
@@ -85,13 +49,6 @@ function restwell_sanitize_seo_title_text( $title ) {
 	return trim( $title );
 }
 
-/**
- * Whether a document title already includes the site brand (avoid appending again).
- *
- * @param string $title Title part.
- * @param string $site  Blog name.
- * @return bool
- */
 function restwell_title_already_includes_site_brand( $title, $site ) {
 	$title = trim( (string) $title );
 	$site  = trim( (string) $site );
@@ -109,12 +66,6 @@ function restwell_title_already_includes_site_brand( $title, $site ) {
 	return false;
 }
 
-/**
- * Collapse whitespace and trim punctuation for head tags.
- *
- * @param string $text Raw text.
- * @return string
- */
 function restwell_normalize_meta_text( $text ) {
 	$text = wp_strip_all_tags( (string) $text );
 	$text = html_entity_decode( $text, ENT_QUOTES, 'UTF-8' );
@@ -124,13 +75,6 @@ function restwell_normalize_meta_text( $text ) {
 	return trim( $text, " \t\n\r\0\x0B,;-" );
 }
 
-/**
- * Trim text to a sensible length without cutting words.
- *
- * @param string $text       Raw text.
- * @param int    $max_length Maximum length.
- * @return string
- */
 function restwell_trim_meta_text( $text, $max_length = 160 ) {
 	$text       = restwell_normalize_meta_text( $text );
 	$max_length = absint( $max_length );
@@ -166,12 +110,6 @@ function restwell_trim_meta_text( $text, $max_length = 160 ) {
 	return $edge( $trimmed ) . '…';
 }
 
-/**
- * Build a concise title in "Primary | Site" format.
- *
- * @param string $primary Primary title phrase.
- * @return string
- */
 function restwell_build_meta_title( $primary ) {
 	$site    = restwell_get_schema_brand_name();
 	$primary = restwell_trim_meta_text( $primary, 56 );
@@ -192,11 +130,6 @@ function restwell_build_meta_title( $primary ) {
 	return restwell_trim_meta_text( $primary, $max_primary ) . ' | ' . $site;
 }
 
-/**
- * Build a request-level fallback title for non-singular views.
- *
- * @return string
- */
 function restwell_get_request_level_title_fallback() {
 	if ( is_404() ) {
 		return restwell_build_meta_title( __( 'Page not found', 'restwell-retreats' ) );
@@ -271,12 +204,6 @@ function restwell_get_request_level_title_fallback() {
 	return restwell_build_meta_title( get_bloginfo( 'description' ) );
 }
 
-/**
- * Allow editors to override the page <title> via the meta_title field.
- *
- * @param array $parts Associative array of title parts.
- * @return array
- */
 function restwell_document_title_parts( $parts ) {
 	$injected = false;
 
@@ -299,7 +226,6 @@ function restwell_document_title_parts( $parts ) {
 	}
 
 	if ( $injected ) {
-		// Custom SEO titles and request-level fallbacks are self-contained.
 		unset( $parts['tagline'], $parts['site'] );
 	}
 
@@ -307,13 +233,6 @@ function restwell_document_title_parts( $parts ) {
 }
 add_filter( 'document_title_parts', 'restwell_document_title_parts' );
 
-// ---------------------------------------------------------------------------
-// 1b. Google Search Console verification
-// ---------------------------------------------------------------------------
-
-/**
- * Output the Google Search Console verification meta tag when the option is set.
- */
 function restwell_output_gsc_verification() {
 	$token = (string) get_option( 'restwell_gsc_verification', '' );
 	if ( $token === '' ) {
@@ -322,11 +241,3 @@ function restwell_output_gsc_verification() {
 	echo '<meta name="google-site-verification" content="' . esc_attr( $token ) . '">' . "\n";
 }
 add_action( 'wp_head', 'restwell_output_gsc_verification', 1 );
-
-// ---------------------------------------------------------------------------
-// 1b-alt. Meta description (all public views)
-// ---------------------------------------------------------------------------
-
-/**
- * Output <meta name="description"> when a value is available.
- */

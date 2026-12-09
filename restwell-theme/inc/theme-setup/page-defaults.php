@@ -1,17 +1,10 @@
 <?php
-/**
- * Theme setup: page registry and default field maps.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 function restwell_get_theme_setup_pages() {
-	// Contact is retired: /contact/ 301s to /enquire/. Do not add it here.
-	// WP demo leftovers (sample-page, hello-world) are also excluded.
+	// Contact is retired (/contact/ 301s to /enquire/); do not add it here.
 	return array(
 		'Home'               => 'home',
 		'The Property'       => 'the-property',
@@ -33,11 +26,6 @@ function restwell_get_theme_setup_pages() {
 	);
 }
 
-/**
- * Page title => PHP template file for Theme Setup and missing-page ensure.
- *
- * @return array<string, string>
- */
 function restwell_get_theme_setup_page_templates() {
 	return array(
 		'The Property'           => 'template-property.php',
@@ -58,9 +46,6 @@ function restwell_get_theme_setup_page_templates() {
 	);
 }
 
-/**
- * Default meta values for the front page (Home).
- */
 function restwell_get_theme_setup_defaults() {
 	$defaults = array(
 		'hero_eyebrow'             => 'Restwell Retreats',
@@ -191,11 +176,6 @@ function restwell_get_theme_setup_defaults() {
 	return $defaults;
 }
 
-/**
- * Default meta for the Property page.
- *
- * @return array<string, mixed>
- */
 function restwell_get_property_page_defaults() {
 	return array(
 		'prop_address_street'   => '101 Russell Drive',
@@ -391,9 +371,6 @@ function restwell_get_property_page_defaults() {
 	);
 }
 
-/**
- * Default meta for the How It Works page.
- */
 function restwell_get_how_it_works_page_defaults() {
 	$defaults = array(
 		'hiw_label'   => 'How it works',
@@ -461,9 +438,6 @@ function restwell_get_how_it_works_page_defaults() {
 	return $defaults;
 }
 
-/**
- * Default meta for the Accessibility page.
- */
 function restwell_get_accessibility_page_defaults() {
 	return array(
 		'acc_label'   => 'Accessibility',
@@ -512,9 +486,6 @@ function restwell_get_accessibility_page_defaults() {
 	);
 }
 
-/**
- * Default meta for the FAQ page.
- */
 function restwell_get_faq_page_defaults() {
 	$defaults = array(
 		'faq_label'        => 'FAQ',
@@ -543,9 +514,6 @@ function restwell_get_faq_page_defaults() {
 	return $defaults;
 }
 
-/**
- * Default meta for the Enquire page.
- */
 function restwell_get_enquire_page_defaults() {
 	return array(
 		'enq_label'   => 'Get in touch',
@@ -563,9 +531,6 @@ function restwell_get_enquire_page_defaults() {
 	);
 }
 
-/**
- * Default meta for the Pricing page.
- */
 function restwell_get_pricing_page_defaults() {
 	$faq_defaults = function_exists( 'restwell_get_pricing_faq_defaults' )
 		? restwell_get_pricing_faq_defaults()
@@ -609,9 +574,6 @@ function restwell_get_pricing_page_defaults() {
 	return $defaults;
 }
 
-/**
- * Default meta for the Resources / Funding & Support page.
- */
 function restwell_get_resources_page_defaults() {
 	return array(
 		'res_label'   => 'Funding & support',
@@ -637,9 +599,6 @@ function restwell_get_resources_page_defaults() {
 	);
 }
 
-/**
- * Default meta for the Guest Guide page.
- */
 function restwell_get_guest_guide_page_defaults() {
 	$check_in  = 'from 15:00';
 	$check_out = 'by 11:00';
@@ -659,9 +618,6 @@ function restwell_get_guest_guide_page_defaults() {
 	);
 }
 
-/**
- * Default meta for the Who It's For page.
- */
 function restwell_get_who_its_for_page_defaults() {
 	return array(
 		'wif_label'         => 'Who it is for',
@@ -720,11 +676,7 @@ function restwell_get_who_its_for_page_defaults() {
 	);
 }
 
-/**
- * Default meta for the Whitstable Guide page.
- */
 function restwell_get_whitstable_guide_page_defaults() {
-	// What's on event slots start empty (inc/whats-on.php).
 	$events = function_exists( 'restwell_whats_on_default_values' ) ? restwell_whats_on_default_values() : array();
 	return array(
 		'wg_label'         => 'Whitstable & Kent coast',
@@ -762,11 +714,6 @@ function restwell_get_whitstable_guide_page_defaults() {
 	) + $events;
 }
 
-/**
- * Default meta for the Optional care page.
- *
- * @return array<string, mixed>
- */
 function restwell_get_care_page_defaults() {
 	return array(
 		'care_label'   => 'Optional care',
@@ -826,11 +773,6 @@ function restwell_get_care_page_defaults() {
 	);
 }
 
-/**
- * Default meta for the Our Story page.
- *
- * @return array<string, mixed>
- */
 function restwell_get_our_story_page_defaults() {
 	return array(
 		'story_label'   => 'Our story',
@@ -890,7 +832,3 @@ function restwell_get_our_story_page_defaults() {
 		'story_cta_secondary_url'   => '/the-property/',
 	);
 }
-
-/**
- * Add Theme Setup under Appearance.
- */

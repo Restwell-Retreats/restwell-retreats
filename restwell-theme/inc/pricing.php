@@ -1,36 +1,10 @@
 <?php
-/**
- * Pricing data helper: single source of truth for bungalow rates, peak dates,
- * deposit rules, and Continuity of Care Services guide rates.
- *
- * Consumed by template-pricing.php, LodgingBusiness JSON-LD, and (later) Job 12 calculator.
- *
- * @package Restwell_Retreats
- */
+/** Single source for rates, peak dates, deposit rules and care guide rates. */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Seasonal bungalow rates, peak date ranges, deposit rules, and care guide rates.
- *
- * @return array{
- *   currency: string,
- *   currency_symbol: string,
- *   deposit_percent: int,
- *   balance_due_days_before: int,
- *   minimum_nights: int,
- *   security_deposit: bool,
- *   cleaning_fee: bool,
- *   check_in: string,
- *   check_out: string,
- *   seasons: array<string, array{label: string, full_week: int, midweek_night: int, weekend_night: int}>,
- *   peak_ranges: array<int, array{start: string, end: string, label: string, label_short?: string}>,
- *   care: array<string, mixed>,
- *   price_range_schema: string
- * }
- */
 function restwell_get_pricing(): array {
 	$seasons = array(
 		'off_peak' => array(
@@ -94,7 +68,7 @@ function restwell_get_pricing(): array {
 
 	$care = array(
 		'provider'     => 'Continuity of Care Services',
-		// Rate figures per Continuity of Care Services fee sheet, effective 1 Sept 2026 – 31 Aug 2027.
+		// Figures from the Continuity fee sheet; update valid_* with them.
 		'valid_from'   => '2026-09-01',
 		'valid_to'     => '2027-08-31',
 		'valid_label'  => '1 September 2027',
@@ -199,36 +173,16 @@ function restwell_get_pricing(): array {
 		'price_range_schema'       => $price_range,
 	);
 
-	/**
-	 * Filter the pricing data array.
-	 *
-	 * @param array $data Pricing data.
-	 */
 	return apply_filters( 'restwell_pricing', $data );
 }
 
-/**
- * Shared payment and arrival timeline (Pricing page + Terms).
- *
- * Balance due is the verified one-week rule (balance_due_days_before = 7).
- * Both surfaces must read from this helper so the copy cannot drift.
- *
- * @return array{
- *   deposit_percent: int,
- *   balance_due_days_before: int,
- *   balance_due_clause: string,
- *   balance_due_clause_you: string,
- *   check_in: string,
- *   check_out: string
- * }
- */
+/** Pricing and Terms both read this, so the payment copy cannot drift. */
 function restwell_get_payment_timeline(): array {
 	$pricing = restwell_get_pricing();
 
 	return array(
 		'deposit_percent'         => isset( $pricing['deposit_percent'] ) ? (int) $pricing['deposit_percent'] : 50,
 		'balance_due_days_before' => isset( $pricing['balance_due_days_before'] ) ? (int) $pricing['balance_due_days_before'] : 7,
-		// Canonical phrases for the 7-day rule (British English).
 		'balance_due_clause'      => __( 'no later than one week before arrival', 'restwell-retreats' ),
 		'balance_due_clause_you'  => __( 'no later than one week before you arrive', 'restwell-retreats' ),
 		'check_in'                => isset( $pricing['check_in'] ) ? (string) $pricing['check_in'] : '15:00',
@@ -236,11 +190,6 @@ function restwell_get_payment_timeline(): array {
 	);
 }
 
-/**
- * Terms & Conditions Payment section paragraph (HTML-safe plain text).
- *
- * @return string Escaped paragraph body without wrapping <p> tags.
- */
 function restwell_get_terms_payment_paragraph(): string {
 	$t = restwell_get_payment_timeline();
 
@@ -252,13 +201,6 @@ function restwell_get_terms_payment_paragraph(): string {
 	);
 }
 
-/**
- * Format a pound amount for on-page display (British grouping).
- *
- * @param int|float   $amount   Amount in pounds.
- * @param int|null    $decimals Force decimal places (e.g. 2 for quoted rates); null trims whole pounds.
- * @return string e.g. £1,300 or £34.65.
- */
 function restwell_format_gbp( $amount, ?int $decimals = null ): string {
 	$amount = (float) $amount;
 	if ( null !== $decimals ) {
@@ -270,12 +212,6 @@ function restwell_format_gbp( $amount, ?int $decimals = null ): string {
 	return '£' . number_format_i18n( $amount, 2 );
 }
 
-/**
- * Whether a Y-m-d night is a weekend night (Friday–Sunday).
- *
- * @param string $ymd Date string Y-m-d.
- * @return bool
- */
 function restwell_is_weekend_night( string $ymd ): bool {
 	$ymd = trim( $ymd );
 	$dt  = DateTimeImmutable::createFromFormat( 'Y-m-d', $ymd );
@@ -285,12 +221,6 @@ function restwell_is_weekend_night( string $ymd ): bool {
 	return (int) $dt->format( 'N' ) >= 5;
 }
 
-/**
- * Published nightly bungalow rate for one overnight date.
- *
- * @param string $ymd Date string Y-m-d.
- * @return int Pounds. Zero when the date is invalid.
- */
 function restwell_night_rate_gbp( string $ymd ): int {
 	$ymd = trim( $ymd );
 	if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $ymd ) ) {
@@ -305,15 +235,7 @@ function restwell_night_rate_gbp( string $ymd ): int {
 	return (int) $pricing['seasons'][ $season ][ $field ];
 }
 
-/**
- * Guide bungalow total for overnight dates.
- *
- * A contiguous stretch of 7/14/… nights in a single season uses the published
- * week rate. Mixed peak/off-peak stretches stay on the nightly sum.
- *
- * @param string[] $nights Y-m-d overnight dates.
- * @return array{nights:int,total:int,weekly:bool}
- */
+/** A run of whole weeks in one season uses the week rate; mixed-season runs stay on the nightly sum. */
 function restwell_guide_stay_total( array $nights ): array {
 	$unique = array();
 	foreach ( $nights as $iso ) {
@@ -379,12 +301,6 @@ function restwell_guide_stay_total( array $nights ): array {
 	);
 }
 
-/**
- * Whether a Y-m-d date falls in a peak season range.
- *
- * @param string $ymd Date string Y-m-d.
- * @return bool
- */
 function restwell_is_peak_date( string $ymd ): bool {
 	$ymd = trim( $ymd );
 	if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $ymd ) ) {
@@ -399,21 +315,11 @@ function restwell_is_peak_date( string $ymd ): bool {
 	return false;
 }
 
-/**
- * Schema.org priceRange string from restwell_get_pricing().
- *
- * @return string
- */
 function restwell_get_pricing_price_range(): string {
 	$pricing = restwell_get_pricing();
 	return isset( $pricing['price_range_schema'] ) ? (string) $pricing['price_range_schema'] : '';
 }
 
-/**
- * Human-readable peak season date list (for the rates intro copy).
- *
- * @return string Comma-separated labels ending with "and …".
- */
 function restwell_get_peak_season_labels_sentence(): string {
 	$pricing = restwell_get_pricing();
 	$labels  = array();
@@ -431,12 +337,6 @@ function restwell_get_peak_season_labels_sentence(): string {
 	return implode( ', ', $labels ) . ', and ' . $last;
 }
 
-/**
- * Peak ranges formatted for the Pricing page list (short name + date range),
- * with the year each range starts in so the page can group them.
- *
- * @return array<int, array{label: string, range: string, year: string}>
- */
 function restwell_get_peak_ranges_display(): array {
 	$ranges = array();
 	foreach ( restwell_get_pricing()['peak_ranges'] as $range ) {
@@ -450,13 +350,6 @@ function restwell_get_peak_ranges_display(): array {
 	return $ranges;
 }
 
-/**
- * Format a Y-m-d start/end pair as "22 Jul – 1 Sep 2026" style range text.
- *
- * @param string $start Start date (Y-m-d).
- * @param string $end   End date (Y-m-d).
- * @return string
- */
 function restwell_format_peak_date_range( string $start, string $end ): string {
 	$s = DateTimeImmutable::createFromFormat( 'Y-m-d', $start );
 	$e = DateTimeImmutable::createFromFormat( 'Y-m-d', $end );
@@ -464,27 +357,16 @@ function restwell_format_peak_date_range( string $start, string $end ): string {
 		return trim( $start . ' to ' . $end );
 	}
 
-	// "15 – 21 Feb 2027" within one month.
 	if ( $s->format( 'Y-m' ) === $e->format( 'Y-m' ) ) {
 		return $s->format( 'j' ) . ' – ' . $e->format( 'j M Y' );
 	}
-	// Same year across months: "26 Oct – 1 Nov 2026".
 	if ( $s->format( 'Y' ) === $e->format( 'Y' ) ) {
 		return $s->format( 'j M' ) . ' – ' . $e->format( 'j M Y' );
 	}
-	// Crossing years: show the year on both dates ("21 Dec 2026 – 3 Jan 2027").
 	return $s->format( 'j M Y' ) . ' – ' . $e->format( 'j M Y' );
 }
 
-/**
- * Default FAQ pairs for the Pricing page (visible accordion + FAQPage JSON-LD).
- *
- * Seeds the pricing_faq_{N}_q/_a fields; the page renders those fields, so
- * these only show on a site that has none saved. Copy record:
- * copy-overwrites/pricing.md.
- *
- * @return array<int, array{q: string, a: string, cat: string}>
- */
+/** Seeds only: the page renders the saved pricing_faq_* fields. */
 function restwell_get_pricing_faq_defaults(): array {
 	return array(
 		array(

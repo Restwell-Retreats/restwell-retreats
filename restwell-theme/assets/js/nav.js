@@ -1,6 +1,3 @@
-/**
- * Restwell Retreats — in-page nav (vanilla JS, no bundler).
- */
 (function () {
 	'use strict';
 
@@ -22,16 +19,8 @@
 		}
 	}
 
-	/**
-	 * Back-to-top button. Shows once the visitor has scrolled past one
-	 * viewport height and returns them to the top on click or Enter/Space.
-	 * Long pages (Accessibility, Pricing) benefit most on mobile, where
-	 * re-scrolling to the nav or enquiry link is slow and error-prone.
-	 *
-	 * It only appears while the visitor is scrolling back up, and never while
-	 * the footer is on screen: floating over the page as they read down, it
-	 * covered testimonial text and the copyright line on phones (audit I27).
-	 */
+	/* Shown only while scrolling back up and never over the footer, where it
+	   covered text on phones. */
 	function initScrollToTop() {
 		var btn = document.querySelector('[data-scroll-top]');
 		if (!btn) {
@@ -88,23 +77,8 @@
 			window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
 		});
 	}
-	/**
-	 * Sticky section jump-nav: scroll-spy active-link highlight + horizontal
-	 * scroll affordance for the nav track. Shared by the "Who It's For" persona
-	 * nav and the property page section nav — behaviour is identical, only the
-	 * selectors and BEM class prefix differ.
-	 *
-	 * @param {Object} config
-	 * @param {string} config.rootSelector Page wrapper selector.
-	 * @param {string} config.navSelector  Nav element selector, scoped to root.
-	 * @param {string} config.anchorAttr   Link data-attribute holding the target section id.
-	 * @param {string} config.classPrefix  BEM block name for the nav (e.g. 'prop-page-nav').
-	 * @param {string} [config.hintId]     Id of the "scroll for more" hint element, if any.
-	 * @return {{root: Element, nav: Element, links: NodeList, sections: Array}|null}
-	 *   Null when the nav isn't present on this page; otherwise the resolved
-	 *   elements so callers can layer extra behaviour (e.g. accordion cards)
-	 *   on top of the shared scroll-spy.
-	 */
+	/* Shared by the Who It's For and property page jump navs. Returns null
+	   when the nav isn't on the page. */
 	function initSectionJumpNav(config) {
 		var root = document.querySelector(config.rootSelector);
 		if (!root) {
@@ -238,10 +212,6 @@
 
 		return { root: root, nav: nav, links: links, sections: sections };
 	}
-	/**
-	 * Who It's For: highlight jump-nav link for the section nearest the upper
-	 * viewport, plus exclusive-accordion persona cards and hash deep-linking.
-	 */
 	function initWifPersonaNav() {
 		var navState = initSectionJumpNav({
 			rootSelector: '.restwell-wif-page',
@@ -256,7 +226,6 @@
 		var root = navState.root;
 		var personaLinks = navState.links;
 
-		// Close all other persona cards smoothly when one opens (exclusive accordion).
 		var allCards = root.querySelectorAll('details.wif-persona-card');
 
 		function closeCard(card) {
@@ -288,7 +257,6 @@
 			});
 		});
 
-		// Open the <details> card when a persona nav link is clicked.
 		personaLinks.forEach(function (link) {
 			link.addEventListener('click', function () {
 				var id = link.getAttribute('data-wif-anchor') || (link.hash && link.hash.slice(1));
@@ -301,7 +269,6 @@
 				}
 			});
 		});
-		// Open from initial hash or subsequent hash changes.
 		function openDetailsFromHash() {
 			var hash = location.hash.slice(1);
 			if (!hash) {
@@ -315,9 +282,6 @@
 		openDetailsFromHash();
 		window.addEventListener('hashchange', openDetailsFromHash, { passive: true });
 	}
-	/**
-	 * Property page: sticky section jump nav (same interaction model as Who It's For).
-	 */
 	function initPropPageNav() {
 		initSectionJumpNav({
 			rootSelector: '.prop-page',
@@ -327,10 +291,6 @@
 			hintId: 'prop-page-nav-hint'
 		});
 	}
-	/**
-	 * Pricing page: highlight current section in the resources-style TOC
-	 * (mobile pills + desktop rail). Progressive enhancement only.
-	 */
 	function initPricingPageNav() {
 		var root = document.querySelector('.restwell-pricing-page');
 		if (!root) {

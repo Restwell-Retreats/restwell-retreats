@@ -14,9 +14,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once __DIR__ . '/dashboard-panels.php';
 require_once __DIR__ . '/dashboard-settings.php';
 
-/**
- * Render the Restwell CRM dashboard.
- */
 function restwell_crm_dashboard_page() {
 	if ( ! restwell_crm_can_manage() ) {
 		wp_die( esc_html__( 'You do not have permission to access this page.', 'restwell-retreats' ), '', array( 'response' => 403 ) );
@@ -48,9 +45,7 @@ function restwell_crm_dashboard_page() {
 		)
 	);
 
-	// NOTE: LOWER() on both sides prevents index use on email columns; revisit with a normalised
-	// stored column (e.g. email_lower GENERATED ALWAYS AS (LOWER(email)) STORED + index) if this
-	// query appears in the MySQL slow log.
+	// LOWER() on both sides stops index use; add a stored lowercase column if this gets slow.
 	$booked_without_guide = $wpdb->get_results(
 		$wpdb->prepare(
 			"SELECT e.id, e.name, e.email, e.preferred_dates, e.booked_at

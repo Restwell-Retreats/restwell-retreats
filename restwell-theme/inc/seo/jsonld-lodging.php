@@ -9,23 +9,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Canonical URL for the single bookable property in JSON-LD (defaults to homepage).
- *
- * @param int $page_id Page ID for context (e.g. property template page ID), or 0.
- * @return string Absolute URL.
- */
 function restwell_get_single_property_canonical_url( $page_id = 0 ) {
 	$default = trailingslashit( home_url( '/' ) );
 	return apply_filters( 'restwell_single_property_canonical_url', apply_filters( 'restwell_vacation_rental_canonical_url', $default, (int) $page_id ), (int) $page_id );
 }
 
-/**
- * Collect accommodation image URLs from page media fields (LocalBusiness / Service JSON-LD).
- *
- * @param int $page_id Optional page context (property template page ID). If omitted, uses front page.
- * @return array<int, string>
- */
 function restwell_get_accommodation_image_urls( $page_id = 0 ) {
 	$page_id = (int) $page_id;
 	if ( $page_id <= 0 ) {
@@ -78,7 +66,6 @@ function restwell_get_accommodation_image_urls( $page_id = 0 ) {
 
 	$image_urls = array_values( array_unique( array_filter( $image_urls ) ) );
 	if ( ! $image_urls && function_exists( 'restwell_theme_image_url' ) ) {
-		// No photos picked in wp-admin: use the bungalow's own photos.
 		foreach ( array( 'bungalow/EX-1-LS.jpg', 'bungalow/BD2-2-LS.jpg', 'bungalow/WR-1-LS.jpg' ) as $rel ) {
 			$image_urls[] = restwell_theme_image_url( $rel );
 		}
@@ -88,11 +75,6 @@ function restwell_get_accommodation_image_urls( $page_id = 0 ) {
 	return $image_urls;
 }
 
-/**
- * Default accessibility amenity rows for LocalBusiness JSON-LD.
- *
- * @return array<int, array<string, mixed>>
- */
 function restwell_get_default_lodging_amenity_features() {
 	if ( function_exists( 'restwell_get_property_facts_amenity_features' ) ) {
 		return restwell_get_property_facts_amenity_features();
@@ -142,11 +124,6 @@ function restwell_get_default_lodging_amenity_features() {
 	);
 }
 
-/**
- * LodgingBusiness JSON-LD (Whitstable letting location; registered office via Organization entity).
- *
- * @param int $page_id Front page context uses 0 to merge property-page gallery images when available.
- */
 function restwell_output_jsonld_local_business( $page_id = 0 ) {
 	$page_id   = (int) $page_id;
 	$site_name = restwell_get_schema_brand_name();
@@ -156,9 +133,7 @@ function restwell_output_jsonld_local_business( $page_id = 0 ) {
 		? restwell_get_submission_notify_email()
 		: 'hello@restwellretreats.co.uk';
 
-	// Locality only: the bungalow's
-	// street is sent with the booking confirmation, never published. The
-	// postcode is cut to its outward code (CT5), whatever the site-wide field holds.
+	// Locality only: the street goes in the booking confirmation, never published. The postcode is cut to its outward code.
 	$address = array(
 		'@type'           => 'PostalAddress',
 		'addressLocality' => 'Whitstable',
@@ -295,9 +270,6 @@ function restwell_output_jsonld_local_business( $page_id = 0 ) {
 	restwell_print_jsonld( $schema );
 }
 
-/**
- * Service JSON-LD for the accessible holiday let (property template only; no street address).
- */
 function restwell_output_jsonld_accommodation_service() {
 	$pid = get_queried_object_id();
 	if ( ! $pid ) {
@@ -392,8 +364,7 @@ function restwell_output_jsonld_accommodation_service() {
 
 	restwell_print_jsonld( $schema );
 
-	// The bungalow itself. Bedrooms, guest numbers
-	// and amenities belong on an Accommodation, not on the Service above.
+	// Bedrooms, guest numbers and amenities belong on the Accommodation, not the Service.
 	$house = array(
 		'@context'         => 'https://schema.org',
 		'@type'            => 'House',

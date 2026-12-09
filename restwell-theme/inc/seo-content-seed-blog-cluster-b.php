@@ -1,19 +1,8 @@
 <?php
-/**
- * Additional seeded blog post HTML (cluster B: posts 7–12 of 12).
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Accessible eating out near Whitstable.
- *
- * @return string
- */
 function restwell_get_blog_post_accessible_eating_out_whitstable_html() {
 	$blog   = esc_url( home_url( '/blog/' ) );
 	$area   = esc_url( home_url( '/whitstable-area-guide/' ) );
@@ -82,11 +71,6 @@ function restwell_get_blog_post_accessible_eating_out_whitstable_html() {
 <p>Good meals anchor trips. Read the <a href=\"{$blog}\">blog</a> and <a href=\"{$enq}\">tell us</a> if you want Restwell dinner recommendations after check-in.</p>";
 }
 
-/**
- * Changing Places and accessible toilets Kent coast.
- *
- * @return string
- */
 function restwell_get_blog_post_changing_places_kent_coast_html() {
 	$blog   = esc_url( home_url( '/blog/' ) );
 	$beach  = esc_url( home_url( '/accessible-beaches-coastal-walks-kent/' ) );
@@ -153,12 +137,7 @@ function restwell_get_blog_post_changing_places_kent_coast_html() {
 <p>Toilet planning is dignity planning. Continue on the <a href=\"{$blog}\">blog</a> and <a href=\"{$enq}\">ask Restwell</a> about on-property wet-room specs.</p>";
 }
 
-/**
- * The best time to visit Whitstable (Batch F, 26 Oct 2026): busy and quiet
- * times, oyster season and the festival. Event dates are as of 2026.
- *
- * @return string
- */
+/** Event dates need rechecking each year. */
 function restwell_get_blog_post_quieter_whitstable_visit_html() {
 	$area    = esc_url( home_url( '/whitstable-area-guide/' ) );
 	$parking = esc_url( home_url( '/accessible-parking-whitstable-tankerton/' ) );
@@ -227,11 +206,6 @@ function restwell_get_blog_post_quieter_whitstable_visit_html() {
 <p>If you're weighing up dates, <a href=\"{$enquire}\">ask us which weeks are free</a>, and we'll help you choose.</p>";
 }
 
-/**
- * How to read a holiday cottage access statement.
- *
- * @return string
- */
 function restwell_get_blog_post_read_access_statement_html() {
 	$enquire       = esc_url( home_url( '/enquire/' ) );
 	$accessibility = esc_url( home_url( '/accessibility/' ) );
@@ -311,12 +285,7 @@ function restwell_get_blog_post_read_access_statement_html() {
 <p>If you'd like us to check the fit for you, <a href=\"{$enquire}\">send us your chair measurements</a>. We'll tell you honestly whether the bungalow will work for you.</p>";
 }
 
-/**
- * Wheelchair accessible days out in Kent (Batch F, 26 Oct 2026), from each
- * venue’s own access page; the old fatigue-friendly day folds into its planning tips.
- *
- * @return string
- */
+/** The slug is the older fatigue-friendly day guide's, kept so existing links still work. */
 function restwell_get_blog_post_fatigue_friendly_coastal_day_html() {
 	$area    = esc_url( home_url( '/whitstable-area-guide/' ) );
 	$enquire = esc_url( home_url( '/enquire/' ) );

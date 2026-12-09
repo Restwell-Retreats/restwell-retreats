@@ -9,13 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * The organisation's description for JSON-LD: the site tagline, unless it is
- * empty or still the legal-owner line ("from Homely Housing"), which says
- * nothing about the business to a search engine.
- *
- * @return string
- */
+// Skips an empty tagline or the legal-owner line ("from Homely Housing"), which says nothing about the business.
 function restwell_organization_schema_description(): string {
 	$tagline = trim( (string) get_bloginfo( 'description' ) );
 	if ( '' === $tagline || preg_match( '/homely\s+housing/i', $tagline ) ) {
@@ -29,21 +23,11 @@ function restwell_get_organization_schema_id() {
 	return apply_filters( 'restwell_organization_schema_id', $base . '#organization' );
 }
 
-/**
- * Stable @id for LocalBusiness (same brand; postal address aligns with Google Business Profile).
- *
- * @return string Absolute URL with fragment.
- */
 function restwell_get_local_business_schema_id() {
 	$base = trailingslashit( home_url( '/' ) );
 	return apply_filters( 'restwell_local_business_schema_id', $base . '#local-business' );
 }
 
-/**
- * Business postal address parts for JSON-LD (GBP-aligned defaults).
- *
- * @return array{streetAddress: string, addressLocality: string, addressRegion: string, postalCode: string, addressCountry: string}
- */
 function restwell_get_business_postal_address_parts() {
 	$parts = array(
 		'streetAddress'   => (string) get_option( 'restwell_business_street', 'Vinters Business Park' ),
@@ -53,19 +37,9 @@ function restwell_get_business_postal_address_parts() {
 		'addressCountry'  => 'GB',
 	);
 
-	/**
-	 * Filter business postal address used in Organization / LocalBusiness JSON-LD.
-	 *
-	 * @param array{streetAddress: string, addressLocality: string, addressRegion: string, postalCode: string, addressCountry: string} $parts Address parts.
-	 */
 	return apply_filters( 'restwell_business_postal_address_parts', $parts );
 }
 
-/**
- * Geo coordinates for the business address (optional overrides in Theme settings).
- *
- * @return array<string, float>
- */
 function restwell_get_business_geo_coordinates() {
 	$lat = (float) get_option( 'restwell_business_geo_lat', '51.2707' );
 	$lon = (float) get_option( 'restwell_business_geo_lon', '0.5207' );
@@ -77,13 +51,7 @@ function restwell_get_business_geo_coordinates() {
 	);
 }
 
-/**
- * Host Person for JSON-LD. Facts already on Our Story: Victoria Walker owns
- * Restwell; she is Continuity’s CQC registered manager. Restwell is not a
- * registered care provider.
- *
- * @return array<string, mixed>
- */
+// Facts already on Our Story: Victoria Walker owns Restwell and is Continuity's CQC registered manager. Restwell is not a registered care provider.
 function restwell_get_host_person_schema() {
 	$base  = trailingslashit( home_url( '/' ) );
 	$story = function_exists( 'restwell_nav_resolve_page_url' )
@@ -114,11 +82,7 @@ function restwell_get_host_person_schema() {
 	);
 }
 
-/**
- * Build Organization JSON-LD array (business address; no property street).
- *
- * @return array<string, mixed>
- */
+// Business address only; never the property street.
 function restwell_build_jsonld_organization() {
 	$site_name = restwell_get_schema_brand_name();
 	$site_url  = home_url( '/' );
@@ -144,20 +108,11 @@ function restwell_build_jsonld_organization() {
 	return $organization;
 }
 
-/**
- * Output Organization JSON-LD only (front page uses this with WebSite-only block).
- */
 function restwell_output_jsonld_organization_entity() {
 	restwell_print_jsonld( restwell_build_jsonld_organization() );
 }
 
-/**
- * Helper: encode schema array to a JSON-LD <script> block.
- *
- * @param array $schema Schema.org data array.
- */
 function restwell_print_jsonld( $schema ) {
-	// Remove null values to keep output clean
 	$schema = array_filter(
 		$schema,
 		function ( $v ) {
@@ -167,16 +122,9 @@ function restwell_print_jsonld( $schema ) {
 	echo restwell_jsonld_script_tag( $schema ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON, with "</" neutralised.
 }
 
-/**
- * JSON-LD <script> tag as a string (usable inside an output-buffer callback,
- * where echo-and-capture is not allowed).
- *
- * @param array $schema Schema array.
- * @return string
- */
+// Returns a string for use inside output-buffer callbacks, where echo-and-capture is not allowed.
 function restwell_jsonld_script_tag( $schema ) {
-	// Term names and titles arrive HTML-encoded ("Kent &amp; coast"); JSON-LD
-	// wants plain text (audit I15).
+	// Titles arrive HTML-encoded ("Kent &amp; coast"); JSON-LD wants plain text.
 	$schema = restwell_jsonld_decode_entities( $schema );
 	$json   = (string) wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT );
 	// Decoded text could now contain "</script>"; never let a string close the tag.
@@ -184,12 +132,6 @@ function restwell_jsonld_script_tag( $schema ) {
 	return '<script type="application/ld+json">' . "\n" . $json . "\n" . '</script>' . "\n";
 }
 
-/**
- * Decode HTML entities in every string of a schema array.
- *
- * @param mixed $value Schema value.
- * @return mixed
- */
 function restwell_jsonld_decode_entities( $value ) {
 	if ( is_array( $value ) ) {
 		return array_map( 'restwell_jsonld_decode_entities', $value );
@@ -197,22 +139,14 @@ function restwell_jsonld_decode_entities( $value ) {
 	return is_string( $value ) ? html_entity_decode( $value, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) : $value;
 }
 
-/**
- * Back-compat: former VacationRental @id fragment now points at LocalBusiness.
- *
- * @return string Absolute URL with fragment.
- */
+// Back-compat: the old VacationRental @id now points at LocalBusiness.
 function restwell_get_place_schema_id() {
 	return apply_filters( 'restwell_place_schema_id', restwell_get_local_business_schema_id() );
 }
 
-/**
- * WebSite only - used on front page (Organization + LocalBusiness output separately).
- */
 function restwell_output_jsonld_website_only() {
 	$site_name = restwell_get_schema_brand_name();
 	$site_url  = home_url( '/' );
-	// Sitelinks search box: WordPress core search query param `s`.
 	$search_url_template = home_url( '/?s={search_term_string}' );
 
 	$website = array(
@@ -235,9 +169,6 @@ function restwell_output_jsonld_website_only() {
 	restwell_print_jsonld( $website );
 }
 
-/**
- * WebPage JSON-LD on the static front page (freshness: datePublished / dateModified).
- */
 function restwell_output_jsonld_front_page_webpage() {
 	$pid = (int) get_option( 'page_on_front', 0 );
 	if ( $pid <= 0 ) {
@@ -265,9 +196,6 @@ function restwell_output_jsonld_front_page_webpage() {
 	restwell_print_jsonld( $schema );
 }
 
-/**
- * WebSite + Organization - output on interior pages.
- */
 function restwell_output_jsonld_website_organization() {
 	$site_name = restwell_get_schema_brand_name();
 	$site_url  = home_url( '/' );
@@ -285,10 +213,7 @@ function restwell_output_jsonld_website_organization() {
 	restwell_print_jsonld( restwell_build_jsonld_organization() );
 }
 
-/**
- * BreadcrumbList - output on interior singular pages.
- * For single posts: Home > Blog > [primary category] > Post title (category omitted when only Uncategorized).
- */
+// Posts: Home > Blog > primary category > title (category left out when only Uncategorized).
 function restwell_output_jsonld_breadcrumb() {
 	$posts_page_id  = (int) get_option( 'page_for_posts' );
 	$archive_name   = $posts_page_id ? get_the_title( $posts_page_id ) : __( 'Blog', 'restwell-retreats' );
@@ -304,7 +229,6 @@ function restwell_output_jsonld_breadcrumb() {
 	);
 
 	if ( is_home() ) {
-		// Blog index: Home > Blog title (current, no item URL).
 		$items[] = array(
 			'@type'    => 'ListItem',
 			'position' => 2,
@@ -385,7 +309,6 @@ function restwell_output_jsonld_breadcrumb() {
 			'item'     => (string) get_permalink(),
 		);
 	} else {
-		// Default singular page: Home > Page title.
 		$items[] = array(
 			'@type'    => 'ListItem',
 			'position' => 2,
@@ -394,7 +317,6 @@ function restwell_output_jsonld_breadcrumb() {
 		);
 	}
 
-	// Strip empty-string 'name' entries that would create invalid markup.
 	$items = array_filter(
 		$items,
 		static function ( $item ) {
@@ -411,9 +333,6 @@ function restwell_output_jsonld_breadcrumb() {
 	);
 }
 
-/**
- * Article (BlogPosting) - output on single post pages.
- */
 function restwell_output_jsonld_article() {
 	$pid = get_queried_object_id();
 	if ( ! $pid ) {
@@ -442,7 +361,6 @@ function restwell_output_jsonld_article() {
 		list( $image_url ) = restwell_get_post_card_thumb( $pid, 'full' );
 	}
 
-	// Primary category for articleSection.
 	$category = '';
 	if ( function_exists( 'restwell_get_primary_category' ) ) {
 		$category = restwell_get_primary_category( $pid );

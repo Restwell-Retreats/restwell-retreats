@@ -9,11 +9,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Read Mailchimp API key from constant or environment.
- *
- * @return string
- */
 function restwell_mailchimp_api_key(): string {
 	$key = '';
 	if ( defined( 'RESTWELL_MAILCHIMP_API_KEY' ) ) {
@@ -29,11 +24,6 @@ function restwell_mailchimp_api_key(): string {
 	return trim( $key );
 }
 
-/**
- * Return Mailchimp audience/list ID.
- *
- * @return string
- */
 function restwell_mailchimp_audience_id(): string {
 	if ( defined( 'RESTWELL_MAILCHIMP_AUDIENCE_ID' ) ) {
 		return sanitize_text_field( (string) RESTWELL_MAILCHIMP_AUDIENCE_ID );
@@ -41,11 +31,6 @@ function restwell_mailchimp_audience_id(): string {
 	return sanitize_text_field( (string) get_option( 'restwell_mailchimp_audience_id', '' ) );
 }
 
-/**
- * Return Mailchimp API server prefix (example: "us15").
- *
- * @return string
- */
 function restwell_mailchimp_server_prefix(): string {
 	$prefix = '';
 	if ( defined( 'RESTWELL_MAILCHIMP_SERVER_PREFIX' ) ) {
@@ -65,11 +50,6 @@ function restwell_mailchimp_server_prefix(): string {
 	return '';
 }
 
-/**
- * Whether Mailchimp sync is configured.
- *
- * @return bool
- */
 function restwell_mailchimp_is_configured(): bool {
 	return (
 		'' !== restwell_mailchimp_api_key()
@@ -78,24 +58,10 @@ function restwell_mailchimp_is_configured(): bool {
 	);
 }
 
-/**
- * Build member hash from email.
- *
- * @param string $email Email address.
- * @return string
- */
 function restwell_mailchimp_member_hash( string $email ): string {
 	return md5( strtolower( trim( $email ) ) );
 }
 
-/**
- * Send a request to Mailchimp v3 API.
- *
- * @param string     $method HTTP method.
- * @param string     $path   API path beginning with "/".
- * @param array|null $body   Optional request body.
- * @return array<string, mixed>
- */
 function restwell_mailchimp_request( string $method, string $path, ?array $body = null ): array {
 	$api_key = restwell_mailchimp_api_key();
 	$server  = restwell_mailchimp_server_prefix();
@@ -133,16 +99,6 @@ function restwell_mailchimp_request( string $method, string $path, ?array $body 
 	);
 }
 
-/**
- * Add or update a marketing contact in Mailchimp and apply tags.
- *
- * @param string      $email  Email address.
- * @param string      $name   Full name.
- * @param string      $phone  Phone number.
- * @param string      $source Internal source label (e.g. "enquire", "faq").
- * @param string[]    $tags   Tag names to activate.
- * @return bool True when contact upsert succeeded.
- */
 function restwell_mailchimp_upsert_marketing_contact( string $email, string $name = '', string $phone = '', string $source = '', array $tags = array() ): bool {
 	if ( ! is_email( $email ) || ! restwell_mailchimp_is_configured() ) {
 		return false;

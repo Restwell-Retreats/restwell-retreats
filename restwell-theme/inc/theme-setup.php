@@ -1,12 +1,4 @@
 <?php
-/**
- * Theme setup: WP Admin page to create pages and seed front page meta.
- *
- * Loads focused modules in dependency order (no behaviour change).
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }

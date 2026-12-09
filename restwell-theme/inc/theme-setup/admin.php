@@ -1,10 +1,4 @@
 <?php
-/**
- * Theme setup: WP Admin screen and setup result formatting.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -20,9 +14,6 @@ function restwell_theme_setup_admin_menu() {
 }
 add_action( 'admin_menu', 'restwell_theme_setup_admin_menu' );
 
-/**
- * Print long-cache guidance for theme static assets (server/CDN; not set by PHP).
- */
 function restwell_theme_setup_performance_docs_section() {
 	$slug = basename( get_template() );
 	$path = '/wp-content/themes/' . $slug . '/assets/';
@@ -42,9 +33,6 @@ function restwell_theme_setup_performance_docs_section() {
 	<?php
 }
 
-/**
- * Render the Theme Setup admin page and handle POST.
- */
 function restwell_theme_setup_page() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'restwell-retreats' ) );
@@ -53,7 +41,6 @@ function restwell_theme_setup_page() {
 	$message = '';
 	$already_seeded = restwell_theme_setup_is_seeded();
 
-	// Handle form submission.
 	if ( isset( $_POST[ RESTWELL_SETUP_NONCE_NAME ] ) && isset( $_POST['restwell_run_setup'] ) ) {
 		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ RESTWELL_SETUP_NONCE_NAME ] ) ), RESTWELL_SETUP_NONCE_ACTION ) ) {
 			$message = '<div class="notice notice-error"><p>' . esc_html__( 'Security check failed. Please try again.', 'restwell-retreats' ) . '</p></div>';
@@ -123,9 +110,6 @@ function restwell_theme_setup_page() {
 	<?php
 }
 
-/**
- * Check if front page has been seeded (setup already run).
- */
 function restwell_theme_setup_is_seeded() {
 	$page_id = (int) get_option( 'page_on_front', 0 );
 	if ( $page_id < 1 ) {
@@ -134,13 +118,3 @@ function restwell_theme_setup_is_seeded() {
 	return get_post_meta( $page_id, 'restwell_fields_seeded', true ) === '1';
 }
 
-/**
- * Return the URL for a theme logo, preferring the Media Library attachment.
- *
- * Falls back to the bundled file in /assets/images/ when the attachment ID has
- * not yet been stored (i.e. setup hasn't been run) or the attachment is missing.
- *
- * @param string $mod_key          Theme mod key, e.g. 'restwell_logo_long_id'.
- * @param string $fallback_filename Filename inside /assets/images/.
- * @return string Fully-qualified URL.
- */

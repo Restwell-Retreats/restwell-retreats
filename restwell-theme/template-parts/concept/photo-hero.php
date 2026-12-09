@@ -1,9 +1,5 @@
 <?php
 /**
- * Concept photo hero — homepage-style media plane + crumbs + H1 + lede.
- *
- * @package Restwell_Retreats
- *
  * @param array $args {
  *     @type string $heading_id H1 id.
  *     @type string $heading    H1 text.
@@ -13,9 +9,8 @@
  *     @type int    $media_id   Optional attachment ID (0 = resolve from page / stock).
  *     @type string $image_url  Optional absolute image URL override.
  *     @type string $image_alt  Optional alt text override.
- *     @type string $overlay    Optional 'none' to skip the dark scrim. Default
- *                              'heavy' so white type meets contrast on pale photos.
- *     @type string $variant    Optional hero height: 'place' (default mid-height interior), 'full' (homepage-tall).
+ *     @type string $overlay    'none' skips the scrim. Default 'heavy' keeps white type readable on pale photos.
+ *     @type string $variant    'place' (default, mid-height) or 'full' (homepage-tall).
  *     @type int    $post_id    Page ID for Featured/stock resolution (default queried object).
  * }
  */
@@ -65,7 +60,6 @@ if ( $hero_post_id < 1 ) {
 	$hero_post_id = (int) get_queried_object_id();
 }
 
-// Every interior hero carries an eyebrow (audit I25).
 if ( $eyebrow === '' && function_exists( 'restwell_page_hero_default_eyebrow' ) ) {
 	$eyebrow = restwell_page_hero_default_eyebrow( is_singular() ? $hero_post_id : 0 );
 }
@@ -104,12 +98,10 @@ if ( $image_alt === '' ) {
 }
 $hero_class = 'hero';
 if ( 'plain' === $variant ) {
-	// Light sand band, dark text, under a solid header: pages where no photo fits (FAQ).
 	$hero_class .= ' hero--interior hero--plain';
 	$image_url   = '';
 }
 if ( 'place' === $variant ) {
-	// Mid-height coastal/property plane — avoids homepage-tall empty voids on interior pages.
 	$hero_class .= ' hero--interior hero--place';
 }
 if ( 'none' !== $overlay && 'plain' !== $variant ) {

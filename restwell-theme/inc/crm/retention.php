@@ -13,9 +13,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Schedule the daily retention pass.
- */
 function restwell_crm_retention_schedule(): void {
 	if ( wp_next_scheduled( 'restwell_crm_retention_daily' ) ) {
 		return;
@@ -24,17 +21,11 @@ function restwell_crm_retention_schedule(): void {
 }
 add_action( 'init', 'restwell_crm_retention_schedule', 30 );
 
-/**
- * Blank unused care/accessibility notes that have passed their TTL.
- */
 function restwell_crm_run_retention(): void {
 	restwell_crm_purge_unused_health_fields();
 }
 add_action( 'restwell_crm_retention_daily', 'restwell_crm_run_retention' );
 
-/**
- * Blank care/accessibility notes that have passed their shorter TTL.
- */
 function restwell_crm_purge_unused_health_fields(): void {
 	global $wpdb;
 	$table = $wpdb->prefix . RESTWELL_CRM_TABLE;

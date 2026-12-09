@@ -32,7 +32,7 @@ p { margin: 0; }
 
 .as-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* Masthead: colour logo on white (the logo file is the dark version), teal rule below. */
+/* The logo file is the dark version, so the masthead is white. */
 .as-masthead {
   display: flex;
   align-items: flex-end;
@@ -48,7 +48,6 @@ p { margin: 0; }
 h1 { font-size: 23pt; line-height: 1.15; margin-bottom: 3.5mm; }
 .as-lede { font-size: 12pt; line-height: 1.5; color: var(--muted); max-width: 165mm; margin-bottom: 5mm; }
 
-/* Key figures: three big numbers across the top. */
 .as-key { margin-bottom: 4.5mm; }
 .as-key h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .as-key__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0; padding: 0; list-style: none; border: 1px solid var(--rule); border-radius: 2mm; }
@@ -56,17 +55,15 @@ h1 { font-size: 23pt; line-height: 1.15; margin-bottom: 3.5mm; }
 .as-key__list li + li { border-left: 1px solid var(--rule); }
 .as-key__list strong { display: block; font-family: "Lora", Georgia, serif; font-size: 20pt; line-height: 1.1; font-weight: 600; color: var(--teal-deep); margin-bottom: 1mm; }
 
-/* Quick-find: jump links to each section (the PDF is tagged, so they work). */
+/* The PDF is tagged, so the jump links work. */
 .as-find { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1.5mm 4mm; margin: 0 0 5mm; font-size: 10.4pt; color: var(--muted); }
 .as-find__label { font-size: 9pt; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); }
 .as-find__list { display: flex; flex-wrap: wrap; gap: 1mm 4mm; margin: 0; padding: 0; list-style: none; }
 
-/* Callouts */
 .as-note { margin: 0 0 6mm; padding: 4.5mm 6mm; background: var(--sand); border: 1px solid #e6d8bf; border-radius: 2mm; break-inside: avoid; }
 .as-note h2, .as-note h3 { font-size: 12.4pt; margin-bottom: 1mm; }
 .as-note p { color: var(--ink); }
 
-/* Rooms */
 .as-room { margin-top: 9mm; }
 .as-room > h2 { font-size: 16pt; padding-bottom: 2mm; border-bottom: 0.5mm solid var(--teal); margin-bottom: 3mm; }
 .as-room__lede { color: var(--muted); margin-bottom: 5mm; max-width: 165mm; break-inside: avoid; break-after: avoid; page-break-after: avoid; }
@@ -74,7 +71,7 @@ h1 { font-size: 23pt; line-height: 1.15; margin-bottom: 3.5mm; }
 .as-room__lede + .as-item { break-before: avoid; page-break-before: avoid; }
 
 .as-item { margin: 0 0 6mm; }
-/* Cards may break across pages (no dead space), but never strand a header or split a row. */
+/* Cards may break across pages, but never strand a header or split a row. */
 .as-item__head { break-after: avoid; }
 .as-specs thead { display: table-header-group; }
 .as-specs td.as-specs__headcell { padding: 0; border: 0; }
@@ -109,7 +106,6 @@ h1 { font-size: 23pt; line-height: 1.15; margin-bottom: 3.5mm; }
 .as-footer p + p { margin-top: 1mm; }
 .as-footer__small { display: block; margin-top: 1.5mm; font-size: 10pt; }
 
-/* On screen (previewing the print view) keep it readable. */
 @media screen {
   body { max-width: 210mm; margin: 0 auto; padding: 0 15mm 20mm; }
 }

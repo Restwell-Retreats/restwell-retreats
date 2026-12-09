@@ -2,9 +2,6 @@
 /**
  * Social meta output (Open Graph + Twitter Card).
  *
- * Kept in a dedicated include to reduce `inc/seo/seo.php` file size and separate
- * social graph tags from JSON-LD and canonical logic.
- *
  * @package Restwell_Retreats
  */
 
@@ -12,17 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Theme-relative image paths for Open Graph / Featured heroes by page slug.
- *
- * Paths are under assets/images/. Place-led and local-area pages use the new
- * Kent/Whitstable stock JPGs; most product pages use inviting bungalow photos
- * (garden, lounge, bedroom). The access statement uses the wet-room lead so
- * social shares show the kit, not a generic sunset. Our Story shows the
- * finished bungalow itself.
- *
- * @return array<string, string> Slug => path relative to assets/images/.
- */
+// Paths under assets/images/. The access statement uses the wet-room photo so shares show the kit.
 function restwell_get_default_og_stock_filename_map() {
 	return array(
 		'home'                  => 'stock/restwell-whitstable-promenade-golden-hour.jpg',
@@ -46,12 +33,6 @@ function restwell_get_default_og_stock_filename_map() {
 	);
 }
 
-/**
- * Absolute URL for the default OG image for the current request / post.
- *
- * @param int $post_id Queried post ID (0 for non-singular).
- * @return string Absolute image URL or empty string.
- */
 function restwell_get_default_og_image_url_for_request( $post_id = 0 ) {
 	$post_id  = absint( $post_id );
 	$map      = restwell_get_default_og_stock_filename_map();
@@ -80,7 +61,6 @@ function restwell_get_default_og_image_url_for_request( $post_id = 0 ) {
 		return '';
 	}
 
-	// Paths may be stock/foo.jpg or bungalow/foo.jpg (relative to assets/images/).
 	$rel = ltrim( $filename, '/' );
 	if ( false === strpos( $filename, '/' ) ) {
 		$rel = 'stock/' . $rel;
@@ -89,14 +69,10 @@ function restwell_get_default_og_image_url_for_request( $post_id = 0 ) {
 		return '';
 	}
 
-	// Route through the WebP optimisation helper so social crawlers fetch the
-	// same lightweight opt/ variant used on-page, not the raw multi-MB source.
+	// The opt/ WebP, not the multi-MB source.
 	return restwell_theme_image_url( $rel );
 }
 
-/**
- * Output Open Graph and Twitter Card <meta> tags in <head>.
- */
 function restwell_output_social_meta() {
 	if ( is_404() || is_search() || is_page_template( 'page-guest-guide.php' ) || is_page( 'sample-page' ) ) {
 		return;
@@ -104,7 +80,6 @@ function restwell_output_social_meta() {
 
 	$pid = is_singular() ? get_queried_object_id() : 0;
 
-	// Title
 	if ( $pid ) {
 		$title = (string) get_post_meta( $pid, 'meta_title', true );
 		if ( $title === '' ) {
@@ -118,7 +93,6 @@ function restwell_output_social_meta() {
 	}
 	$title = restwell_trim_meta_text( $title, 60 );
 
-	// Description
 	$desc = restwell_get_meta_description_for_request();
 	if ( $pid ) {
 		$desc = (string) get_post_meta( $pid, 'meta_description', true );
@@ -135,7 +109,7 @@ function restwell_output_social_meta() {
 	}
 	$desc = restwell_trim_meta_text( $desc, 160 );
 
-	// URL — match canonical (archives, pagination, meta_canonical) so og:url is not the homepage on non-singular views.
+	// Match the canonical so og:url is not the home page on non-singular views.
 	$url = '';
 	if ( function_exists( 'restwell_get_canonical_url_for_request' ) ) {
 		$url = (string) restwell_get_canonical_url_for_request();
@@ -147,8 +121,7 @@ function restwell_output_social_meta() {
 		$url = home_url( '/' );
 	}
 
-	// Image - accessibility stock (wet room) → og_image_id → featured → template hero → page stock → coastline.
-	// Prefer a social-sized derivative (large) over Media Library masters (often multi-MB).
+	// Prefer a social-sized derivative over multi-MB Media Library masters.
 	$image_url           = '';
 	$image_attachment_id = 0;
 	$pick_social_attachment_url = static function ( $attachment_id ) {
@@ -176,7 +149,6 @@ function restwell_output_social_meta() {
 			$image_url           = $pick_social_attachment_url( $og_img_id );
 			$image_attachment_id = $image_url ? $og_img_id : 0;
 		}
-		// Featured image for pages and posts.
 		if ( ! $image_url ) {
 			$thumb_id = get_post_thumbnail_id( $pid );
 			if ( $thumb_id ) {
@@ -184,12 +156,11 @@ function restwell_output_social_meta() {
 				$image_attachment_id = $image_url ? $thumb_id : 0;
 			}
 		}
-		// Posts without a featured image: their own mapped photo (audit I20).
+		// Posts without a featured image: their own mapped photo.
 		if ( ! $image_url && is_singular( 'post' ) && function_exists( 'restwell_get_post_fallback_image' ) ) {
 			$image_url = restwell_theme_image_url( restwell_get_post_fallback_image( $pid ) );
 		}
 		if ( ! $image_url ) {
-			// Fallback: template hero image meta keys.
 			$hero_keys = function_exists( 'restwell_page_hero_meta_keys_all' )
 				? restwell_page_hero_meta_keys_all()
 				: array( 'hero_media_id', 'prop_hero_image_id' );
@@ -207,8 +178,7 @@ function restwell_output_social_meta() {
 		}
 	}
 
-	// Prefer theme Opt stock when the attachment is only a seeded full-size master
-	// of a known page image (lighter OG payload; same visual).
+	// A seeded full-size master of a known page image: use the lighter theme Opt stock instead.
 	if ( $image_attachment_id > 0 && function_exists( 'restwell_get_default_og_image_url_for_request' ) ) {
 		$mapped = restwell_get_default_og_image_url_for_request( $pid );
 		if ( $mapped !== '' ) {
@@ -216,7 +186,6 @@ function restwell_output_social_meta() {
 			$mapped_path = (string) wp_parse_url( $mapped, PHP_URL_PATH );
 			$map_stem   = pathinfo( $mapped_path, PATHINFO_FILENAME );
 			$file_stem  = pathinfo( $file, PATHINFO_FILENAME );
-			// Strip common WP / seed suffixes for stem compare.
 			$file_stem = preg_replace( '/-(?:scaled|hero|\d{2,4}x\d{2,4})$/', '', (string) $file_stem );
 			$map_stem  = preg_replace( '/-(?:scaled|hero|\d{2,4}x\d{2,4})$/', '', (string) $map_stem );
 			$stems_match = ( $map_stem && $file_stem && 0 === strcasecmp( $map_stem, $file_stem ) );
@@ -231,7 +200,6 @@ function restwell_output_social_meta() {
 		}
 	}
 
-	// Page-keyed theme stock (distinct per surface before the generic coastline).
 	if ( ! $image_url && function_exists( 'restwell_get_default_og_image_url_for_request' ) ) {
 		$mapped = restwell_get_default_og_image_url_for_request( $pid );
 		if ( $mapped !== '' ) {
@@ -239,7 +207,6 @@ function restwell_output_social_meta() {
 		}
 	}
 
-	// Last resort: theme stock coastline (covers unknown pages / Playground gaps).
 	if ( ! $image_url ) {
 			 $image_url = restwell_theme_image_url( 'stock/restwell-whitstable-coastline-panorama.webp' );
 	}
@@ -261,7 +228,6 @@ function restwell_output_social_meta() {
 		$image_alt = $title !== '' ? $title : (string) get_bloginfo( 'name' );
 	}
 
-	// og:type - use saved value if set, otherwise derive from post type.
 	$og_type = $pid ? (string) get_post_meta( $pid, 'meta_og_type', true ) : '';
 	if ( ! in_array( $og_type, array( 'website', 'article' ), true ) ) {
 		$og_type = is_singular( 'post' ) ? 'article' : 'website';

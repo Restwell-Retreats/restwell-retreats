@@ -1,8 +1,6 @@
 <?php
 /**
- * CRM module loader (theme-side).
- *
- * Business logic modules live here and load with the theme.
+ * CRM module loader.
  *
  * @package Restwell_CRM
  */

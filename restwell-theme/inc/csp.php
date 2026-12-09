@@ -1,22 +1,8 @@
 <?php
-/**
- * Content-Security-Policy (Report-Only) for the public front end.
- *
- * Run in report-only for at least a week; watch the browser console and optional
- * report-uri endpoint before enabling enforcement via restwell_enable_csp_enforce.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Per-request CSP nonce (base64). Generated once per request when CSP is active.
- *
- * @return string Empty when CSP report-only is disabled.
- */
 function restwell_get_csp_nonce() {
 	static $nonce = null;
 
@@ -30,11 +16,6 @@ function restwell_get_csp_nonce() {
 	return $nonce;
 }
 
-/**
- * HTML attribute fragment for executable inline scripts (nonce="…").
- *
- * @return string Space-prefixed attribute or empty string.
- */
 function restwell_csp_script_nonce_attr() {
 	$nonce = restwell_get_csp_nonce();
 	if ( '' === $nonce ) {
@@ -43,13 +24,6 @@ function restwell_csp_script_nonce_attr() {
 	return ' nonce="' . esc_attr( $nonce ) . '"';
 }
 
-/**
- * Whether CSP Report-Only should be sent on front-end HTTPS responses.
- *
- * Disable with: add_filter( 'restwell_enable_csp_report_only', '__return_false' );
- *
- * @return bool
- */
 function restwell_csp_report_only_enabled() {
 	if ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
 		return false;
@@ -57,20 +31,15 @@ function restwell_csp_report_only_enabled() {
 	return (bool) apply_filters( 'restwell_enable_csp_report_only', true );
 }
 
-/**
- * Build the CSP directive list (report-only or enforce).
- *
- * @return string[] Directive strings without joining semicolons.
- */
 function restwell_build_csp_directives() {
 	$nonce = restwell_get_csp_nonce();
 	$script_src = array(
 		"'self'",
 		'https://www.googletagmanager.com',
 		'https://tracker.metricool.com',
-		// TikTok Pixel, loaded after consent only when an ID is set (audit I14).
+		// TikTok Pixel, consent-gated.
 		'https://analytics.tiktok.com',
-		// Meta Pixel (fbevents.js), loaded after consent only when an ID is set.
+		// Meta Pixel, consent-gated.
 		'https://connect.facebook.net',
 	);
 	if ( '' !== $nonce ) {
@@ -109,17 +78,9 @@ function restwell_build_csp_directives() {
 		$directives[] = 'report-uri ' . esc_url_raw( trim( $report_uri ) );
 	}
 
-	/**
-	 * Adjust CSP directives before the header is sent.
-	 *
-	 * @param string[] $directives Directive strings.
-	 */
 	return (array) apply_filters( 'restwell_csp_directives', $directives );
 }
 
-/**
- * Whether CSP may be enforced (production HTTPS only, after a clean report-only week).
- */
 function restwell_csp_enforce_allowed() {
 	if ( ! is_ssl() ) {
 		return false;
@@ -130,18 +91,13 @@ function restwell_csp_enforce_allowed() {
 	return (bool) apply_filters( 'restwell_enable_csp_enforce', false );
 }
 
-/**
- * Send Content-Security-Policy-Report-Only (or enforced after a clean week on production HTTPS).
- *
- * Enforce stays off until `restwell_enable_csp_enforce` is true *and* the request
- * is production HTTPS. Local HTTP never sends CSP.
- */
+/** Enforces only when restwell_enable_csp_enforce is true on production HTTPS; local HTTP sends no CSP. */
 function restwell_send_content_security_policy() {
 	if ( ! is_ssl() || ! restwell_csp_report_only_enabled() ) {
 		return;
 	}
 
-	// Ensure nonce exists for this request.
+	// Called for its side effect: creates the nonce before the directives are built.
 	restwell_get_csp_nonce();
 
 	$value       = implode( '; ', restwell_build_csp_directives() );

@@ -1,11 +1,4 @@
-/**
- * First-party cookie consent banner (consent_gated analytics).
- *
- * Event delegation so the script can load before the banner HTML (wp_footer
- * historically sat inside <footer>, above the banner).
- *
- * @package Restwell_Retreats
- */
+/* Delegated, so the script can load before the banner HTML. */
 (function () {
 	'use strict';
 

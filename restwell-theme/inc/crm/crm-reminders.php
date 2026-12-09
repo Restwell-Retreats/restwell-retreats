@@ -1,26 +1,9 @@
 <?php
 /**
- * CRM auto-reminders for stale "new" enquiries.
+ * CRM: hourly email reminders for enquiries left in "new" too long.
  *
- * Why this file exists:
- *   The CRM dashboard relies on someone actually opening it. If an enquiry
- *   lands at 5pm on a Friday and nobody opens wp-admin until Monday, it
- *   silently rots. This module nudges the team by email when an enquiry
- *   has sat in the "new" status for too long, without ever sending more
- *   than one reminder per 24h per enquiry.
- *
- * Behaviour at a glance:
- *   - WP-Cron runs hourly via the `restwell_crm_reminder_check` event.
- *   - For every enquiry where status = 'new' AND submitted >= STALE_HOURS
- *     ago AND we have not reminded in REMINDER_REPEAT_HOURS, we email the
- *     team submission notify inbox (`restwell_get_submission_notify_email()`),
- *     stamp `last_reminder_at`, and append an audit-log note.
- *   - Thresholds are stored as WordPress options (Dashboard → Settings),
- *     then filtered so ops can still override in code without a deploy.
- *   - A `restwell_crm_reminder_dry_run` filter (or the `RESTWELL_CRM_REMINDER_DRY_RUN`
- *     constant) lets us preview matches without sending mail or writing
- *     to the database — useful for validating after a content backfill
- *     or schema change.
+ * At most one reminder per enquiry per repeat window. Thresholds are set in
+ * Restwell → Dashboard → Settings, then filtered.
  *
  * @package Restwell_CRM
  */
@@ -29,59 +12,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * How many hours an enquiry must sit in `status = 'new'` before it counts
- * as stale. 18h is the default: it bridges Friday-evening submits to
- * Monday-morning triage without spamming for "this morning's" enquiries.
- * Override from Restwell → Dashboard → Settings (or the
- * `restwell_crm_reminder_stale_hours` filter).
- */
+// Default. 18h carries Friday-evening enquiries to Monday without nagging about this morning's.
 const RESTWELL_CRM_REMINDER_STALE_HOURS = 18;
 
-/**
- * Minimum gap between two reminders for the same enquiry. 24h is the default
- * so the hourly cron does not re-ping the same row every hour after the
- * stale threshold is crossed. Override from Dashboard → Settings (or the
- * `restwell_crm_reminder_repeat_hours` filter).
- */
+// Default gap between reminders for one enquiry, so the hourly cron does not re-send.
 const RESTWELL_CRM_REMINDER_REPEAT_HOURS = 24;
 
-/**
- * Cron hook name. Kept distinct from `restwell_gg_dispatch_scheduled` so
- * each subsystem can be toggled or rescheduled independently.
- */
 const RESTWELL_CRM_REMINDER_HOOK = 'restwell_crm_reminder_check';
 
-/**
- * Clamp a reminder threshold to 1–168 hours (one hour … one week).
- *
- * @param int $hours Raw hours.
- * @return int
- */
 function restwell_crm_reminder_clamp_hours( int $hours ): int {
 	return max( 1, min( 168, $hours ) );
 }
 
-/**
- * Whether stale-enquiry reminder mail is switched on.
- *
- * Off unless ticked in Restwell → Dashboard → Settings: the team answers
- * enquiries from the shared inbox and rarely moves them out of New in the
- * CRM, so a reminder per enquiry every day is just noise.
- *
- * @return bool
- */
+// Off by default: the team works from the shared inbox, so daily reminders are noise.
 function restwell_crm_reminder_is_enabled(): bool {
 	$stored = get_option( 'restwell_crm_reminder_enabled', '0' );
 	$on     = '0' !== (string) $stored && '' !== (string) $stored && false !== $stored;
 	return (bool) apply_filters( 'restwell_crm_reminder_enabled', $on );
 }
 
-/**
- * Hours a "new" enquiry must wait before the first reminder.
- *
- * @return int
- */
 function restwell_crm_reminder_stale_hours(): int {
 	$stored = get_option( 'restwell_crm_reminder_stale_hours', false );
 	$hours  = ( false === $stored || '' === $stored )
@@ -91,11 +40,6 @@ function restwell_crm_reminder_stale_hours(): int {
 	return restwell_crm_reminder_clamp_hours( $hours );
 }
 
-/**
- * Minimum hours between two reminders for the same enquiry.
- *
- * @return int
- */
 function restwell_crm_reminder_repeat_hours(): int {
 	$stored = get_option( 'restwell_crm_reminder_repeat_hours', false );
 	$hours  = ( false === $stored || '' === $stored )
@@ -105,16 +49,6 @@ function restwell_crm_reminder_repeat_hours(): int {
 	return restwell_crm_reminder_clamp_hours( $hours );
 }
 
-// =============================================================================
-// Cron registration
-// =============================================================================
-
-/**
- * Register the hourly cron event on `init` if it is not already scheduled.
- *
- * Mirrors the guest-guide pattern in inc/guest-guide.php so that operations
- * staff have a single mental model for "where do scheduled jobs live".
- */
 function restwell_crm_reminder_schedule_cron(): void {
 	if ( ! wp_next_scheduled( RESTWELL_CRM_REMINDER_HOOK ) ) {
 		wp_schedule_event( time() + HOUR_IN_SECONDS, 'hourly', RESTWELL_CRM_REMINDER_HOOK );
@@ -122,12 +56,6 @@ function restwell_crm_reminder_schedule_cron(): void {
 }
 add_action( 'init', 'restwell_crm_reminder_schedule_cron' );
 
-/**
- * Clear the scheduled cron event when the active theme changes.
- *
- * CRM lives in a must-use plugin, but this hook still prevents a stale
- * `restwell_crm_reminder_check` event if the theme (or whole stack) is replaced.
- */
 function restwell_crm_reminder_clear_cron(): void {
 	$timestamp = wp_next_scheduled( RESTWELL_CRM_REMINDER_HOOK );
 	if ( $timestamp ) {
@@ -137,19 +65,9 @@ function restwell_crm_reminder_clear_cron(): void {
 }
 add_action( 'switch_theme', 'restwell_crm_reminder_clear_cron' );
 
-// =============================================================================
-// Cron callback
-// =============================================================================
-
 add_action( RESTWELL_CRM_REMINDER_HOOK, 'restwell_crm_reminder_run' );
 
-/**
- * Find stale enquiries, email a reminder, and record the nudge.
- *
- * Designed to be safely re-runnable: the SQL guard on `last_reminder_at`
- * means firing the cron twice in the same hour is a no-op for already
- * reminded enquiries.
- */
+// Safe to re-run: the last_reminder_at guard skips enquiries already reminded.
 function restwell_crm_reminder_run(): void {
 	if ( ! restwell_crm_reminder_is_enabled() ) {
 		return;
@@ -168,7 +86,7 @@ function restwell_crm_reminder_run(): void {
 	foreach ( $rows as $row ) {
 		$recipient = restwell_get_submission_notify_email();
 		if ( '' === $recipient ) {
-			// Misconfigured notify address — skip rather than wp_mail to empty.
+			// Misconfigured notify address: skip rather than mail nobody.
 			continue;
 		}
 
@@ -181,10 +99,7 @@ function restwell_crm_reminder_run(): void {
 
 		$sent = restwell_wp_mail_with_retry( $recipient, $mail['subject'], $mail['body'], $mail['headers'] );
 
-		// Always stamp `last_reminder_at` on attempt — even on send failure.
-		// Otherwise a broken SMTP would cause the cron to re-attempt every
-		// hour for every stale enquiry. Activity log records the outcome
-		// so staff can manually retry from the CRM if needed.
+		// Stamp even when sending fails, or a broken SMTP would re-send every hour.
 		restwell_crm_reminder_mark_reminded( (int) $row->id );
 
 		if ( function_exists( 'restwell_crm_add_note' ) ) {
@@ -205,21 +120,6 @@ function restwell_crm_reminder_run(): void {
 	}
 }
 
-// =============================================================================
-// Query helpers
-// =============================================================================
-
-/**
- * Fetch all enquiries that need a reminder right now.
- *
- * One SQL query keeps the cron O(1) regardless of inbox size. The composite
- * `status_submitted` index defined on the table makes the WHERE on
- * (status, submitted_at) cheap.
- *
- * @param int $stale_hours  Minimum age (in hours) for an enquiry to count as stale.
- * @param int $repeat_hours Minimum gap (in hours) between two reminders for the same enquiry.
- * @return object[]         Array of enquiry rows (subset of columns we need to send mail).
- */
 function restwell_crm_reminder_fetch_stale( int $stale_hours, int $repeat_hours ): array {
 	global $wpdb;
 	$table = $wpdb->prefix . RESTWELL_CRM_TABLE;
@@ -247,11 +147,6 @@ function restwell_crm_reminder_fetch_stale( int $stale_hours, int $repeat_hours 
 	return is_array( $results ) ? $results : array();
 }
 
-/**
- * Stamp the row's `last_reminder_at` to "now" so the next cron tick skips it.
- *
- * @param int $enquiry_id Enquiry row ID.
- */
 function restwell_crm_reminder_mark_reminded( int $enquiry_id ): void {
 	global $wpdb;
 	$wpdb->update(
@@ -263,22 +158,6 @@ function restwell_crm_reminder_mark_reminded( int $enquiry_id ): void {
 	);
 }
 
-// =============================================================================
-// Email composition
-// =============================================================================
-
-/**
- * Build the staff-facing reminder email payload for a single enquiry.
- *
- * Plain text matches the existing staff-notification style in
- * enquire-handler.php so reminders sit comfortably alongside fresh
- * enquiry alerts in the team inbox.
- *
- * @param object $row          Enquiry row from the database.
- * @param int    $stale_hours  Threshold the enquiry tripped, used for friendlier copy.
- * @param int    $repeat_hours Gap until the next reminder, used in the footnote.
- * @return array{subject:string, body:string, headers:string[]}
- */
 function restwell_crm_reminder_build_email( object $row, int $stale_hours, int $repeat_hours = 24 ): array {
 	$age_hours = (int) round( restwell_crm_reminder_age_hours( (string) $row->submitted_at ) );
 	$urgent    = (int) $row->is_urgent === 1;
@@ -351,23 +230,7 @@ function restwell_crm_reminder_build_email( object $row, int $stale_hours, int $
 	);
 }
 
-// =============================================================================
-// Dry-run support
-// =============================================================================
-
-/**
- * Whether the cron should run in dry-run mode (no mail, no DB writes).
- *
- * Two ways to enable, in order of precedence:
- *   - Define `RESTWELL_CRM_REMINDER_DRY_RUN` to true in wp-config.php.
- *   - Hook the `restwell_crm_reminder_dry_run` filter and return true.
- *
- * Dry-run still runs the SELECT, so `error_log` will show exactly which
- * enquiries would have been mailed and to whom — perfect for verifying
- * threshold tuning before flipping the switch in production.
- *
- * @return bool
- */
+// RESTWELL_CRM_REMINDER_DRY_RUN or the restwell_crm_reminder_dry_run filter: log matches, send nothing.
 function restwell_crm_reminder_is_dry_run(): bool {
 	if ( defined( 'RESTWELL_CRM_REMINDER_DRY_RUN' ) && RESTWELL_CRM_REMINDER_DRY_RUN ) {
 		return true;
@@ -375,13 +238,6 @@ function restwell_crm_reminder_is_dry_run(): bool {
 	return (bool) apply_filters( 'restwell_crm_reminder_dry_run', false );
 }
 
-/**
- * Write a single dry-run line to the PHP error log when WP_DEBUG is on.
- *
- * @param int    $enquiry_id Enquiry row ID.
- * @param string $recipient  Resolved recipient email address.
- * @param string $subject    Subject line that would have been sent.
- */
 function restwell_crm_reminder_log_dry_run( int $enquiry_id, string $recipient, string $subject ): void {
 	if ( ! defined( 'WP_DEBUG' ) || ! WP_DEBUG ) {
 		return;
@@ -397,19 +253,6 @@ function restwell_crm_reminder_log_dry_run( int $enquiry_id, string $recipient, 
 	);
 }
 
-// =============================================================================
-// Small numeric helper
-// =============================================================================
-
-/**
- * Hours elapsed since `$submitted_at` (interpreted in site local time).
- *
- * Returns 0.0 when the timestamp can't be parsed so callers always get a
- * sane number to feed into `round()`.
- *
- * @param string $submitted_at MySQL DATETIME string from `wp_rw_enquiries`.
- * @return float
- */
 function restwell_crm_reminder_age_hours( string $submitted_at ): float {
 	$submitted_ts = strtotime( $submitted_at );
 	if ( ! $submitted_ts ) {
@@ -421,10 +264,6 @@ function restwell_crm_reminder_age_hours( string $submitted_at ): float {
 	}
 	return max( 0.0, ( $now_ts - $submitted_ts ) / HOUR_IN_SECONDS );
 }
-
-// =============================================================================
-// WP-CLI: optional manual trigger for ops
-// =============================================================================
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	/**

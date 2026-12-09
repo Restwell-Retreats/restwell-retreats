@@ -1,21 +1,9 @@
 <?php
-/**
- * Enqueue all theme styles and scripts.
- * Loaded on every page via wp_enqueue_scripts; header/footer output wp_head() and wp_footer().
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Version string for a theme file (filemtime) so deploys bust LiteSpeed / CDN caches without a manual style.css bump.
- *
- * @param string $relative_path Path under the theme directory, e.g. '/assets/css/shared.css'.
- * @return string
- */
+/** filemtime version, so deploys bust LiteSpeed and CDN caches without a style.css bump. */
 function restwell_theme_asset_version( $relative_path ) {
 	$relative_path = '/' . ltrim( (string) $relative_path, '/' );
 	$full          = get_template_directory() . $relative_path;
@@ -25,18 +13,12 @@ function restwell_theme_asset_version( $relative_path ) {
 	return (string) wp_get_theme()->get( 'Version' );
 }
 
-/**
- * Enqueue front-end styles and scripts for the theme.
- */
 function restwell_enqueue_scripts() {
 	$theme_uri = get_template_directory_uri();
 
-	// Serve minified assets in production; fall back to unminified when SCRIPT_DEBUG is on.
 	$use_min = ! ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG );
 
-	// Production: one minified bundle (tools/build-css.sh) instead of four
-	// render-blocking stylesheets. The old handles stay registered as empty
-	// aliases so anything depending on them still resolves.
+	// One bundle from tools/build-css.sh; the old handles stay as empty aliases so dependants still resolve.
 	if ( $use_min && is_readable( get_template_directory() . '/assets/css/site.min.css' ) ) {
 		wp_enqueue_style(
 			'restwell-shared',
@@ -55,7 +37,6 @@ function restwell_enqueue_scripts() {
 			restwell_theme_asset_version( '/assets/css/fonts.css' )
 		);
 
-		// shared.css is the live design system. Tailwind / Phosphor are not enqueued.
 		wp_enqueue_style(
 			'restwell-shared',
 			$theme_uri . '/assets/css/shared.css',
@@ -69,7 +50,6 @@ function restwell_enqueue_scripts() {
 			restwell_theme_asset_version( '/assets/css/shared-wp.css' )
 		);
 
-		// Small refinements layered after the established classic-theme design system.
 		wp_enqueue_style(
 			'restwell-polish',
 			$theme_uri . '/assets/css/polish.css',
@@ -92,7 +72,6 @@ function restwell_enqueue_scripts() {
 
 	$js_suffix = $use_min ? '.min.js' : '.js';
 
-	// Always: nav chrome + shared behaviours (scroll-top, sticky header, mobile menu).
 	$nav_rel = '/assets/js/nav' . $js_suffix;
 	if ( $use_min && ! is_readable( get_template_directory() . $nav_rel ) ) {
 		$nav_rel = '/assets/js/nav.js';
@@ -117,8 +96,7 @@ function restwell_enqueue_scripts() {
 		true
 	);
 
-	// Every page: notes where the visit came from for the enquiry forms' hidden
-	// source fields. Stores nothing until analytics are accepted (see the file).
+	// Stores nothing until analytics are accepted.
 	$source_rel = '/assets/js/enquiry-source' . $js_suffix;
 	if ( $use_min && ! is_readable( get_template_directory() . $source_rel ) ) {
 		$source_rel = '/assets/js/enquiry-source.js';
@@ -131,7 +109,6 @@ function restwell_enqueue_scripts() {
 		true
 	);
 
-	// Enquire form helpers — enquire page, and the pricing diary dialog (same POST).
 	$needs_enquire_js = is_page_template( 'template-enquire.php' )
 		|| (
 			is_page_template( 'template-pricing.php' )
@@ -152,8 +129,7 @@ function restwell_enqueue_scripts() {
 		);
 	}
 
-	// Media-library gallery JS is only needed when that markup is rendered.
-	// Concept pages use shared.js [data-gallery] lightbox instead.
+	// Concept pages use the shared.js [data-gallery] lightbox instead.
 
 	if ( is_page_template( 'template-pricing.php' )
 		&& function_exists( 'restwell_occupancy_is_configured' )
@@ -174,14 +150,6 @@ function restwell_enqueue_scripts() {
 }
 add_action( 'wp_enqueue_scripts', 'restwell_enqueue_scripts' );
 
-/**
- * Defer front-end theme scripts (non-blocking).
- *
- * @param string $tag    The script HTML.
- * @param string $handle Script handle.
- * @param string $src    Source URL (unused).
- * @return string
- */
 function restwell_defer_front_script( $tag, $handle, $src ) {
 	unset( $src );
 	$deferred = array(
@@ -209,12 +177,7 @@ function restwell_defer_front_script( $tag, $handle, $src ) {
 }
 add_filter( 'script_loader_tag', 'restwell_defer_front_script', 10, 3 );
 
-/**
- * Template family for critical CSS. Mirrors the key the build tool reads from
- * body classes in tools/build-critical-css.mjs; keep the two in step.
- *
- * @return string
- */
+/** Must match the key tools/build-critical-css.mjs reads from body classes. */
 function restwell_critical_css_key() {
 	if ( is_front_page() ) {
 		return 'front';
@@ -232,13 +195,7 @@ function restwell_critical_css_key() {
 	return 'utility';
 }
 
-/**
- * Critical CSS for this request, or '' to keep the normal blocking bundle.
- * Only used when the file was built from the current site.min.css (matching
- * source hash), so a stale extract can never style a page.
- *
- * @return string
- */
+/** Only used when its source hash matches site.min.css, so a stale extract never styles a page. */
 function restwell_critical_css() {
 	static $css = null;
 	if ( null !== $css ) {
@@ -269,9 +226,6 @@ function restwell_critical_css() {
 	return $css;
 }
 
-/**
- * Print the critical CSS before the stylesheet links (wp_print_styles runs at 8).
- */
 function restwell_print_critical_css() {
 	$css = restwell_critical_css();
 	if ( '' === $css ) {
@@ -281,17 +235,7 @@ function restwell_print_critical_css() {
 }
 add_action( 'wp_head', 'restwell_print_critical_css', 7 );
 
-/**
- * With critical CSS inlined, fetch the full bundle at high priority without
- * blocking first paint: preload it, link it as print, switch to all once it
- * has loaded (nonce'd script; the CSP blocks inline onload handlers), and
- * keep a plain link for no-JS visitors.
- *
- * @param string $tag    The link HTML.
- * @param string $handle Style handle.
- * @param string $href   Stylesheet URL.
- * @return string
- */
+/** Inline onload handlers are blocked by the CSP, so a nonce'd script switches print to all. */
 function restwell_async_site_bundle( $tag, $handle, $href ) {
 	if ( 'restwell-shared' !== $handle || '' === restwell_critical_css() || false === strpos( $href, 'site.min.css' ) ) {
 		return $tag;
@@ -307,11 +251,6 @@ function restwell_async_site_bundle( $tag, $handle, $href ) {
 }
 add_filter( 'style_loader_tag', 'restwell_async_site_bundle', 10, 3 );
 
-/**
- * Enqueue polished admin styles for Restwell CRM screens.
- *
- * @param string $hook_suffix Current admin page hook suffix.
- */
 function restwell_enqueue_admin_styles( $hook_suffix ) {
 	$target_hooks = array(
 		'toplevel_page_restwell-crm',
@@ -320,7 +259,7 @@ function restwell_enqueue_admin_styles( $hook_suffix ) {
 		'restwell-crm_page_restwell-guest-guide',
 		'restwell-crm_page_restwell-availability',
 		'restwell-crm_page_restwell-faq-inbox',
-		// Legacy hook prefixes (kept so Local / older WP menus still get styles).
+		// Older hook prefixes, still used on Local and older menus.
 		'restwell_page_restwell-enquiries',
 		'restwell_page_restwell-guest-guide',
 	);
@@ -339,7 +278,6 @@ function restwell_enqueue_admin_styles( $hook_suffix ) {
 	$load_crm_screen = in_array( $hook_suffix, $target_hooks, true )
 		|| in_array( $page, $crm_pages, true );
 
-	// Guest Guide meta box on page edit: shared form/section classes in admin-crm.css.
 	$page_editor_gg = false;
 	if ( in_array( $hook_suffix, array( 'post.php', 'post-new.php' ), true ) ) {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
@@ -381,7 +319,6 @@ function restwell_enqueue_admin_styles( $hook_suffix ) {
 		$crm_css_ver
 	);
 
-	// Inline status-change UI — only needed on the enquiries list, not the dashboard or guest guide.
 	$load_enquiries_screen = in_array(
 		$hook_suffix,
 		array( 'restwell-crm_page_restwell-enquiries', 'restwell_page_restwell-enquiries' ),

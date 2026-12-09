@@ -1,17 +1,8 @@
 <?php
-/**
- * Page content field schema: homepage and property.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Front page definitions.
- */
 function restwell_get_front_page_field_definitions() {
 	return array(
 		'Hero' => array(
@@ -119,9 +110,6 @@ function restwell_get_front_page_field_definitions() {
 	);
 }
 
-/**
- * The Property page.
- */
 function restwell_get_property_field_definitions() {
 	return array(
 		'Address' => array(

@@ -1,11 +1,4 @@
 <?php
-/**
- * Page Content Fields - meta box for page structured content (front page + template pages).
- * WordPress core only; no plugins.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -15,9 +8,6 @@ require_once __DIR__ . '/page-meta-definitions.php';
 const RESTWELL_META_NONCE_ACTION = 'restwell_page_content_fields_save';
 const RESTWELL_META_NONCE_NAME   = 'restwell_page_content_fields_nonce';
 
-/**
- * Register meta box "Page content" for pages.
- */
 function restwell_register_page_content_meta_box() {
 	add_meta_box(
 		'restwell_page_content_fields',
@@ -30,9 +20,6 @@ function restwell_register_page_content_meta_box() {
 }
 add_action( 'add_meta_boxes', 'restwell_register_page_content_meta_box' );
 
-/**
- * Enqueue WordPress media modal on page edit screens only.
- */
 function restwell_enqueue_media_for_page_edit() {
 	$screen = get_current_screen();
 	if ( ! $screen || 'page' !== $screen->post_type || ! in_array( $screen->base, array( 'post', 'post-new' ), true ) ) {
@@ -42,11 +29,6 @@ function restwell_enqueue_media_for_page_edit() {
 }
 add_action( 'admin_enqueue_scripts', 'restwell_enqueue_media_for_page_edit' );
 
-/**
- * Meta box callback: output all input fields in a tabbed interface.
- *
- * @param WP_Post $post Current post object.
- */
 function restwell_page_content_meta_box_callback( WP_Post $post ) {
 	wp_nonce_field( RESTWELL_META_NONCE_ACTION, RESTWELL_META_NONCE_NAME );
 
@@ -339,11 +321,6 @@ function restwell_page_content_meta_box_callback( WP_Post $post ) {
 	<?php
 }
 
-/**
- * Save meta box: verify nonce and sanitize all fields for this page's template.
- *
- * @param int $post_id Post ID being saved.
- */
 function restwell_save_page_content_meta_box( int $post_id ): void {
 	if ( ! isset( $_POST[ RESTWELL_META_NONCE_NAME ] ) ||
 		 ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ RESTWELL_META_NONCE_NAME ] ) ), RESTWELL_META_NONCE_ACTION ) ) {

@@ -11,22 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Build a checklist summary array from discrete check rows.
- *
- * States: ok | warn | bad | info (tips — do not affect badge status).
- *
- * @param array<int, array{id:string,label:string,state:string}> $checks Check rows.
- * @param WP_Post                                                $post   Post (for noindex).
- * @return array{
- *   status:string,
- *   bad:int,
- *   warn:int,
- *   ok:int,
- *   info:int,
- *   issues:array<int, array{id:string,severity:string,message:string}>
- * }
- */
+// States: ok | warn | bad | info (info is a tip and does not affect the badge).
 function restwell_seo_checklist_build_summary_from_checks( array $checks, WP_Post $post ): array {
 	$bad    = 0;
 	$warn   = 0;
@@ -90,19 +75,7 @@ function restwell_seo_checklist_build_summary_from_checks( array $checks, WP_Pos
 	);
 }
 
-/**
- * Words of a focus keyphrase that a title or description is missing.
- *
- * The keyphrase counts as present when each of its main words appears, in any
- * order. Small words ("a", "for", "with", "how"…) are ignored, and singular and
- * plural count as the same word ("hoist" / "hoists", "beach" / "beaches"). The
- * SEO table and the page editor both use this, so they always agree.
- *
- * @param string   $text   Title, description or heading.
- * @param string   $kp     Focus keyphrase.
- * @param string[] $ignore Keyphrase words not to require (lowercase).
- * @return string[] Missing words as typed in the keyphrase; empty when all are there.
- */
+// Order-free word match, ignoring small words and plural s. Shared by the SEO table and the editor so they agree.
 function restwell_seo_keyphrase_missing_words( string $text, string $kp, array $ignore = array() ): array {
 	$stop  = array( 'a', 'an', 'and', 'the', 'of', 'to', 'in', 'on', 'for', 'with', 'at', 'by', 'from', 'or', 'is', 'are', 'be', 'can', 'i', 'my', 'your', 'our', 'you', 'it', 'its', 'do', 'does', 'how', 'what', 'when', 'where', 'which', 'who', 'why', 'this', 'that', 'about', 'into', 'as', 'if', 'we', 'us' );
 	$words = static function ( string $value ): array {
@@ -132,12 +105,6 @@ function restwell_seo_keyphrase_missing_words( string $text, string $kp, array $
 	return array_values( array_unique( $miss ) );
 }
 
-/**
- * Resolve focus keyphrase, SEO title, and meta description (saved meta, else defaults).
- *
- * @param WP_Post $post Post or page.
- * @return array{focus_keyphrase:string,meta_title:string,meta_description:string}
- */
 function restwell_seo_checklist_effective_meta( WP_Post $post ): array {
 	$focus = (string) get_post_meta( $post->ID, 'focus_keyphrase', true );
 	$title = (string) get_post_meta( $post->ID, 'meta_title', true );
@@ -168,12 +135,6 @@ function restwell_seo_checklist_effective_meta( WP_Post $post ): array {
 	);
 }
 
-/**
- * The H1 a page or post shows, for the keyphrase check.
- *
- * @param WP_Post $post Page or post.
- * @return string
- */
 function restwell_seo_page_h1( WP_Post $post ): string {
 	if ( 'post' === $post->post_type ) {
 		return (string) get_the_title( $post );
@@ -191,14 +152,6 @@ function restwell_seo_page_h1( WP_Post $post ): string {
 	return (string) $post->post_title;
 }
 
-/**
- * Other published pages and posts with the same effective SEO title or meta
- * description. Google asks for a distinct title and description per page.
- *
- * @param WP_Post $post  Page or post.
- * @param string  $field 'meta_title' or 'meta_description'.
- * @return string[] Titles of the other pages.
- */
 function restwell_seo_duplicate_meta_titles( WP_Post $post, string $field ): array {
 	static $index = null;
 	if ( null === $index ) {
@@ -227,22 +180,7 @@ function restwell_seo_duplicate_meta_titles( WP_Post $post, string $field ): arr
 	return array_values( $same );
 }
 
-/**
- * SEO summary for one row of the All pages / Blog posts tables.
- *
- * Runs exactly the checks the page editor shows (restwell_seo_admin_run_checks),
- * so a row only says "Looking good" when the editor agrees.
- *
- * @param WP_Post $post Post or page.
- * @return array{
- *   status:string,
- *   bad:int,
- *   warn:int,
- *   ok:int,
- *   info:int,
- *   issues:array<int, array{id:string,severity:string,message:string}>
- * }
- */
+// Same checks as the page editor, so a row says "Looking good" only when the editor agrees.
 function restwell_seo_checklist_summarize_post_list( WP_Post $post ): array {
 	$meta   = restwell_seo_checklist_effective_meta( $post );
 	$checks = function_exists( 'restwell_seo_admin_run_checks' )
@@ -251,18 +189,6 @@ function restwell_seo_checklist_summarize_post_list( WP_Post $post ): array {
 	return restwell_seo_checklist_build_summary_from_checks( $checks, $post );
 }
 
-/**
- * Full SEO summary for one post (eight content checks). Prefer the list scorer in tables.
- *
- * @param WP_Post $post Post or page.
- * @return array{
- *   status:string,
- *   bad:int,
- *   warn:int,
- *   ok:int,
- *   issues:array<int, array{id:string,severity:string,message:string}>
- * }
- */
 function restwell_seo_checklist_summarize_post( WP_Post $post ): array {
 	$focus = (string) get_post_meta( $post->ID, 'focus_keyphrase', true );
 	$title = (string) get_post_meta( $post->ID, 'meta_title', true );
@@ -275,13 +201,6 @@ function restwell_seo_checklist_summarize_post( WP_Post $post ): array {
 	return restwell_seo_checklist_build_summary_from_checks( $checks, $post );
 }
 
-/**
- * Map of normalised focus keyphrases → post IDs (published pages + posts).
- *
- * Used for a light cannibalisation warning in the SEO list.
- *
- * @return array<string, array<int, int>>
- */
 function restwell_seo_checklist_keyphrase_index(): array {
 	static $cache = null;
 	if ( null !== $cache ) {
@@ -326,12 +245,6 @@ function restwell_seo_checklist_keyphrase_index(): array {
 	return $cache;
 }
 
-/**
- * Other published posts sharing this post's focus keyphrase.
- *
- * @param WP_Post $post Post.
- * @return array<int, int> Other post IDs.
- */
 function restwell_seo_checklist_duplicate_keyphrase_ids( WP_Post $post ): array {
 	$kp = (string) get_post_meta( $post->ID, 'focus_keyphrase', true );
 	if ( $kp === '' && function_exists( 'restwell_get_seo_default_meta_for_post_id' ) ) {
@@ -361,12 +274,6 @@ function restwell_seo_checklist_duplicate_keyphrase_ids( WP_Post $post ): array 
 	);
 }
 
-/**
- * Short badge label for a post summary.
- *
- * @param array{status:string,bad:int,warn:int} $summary Summary from restwell_seo_checklist_summarize_post().
- * @return string
- */
 function restwell_seo_checklist_badge_label( array $summary ): string {
 	$status = $summary['status'] ?? 'ok';
 	$bad    = (int) ( $summary['bad'] ?? 0 );
@@ -391,11 +298,6 @@ function restwell_seo_checklist_badge_label( array $summary ): string {
 	);
 }
 
-/**
- * Site-wide SEO health checks (verification, analytics, business schema, GEO).
- *
- * @return array<int, array{id:string,severity:string,message:string,field:string}>
- */
 function restwell_seo_checklist_sitewide(): array {
 	$issues = array();
 
@@ -568,12 +470,6 @@ function restwell_seo_checklist_sitewide(): array {
 	return $issues;
 }
 
-/**
- * Count site-wide issues by severity.
- *
- * @param array<int, array{severity:string}> $issues Issues.
- * @return array{error:int,warn:int,info:int}
- */
 function restwell_seo_checklist_count_severities( array $issues ): array {
 	$counts = array(
 		'error' => 0,

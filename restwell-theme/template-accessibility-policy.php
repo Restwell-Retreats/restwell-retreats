@@ -1,12 +1,6 @@
 <?php
 /**
  * Template Name: Accessibility Policy
- *
- * Reads the "Legal" content fields (Page content metabox) so editors can
- * change the label, headline, intro and body without touching code. Any
- * field left empty falls back to the theme default in inc/theme-setup/legal-content.php.
- *
- * @package Restwell_Retreats
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

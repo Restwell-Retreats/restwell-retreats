@@ -1,25 +1,11 @@
 <?php
-/**
- * Theme setup: orchestration and page meta seeding.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 /**
- * Take the page-creation lock, so only one request creates Theme Setup pages.
- *
- * add_option() is not a lock: it upserts, so two first requests on a fresh
- * install could both "win" and each insert Home and Blog (seen as /home/
- * twice and /blog-2/). INSERT IGNORE against the unique option_name key
- * inserts one row for exactly one caller. A lock older than a minute belongs
- * to a request that died, and is cleared.
- *
- * @param int $wait_seconds How long to wait for another request to finish.
- * @return bool True when this request holds the lock.
+ * add_option() upserts, so it is no lock. INSERT IGNORE on the unique option_name
+ * lets exactly one caller in. A lock over a minute old belongs to a dead request.
  */
 function restwell_take_page_creation_lock( $wait_seconds = 0 ) {
 	global $wpdb;
@@ -36,9 +22,7 @@ function restwell_take_page_creation_lock( $wait_seconds = 0 ) {
 		wp_cache_delete( 'restwell_ensure_pages_lock', 'options' );
 		wp_cache_delete( 'notoptions', 'options' );
 		if ( 1 === (int) $won ) {
-			// Lookups this request made before winning (get_page_by_path()
-			// caches "not found") would hide pages another request just
-			// created; a new posts last_changed makes them read the database.
+			// Cached "not found" lookups would hide pages another request just made; bump last_changed.
 			wp_cache_delete( 'last_changed', 'posts' );
 			return true;
 		}
@@ -49,22 +33,10 @@ function restwell_take_page_creation_lock( $wait_seconds = 0 ) {
 	}
 }
 
-/**
- * Release the page-creation lock.
- */
 function restwell_release_page_creation_lock() {
 	delete_option( 'restwell_ensure_pages_lock' );
 }
 
-/**
- * Create pages, seed content, and optionally upload theme media.
- *
- * @param bool $force            If true, re-seed Home and page content where supported, and refresh seeded blog posts.
- * @param bool $skip_image_regen If true, skip regenerating image subsizes when media seed is enabled.
- * @param bool $seed_media       If true, upload logos and partner images and optionally regenerate image subsizes.
- * @param bool $overwrite_seo    If true, overwrite existing SEO title, meta description, and focus keyphrase from theme defaults. Empty SEO fields are filled either way.
- * @return array<string, mixed> Setup result.
- */
 function restwell_run_theme_setup( $force = false, $skip_image_regen = false, $seed_media = false, $overwrite_seo = false ) {
 	$result = array(
 		'created'                => array(),
@@ -101,8 +73,7 @@ function restwell_run_theme_setup( $force = false, $skip_image_regen = false, $s
 		? restwell_get_theme_setup_page_templates()
 		: array();
 
-	// Another request may be creating the same pages right now (a fresh
-	// install's first page loads). Wait for it, then reuse what it made.
+	// Another first request may be creating these pages; wait for it, then reuse them.
 	$has_lock = restwell_take_page_creation_lock( 20 );
 
 	foreach ( $pages as $title => $slug ) {
@@ -126,7 +97,6 @@ function restwell_run_theme_setup( $force = false, $skip_image_regen = false, $s
 				$created_ids[ $title ] = $id;
 			}
 		}
-		// Assign page template so custom templates and meta fields are used.
 		if ( isset( $created_ids[ $title ] ) && isset( $page_templates[ $title ] ) ) {
 			update_post_meta( $created_ids[ $title ], '_wp_page_template', $page_templates[ $title ] );
 		}
@@ -158,13 +128,10 @@ function restwell_run_theme_setup( $force = false, $skip_image_regen = false, $s
 		}
 	}
 
-	// Seed meta defaults for all non-Home template pages.
 	restwell_seed_all_pages_meta( $created_ids, $force, $result );
 
-	// Hub pages (Who it's for, Whitstable guide) + blog archive excerpt.
 	restwell_seed_hub_pages_content( $created_ids, $force, $result );
 
-	// Posts page: blog archive at /blog/.
 	$blog_id = isset( $created_ids['Blog'] ) ? (int) $created_ids['Blog'] : 0;
 	if ( $blog_id < 1 ) {
 		$blog_page = get_page_by_path( 'blog', OBJECT, 'page' );
@@ -175,7 +142,6 @@ function restwell_run_theme_setup( $force = false, $skip_image_regen = false, $s
 		$result['posts_page_set'] = true;
 	}
 
-	// SEO defaults: fill empty fields always; overwrite existing only when $overwrite_seo is true.
 	restwell_apply_seo_meta_to_pages( $overwrite_seo );
 	$result['seo_meta_applied'] = true;
 	$result['seo_meta_forced']  = (bool) $overwrite_seo;
@@ -184,10 +150,8 @@ function restwell_run_theme_setup( $force = false, $skip_image_regen = false, $s
 		$result['copy_overwrites'] = restwell_apply_copy_overwrites( $overwrite_seo );
 	}
 
-	// Priority blog posts (idempotent; pass $force so re-run updates content).
 	restwell_seed_priority_blog_posts( $result, $force );
 
-	// Media seed: logos, partner images, and responsive sizes (opt-in via Theme Setup checkbox).
 	if ( $seed_media ) {
 		restwell_upload_theme_logos( $result );
 		restwell_upload_partner_logos( $home_id, $result, $force );
@@ -207,13 +171,7 @@ function restwell_run_theme_setup( $force = false, $skip_image_regen = false, $s
 	return $result;
 }
 
-/**
- * Ensure the Blog page is the posts index and Home is the static front.
- *
- * front-page.php is the marketing homepage. index.php / home.php is the blog
- * archive. If show_on_front is "posts", /blog/ is a normal page and uses
- * page.php (wrong H1). Static front + page_for_posts routes /blog/ correctly.
- */
+/** If show_on_front is "posts", /blog/ renders with page.php and the wrong H1. */
 function restwell_ensure_blog_posts_page() {
 	if ( wp_installing() ) {
 		return;
@@ -273,9 +231,6 @@ function restwell_ensure_blog_posts_page() {
 }
 add_action( 'init', 'restwell_ensure_blog_posts_page', 4 );
 
-/**
- * Ensure the Guest Arrival Guide page exists with the OTP template.
- */
 function restwell_ensure_guest_guide_page() {
 	if ( wp_installing() ) {
 		return;
@@ -326,12 +281,7 @@ function restwell_ensure_guest_guide_page() {
 }
 add_action( 'init', 'restwell_ensure_guest_guide_page', 5 );
 
-/**
- * Create any Theme Setup pages that are missing (templates exist; the WP page may not).
- *
- * Nav falls back to /{slug}/ even when get_page_by_path() is empty, so missing
- * pages 404 behind a real-looking link. Guest Guide already has its own ensure.
- */
+/** Nav links to /{slug}/ even when the page is missing, so a missing page 404s behind a real link. */
 function restwell_ensure_registered_theme_pages() {
 	if ( wp_installing() ) {
 		return;
@@ -357,9 +307,7 @@ function restwell_ensure_registered_theme_pages() {
 		return;
 	}
 
-	// Concurrent first requests can each insert the same page (two
-	// /accessibility/ pages, terms-and-conditions-2, /home/ twice, /blog-2/).
-	// Only the request holding the lock creates pages; the others carry on.
+	// Only the lock holder creates pages: concurrent first requests made duplicates.
 	if ( ! restwell_take_page_creation_lock() ) {
 		return;
 	}
@@ -435,15 +383,7 @@ function restwell_ensure_registered_theme_pages() {
 }
 add_action( 'init', 'restwell_ensure_registered_theme_pages', 6 );
 
-/**
- * Find a Theme Setup page by its slug (or retired alias), falling back to any
- * published page already using its template, so a renamed or suffixed page is
- * reused instead of duplicated.
- *
- * @param string $slug     Nav slug.
- * @param string $template Page template file, or ''.
- * @return WP_Post|null
- */
+/** Falls back to any page using the template, so a renamed or suffixed page is reused, not duplicated. */
 function restwell_find_theme_page( $slug, $template = '' ) {
 	$page = function_exists( 'restwell_get_page_by_nav_slug' )
 		? restwell_get_page_by_nav_slug( $slug )

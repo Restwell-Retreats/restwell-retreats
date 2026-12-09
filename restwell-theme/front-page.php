@@ -1,10 +1,4 @@
 <?php
-/**
- * Homepage template.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -61,7 +55,7 @@ $property_cta_label = function_exists( 'restwell_page_content_text' )
 $property_cta_url   = function_exists( 'restwell_page_content_text' )
 	? restwell_page_content_text( $home_id, 'property_cta_url', restwell_nav_resolve_page_url( 'the-property' ) )
 	: restwell_nav_resolve_page_url( 'the-property' );
-// Restwell's first guests at the house (the owner confirmed consent).
+// First guests at the house: the owner confirmed consent.
 $property_image_url = restwell_theme_image_url( 'journey/restwell-first-guests.webp' );
 $property_image_alt = 'Restwell’s first guests outside the conservatory, one in a wheelchair';
 $property_image_w   = 1200;
@@ -262,10 +256,7 @@ $testimonials = function_exists( 'restwell_get_homepage_testimonials' )
 	</section>
 
 	<?php
-	// At a glance: four real photos, each with a label, rising over the bottom
-	// edge of the hero. Facts as in inc/property-facts.php; the gallery below uses different shots. Keep
-	// the titles to one line and the four sub-lines the same length, so the
-	// labels sit level across the row.
+	// Keep titles to one line and the four sub-lines the same length, so the labels sit level.
 	$home_glance = array(
 		array( 'bungalow/BD1-1-LS.jpg', 2400, 1500, __( 'Two bedrooms', 'restwell-retreats' ), __( 'Sleeps five, with a conservatory sofa bed', 'restwell-retreats' ) ),
 		array( 'bungalow/FD-1-LS.jpg', 2400, 1500, __( 'Step-free entry', 'restwell-retreats' ), __( 'A 965mm front door off a level driveway', 'restwell-retreats' ) ),
@@ -290,11 +281,7 @@ $testimonials = function_exists( 'restwell_get_homepage_testimonials' )
 	</section>
 
 	<?php
-	// The bungalow: the first-guests photo large on the left,
-	// with a white panel overlapping its right edge that holds the words and
-	// links. The copy comes first in the markup so it is read first; the grid
-	// puts the photo on the left from 960px and above the panel on phones.
-	// One button and one backup link, as in every section.
+	// Copy comes first in the markup so it is read first; the grid puts the photo on the left.
 	?>
 	<section class="property section-y" id="property" aria-labelledby="property-h">
 	  <div class="container">
@@ -327,7 +314,7 @@ $testimonials = function_exists( 'restwell_get_homepage_testimonials' )
 		<ul class="gallery__grid" role="list" aria-label="Property photo preview">
 		  <li class="gallery__item">
 			<button type="button" class="gallery__open" data-gallery-open data-gallery-index="0" aria-label="View full size: The open-plan living room, with wide, clear walkways between the furniture">
-			  <?php /* Mosaic images load eagerly (no loading=lazy): the mosaic sits ~1 screen down and lazy decoding leaves a beige placeholder flash on scroll. The hero keeps LCP priority. */ ?>
+			  <?php /* Eager, not lazy: lazy decoding flashes a beige placeholder on scroll. */ ?>
 			  <img src="<?php echo esc_url( restwell_theme_image_url( 'bungalow/living-room-2.png' ) ); ?>" alt="The open-plan living room, with wide, clear walkways between the furniture" width="640" height="480" sizes="(max-width: 767px) 84vw, 660px" decoding="async" />
 			</button>
 		  </li>
@@ -346,9 +333,7 @@ $testimonials = function_exists( 'restwell_get_homepage_testimonials' )
 	</section>
 
 	<?php
-	// Reviews: live Google reviews when Places API is configured, otherwise
-	// Page content → Testimonials (verbatim guest words). Hardcoded fallbacks
-	// in restwell_homepage_testimonial_hard_fallbacks() if the tab is empty.
+	// Live Google reviews when Places is set up, else the Testimonials tab, else the hard fallbacks.
 	get_template_part(
 		'template-parts/google-reviews',
 		null,
@@ -361,8 +346,7 @@ $testimonials = function_exists( 'restwell_get_homepage_testimonials' )
 	?>
 
 	<?php
-	// Care, the two ways guests handle it: bringing your own carer, or care
-	// from Continuity. Photos of the team published with consent.
+	// Team photos are published with consent.
 	$home_care_link = ( '' !== $home_care_cta_label && '' !== $home_care_cta_url )
 		? '<a class="care-choice__link" href="' . esc_url( $home_care_cta_url ) . '">' . esc_html( $home_care_cta_label ) . ' <span aria-hidden="true">&rarr;</span></a>'
 		: '';

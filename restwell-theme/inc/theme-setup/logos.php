@@ -1,10 +1,4 @@
 <?php
-/**
- * Theme setup: logo and partner asset sideloading.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -24,40 +18,15 @@ function restwell_get_logo_url( $mod_key, $fallback_filename ) {
 	return restwell_theme_image_url( $fallback_filename );
 }
 
-/**
- * Canonical brand lockup for the horizontal logo (matches “Restwell by …” in long_logo artwork).
- *
- * @return string Translatable site brand line.
- */
 function restwell_site_brand_lockup() {
 	return __( 'Restwell by Continuity of Care Services', 'restwell-retreats' );
 }
 
-/**
- * Accessible name for the logo home link.
- *
- * The artwork's visible word is “Restwell”, so this name still contains the
- * visible label (WCAG 2.5.3), and it keeps Restwell from reading as a
- * Continuity listing. The visual lockup is unchanged.
- *
- * @return string
- */
+/** Must contain the visible word “Restwell” (WCAG 2.5.3 label in name). */
 function restwell_site_logo_accessible_name() {
 	return __( 'Restwell Retreats', 'restwell-retreats' );
 }
 
-/**
- * Sideload the three theme logos into the Media Library and store attachment IDs
- * as theme mods. Idempotent; skips files already uploaded.
- *
- * Theme mods set:
- *   restwell_logo_long_id     → long_logo.png  (horizontal, used in header/footer)
- *   restwell_logo_stacked_id  → logo.png        (stacked, available for custom use)
- *   restwell_logo_infinity_id → restwellinfinity.png  (icon only, available for custom use)
- *
- * @param array $result Result array passed by reference; keys logos_uploaded,
- *                      logos_skipped, logos_missing, logos_failed are appended.
- */
 function restwell_upload_theme_logos( array &$result ) {
 	require_once ABSPATH . 'wp-admin/includes/media.php';
 	require_once ABSPATH . 'wp-admin/includes/file.php';
@@ -70,7 +39,6 @@ function restwell_upload_theme_logos( array &$result ) {
 	);
 
 	foreach ( $logos as $mod_key => $filename ) {
-		// Already uploaded: verify the attachment still exists in the DB.
 		$existing_id = (int) get_theme_mod( $mod_key, 0 );
 		if ( $existing_id > 0 && get_post( $existing_id ) ) {
 			$result['logos_skipped'][] = $filename;
@@ -79,7 +47,6 @@ function restwell_upload_theme_logos( array &$result ) {
 
 		$file_path = get_template_directory() . '/assets/images/' . $filename;
 		if ( ! file_exists( $file_path ) ) {
-			// The WebP logos live in opt/ beside their PNGs.
 			$file_path = get_template_directory() . '/assets/images/opt/' . $filename;
 		}
 		if ( ! file_exists( $file_path ) ) {
@@ -87,7 +54,7 @@ function restwell_upload_theme_logos( array &$result ) {
 			continue;
 		}
 
-		// Copy to a temp path; media_handle_sideload moves/deletes the tmp file.
+		// media_handle_sideload() moves the file, so sideload a temp copy.
 		$tmp = wp_tempnam( $filename );
 		// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 		if ( ! @copy( $file_path, $tmp ) ) {
@@ -118,25 +85,6 @@ function restwell_upload_theme_logos( array &$result ) {
 	}
 }
 
-/**
- * Upload homepage partner logos from theme assets into Media Library and map
- * attachment IDs to Home page partner meta keys.
- *
- * Expected source folder:
- *   /assets/images/partners/
- *
- * Supported filenames per partner (first match wins):
- *   - care-spaces.(png|jpg|jpeg|webp|svg)
- *   - thor-carpentry.(png|jpg|jpeg|webp|svg)
- *   - wealden-rehab.(png|jpg|jpeg|webp|svg)
- *   - continuity-of-care-services.(png|jpg|jpeg|webp|svg)
- *   - continuity-training-academy.(png|jpg|jpeg|webp|svg)
- *
- * @param int   $home_id Home page ID.
- * @param array $result  Setup result array (appends partner_logo_* keys).
- * @param bool  $force   If true, re-upload and remap even when meta already has
- *                       an attachment ID.
- */
 function restwell_upload_partner_logos( $home_id, array &$result, $force = false ) {
 	$home_id = (int) $home_id;
 	if ( $home_id < 1 ) {

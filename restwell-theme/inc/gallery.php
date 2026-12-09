@@ -1,23 +1,10 @@
 <?php
-/**
- * Reusable accessible photo gallery (Media Library attachment IDs only).
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/** Native width for property gallery and room-tour uploads. */
 define( 'RESTWELL_PROPERTY_IMAGE_WIDTH', 1920 );
 
-/**
- * Inline SVG icon (replaces Phosphor webfont on concept surfaces).
- *
- * @param string $name caret-left, caret-right, close, or check.
- * @return string Markup safe to echo (hard-coded SVG, no user input).
- */
 function restwell_icon_svg( $name ) {
 	$svgs = array(
 		'caret-left'  => '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="15 18 9 12 15 6"></polyline></svg>',
@@ -28,21 +15,10 @@ function restwell_icon_svg( $name ) {
 	return isset( $svgs[ $name ] ) ? $svgs[ $name ] : '';
 }
 
-/**
- * Registered size slug for 1920px-wide property visuals.
- *
- * @return string
- */
 function restwell_get_property_visual_size_name() {
 	return 'restwell-property';
 }
 
-/**
- * Best available size for a property visual (1920px when regenerated, else sensible fallbacks).
- *
- * @param int $attachment_id Attachment ID.
- * @return string
- */
 function restwell_pick_property_visual_size( $attachment_id ) {
 	$attachment_id = (int) $attachment_id;
 	if ( function_exists( 'restwell_pick_attachment_size' ) ) {
@@ -58,12 +34,6 @@ function restwell_pick_property_visual_size( $attachment_id ) {
 	return restwell_get_property_visual_size_name();
 }
 
-/**
- * Responsive sizes attribute for property visuals by layout context.
- *
- * @param string $context carousel|room|intro|grid|hero.
- * @return string
- */
 function restwell_get_property_visual_sizes_attr( $context = 'carousel' ) {
 	switch ( (string) $context ) {
 		case 'room':
@@ -79,14 +49,6 @@ function restwell_get_property_visual_sizes_attr( $context = 'carousel' ) {
 	}
 }
 
-/**
- * Output a responsive property visual with 1920px-aware srcset selection.
- *
- * @param int                  $attachment_id Attachment ID.
- * @param string               $context       Layout context for sizes attribute.
- * @param array<string, mixed> $attr          Extra attributes for wp_get_attachment_image().
- * @return string
- */
 function restwell_get_property_attachment_image( $attachment_id, $context = 'room', $attr = array() ) {
 	$attachment_id = (int) $attachment_id;
 	if ( $attachment_id <= 0 ) {
@@ -114,12 +76,6 @@ function restwell_get_property_attachment_image( $attachment_id, $context = 'roo
 	);
 }
 
-/**
- * Parse gallery attachment IDs from meta storage (comma-separated string or array).
- *
- * @param mixed $raw Raw meta value.
- * @return array<int, int>
- */
 function restwell_parse_gallery_ids( $raw ) {
 	if ( is_array( $raw ) ) {
 		$parts = $raw;
@@ -139,12 +95,6 @@ function restwell_parse_gallery_ids( $raw ) {
 	return array_values( array_unique( $ids ) );
 }
 
-/**
- * Legacy property gallery slots (prop_gallery_1…3_image_id) for backward compatibility.
- *
- * @param int $post_id Property page ID.
- * @return array<int, int>
- */
 function restwell_get_legacy_property_gallery_ids( $post_id ) {
 	$post_id = (int) $post_id;
 	if ( $post_id <= 0 ) {
@@ -168,14 +118,6 @@ function restwell_get_legacy_property_gallery_ids( $post_id ) {
 	return $ids;
 }
 
-/**
- * Gallery IDs for a page meta key, with optional legacy merge when primary meta is empty.
- *
- * @param int    $post_id     Page ID.
- * @param string $meta_key    Primary gallery meta key.
- * @param array  $legacy_keys Optional legacy single-image meta keys.
- * @return array<int, int>
- */
 function restwell_get_page_gallery_ids( $post_id, $meta_key, $legacy_keys = array() ) {
 	$post_id = (int) $post_id;
 	if ( $post_id <= 0 ) {
@@ -197,12 +139,6 @@ function restwell_get_page_gallery_ids( $post_id, $meta_key, $legacy_keys = arra
 	return $ids;
 }
 
-/**
- * Property page gallery IDs (full room-by-room set — shared image pool for the theme).
- *
- * @param int $post_id Property page ID; 0 uses the-property page.
- * @return array<int, int>
- */
 function restwell_get_property_gallery_ids( $post_id = 0 ) {
 	static $cache = array();
 
@@ -235,12 +171,6 @@ function restwell_get_property_gallery_ids( $post_id = 0 ) {
 	return $cache[ $cache_key ];
 }
 
-/**
- * Resolve Who It's For visual slots from the shared property gallery pool.
- *
- * @param int $post_id Who It's For page ID (legacy single-image meta used only when gallery pool is empty).
- * @return array<int, array{id: int, caption: string}>
- */
 function restwell_get_wif_gallery_slots( $post_id = 0 ) {
 	static $cache = array();
 
@@ -296,12 +226,6 @@ function restwell_get_wif_gallery_slots( $post_id = 0 ) {
 	return $cache[ $post_id ];
 }
 
-/**
- * Whether the attachment is missing dedicated alt text in the Media Library.
- *
- * @param int $attachment_id Attachment ID.
- * @return bool
- */
 function restwell_attachment_alt_is_missing( $attachment_id ) {
 	$attachment_id = (int) $attachment_id;
 	if ( $attachment_id <= 0 ) {
@@ -310,12 +234,7 @@ function restwell_attachment_alt_is_missing( $attachment_id ) {
 	return trim( (string) get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) ) === '';
 }
 
-/**
- * Alt text for front-end output: attachment alt meta, then title. Never invented.
- *
- * @param int $attachment_id Attachment ID.
- * @return string
- */
+/** Alt meta, then title. Never invented. */
 function restwell_get_gallery_attachment_alt( $attachment_id ) {
 	$attachment_id = (int) $attachment_id;
 	if ( $attachment_id <= 0 ) {
@@ -342,12 +261,6 @@ function restwell_get_gallery_attachment_alt( $attachment_id ) {
 	return __( 'Photograph from Restwell in Whitstable', 'restwell-retreats' );
 }
 
-/**
- * Caption for gallery slides: Media Library caption, else alt text.
- *
- * @param int $attachment_id Attachment ID.
- * @return string
- */
 function restwell_get_gallery_attachment_caption( $attachment_id ) {
 	$attachment_id = (int) $attachment_id;
 	if ( $attachment_id <= 0 ) {
@@ -365,12 +278,6 @@ function restwell_get_gallery_attachment_caption( $attachment_id ) {
 	return restwell_get_gallery_attachment_alt( $attachment_id );
 }
 
-/**
- * Whether a gallery caption/alt string is an internal filename, not visitor-facing copy.
- *
- * @param string $text Caption or alt text.
- * @return bool
- */
 function restwell_is_internal_gallery_label( $text ) {
 	$text = trim( (string) $text );
 	if ( $text === '' ) {
@@ -389,12 +296,6 @@ function restwell_is_internal_gallery_label( $text ) {
 		&& preg_match( '/[-_]/', $text );
 }
 
-/**
- * Visitor-facing carousel caption (empty when label is internal filename noise).
- *
- * @param int $attachment_id Attachment ID.
- * @return string
- */
 function restwell_get_gallery_carousel_caption( $attachment_id ) {
 	$caption = restwell_get_gallery_attachment_caption( $attachment_id );
 	if ( restwell_is_internal_gallery_label( $caption ) ) {
@@ -404,12 +305,6 @@ function restwell_get_gallery_carousel_caption( $attachment_id ) {
 	return $caption;
 }
 
-/**
- * Visitor-facing lightbox label (caption or alt, never internal filenames).
- *
- * @param int $attachment_id Attachment ID.
- * @return string
- */
 function restwell_get_gallery_lightbox_label( $attachment_id ) {
 	$caption = restwell_get_gallery_carousel_caption( $attachment_id );
 	if ( $caption !== '' ) {
@@ -424,12 +319,6 @@ function restwell_get_gallery_lightbox_label( $attachment_id ) {
 	return $alt;
 }
 
-/**
- * Lowercase search blob from attachment caption, alt text, and title.
- *
- * @param int $attachment_id Attachment ID.
- * @return string
- */
 function restwell_get_gallery_attachment_search_blob( $attachment_id ) {
 	$attachment_id = (int) $attachment_id;
 	if ( $attachment_id <= 0 ) {
@@ -445,14 +334,7 @@ function restwell_get_gallery_attachment_search_blob( $attachment_id ) {
 	return strtolower( trim( implode( ' ', array_filter( $parts ) ) ) );
 }
 
-/**
- * Find the best-matching gallery image by caption/alt/title keywords (never by array index).
- *
- * @param array<int,int>   $gallery_ids  Candidate attachment IDs.
- * @param array<int,string> $keywords    Keyword phrases; longer matches score higher.
- * @param array<int,int>   $exclude_ids  Attachment IDs already assigned to another block.
- * @return int Attachment ID or 0 when no keyword match.
- */
+/** Matches by keywords, never by array index, so reordering the gallery can't swap room photos. */
 function restwell_find_gallery_image_by_keywords( $gallery_ids, $keywords, $exclude_ids = array() ) {
 	$gallery_ids = restwell_parse_gallery_ids( $gallery_ids );
 	if ( empty( $gallery_ids ) || empty( $keywords ) ) {
@@ -494,15 +376,6 @@ function restwell_find_gallery_image_by_keywords( $gallery_ids, $keywords, $excl
 	return $best_score > 0 ? $best_id : 0;
 }
 
-/**
- * Resolve a room-tour image: explicit meta ID, else caption/alt keyword match in the gallery.
- *
- * @param int              $meta_image_id Optional attachment ID from page meta.
- * @param array<int,int>   $gallery_ids   Property gallery IDs.
- * @param array<int,string> $keywords     Keyword phrases for gallery lookup.
- * @param array<int,int>   $exclude_ids   IDs already used by other tour blocks.
- * @return int Attachment ID or 0.
- */
 function restwell_resolve_property_tour_image_id( $meta_image_id, $gallery_ids, $keywords = array(), $exclude_ids = array() ) {
 	$meta_image_id = (int) $meta_image_id;
 	if ( $meta_image_id > 0 && wp_attachment_is_image( $meta_image_id ) ) {
@@ -512,12 +385,6 @@ function restwell_resolve_property_tour_image_id( $meta_image_id, $gallery_ids, 
 	return restwell_find_gallery_image_by_keywords( $gallery_ids, $keywords, $exclude_ids );
 }
 
-/**
- * Room-by-room tour blocks for the property page (Job 10 migration target).
- *
- * @param int $post_id Property page ID.
- * @return array<int, array{key:string,heading:string,body:string,image_id:int,image_confirm:string}>
- */
 function restwell_get_property_room_tour_sections( $post_id = 0 ) {
 	$post_id = (int) $post_id;
 	if ( $post_id <= 0 ) {
@@ -674,12 +541,6 @@ function restwell_get_property_room_tour_sections( $post_id = 0 ) {
 	return $sections;
 }
 
-/**
- * Resolve the property page hero image: explicit meta, else best gallery match.
- *
- * @param int $post_id Property page ID.
- * @return int Attachment ID or 0.
- */
 function restwell_resolve_property_hero_image_id( $post_id = 0 ) {
 	$post_id = (int) $post_id;
 	if ( $post_id <= 0 ) {
@@ -711,12 +572,7 @@ function restwell_resolve_property_hero_image_id( $post_id = 0 ) {
 	);
 }
 
-/**
- * Key fact pill labels for the property page strip (verified meta strings only).
- *
- * @param int $post_id Property page ID.
- * @return array<int, string>
- */
+/** Verified meta strings only. */
 function restwell_get_property_key_fact_pills( $post_id = 0 ) {
 	$post_id = (int) $post_id;
 	if ( $post_id <= 0 ) {
@@ -748,11 +604,6 @@ function restwell_get_property_key_fact_pills( $post_id = 0 ) {
 	return $pills;
 }
 
-/**
- * Editor-only notice for attachments missing alt text.
- *
- * @param array<int, int> $image_ids Attachment IDs.
- */
 function restwell_render_gallery_admin_alt_notice( $image_ids ) {
 	if ( empty( $image_ids ) || ! is_admin() ) {
 		return;
@@ -780,13 +631,6 @@ function restwell_render_gallery_admin_alt_notice( $image_ids ) {
 	echo '</p>';
 }
 
-/**
- * Build ImageGallery / ImageObject JSON-LD for images actually shown.
- *
- * @param array<int, int>        $image_ids Attachment IDs.
- * @param array<string, mixed>   $args      name, url (page URL).
- * @return array<string, mixed>|null
- */
 function restwell_build_gallery_jsonld( $image_ids, $args = array() ) {
 	$image_ids = restwell_parse_gallery_ids( $image_ids );
 	if ( empty( $image_ids ) ) {
@@ -843,12 +687,6 @@ function restwell_build_gallery_jsonld( $image_ids, $args = array() ) {
 	return $schema;
 }
 
-/**
- * Output gallery JSON-LD when schema is non-empty.
- *
- * @param array<int, int>      $image_ids Attachment IDs.
- * @param array<string, mixed> $args      Passed to restwell_build_gallery_jsonld().
- */
 function restwell_output_gallery_jsonld( $image_ids, $args = array() ) {
 	if ( ! function_exists( 'restwell_print_jsonld' ) ) {
 		return;
@@ -859,12 +697,6 @@ function restwell_output_gallery_jsonld( $image_ids, $args = array() ) {
 	}
 }
 
-/**
- * Render a single-slide accessible photo carousel with caption and counter.
- *
- * @param array<int, int>      $image_ids Attachment IDs.
- * @param array<string, mixed> $args      Same keys as restwell_render_gallery().
- */
 function restwell_render_gallery_carousel( $image_ids, $args = array() ) {
 	$image_ids = restwell_parse_gallery_ids( $image_ids );
 	if ( empty( $image_ids ) ) {
@@ -1019,22 +851,6 @@ function restwell_render_gallery_carousel( $image_ids, $args = array() ) {
 	echo '</div>';
 }
 
-/**
- * Render a responsive photo gallery grid with progressive lightbox enhancement.
- *
- * @param array<int, int>|string $image_ids Attachment IDs or comma-separated string.
- * @param array<string, mixed>   $args {
- *     @type string $id          Wrapper element ID.
- *     @type string $class       Extra wrapper classes.
- *     @type string $layout      grid|teaser|carousel.
- *     @type int    $limit       Max images to show (0 = all).
- *     @type string $image_size  WordPress image size slug.
- *     @type string $sizes       Responsive sizes attribute.
- *     @type bool   $lightbox    Enable lightbox data attributes (default true).
- *     @type string $link_url    When set (teaser), each thumb links here instead of opening lightbox.
- *     @type string $aria_label  Accessible name for the gallery list.
- * }
- */
 function restwell_render_gallery( $image_ids, $args = array() ) {
 	$image_ids = restwell_parse_gallery_ids( $image_ids );
 	if ( empty( $image_ids ) ) {

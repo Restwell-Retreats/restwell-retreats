@@ -9,28 +9,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// 2. SAVE ENQUIRY (called from enquire-handler.php)
-// ─────────────────────────────────────────────────────────────────────────────
-
-/**
- * Persist an enquiry submission to the database.
- *
- * Runs a lightweight duplicate check first: if the same email submitted
- * within the last 30 minutes we skip the insert and return the existing
- * row ID, preventing accidental double-submissions.
- *
- * @param array $data Sanitised form values keyed by short name.
- * @return array{id: int|false, is_duplicate: bool}
- *   'id'           — Inserted or existing row ID (false on DB failure).
- *   'is_duplicate' — true when the insert was skipped due to deduplication.
- */
+// Same email within 30 minutes returns the existing row instead of inserting.
 function restwell_crm_save_enquiry( array $data ): array {
 	global $wpdb;
 	$table = $wpdb->prefix . RESTWELL_CRM_TABLE;
 	$email = $data['email'] ?? '';
 
-	// Duplicate guard: same email, submitted in the last 30 minutes.
 	if ( $email ) {
 		$cutoff = wp_date( 'Y-m-d H:i:s', time() - 30 * MINUTE_IN_SECONDS );
 		if ( ! is_string( $cutoff ) || $cutoff === '' ) {
@@ -64,7 +48,6 @@ function restwell_crm_save_enquiry( array $data ): array {
 		$data['access'] = '';
 	}
 
-	// Normalise optional date columns; store NULL when blank.
 	$date_from = ! empty( $data['date_from'] ) ? $data['date_from'] : null;
 	$date_to   = ! empty( $data['date_to'] ) ? $data['date_to'] : null;
 	$marketing_optin    = ! empty( $data['marketing_optin'] ) ? 1 : 0;
@@ -145,12 +128,7 @@ function restwell_crm_save_enquiry( array $data ): array {
 	);
 }
 
-/**
- * Persist an FAQ page question (always store before attempting email).
- *
- * @param array{name:string,email:string,phone?:string,question:string,source_url?:string,marketing_optin?:bool|int|string,privacy_consent?:bool} $data Sanitised fields.
- * @return int|false Inserted row ID, or false on failure.
- */
+// Store before attempting email.
 function restwell_faq_save_submission( array $data ) {
 	if ( empty( $data['privacy_consent'] ) ) {
 		return false;
@@ -182,11 +160,6 @@ function restwell_faq_save_submission( array $data ) {
 	return $result ? (int) $wpdb->insert_id : false;
 }
 
-/**
- * Mark FAQ staff notification as sent.
- *
- * @param int $id Submission row ID.
- */
 function restwell_faq_mark_notify_sent( int $id ): void {
 	global $wpdb;
 	$wpdb->update(

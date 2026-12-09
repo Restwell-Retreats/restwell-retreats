@@ -9,14 +9,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// 3. ADMIN MENU  (priority 5 so Guest Guide submenu can safely attach later)
-// ─────────────────────────────────────────────────────────────────────────────
+// Priority 5 so the Guest Guide submenu can attach later.
 
 add_action( 'admin_menu', 'restwell_crm_register_menu', 5 );
 
 function restwell_crm_register_menu() {
-	// Top-level Restwell menu points to Dashboard.
 	add_menu_page(
 		__( 'Restwell', 'restwell-retreats' ),
 		__( 'Restwell', 'restwell-retreats' ),
@@ -27,7 +24,7 @@ function restwell_crm_register_menu() {
 		25
 	);
 
-	// Dashboard submenu (same slug replaces the auto-generated parent label).
+	// Same slug as the parent, so it replaces the auto-generated label.
 	add_submenu_page(
 		'restwell-crm',
 		__( 'Dashboard', 'restwell-retreats' ),
@@ -37,7 +34,6 @@ function restwell_crm_register_menu() {
 		'restwell_crm_dashboard_page'
 	);
 
-	// Enquiries submenu (new slug).
 	$enquiries_hook = add_submenu_page(
 		'restwell-crm',
 		__( 'Enquiries', 'restwell-retreats' ),

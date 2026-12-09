@@ -1,21 +1,8 @@
 <?php
-/**
- * Guest Guide invitation email HTML.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Welcome Guide–style shell (logo, gold rule, no teal banner stack).
- *
- * @param string $content Inner HTML.
- * @param string $preview Preheader text.
- * @return string Full HTML email document.
- */
 function restwell_theme_email_wrap_welcome( string $content, string $preview = '' ): string {
 	if ( function_exists( 'restwell_email_wrap_welcome' ) ) {
 		return restwell_email_wrap_welcome( $content, $preview );
@@ -35,12 +22,6 @@ function restwell_theme_email_wrap_welcome( string $content, string $preview = '
 </html>';
 }
 
-/**
- * Calm single-panel “how to open” steps (not a zebra table).
- *
- * @param string $email Guest email shown in step 2.
- * @return string HTML.
- */
 function restwell_theme_email_invite_steps( string $email ): string {
 	$inner = '<p style="margin:0 0 14px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#9E9589;">'
 		. esc_html__( 'How to open your guide', 'restwell-retreats' )
@@ -71,15 +52,6 @@ function restwell_theme_email_invite_steps( string $email ): string {
 </table>';
 }
 
-/**
- * Build the Welcome Guide–branded invitation email payload.
- *
- * @param string   $email     Guest email.
- * @param string   $name      Guest name.
- * @param string   $guide_url Guide URL.
- * @param string[] $cc_list   CC addresses.
- * @return array{ subject: string, body: string, headers: string[] }
- */
 function restwell_theme_email_guest_guide_invite( string $email, string $name, string $guide_url, array $cc_list = array() ): array {
 	$site       = wp_strip_all_tags( (string) get_bloginfo( 'name' ) );
 	$first_name = $name ? explode( ' ', trim( $name ) )[0] : '';

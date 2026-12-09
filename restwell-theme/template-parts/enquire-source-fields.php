@@ -1,12 +1,7 @@
 <?php
 /**
- * Hidden "where did this enquiry come from" fields for both enquiry forms.
- *
- * assets/js/enquiry-source.js fills these (matched by data-enq-src). They are
- * hidden inputs only, so the form looks and behaves exactly as before. The
- * server treats every value as untrusted (inc/crm/enquiry-source.php).
- *
- * @package Restwell_Retreats
+ * assets/js/enquiry-source.js fills these (data-enq-src). The server treats every
+ * value as untrusted (inc/crm/enquiry-source.php).
  *
  * @param array $args {
  *     @type array $fields Validation flash values, so a failed first try keeps its source.

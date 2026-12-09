@@ -9,13 +9,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Build query args that preserve the active list filters.
- *
- * @param array<string, mixed> $list     List data from restwell_crm_get_enquiries_list_data().
- * @param array<string, mixed> $overrides Keys to merge/override.
- * @return array<string, mixed>
- */
 function restwell_crm_list_preserve_args( array $list, array $overrides = array() ): array {
 	$args = array(
 		'page' => 'restwell-enquiries',
@@ -54,11 +47,6 @@ function restwell_crm_list_preserve_args( array $list, array $overrides = array(
 	return $args;
 }
 
-/**
- * Whether any non-default dashboard/list filter is active.
- *
- * @param array<string, mixed> $list List data.
- */
 function restwell_crm_list_has_active_filters( array $list ): bool {
 	return ! empty( $list['status_filter'] )
 		|| ! empty( $list['search'] )
@@ -67,12 +55,6 @@ function restwell_crm_list_has_active_filters( array $list ): bool {
 		|| ! empty( $list['submitted_since'] );
 }
 
-/**
- * Human-readable description of active dashboard-style filters.
- *
- * @param array<string, mixed> $list List data.
- * @return string Empty when no special filter is active.
- */
 function restwell_crm_list_filter_banner_text( array $list ): string {
 	$parts     = array();
 	$has_extra = ! empty( $list['urgent_filter'] )
@@ -138,11 +120,6 @@ function restwell_crm_list_filter_banner_text( array $list ): string {
 	);
 }
 
-/**
- * Render hidden inputs preserving list filters (for search forms).
- *
- * @param array<string, mixed> $list List data.
- */
 function restwell_crm_list_render_hidden_filters( array $list ): void {
 	foreach ( restwell_crm_list_preserve_args( $list ) as $key => $value ) {
 		if ( in_array( $key, array( 'page', 's' ), true ) || '' === $value || null === $value ) {
@@ -156,13 +133,6 @@ function restwell_crm_list_render_hidden_filters( array $list ): void {
 	}
 }
 
-/**
- * Normalise one enquiry row for list/card/table renderers.
- *
- * @param object $row       Enquiry row.
- * @param string $now_mysql Current time in MySQL format.
- * @return array<string, mixed>
- */
 function restwell_crm_enquiry_row_context( $row, string $now_mysql ): array {
 	$detail_url = add_query_arg(
 		array(
@@ -187,11 +157,6 @@ function restwell_crm_enquiry_row_context( $row, string $now_mysql ): array {
 	);
 }
 
-/**
- * Flags column / card chips (urgent, overdue, SLA).
- *
- * @param array<string, mixed> $ctx Row context.
- */
 function restwell_crm_render_enquiry_flags( array $ctx ): void {
 	$row = $ctx['row'];
 	?>
@@ -208,11 +173,6 @@ function restwell_crm_render_enquiry_flags( array $ctx ): void {
 	<?php
 }
 
-/**
- * Inline status badge + optional change hint.
- *
- * @param array<string, mixed> $ctx Row context.
- */
 function restwell_crm_render_enquiry_status_badge( array $ctx ): void {
 	$row = $ctx['row'];
 	if ( ! $ctx['show_status_pill'] ) {
@@ -230,11 +190,6 @@ function restwell_crm_render_enquiry_status_badge( array $ctx ): void {
 	<?php
 }
 
-/**
- * One mobile enquiry card.
- *
- * @param array<string, mixed> $ctx Row context.
- */
 function restwell_crm_render_enquiry_card( array $ctx ): void {
 	$row = $ctx['row'];
 	$classes = array( 'rw-enquiry-card' );
@@ -319,11 +274,6 @@ function restwell_crm_render_enquiry_card( array $ctx ): void {
 	<?php
 }
 
-/**
- * One desktop table row.
- *
- * @param array<string, mixed> $ctx Row context.
- */
 function restwell_crm_render_enquiry_table_row( array $ctx ): void {
 	$row = $ctx['row'];
 	?>
@@ -406,11 +356,6 @@ function restwell_crm_render_enquiry_table_row( array $ctx ): void {
 	<?php
 }
 
-/**
- * Pagination controls shared by mobile cards and desktop table.
- *
- * @param array<string, mixed> $list List data.
- */
 function restwell_crm_render_enquiries_pagination( array $list ): void {
 	$total        = (int) $list['total'];
 	$total_pages  = (int) $list['total_pages'];

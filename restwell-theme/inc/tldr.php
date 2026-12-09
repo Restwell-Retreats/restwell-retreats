@@ -1,21 +1,8 @@
 <?php
-/**
- * TL;DR helper for rendering short extraction-friendly summaries below hero H1s.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Return TL;DR text from post meta with optional fallback.
- *
- * @param int    $post_id  Post ID.
- * @param string $fallback Fallback text.
- * @return string
- */
 function restwell_get_tldr_text( $post_id, $fallback = '' ) {
 	$post_id = absint( $post_id );
 	if ( $post_id <= 0 ) {
@@ -28,13 +15,6 @@ function restwell_get_tldr_text( $post_id, $fallback = '' ) {
 	return trim( (string) $fallback );
 }
 
-/**
- * Return TL;DR paragraph HTML or empty string.
- *
- * @param int    $post_id  Post ID.
- * @param string $fallback Fallback text.
- * @return string
- */
 function restwell_get_tldr_markup( $post_id, $fallback = '' ) {
 	$text = restwell_get_tldr_text( $post_id, $fallback );
 	if ( $text === '' ) {

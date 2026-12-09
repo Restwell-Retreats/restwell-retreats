@@ -9,12 +9,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Site-wide SEO check banner.
- *
- * @param array $issues Checklist issues.
- * @param array $counts Severity counts.
- */
 function restwell_seo_sitewide_render_checklist( $issues, $counts ) {
 	?>
 		<div class="rw-seo-dash__checklist" id="rw-seo-sitewide-checklist" aria-live="polite">
@@ -89,11 +83,6 @@ function restwell_seo_sitewide_render_checklist( $issues, $counts ) {
 	<?php
 }
 
-/**
- * Business details card (Organization / LocalBusiness).
- *
- * @param array $issues Checklist issues.
- */
 function restwell_seo_sitewide_render_business_card( $issues ) {
 	?>
 				<section class="rw-seo-sitewide__card">
@@ -142,11 +131,6 @@ function restwell_seo_sitewide_render_business_card( $issues ) {
 	<?php
 }
 
-/**
- * Search Console / Bing verification card.
- *
- * @param array $issues Checklist issues.
- */
 function restwell_seo_sitewide_render_verification_card( $issues ) {
 	$bing_from_constant = defined( 'RESTWELL_BING_WEBMASTER_API_KEY' ) && '' !== (string) RESTWELL_BING_WEBMASTER_API_KEY;
 	$bing_key_stored    = (string) get_option( 'restwell_bing_webmaster_api_key', '' );
@@ -234,21 +218,6 @@ function restwell_seo_sitewide_render_verification_card( $issues ) {
 	<?php
 }
 
-/**
- * GA4 / Metricool / TikTok / load-mode card.
- *
- * @param array  $issues                 Checklist issues.
- * @param string $ga4_current            Measurement ID.
- * @param string $ga4_badge_class        Badge class.
- * @param string $ga4_badge_text         Badge label.
- * @param string $metricool_current      Hash.
- * @param string $metricool_badge_class  Badge class.
- * @param string $metricool_badge_text   Badge label.
- * @param string $tiktok_current         Pixel ID.
- * @param string $tiktok_badge_class     Badge class.
- * @param string $tiktok_badge_text      Badge label.
- * @param string $analytics_mode_current Load mode.
- */
 function restwell_seo_sitewide_render_analytics_card(
 	$issues,
 	$ga4_current,
@@ -357,11 +326,6 @@ function restwell_seo_sitewide_render_analytics_card(
 	<?php
 }
 
-/**
- * Read-only social profile URLs.
- *
- * @param array $social_urls Network => URL.
- */
 function restwell_seo_sitewide_render_social_card( $social_urls ) {
 	?>
 				<?php if ( ! empty( $social_urls ) ) : ?>
@@ -382,11 +346,6 @@ function restwell_seo_sitewide_render_social_card( $social_urls ) {
 	<?php
 }
 
-/**
- * Website copy that is not Google schema.
- *
- * @param array $issues Checklist issues.
- */
 function restwell_seo_sitewide_render_copy_card( $issues ) {
 	?>
 				<section class="rw-seo-sitewide__card" id="rw-seo-sitewide-copy">
@@ -444,12 +403,6 @@ function restwell_seo_sitewide_render_copy_card( $issues ) {
 	<?php
 }
 
-/**
- * Sitemap / monthly checklist aside.
- *
- * @param string $sitemap Sitemap URL.
- * @param string $llms    llms.txt URL.
- */
 function restwell_seo_sitewide_render_aside( $sitemap, $llms ) {
 	?>
 			<aside class="rw-seo-sitewide__aside">
@@ -498,9 +451,6 @@ function restwell_seo_sitewide_render_aside( $sitemap, $llms ) {
 	<?php
 }
 
-/**
- * Render SEO → Site-wide page.
- */
 function restwell_seo_sitewide_render_page() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		wp_die( esc_html__( 'You do not have permission to access this page.', 'restwell-retreats' ), '', array( 'response' => 403 ) );

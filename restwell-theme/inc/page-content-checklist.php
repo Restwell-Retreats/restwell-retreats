@@ -1,22 +1,8 @@
 <?php
-/**
- * Page Content Fields checklist: required content + SEO alignment checks.
- *
- * Plain-language flags for editors (empty H1, missing keyphrase in H1 / SEO title, etc.).
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Resolve which meta key holds the page H1 for this page.
- *
- * @param WP_Post|null $post Page post.
- * @return string Meta key or empty.
- */
 function restwell_page_content_h1_meta_key( $post = null ) {
 	if ( ! $post instanceof WP_Post ) {
 		return '';
@@ -48,14 +34,7 @@ function restwell_page_content_h1_meta_key( $post = null ) {
 	return isset( $map[ $template ] ) ? $map[ $template ] : '';
 }
 
-/**
- * Required content fields for a page (meta_key => short label).
- *
- * Keep this list short — only must-haves, not every optional field.
- *
- * @param WP_Post|null $post Page post.
- * @return array<string, string>
- */
+/** Must-haves only, not every optional field. */
 function restwell_page_content_required_fields( $post = null ) {
 	if ( ! $post instanceof WP_Post ) {
 		return array();
@@ -110,13 +89,6 @@ function restwell_page_content_required_fields( $post = null ) {
 	return $required;
 }
 
-/**
- * Find which Page Content Fields section contains a meta key.
- *
- * @param WP_Post $post Page post.
- * @param string  $meta_key Meta key.
- * @return string Section label or empty.
- */
 function restwell_page_content_section_for_field( WP_Post $post, string $meta_key ): string {
 	if ( ! function_exists( 'restwell_get_page_content_field_definitions' ) ) {
 		return '';
@@ -130,12 +102,6 @@ function restwell_page_content_section_for_field( WP_Post $post, string $meta_ke
 	return '';
 }
 
-/**
- * Effective SEO values for a page (saved meta, else theme defaults).
- *
- * @param WP_Post $post Page post.
- * @return array{focus_keyphrase:string,meta_title:string,meta_description:string}
- */
 function restwell_page_content_effective_seo( WP_Post $post ): array {
 	$defaults = function_exists( 'restwell_get_seo_default_meta_for_post_id' )
 		? restwell_get_seo_default_meta_for_post_id( $post->ID )
@@ -162,12 +128,6 @@ function restwell_page_content_effective_seo( WP_Post $post ): array {
 	);
 }
 
-/**
- * Run content + SEO alignment checks for a page.
- *
- * @param WP_Post $post Page post.
- * @return array<int, array{id:string,severity:string,message:string,field:string,section:string}>
- */
 function restwell_page_content_run_checks( WP_Post $post ): array {
 	$issues   = array();
 	$required = restwell_page_content_required_fields( $post );
@@ -189,11 +149,7 @@ function restwell_page_content_run_checks( WP_Post $post ): array {
 		}
 	}
 
-	// SEO findings are the SEO screen's own checks (restwell_seo_admin_run_checks),
-	// so this panel, SEO → Edit SEO and the SEO table always agree.
-	// The H1 is not checked for the keyphrase: the SEO plan keeps page
-	// headings in plain words and carries the keyphrase in the SEO title, the
-	// meta description and the opening lines (docs/seo-blueprint-2026-10-22.md, §4).
+	// Reuses the SEO screen's checks so all three views agree. The H1 is not checked for the keyphrase: the SEO plan keeps headings plain.
 	if ( function_exists( 'restwell_seo_admin_run_checks' ) && function_exists( 'restwell_seo_checklist_effective_meta' ) ) {
 		$seo = restwell_seo_checklist_effective_meta( $post );
 		foreach ( restwell_seo_admin_run_checks( $post, $seo['focus_keyphrase'], $seo['meta_title'], $seo['meta_description'] ) as $check ) {
@@ -213,12 +169,6 @@ function restwell_page_content_run_checks( WP_Post $post ): array {
 	return $issues;
 }
 
-/**
- * Count checklist issues per section label.
- *
- * @param array<int, array{section:string}> $issues Issues list.
- * @return array<string, int>
- */
 function restwell_page_content_issues_by_section( array $issues ): array {
 	$counts = array();
 	foreach ( $issues as $issue ) {

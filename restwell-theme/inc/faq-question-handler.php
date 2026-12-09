@@ -1,17 +1,8 @@
 <?php
-/**
- * FAQ page “Ask a question” form: validate, persist, notify hello@, redirect with feedback.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Process FAQ question POST before templates run.
- */
 function restwell_handle_faq_question_submit(): void {
 	if ( 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) || ! isset( $_POST['restwell_faq_question'] ) ) {
 		return;
@@ -29,7 +20,7 @@ function restwell_handle_faq_question_submit(): void {
 		return;
 	}
 
-	// Honeypot (label hidden off-screen; bots often fill “website”).
+	// Honeypot: bots often fill "website".
 	if ( ! empty( $_POST['faq_q_website'] ) ) {
 		$pid = isset( $_POST['restwell_faq_page_id'] ) ? absint( $_POST['restwell_faq_page_id'] ) : 0;
 		$url = $pid ? get_permalink( $pid ) : home_url( '/' );
@@ -123,7 +114,6 @@ function restwell_handle_faq_question_submit(): void {
 			'faq',
 			array( 'faq-form' )
 		);
-		// Persist failure flag so inbox can surface rows that need manual sync.
 		if ( ! $mc_ok && $row_id ) {
 			restwell_service_crm_gateway()->mark_faq_marketing_sync_failed( (int) $row_id );
 		}
@@ -203,13 +193,6 @@ function restwell_handle_faq_question_submit(): void {
 }
 add_action( 'template_redirect', 'restwell_handle_faq_question_submit', 4 );
 
-/**
- * Store flash data and redirect back to the FAQ form.
- *
- * @param string             $url    Redirect URL.
- * @param array<int, string> $errors Error messages.
- * @param array<string,string> $fields Field repopulation.
- */
 function restwell_faq_question_redirect_flash( string $url, array $errors, array $fields ): void {
 	$key = wp_generate_password( 12, false, false );
 	set_transient(
@@ -224,11 +207,6 @@ function restwell_faq_question_redirect_flash( string $url, array $errors, array
 	exit;
 }
 
-/**
- * Consume one-shot FAQ flash (validation errors + field values).
- *
- * @return array{errors: string[], fields: array<string, mixed>}|null
- */
 function restwell_faq_consume_flash(): ?array {
 	if ( ! isset( $_GET['faq_flash'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		return null;
@@ -251,9 +229,6 @@ function restwell_faq_consume_flash(): ?array {
 	);
 }
 
-/**
- * Admin: list FAQ form submissions (for follow-up when email did not send).
- */
 function restwell_faq_register_inbox_menu(): void {
 	add_submenu_page(
 		'restwell-crm',
@@ -266,9 +241,6 @@ function restwell_faq_register_inbox_menu(): void {
 }
 add_action( 'admin_menu', 'restwell_faq_register_inbox_menu', 7 );
 
-/**
- * Render FAQ submissions inbox.
- */
 function restwell_faq_inbox_page(): void {
 	if ( ! function_exists( 'restwell_crm_can_manage' ) || ! restwell_crm_can_manage() ) {
 		wp_die( esc_html__( 'You do not have permission to access this page.', 'restwell-retreats' ), '', array( 'response' => 403 ) );

@@ -1,26 +1,9 @@
 <?php
-/**
- * Guest Guide guest list, cron dispatch, and admin-post handlers.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// =============================================================================
-// Session
-// =============================================================================
-
-/**
- * Start a PHP session only when the Guest Arrival Guide template is active.
- *
- * Using `template_redirect` (fires after query resolution, before template
- * output) allows us to check the page template slug before starting the
- * session, avoiding unnecessary sessions on every page of the site.
- * Priority 1 keeps it ahead of any other template_redirect callbacks.
- */
+/** Sessions start only on the guide template, not on every page. */
 function restwell_guest_guide_start_session() {
 	if ( is_admin() || PHP_SESSION_NONE !== session_status() ) {
 		return;
@@ -47,24 +30,6 @@ function restwell_guest_guide_start_session() {
 }
 add_action( 'template_redirect', 'restwell_guest_guide_start_session', 1 );
 
-// =============================================================================
-// Guest data helpers
-// =============================================================================
-
-/**
- * Return the full guest list from the database, ordered by creation date.
- *
- * Each entry is an associative array:
- *  - id         int     Row ID.
- *  - enquiry_id int     Linked enquiry ID, or 0 if none.
- *  - name       string  Guest display name.
- *  - email      string  Guest email address.
- *  - send_date  string  Scheduled send datetime (MySQL format), or empty.
- *  - sent_at    string  Datetime when invitation was sent (MySQL format), or empty.
- *  - created_at string  Row creation datetime.
- *
- * @return array<int, array<string, mixed>>
- */
 function restwell_gg_get_guests(): array {
 	global $wpdb;
 	$table = $wpdb->prefix . RESTWELL_GUESTS_TABLE;
@@ -72,17 +37,8 @@ function restwell_gg_get_guests(): array {
 	return is_array( $rows ) ? $rows : array();
 }
 
-/**
- * Add a guest to the database.
- *
- * @param string $name        Guest display name.
- * @param string $email       Guest email address.
- * @param string $send_date   Scheduled send in 'Y-m-d H:i' or 'Y-m-d H:i:s' format (site local).
- * @param int    $enquiry_id  Linked enquiry ID (0 if none).
- */
 function restwell_gg_add_guest( string $name, string $email, string $send_date, int $enquiry_id = 0 ): void {
 	global $wpdb;
-	// Normalise datetime-local format to MySQL datetime.
 	$send_date_mysql = $send_date ? wp_date( 'Y-m-d H:i:s', strtotime( str_replace( 'T', ' ', $send_date ) ) ) : null;
 
 	$wpdb->insert(
@@ -98,11 +54,6 @@ function restwell_gg_add_guest( string $name, string $email, string $send_date, 
 	);
 }
 
-/**
- * Remove a guest by integer ID.
- *
- * @param int $id Guest row ID.
- */
 function restwell_gg_delete_guest( int $id ): void {
 	global $wpdb;
 	$wpdb->delete(
@@ -112,11 +63,6 @@ function restwell_gg_delete_guest( int $id ): void {
 	);
 }
 
-/**
- * Mark a guest's invitation as sent (sets sent_at to now).
- *
- * @param int $id Guest row ID.
- */
 function restwell_gg_mark_sent( int $id ): void {
 	global $wpdb;
 	$wpdb->update(
@@ -128,26 +74,12 @@ function restwell_gg_mark_sent( int $id ): void {
 	);
 }
 
-/**
- * Return a guest row object by email address, or null if not found.
- *
- * @param string $email Guest email address.
- * @return object|null
- */
 function restwell_get_guest_by_email( string $email ): ?object {
 	global $wpdb;
 	$table = $wpdb->prefix . RESTWELL_GUESTS_TABLE;
 	return $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE email = %s ORDER BY id DESC LIMIT 1', $table, $email ) );
 }
 
-/**
- * Record that a guest has read the arrival guide and notify the admin.
- *
- * Sets `confirmed_at` on the guest row (first time only) and sends a brief
- * admin notification email.
- *
- * @param string $email Verified guest email address.
- */
 function restwell_guest_guide_confirm_read( string $email ): void {
 	global $wpdb;
 	$table  = $wpdb->prefix . RESTWELL_GUESTS_TABLE;
@@ -157,7 +89,6 @@ function restwell_guest_guide_confirm_read( string $email ): void {
 		return;
 	}
 
-	// Only set confirmed_at once (idempotent).
 	if ( empty( $guest->confirmed_at ) ) {
 		$wpdb->update(
 			$table,
@@ -168,7 +99,6 @@ function restwell_guest_guide_confirm_read( string $email ): void {
 		);
 	}
 
-	// Notify the shared mailbox.
 	$notify = function_exists( 'restwell_get_submission_notify_email' )
 		? restwell_get_submission_notify_email()
 		: 'hello@restwellretreats.co.uk';
@@ -206,12 +136,6 @@ function restwell_guest_guide_confirm_read( string $email ): void {
 	);
 }
 
-/**
- * Return a guest row as an associative array by integer ID, or null if not found.
- *
- * @param int $id Guest row ID.
- * @return array<string, mixed>|null
- */
 function restwell_gg_find_guest( int $id ): ?array {
 	global $wpdb;
 	$table = $wpdb->prefix . RESTWELL_GUESTS_TABLE;
@@ -219,16 +143,6 @@ function restwell_gg_find_guest( int $id ): ?array {
 	return is_array( $row ) ? $row : null;
 }
 
-// =============================================================================
-// Invitation email
-// =============================================================================
-
-/**
- * Return the published URL of the page using the Guest Arrival Guide template.
- * Falls back to /guest-guide/ if no such page is found.
- *
- * @return string
- */
 function restwell_gg_get_guide_url() {
 	$pages = get_pages(
 		array(
@@ -241,19 +155,9 @@ function restwell_gg_get_guide_url() {
 	return ! empty( $pages ) ? get_permalink( $pages[0]->ID ) : home_url( '/guest-guide/' );
 }
 
-/**
- * Send the "your arrival guide is ready" invitation email to a single guest.
- *
- * CC addresses are taken from the `restwell_guide_cc_emails` option (one per line).
- *
- * @param string $email Guest email address.
- * @param string $name  Guest display name (optional).
- * @return bool Whether wp_mail reported success.
- */
 function restwell_gg_send_invitation( $email, $name = '' ) {
 	$guide_url = restwell_gg_get_guide_url();
 
-	// Build CC list from option.
 	$raw_cc  = (string) get_option( 'restwell_guide_cc_emails', 'hello@restwellretreats.co.uk' );
 	$cc_list = array_filter( array_map( 'trim', explode( "\n", $raw_cc ) ) );
 
@@ -264,13 +168,6 @@ function restwell_gg_send_invitation( $email, $name = '' ) {
 	return wp_mail( $email, $mail['subject'], $mail['body'], $mail['headers'] );
 }
 
-/**
- * Build the invitation email payload for admin preview (does not send).
- *
- * @param string $email Guest email.
- * @param string $name  Guest name.
- * @return array{ subject: string, body: string, headers: string[] }|null
- */
 function restwell_gg_build_invitation_preview( string $email, string $name = '' ): ?array {
 	if ( ! function_exists( 'restwell_theme_email_guest_guide_invite' ) && ! function_exists( 'restwell_email_guest_guide_invite' ) ) {
 		return null;
@@ -287,12 +184,6 @@ function restwell_gg_build_invitation_preview( string $email, string $name = '' 
 	return restwell_email_guest_guide_invite( $email, $name, $guide_url, $cc_list );
 }
 
-/**
- * Resolve which guest (or sample) to show in the invitation email preview.
- *
- * @param array<int, array<string, mixed>> $guests Guest list.
- * @return array{ email: string, name: string, label: string, is_sample: bool }
- */
 function restwell_gg_preview_guest_context( array $guests ): array {
 	$preview_id = isset( $_GET['preview_guest'] ) ? sanitize_text_field( wp_unslash( $_GET['preview_guest'] ) ) : '';
 
@@ -326,13 +217,6 @@ function restwell_gg_preview_guest_context( array $guests ): array {
 	);
 }
 
-// =============================================================================
-// WP-Cron: scheduled invitation dispatch
-// =============================================================================
-
-/**
- * Register the hourly cron event on `init` if it is not already scheduled.
- */
 function restwell_gg_schedule_cron() {
 	if ( ! wp_next_scheduled( 'restwell_gg_dispatch_scheduled' ) ) {
 		wp_schedule_event( time(), 'hourly', 'restwell_gg_dispatch_scheduled' );
@@ -340,14 +224,10 @@ function restwell_gg_schedule_cron() {
 }
 add_action( 'init', 'restwell_gg_schedule_cron' );
 
-/**
- * Cron callback: send invitation emails for any guest whose scheduled send time
- * has arrived and who has not yet been sent an invitation.
- */
 function restwell_gg_process_scheduled_dispatch() {
 	global $wpdb;
 	$table     = $wpdb->prefix . RESTWELL_GUESTS_TABLE;
-	// Use site local time so the comparison respects the configured timezone.
+	// Site-local time: send_date is stored in the site timezone.
 	$now_local = current_time( 'mysql' );
 
 	$pending = $wpdb->get_results(
@@ -366,13 +246,6 @@ function restwell_gg_process_scheduled_dispatch() {
 }
 add_action( 'restwell_gg_dispatch_scheduled', 'restwell_gg_process_scheduled_dispatch' );
 
-// =============================================================================
-// Admin: form action handlers
-// =============================================================================
-
-/**
- * Handle "Add guest" form submission.
- */
 function restwell_gg_handle_add_guest() {
 	if ( ! restwell_crm_can_manage() ) {
 		wp_die( esc_html__( 'Insufficient permissions.', 'restwell-retreats' ) );
@@ -404,9 +277,6 @@ function restwell_gg_handle_add_guest() {
 }
 add_action( 'admin_post_restwell_gg_add_guest', 'restwell_gg_handle_add_guest' );
 
-/**
- * Handle "Delete guest" form submission.
- */
 function restwell_gg_handle_delete_guest() {
 	if ( ! restwell_crm_can_manage() ) {
 		wp_die( esc_html__( 'Insufficient permissions.', 'restwell-retreats' ) );
@@ -431,9 +301,6 @@ function restwell_gg_handle_delete_guest() {
 }
 add_action( 'admin_post_restwell_gg_delete_guest', 'restwell_gg_handle_delete_guest' );
 
-/**
- * Handle "Send now" / "Resend" form submission.
- */
 function restwell_gg_handle_send_now() {
 	if ( ! restwell_crm_can_manage() ) {
 		wp_die( esc_html__( 'Insufficient permissions.', 'restwell-retreats' ) );
@@ -464,9 +331,6 @@ function restwell_gg_handle_send_now() {
 }
 add_action( 'admin_post_restwell_gg_send_now', 'restwell_gg_handle_send_now' );
 
-/**
- * Handle "Save CC emails" form submission.
- */
 function restwell_gg_handle_save_cc() {
 	if ( ! restwell_crm_can_manage() ) {
 		wp_die( esc_html__( 'Insufficient permissions.', 'restwell-retreats' ) );
@@ -491,7 +355,3 @@ function restwell_gg_handle_save_cc() {
 	exit;
 }
 add_action( 'admin_post_restwell_gg_save_cc', 'restwell_gg_handle_save_cc' );
-
-// =============================================================================
-// Admin: Settings → Guest Guide menu + page
-// =============================================================================

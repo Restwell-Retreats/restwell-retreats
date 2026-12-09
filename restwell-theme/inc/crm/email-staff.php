@@ -2,11 +2,8 @@
 /**
  * Staff notification email templates, and the plain-text alternative for all HTML mail.
  *
- * Staff notifications use a dense Outlook-safe table layout (Arial, MSO ghost
- * table, no webfonts): details table up top, a CRM link, and no warm sign-off.
- * They are not plain text built with bare "\n" and box-drawing rules, because
- * quoted-printable mangles those into "=0A" and "=E2=80=94" escapes in the
- * inbox. Guest marketing mail stays in emails.php.
+ * HTML, not plain text: quoted-printable turns bare newlines and box-drawing
+ * characters into "=0A" style escapes in the inbox.
  *
  * @package Restwell_Retreats
  */
@@ -15,16 +12,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Plain shell for staff notifications.
- *
- * Deliberately minimal: these are read fast, on a phone, to decide whether to
- * pick something up. One accent colour, one typeface, no rules or ornament.
- *
- * @param string $content Inner HTML.
- * @param string $preview Preheader text.
- * @return string Full HTML email document.
- */
 function restwell_email_guide_wrap( string $content, string $preview = '' ): string {
 	$site  = wp_strip_all_tags( (string) get_bloginfo( 'name' ) );
 	$phone = esc_html( (string) get_option( 'restwell_phone_number', '01622 809881' ) );
@@ -82,14 +69,6 @@ function restwell_email_guide_wrap( string $content, string $preview = '' ): str
 </html>';
 }
 
-/**
- * Heading block: a small label and a plain bold heading.
- *
- * @param string $label   Small label above the heading.
- * @param string $heading Heading text.
- * @param bool   $urgent  Whether to mark the label as urgent.
- * @return string HTML snippet.
- */
 function restwell_email_staff_banner( string $label, string $heading, bool $urgent = false ): string {
 	$label_color = $urgent ? '#B42318' : '#767676';
 
@@ -97,13 +76,6 @@ function restwell_email_staff_banner( string $label, string $heading, bool $urge
 <h1 style="margin:0 0 18px 0;font-family:Arial,Helvetica,sans-serif;font-size:20px;font-weight:bold;color:#1B4D5C;line-height:1.4;mso-line-height-rule:exactly;">' . esc_html( $heading ) . '</h1>';
 }
 
-/**
- * Detail rows: plain label and value, one per line, hairline separated.
- *
- * @param array<string,string> $rows    Label => value pairs.
- * @param string               $caption Unused; kept so callers stay stable.
- * @return string HTML snippet.
- */
 function restwell_email_guide_table( array $rows, string $caption = '' ): string {
 	unset( $caption );
 	if ( empty( $rows ) ) {
@@ -122,12 +94,6 @@ function restwell_email_guide_table( array $rows, string $caption = '' ): string
 	return $html;
 }
 
-/**
- * The guest's own words, set apart by a hairline rule.
- *
- * @param string $text Plain-text message from the guest.
- * @return string HTML snippet.
- */
 function restwell_email_staff_quote( string $text ): string {
 	$text = trim( wp_strip_all_tags( $text ) );
 	if ( '' === $text ) {
@@ -141,12 +107,6 @@ function restwell_email_staff_quote( string $text ): string {
 </table>';
 }
 
-/**
- * Small grey footnote.
- *
- * @param string $text Footnote text.
- * @return string HTML snippet.
- */
 function restwell_email_staff_note( string $text ): string {
 	if ( '' === trim( $text ) ) {
 		return '';
@@ -155,31 +115,12 @@ function restwell_email_staff_note( string $text ): string {
 	return '<p style="margin:24px 0 0 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#767676;line-height:1.6;">' . esc_html( $text ) . '</p>';
 }
 
-/**
- * Plain text link, used instead of a button.
- *
- * @param string $url   Destination.
- * @param string $label Link text.
- * @return string HTML snippet.
- */
 function restwell_email_staff_link( string $url, string $label ): string {
 	return '<p style="margin:20px 0 0 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;">
   <a href="' . esc_url( $url ) . '" style="color:#1B4D5C;font-weight:bold;">' . esc_html( $label ) . '</a>
 </p>';
 }
 
-/**
- * Compose a staff notification body.
- *
- * @param array{
- *     label?:string, heading?:string, urgent?:bool, intro?:string,
- *     rows?:array<string,string>, rows_caption?:string, quote?:string,
- *     quote_label?:string, sections?:array<int,array{label?:string,text?:string}>,
- *     button_url?:string, button_label?:string,
- *     note?:string, preview?:string
- * } $args Section content.
- * @return string Full HTML email document.
- */
 function restwell_email_staff_body( array $args ): string {
 	$args = wp_parse_args(
 		$args,
@@ -241,12 +182,6 @@ function restwell_email_staff_body( array $args ): string {
 	return restwell_email_guide_wrap( $html, (string) $args['preview'] );
 }
 
-/**
- * Standard headers for a staff HTML notification.
- *
- * @param string $reply_to Optional address to set as Reply-To.
- * @return string[]
- */
 function restwell_email_staff_headers( string $reply_to = '' ): array {
 	$headers = array( 'Content-Type: text/html; charset=UTF-8' );
 	if ( '' !== $reply_to && function_exists( 'restwell_mail_reply_to_header' ) ) {
@@ -258,21 +193,8 @@ function restwell_email_staff_headers( string $reply_to = '' ): array {
 	return $headers;
 }
 
-// ---------------------------------------------------------------------------
-// Plain-text alternative for every HTML email
-// ---------------------------------------------------------------------------
-
-/**
- * Convert one of our HTML email bodies to a readable plain-text equivalent.
- *
- * Not a general-purpose converter: it handles the constructs our templates use
- * (tables of label/value pairs, buttons, paragraphs, quoted blocks).
- *
- * @param string $html Full HTML email document.
- * @return string Plain-text rendering.
- */
+// Handles only the constructs our templates use, not general HTML.
 function restwell_email_html_to_text( string $html ): string {
-	// Drop everything that never carries visible copy.
 	$text = (string) preg_replace( '#<(head|style|script|title)\b[^>]*>.*?</\1>#is', '', $html );
 	// The hidden pre-header duplicates the subject line; it is noise in plain text.
 	$text = (string) preg_replace( '#<div style="display:none[^"]*"[^>]*>.*?</div>#is', '', $text );
@@ -281,7 +203,6 @@ function restwell_email_html_to_text( string $html ): string {
 	// the tag boundaries below start new lines.
 	$text = (string) preg_replace( '/\s+/', ' ', $text );
 
-	// Keep the destination of links rather than losing them to tag-stripping.
 	$text = (string) preg_replace_callback(
 		'#<a\b[^>]*href=["\']([^"\']+)["\'][^>]*>(.*?)</a>#is',
 		static function ( array $m ): string {
@@ -306,7 +227,6 @@ function restwell_email_html_to_text( string $html ): string {
 	$text = html_entity_decode( $text, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
 	$text = str_replace( "\xc2\xa0", ' ', $text );
 
-	// Tidy: trim each line, collapse runs of blank lines.
 	$split = preg_split( '/\R/', $text );
 	$lines = array_map( 'trim', is_array( $split ) ? $split : array() );
 	$out   = array();
@@ -320,15 +240,7 @@ function restwell_email_html_to_text( string $html ): string {
 	return trim( implode( "\n", $out ) );
 }
 
-/**
- * Give every HTML message a plain-text alternative.
- *
- * Improves deliverability and gives plain-text and screen-reader clients
- * something readable instead of raw markup.
- *
- * @param PHPMailer\PHPMailer\PHPMailer $phpmailer Mailer instance, by reference.
- * @return void
- */
+// A plain-text part helps deliverability and plain-text clients.
 function restwell_email_attach_plain_text_alternative( $phpmailer ): void {
 	// phpcs:disable WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- PHPMailer's public API is PascalCase.
 	if ( ! is_object( $phpmailer ) ) {

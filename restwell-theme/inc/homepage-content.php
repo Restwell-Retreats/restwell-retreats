@@ -1,21 +1,8 @@
 <?php
-/**
- * Homepage Partners and Testimonials content from Page content tabs.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Theme-file logo path for a partner slot when no attachment is set.
- *
- * @param int    $slot 1–5.
- * @param string $name Partner name (used as a secondary lookup).
- * @return string Relative path under assets/images/, or empty.
- */
 function restwell_homepage_partner_theme_logo( $slot, $name = '' ) {
 	$by_slot = array(
 		1 => 'partners/care-spaces.png',
@@ -39,11 +26,6 @@ function restwell_homepage_partner_theme_logo( $slot, $name = '' ) {
 	return $by_slot[ $slot ] ?? '';
 }
 
-/**
- * Default partner rows matching the live homepage logos.
- *
- * @return array<int, array{name:string,url:string,logo:string}>
- */
 function restwell_homepage_partner_fallbacks() {
 	return array(
 		1 => array(
@@ -74,14 +56,7 @@ function restwell_homepage_partner_fallbacks() {
 	);
 }
 
-/**
- * Partners strip for the homepage (Page content → Partners).
- *
- * Empty stored heading hides the section. Missing meta uses the live fallbacks.
- *
- * @param int $home_id Front page ID.
- * @return array{heading:string,label:string,intro:string,cta_text:string,cta_url:string,items:array<int,array{name:string,url:string,img:string,alt:string}>}
- */
+/** An empty stored heading hides the section; missing meta uses the fallbacks. */
 function restwell_get_homepage_partners( $home_id ) {
 	$home_id = absint( $home_id );
 	$empty   = array(
@@ -182,13 +157,7 @@ function restwell_get_homepage_partners( $home_id ) {
 	);
 }
 
-/**
- * Built-in verbatim guest quotes used when the Testimonials tab is empty.
- *
- * Consecutive words from the review. Do not rewrite.
- *
- * @return array<int, array{quote:string,name:string,role:string}>
- */
+/** Verbatim words from real reviews. Do not rewrite. */
 function restwell_homepage_testimonial_hard_fallbacks() {
 	return array(
 		array(
@@ -209,12 +178,6 @@ function restwell_homepage_testimonial_hard_fallbacks() {
 	);
 }
 
-/**
- * Testimonials heading, label, and fallback quotes from Page content.
- *
- * @param int $home_id Front page ID.
- * @return array{label:string,heading:string,fallbacks:array<int,array{quote:string,name:string,role:string}>}
- */
 function restwell_get_homepage_testimonials( $home_id ) {
 	$home_id = absint( $home_id );
 	$label   = function_exists( 'restwell_page_content_text' )

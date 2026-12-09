@@ -9,9 +9,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Flash notices after settings save / Mailchimp block / SMTP test.
- */
 function restwell_crm_dashboard_render_notices() {
 	?>
 		<?php if ( isset( $_GET['settings_saved'] ) && absint( wp_unslash( $_GET['settings_saved'] ) ) ) : ?>
@@ -33,16 +30,6 @@ function restwell_crm_dashboard_render_notices() {
 	<?php
 }
 
-/**
- * Summary metric tiles.
- *
- * @param int    $stat_new_week   New enquiries this week.
- * @param int    $stat_total      Total enquiries.
- * @param int    $stat_urgent     Urgent uncontacted count.
- * @param int    $stat_follow_ups Overdue follow-ups.
- * @param string $week_ago        MySQL datetime for the week window.
- * @param string $enquiries_url   Enquiries admin URL.
- */
 function restwell_crm_dashboard_render_stat_tiles( $stat_new_week, $stat_total, $stat_urgent, $stat_follow_ups, $week_ago, $enquiries_url ) {
 	$tiles = array(
 		array(
@@ -105,11 +92,6 @@ function restwell_crm_dashboard_render_stat_tiles( $stat_new_week, $stat_total, 
 	<?php
 }
 
-/**
- * Shortcut buttons to Enquiries, Guest Guide, and mailing list.
- *
- * @param string $enquiries_url Enquiries admin URL.
- */
 function restwell_crm_dashboard_render_quicklinks( string $enquiries_url ) {
 	?>
 		<nav class="rw-dash-quicklinks" aria-label="<?php esc_attr_e( 'CRM shortcuts', 'restwell-retreats' ); ?>">
@@ -121,12 +103,6 @@ function restwell_crm_dashboard_render_quicklinks( string $enquiries_url ) {
 	<?php
 }
 
-/**
- * Overdue follow-up table.
- *
- * @param array<int, object>|null $follow_up_rows Rows.
- * @param string                  $enquiries_url  Enquiries admin URL.
- */
 function restwell_crm_dashboard_render_follow_ups( $follow_up_rows, string $enquiries_url ) {
 	?>
 			<section class="rw-dash-panel">
@@ -181,11 +157,6 @@ function restwell_crm_dashboard_render_follow_ups( $follow_up_rows, string $enqu
 	<?php
 }
 
-/**
- * Booked enquiries with no Guest Guide invitation.
- *
- * @param array<int, object>|null $booked_without_guide Rows.
- */
 function restwell_crm_dashboard_render_booked_without_guide( $booked_without_guide ) {
 	?>
 			<section class="rw-dash-panel">

@@ -1,25 +1,9 @@
 <?php
-/**
- * REST API hardening: block anonymous enumeration of users via /wp/v2/users.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Deny unauthenticated requests to the users collection and per-ID user objects.
- *
- * Logged-in users (any role) keep access so the block editor and `who=authors` queries continue to work.
- * Anonymous clients only see 401, closing the common username harvest vector without redirect hacks.
- *
- * @param mixed            $result  Response to replace the requested version with.
- * @param WP_REST_Server   $server  Server instance.
- * @param WP_REST_Request  $request Request used to generate the response.
- * @return mixed
- */
+/** Logged-in users keep access so the block editor and who=authors queries still work. */
 function restwell_rest_pre_dispatch_block_users_enumeration( $result, $server, $request ) {
 	unset( $server );
 	if ( ! empty( $result ) ) {
@@ -42,7 +26,6 @@ function restwell_rest_pre_dispatch_block_users_enumeration( $result, $server, $
 		return $result;
 	}
 
-	// Let core handle anonymous "current user" (typically 401).
 	if ( '/wp/v2/users/me' === $route ) {
 		return $result;
 	}

@@ -9,9 +9,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Render opted-in marketing contacts from site forms.
- */
 function restwell_crm_mailing_list_page(): void {
 	if ( ! restwell_crm_can_manage() ) {
 		wp_die( esc_html__( 'You do not have permission to view this page.', 'restwell-retreats' ) );

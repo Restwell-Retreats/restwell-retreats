@@ -14,9 +14,6 @@ require_once __DIR__ . '/jsonld-lodging.php';
 require_once __DIR__ . '/jsonld-faq.php';
 require_once __DIR__ . '/jsonld-pages.php';
 
-/**
- * Output all applicable JSON-LD <script> blocks.
- */
 function restwell_output_structured_data() {
 	if ( is_front_page() ) {
 		restwell_output_jsonld_website_only();
@@ -39,8 +36,7 @@ function restwell_output_structured_data() {
 		restwell_output_jsonld_article();
 	}
 
-	// FAQPage schema is built from the rendered accordions (inc/seo/jsonld-faq.php,
-	// restwell_inject_faq_jsonld), so it can never drift from the visible FAQs.
+	// FAQPage schema is built from the rendered accordions (jsonld-faq.php), so it cannot drift from the visible FAQs.
 
 	if ( is_page_template( 'template-pricing.php' ) ) {
 		if ( is_singular( 'page' ) && ! is_front_page() ) {
@@ -56,8 +52,7 @@ function restwell_output_structured_data() {
 		restwell_output_jsonld_contact_page();
 	}
 
-	// How it works is a booking funnel (Enquire → Confirm → Arrive), not a DIY
-	// procedure. Do not emit HowTo JSON-LD on that template.
+	// No HowTo JSON-LD on How it works: it is a booking funnel, not a DIY procedure.
 
 	if ( is_page_template( 'template-our-story.php' ) ) {
 		restwell_output_jsonld_about_page();

@@ -1,23 +1,5 @@
 <?php
-/**
- * Blog post body enhancement.
- *
- * The seeded guides share one plain skeleton: TL;DR blockquote, H2 sections,
- * one-line H3s, bare bullet lists, a FAQ of H3s and a "Closing" heading. This
- * turns that structure into designed components at render time, so every post
- * (and any future post written the same way) gets them without editing
- * content:
- *
- * - "TL;DR:" blockquote → "In short" summary panel
- * - a section made only of H3 + paragraph pairs → a grid of small cards
- * - "Practical steps" / checklist sections → ticked checklist panel
- * - "Common mistakes" / red flags sections → "avoid" panel
- * - "Frequently asked questions" → the site FAQ accordion (and so FAQ schema)
- * - "Closing" → heading dropped, paragraph styled as a sign-off
- * - every H2 gets an id for the "On this page" rail
- *
- * @package Restwell_Retreats
- */
+/** Turns the seeded guides' plain skeleton (TL;DR, H3 pairs, checklists, FAQ, Closing) into components at render time, without editing content. */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -26,12 +8,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 // DOMDocument's API uses camelCase properties (textContent, parentNode).
 // phpcs:disable WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
 
-/**
- * Enhance a post body. Pure DOM work, safe to call on any HTML fragment.
- *
- * @param string $html Post content HTML (after the_content filters).
- * @return string
- */
 function restwell_enhance_post_html( $html ) {
 	if ( '' === trim( (string) $html ) || ! class_exists( 'DOMDocument' ) ) {
 		return $html;
@@ -46,7 +22,6 @@ function restwell_enhance_post_html( $html ) {
 		return $html;
 	}
 
-	// 1. TL;DR blockquote → summary panel.
 	foreach ( iterator_to_array( $root->getElementsByTagName( 'blockquote' ) ) as $quote ) {
 		$text = trim( $quote->textContent );
 		if ( 0 !== stripos( $text, 'TL;DR' ) ) {
@@ -60,7 +35,6 @@ function restwell_enhance_post_html( $html ) {
 		foreach ( iterator_to_array( $quote->childNodes ) as $child ) {
 			$aside->appendChild( $child );
 		}
-		// Drop the "TL;DR:" lead-in (a <strong> or plain text).
 		$first = $aside->getElementsByTagName( 'p' )->item( 1 );
 		if ( $first ) {
 			$strong = $first->getElementsByTagName( 'strong' )->item( 0 );
@@ -74,7 +48,6 @@ function restwell_enhance_post_html( $html ) {
 		$quote->parentNode->replaceChild( $aside, $quote );
 	}
 
-	// 2. Walk H2 sections.
 	$used_ids = array();
 	$faq_n    = 0;
 	foreach ( iterator_to_array( $root->getElementsByTagName( 'h2' ) ) as $h2 ) {
@@ -83,7 +56,6 @@ function restwell_enhance_post_html( $html ) {
 		}
 		$title = trim( $h2->textContent );
 
-		// Siblings up to the next H2.
 		$section = array();
 		for ( $n = $h2->nextSibling; $n && ! ( XML_ELEMENT_NODE === $n->nodeType && 'h2' === strtolower( $n->nodeName ) ); $n = $n->nextSibling ) {
 			if ( XML_ELEMENT_NODE === $n->nodeType ) {
@@ -97,7 +69,6 @@ function restwell_enhance_post_html( $html ) {
 			$section
 		);
 
-		// Closing: drop the heading, style the paragraph as a sign-off.
 		if ( preg_match( '/^(closing|final thoughts|in summary)$/i', $title ) ) {
 			$wrap = $doc->createElement( 'div' );
 			$wrap->setAttribute( 'class', 'post-closing' );
@@ -109,7 +80,6 @@ function restwell_enhance_post_html( $html ) {
 			continue;
 		}
 
-		// Stable id for the rail.
 		$base = sanitize_title( $title );
 		$id   = '' !== $base ? $base : 'section';
 		$i    = 2;
@@ -128,7 +98,7 @@ function restwell_enhance_post_html( $html ) {
 			$pairs = 'h3' === $tags[ $k ] && in_array( $tags[ $k + 1 ], array( 'p', 'ul', 'ol' ), true );
 		}
 
-		// FAQ → accordion (same markup as template-parts/faq-accordion.php).
+		// Same markup as template-parts/faq-accordion.php, so it gets FAQ schema too.
 		if ( $pairs && preg_match( '/frequently asked|^faqs?$|questions/i', $title ) ) {
 			++$faq_n;
 			$list = $doc->createElement( 'div' );
@@ -170,7 +140,6 @@ function restwell_enhance_post_html( $html ) {
 			continue;
 		}
 
-		// H3 + paragraph pairs → small cards.
 		if ( $pairs ) {
 			$grid = $doc->createElement( 'div' );
 			$grid->setAttribute( 'class', 'post-cards' );
@@ -185,7 +154,6 @@ function restwell_enhance_post_html( $html ) {
 			continue;
 		}
 
-		// A single list section: checklist or "avoid" panel.
 		$kind = '';
 		if ( preg_match( '/practical steps|checklist|what to (do|bring|pack|check)|before you|steps/i', $title ) ) {
 			$kind = 'do';
@@ -204,15 +172,13 @@ function restwell_enhance_post_html( $html ) {
 		}
 	}
 
-	// 3. Tables scroll inside a frame on narrow screens.
 	foreach ( iterator_to_array( $root->getElementsByTagName( 'table' ) ) as $table ) {
 		if ( $table->parentNode && 'div' === strtolower( $table->parentNode->nodeName ) && false !== strpos( (string) $table->parentNode->getAttribute( 'class' ), 'post-table' ) ) {
 			continue;
 		}
 		$frame = $doc->createElement( 'div' );
 		$frame->setAttribute( 'class', 'post-table' );
-		// The frame scrolls sideways on phones, so keyboard users must be able to
-		// focus it, and a screen reader needs to know what the region holds.
+		// Focusable and labelled, because the frame scrolls sideways on phones.
 		$frame->setAttribute( 'role', 'region' );
 		$frame->setAttribute( 'tabindex', '0' );
 		$caption = $table->getElementsByTagName( 'caption' )->item( 0 );
@@ -228,12 +194,6 @@ function restwell_enhance_post_html( $html ) {
 	return $out;
 }
 
-/**
- * "On this page" entries from enhanced post HTML: every H2 with an id.
- *
- * @param string $html Enhanced HTML.
- * @return array<int, array{id:string, label:string}>
- */
 function restwell_post_toc( $html ) {
 	$toc = array();
 	if ( preg_match_all( '/<h2[^>]*\sid="([^"]+)"[^>]*>(.*?)<\/h2>/is', (string) $html, $m, PREG_SET_ORDER ) ) {

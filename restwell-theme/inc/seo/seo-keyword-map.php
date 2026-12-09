@@ -12,11 +12,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Slugs excluded from the keyphrase-clash audit (noindex or branded utility).
- *
- * @return array<int, string>
- */
 function restwell_keyword_map_excluded_slugs() {
 	return array(
 		'guest-guide',
@@ -27,20 +22,10 @@ function restwell_keyword_map_excluded_slugs() {
 	);
 }
 
-/**
- * Reserved primary keyphrases for pages not yet in the seed map.
- *
- * @return array<string, string> slug => focus_keyphrase
- */
 function restwell_get_reserved_primary_keyphrases() {
 	return array();
 }
 
-/**
- * Full primary-keyphrase map: seed focus_keyphrase values plus reserved lanes.
- *
- * @return array<string, string> slug => normalised-ready focus_keyphrase
- */
 function restwell_get_seo_keyword_map() {
 	$map = array();
 
@@ -63,12 +48,6 @@ function restwell_get_seo_keyword_map() {
 	return $map;
 }
 
-/**
- * Primary focus keyphrase for a page/post slug.
- *
- * @param string $slug Path slug without slashes (e.g. home, the-property, pricing).
- * @return string Empty when unknown.
- */
 function restwell_get_primary_keyphrase( $slug ) {
 	$slug = sanitize_title( (string) $slug );
 	if ( $slug === '' ) {
@@ -79,12 +58,6 @@ function restwell_get_primary_keyphrase( $slug ) {
 	return isset( $map[ $slug ] ) ? (string) $map[ $slug ] : '';
 }
 
-/**
- * Normalise text for clash comparison (lowercase, collapsed whitespace).
- *
- * @param string $text Raw text.
- * @return string
- */
 function restwell_keyword_map_normalize( $text ) {
 	if ( function_exists( 'restwell_seo_admin_normalize_for_keyphrase_match' ) ) {
 		return restwell_seo_admin_normalize_for_keyphrase_match( (string) $text );
@@ -93,12 +66,6 @@ function restwell_keyword_map_normalize( $text ) {
 	return (string) preg_replace( '/\s+/u', ' ', $text );
 }
 
-/**
- * Strip brand / site-name suffixes from a title for near-duplicate checks.
- *
- * @param string $title Title tag text.
- * @return string
- */
 function restwell_keyword_map_title_core( $title ) {
 	$title = restwell_keyword_map_normalize( $title );
 	$name  = restwell_keyword_map_normalize( get_bloginfo( 'name' ) );
@@ -111,13 +78,6 @@ function restwell_keyword_map_title_core( $title ) {
 	return trim( (string) $title );
 }
 
-/**
- * Whether two title cores are near-duplicates.
- *
- * @param string $a Normalised title core.
- * @param string $b Normalised title core.
- * @return bool
- */
 function restwell_keyword_map_titles_near_duplicate( $a, $b ) {
 	if ( $a === '' || $b === '' ) {
 		return false;
@@ -129,12 +89,6 @@ function restwell_keyword_map_titles_near_duplicate( $a, $b ) {
 	return (float) $percent >= 90.0;
 }
 
-/**
- * Resolve the public H1 for a published page/post used in the audit.
- *
- * @param WP_Post $post Post object.
- * @return string
- */
 function restwell_keyword_map_resolve_h1( WP_Post $post ) {
 	$h1_key = function_exists( 'restwell_page_content_h1_meta_key' )
 		? restwell_page_content_h1_meta_key( $post )
@@ -149,12 +103,6 @@ function restwell_keyword_map_resolve_h1( WP_Post $post ) {
 	return trim( (string) get_the_title( $post ) );
 }
 
-/**
- * Resolve effective focus keyphrase for a post (saved meta, else seed map).
- *
- * @param WP_Post $post Post object.
- * @return string
- */
 function restwell_keyword_map_resolve_keyphrase( WP_Post $post ) {
 	$kp = trim( (string) get_post_meta( $post->ID, 'focus_keyphrase', true ) );
 	if ( $kp !== '' ) {
@@ -181,12 +129,6 @@ function restwell_keyword_map_resolve_keyphrase( WP_Post $post ) {
 	return restwell_get_primary_keyphrase( $slug );
 }
 
-/**
- * Resolve effective SEO title for a post.
- *
- * @param WP_Post $post Post object.
- * @return string
- */
 function restwell_keyword_map_resolve_title( WP_Post $post ) {
 	$title = trim( (string) get_post_meta( $post->ID, 'meta_title', true ) );
 	if ( $title !== '' ) {
@@ -201,12 +143,6 @@ function restwell_keyword_map_resolve_title( WP_Post $post ) {
 	return trim( (string) get_the_title( $post ) );
 }
 
-/**
- * Whether a post is excluded from the indexable clash audit.
- *
- * @param WP_Post $post Post object.
- * @return bool
- */
 function restwell_keyword_map_is_excluded( WP_Post $post ) {
 	$slug = (string) $post->post_name;
 	if ( in_array( $slug, restwell_keyword_map_excluded_slugs(), true ) ) {
@@ -224,11 +160,6 @@ function restwell_keyword_map_is_excluded( WP_Post $post ) {
 	return false;
 }
 
-/**
- * Collect indexable published pages and posts for the audit.
- *
- * @return array<int, WP_Post>
- */
 function restwell_keyword_map_indexable_posts() {
 	$query = new WP_Query(
 		array(
@@ -255,17 +186,6 @@ function restwell_keyword_map_indexable_posts() {
 	return $out;
 }
 
-/**
- * Run the cannibalisation audit across indexable pages.
- *
- * Reports shared focus keyphrases, identical H1s, and near-duplicate title tags.
- *
- * @return array{
- *   ok:bool,
- *   issues:array<int, array{type:string, message:string, slugs:array<int, string>}>,
- *   checked:int
- * }
- */
 function restwell_keyword_cannibalisation_audit() {
 	$posts  = restwell_keyword_map_indexable_posts();
 	$issues = array();
@@ -403,13 +323,7 @@ function restwell_keyword_cannibalisation_audit() {
 	);
 }
 
-/**
- * Whether the cannibalisation audit may run for this request.
- *
- * Dev-only: WP_DEBUG, or a logged-in administrator. Never for public visitors.
- *
- * @return bool
- */
+// Only with WP_DEBUG or for a logged-in administrator; never for public visitors.
 function restwell_keyword_cannibalisation_audit_may_run() {
 	if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
 		return true;
@@ -417,9 +331,6 @@ function restwell_keyword_cannibalisation_audit_may_run() {
 	return is_user_logged_in() && current_user_can( 'manage_options' );
 }
 
-/**
- * Log audit issues and surface an admin-bar notice when clashes exist.
- */
 function restwell_keyword_cannibalisation_audit_maybe_report() {
 	if ( ! restwell_keyword_cannibalisation_audit_may_run() ) {
 		return;
@@ -460,11 +371,6 @@ function restwell_keyword_cannibalisation_audit_maybe_report() {
 add_action( 'admin_init', 'restwell_keyword_cannibalisation_audit_maybe_report', 40 );
 add_action( 'wp', 'restwell_keyword_cannibalisation_audit_maybe_report', 40 );
 
-/**
- * Admin-bar node summarising the latest cannibalisation audit.
- *
- * @param WP_Admin_Bar $wp_admin_bar Admin bar.
- */
 function restwell_keyword_cannibalisation_admin_bar( $wp_admin_bar ) {
 	if ( ! restwell_keyword_cannibalisation_audit_may_run() ) {
 		return;

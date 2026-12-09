@@ -1,15 +1,5 @@
 <?php
-/**
- * Restwell media importer: the photo zip from a theme release, and photo
- * descriptions from a CSV.
- *
- * Releases ship the photos as a second zip (tools/build-release-zips.sh). This
- * screen unpacks it into the theme, so nobody needs the host's file manager.
- * The browser sends the zip in small pieces, because hosts often cap uploads
- * below its size; the last piece unpacks it.
- *
- * @package Restwell_Retreats
- */
+/** The browser sends the release photo zip in pieces, because hosts often cap uploads below its size. */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -36,7 +26,7 @@ function restwell_render_media_importer_page() {
 		check_admin_referer( 'restwell_import_media', 'restwell_media_nonce' );
 		$result = restwell_import_media_metadata();
 	}
-	// Without JavaScript the zip arrives in one piece, so the host's upload limit applies.
+	// Without JavaScript the zip arrives whole, so the host's upload limit applies.
 	$zip_result = null;
 	if ( isset( $_POST['restwell_media_zip_import'] ) && current_user_can( 'install_themes' ) ) {
 		check_admin_referer( 'restwell_media_zip', 'restwell_media_zip_nonce' );
@@ -186,30 +176,15 @@ function restwell_media_match_key( $filename, $attachment_map ) {
 	return $preferred;
 }
 
-/**
- * Folder for the zip while it arrives and while it is unpacked.
- *
- * @return string
- */
 function restwell_media_zip_tmp_dir() {
 	return (string) apply_filters( 'restwell_media_zip_tmp_dir', WP_CONTENT_DIR . '/upgrade' );
 }
 
-/**
- * Bytes per piece: 4 MB, or less when the host's upload limit is lower.
- *
- * @return int
- */
 function restwell_media_zip_chunk_bytes() {
 	return (int) max( 256 * KB_IN_BYTES, min( 4 * MB_IN_BYTES, floor( wp_max_upload_size() * 0.8 ) ) );
 }
 
-/**
- * Lower-case file stems already in the Media Library, without WordPress's
- * size, "-scaled", "-hero" or duplicate-number suffixes.
- *
- * @return array<string, true>
- */
+/** Stems drop WordPress's size, -scaled, -hero and duplicate-number suffixes. */
 function restwell_media_library_photo_stems() {
 	$ids = get_posts(
 		array(
@@ -233,13 +208,6 @@ function restwell_media_library_photo_stems() {
 	return $stems;
 }
 
-/**
- * Add one photo from an unpacked release zip to the Media Library.
- *
- * @param string $file Absolute path of the photo in the unpacked zip.
- * @param string $rel  Its path under assets/images/, e.g. bungalow/opt/WR-1-LS.webp.
- * @return int Attachment ID, or 0 on failure.
- */
 function restwell_media_import_add_photo( $file, $rel ) {
 	require_once ABSPATH . 'wp-admin/includes/file.php';
 	require_once ABSPATH . 'wp-admin/includes/media.php';
@@ -263,33 +231,11 @@ function restwell_media_import_add_photo( $file, $rel ) {
 		}
 		return 0;
 	}
-	// The path of the theme photo this one stands for (drops the opt/ folder).
 	update_post_meta( $id, '_restwell_stock_source', str_replace( '/opt/', '/', $rel ) );
 	return (int) $id;
 }
 
-/**
- * Unpack a release media zip: photos go into the Media Library, the logos
- * and the alt-text list into the theme's assets/images folder.
- *
- * - Every photo, logo and partner mark is added to the library, but only when
- *   no library item has its name, so a second upload makes no duplicates.
- *   The zip's width variants (name-480w.webp) are left out: WordPress makes
- *   its own sizes, and those variants only clutter the library.
- * - library-extras/ holds photos and videos no page uses; they are added to
- *   the library so the owner has the full set there.
- * - Logos, partner marks and media-metadata.csv are also copied into the
- *   theme, where emails and the printable access statement load them by name.
- * - Only image files, that CSV and library-extras videos are read, so a zip
- *   cannot add code.
- *
- * Adding a photo makes its sizes, which is slow, so one run stops after
- * about 20 seconds and reports what is left; uploading the zip again
- * carries on from there.
- *
- * @param string $zip Path to the zip.
- * @return array{added:int, present:int, left:int, copied:int, skipped:int}|WP_Error
- */
+/** Skips names already in the library, so re-uploads make no duplicates. Reads only images, the CSV and library-extras videos, so a zip can't add code. Stops after about 20 seconds; uploading again carries on. */
 function restwell_media_import_photo_zip( $zip ) {
 	require_once ABSPATH . 'wp-admin/includes/file.php';
 	if ( 'direct' !== get_filesystem_method() || ! WP_Filesystem() ) {
@@ -334,7 +280,6 @@ function restwell_media_import_photo_zip( $zip ) {
 		$rel = ltrim( str_replace( '\\', '/', substr( $file->getPathname(), strlen( $src ) ) ), '/' );
 		$is_alt_csv = 'media-metadata.csv' === $rel;
 		$ext        = strtolower( pathinfo( $rel, PATHINFO_EXTENSION ) );
-		// Videos are only read from library-extras/, the folder of library-only items.
 		$is_extra_video = 'mp4' === $ext && 0 === strpos( $rel, 'library-extras/' );
 		if ( false !== strpos( $rel, '..' ) || ( ! $is_alt_csv && ! $is_extra_video && ! in_array( $ext, $allowed, true ) ) ) {
 			++$result['skipped'];
@@ -343,7 +288,7 @@ function restwell_media_import_photo_zip( $zip ) {
 		$stem = strtolower( pathinfo( $rel, PATHINFO_FILENAME ) );
 		if ( ! $is_alt_csv ) {
 			if ( preg_match( '/-\d+w$/', $stem ) ) {
-				++$result['skipped']; // A width variant of a photo or logo.
+				++$result['skipped'];
 				continue;
 			}
 			// The Opt WebP stands for its master when the zip has both.
@@ -354,7 +299,6 @@ function restwell_media_import_photo_zip( $zip ) {
 		if ( preg_match( '#^(?:bungalow|stock|journey|library-extras)/#', $rel ) ) {
 			continue; // Library only: a copy in the theme folder would replace the library photo on pages.
 		}
-		// Logos, partner marks and the CSV also go into the theme folder.
 		$target = $dest . '/' . $rel;
 		wp_mkdir_p( dirname( $target ) );
 		if ( $wp_filesystem->copy( $file->getPathname(), $target, true, FS_CHMOD_FILE ) ) {
@@ -385,7 +329,6 @@ function restwell_media_import_photo_zip( $zip ) {
 	$wp_filesystem->delete( $tmp, true );
 	clearstatcache();
 
-	// The zip carries media-metadata.csv: give library items their alt text, title, caption and description.
 	if ( function_exists( 'restwell_fill_media_library_alts' ) ) {
 		restwell_fill_media_library_alts();
 	}
@@ -396,12 +339,6 @@ function restwell_media_import_photo_zip( $zip ) {
 	return $result;
 }
 
-/**
- * One-line summary of an import.
- *
- * @param array $result Result from restwell_media_import_photo_zip().
- * @return string
- */
 function restwell_media_zip_result_message( array $result ) {
 	$added   = (int) ( $result['added'] ?? 0 );
 	$present = (int) ( $result['present'] ?? 0 );
@@ -414,11 +351,6 @@ function restwell_media_zip_result_message( array $result ) {
 	return sprintf( __( 'Done. Photos added to Media → Library: %1$d. Already there and left alone: %2$d.', 'restwell-retreats' ), $added, $present );
 }
 
-/**
- * Import a zip posted in one piece (the form without JavaScript).
- *
- * @return array|WP_Error
- */
 function restwell_media_zip_import_from_form() {
 	check_admin_referer( 'restwell_media_zip', 'restwell_media_zip_nonce' );
 	$error = isset( $_FILES['restwell_media_zip']['error'] ) ? (int) $_FILES['restwell_media_zip']['error'] : UPLOAD_ERR_NO_FILE;
@@ -431,12 +363,7 @@ function restwell_media_zip_import_from_form() {
 	return restwell_media_import_photo_zip( (string) $_FILES['restwell_media_zip']['tmp_name'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- a temp path from PHP, checked by is_uploaded_file().
 }
 
-/**
- * Receive one piece of the media zip; unpack it when the last piece lands.
- *
- * The browser sends pieces in order, with the byte offset each starts at, so
- * a missed or repeated piece is caught instead of corrupting the zip.
- */
+/** Each piece carries its byte offset, so a missed or repeated piece is caught rather than corrupting the zip. */
 function restwell_ajax_media_zip_chunk() {
 	check_ajax_referer( 'restwell_media_zip', 'nonce' );
 	if ( ! current_user_can( 'install_themes' ) ) {
@@ -459,7 +386,6 @@ function restwell_ajax_media_zip_chunk() {
 	$part = trailingslashit( $dir ) . 'restwell-media-' . $id . '.zip';
 	if ( 0 === $index ) {
 		wp_delete_file( $part );
-		// Pieces of uploads that never finished.
 		foreach ( (array) glob( trailingslashit( $dir ) . 'restwell-media-*.zip' ) as $stale ) {
 			if ( is_file( $stale ) && filemtime( $stale ) < time() - DAY_IN_SECONDS ) {
 				wp_delete_file( $stale );
@@ -501,11 +427,6 @@ function restwell_ajax_media_zip_chunk() {
 }
 add_action( 'wp_ajax_restwell_media_zip_chunk', 'restwell_ajax_media_zip_chunk' );
 
-/**
- * Load the piece-by-piece uploader on the import screen only.
- *
- * @param string $hook_suffix Current admin screen.
- */
 function restwell_media_import_enqueue_scripts( $hook_suffix ) {
 	if ( 'media_page_restwell-media-import' !== $hook_suffix || ! current_user_can( 'install_themes' ) ) {
 		return;

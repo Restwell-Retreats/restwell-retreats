@@ -1,32 +1,11 @@
 <?php
-/**
- * Blog (post) categories: Restwell-specific labels and editor-facing descriptions.
- *
- * Used when seeding posts and when ensuring default terms exist. Keeps copy aligned
- * with accessible travel, Kent, funding, and the property, not generic “blog” buckets.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Canonical category definitions (slug => data).
- *
- * Slugs are stable for URLs and imports; names are shown in the theme and admin.
- *
- * @return array<string, array{name: string, description: string}>
- */
+/** Slugs are stable for URLs and imports. */
 function restwell_get_blog_category_definitions() {
-	/*
-	 * Editorial split (avoid two “planning” buckets):
-	 * - Care funding & respite = money, LA/CHC routes, DP/PHB, carer assessments (statutory / budgets).
-	 * - Property & suitability = access specs, checklists, choosing a place (place quality, not funding).
-	 * Legacy terms such as “Planning” or “Funding & planning” in the database can be merged or
-	 * retitled in Posts → Categories; new installs only get these four.
-	 */
+	/* Care funding = money and statutory routes; Property = place quality. Keep the two from overlapping. */
 	return array(
 		'kent-coast' => array(
 			'name'        => __( 'Kent & coast', 'restwell-retreats' ),
@@ -47,12 +26,6 @@ function restwell_get_blog_category_definitions() {
 	);
 }
 
-/**
- * Resolve a category slug to its display name, or pass through unknown strings (legacy).
- *
- * @param string $slug_or_name Category slug from definitions, or legacy full name.
- * @return string
- */
 function restwell_get_blog_category_name( $slug_or_name ) {
 	$slug_or_name = (string) $slug_or_name;
 	$defs         = restwell_get_blog_category_definitions();
@@ -62,13 +35,6 @@ function restwell_get_blog_category_name( $slug_or_name ) {
 	return $slug_or_name;
 }
 
-/**
- * Return footer-friendly blog categories:
- * - Use canonical Restwell categories only (show all configured categories).
- *
- * @param int $limit Maximum number of categories.
- * @return array<int, WP_Term>
- */
 function restwell_get_footer_blog_categories( $limit = 4 ) {
 	$limit      = max( 1, (int) $limit );
 	$defs       = restwell_get_blog_category_definitions();
@@ -92,11 +58,6 @@ function restwell_get_footer_blog_categories( $limit = 4 ) {
 	return $categories;
 }
 
-/**
- * Return canonical Restwell category term IDs.
- *
- * @return array<int>
- */
 function restwell_get_canonical_blog_category_ids() {
 	$ids = array();
 	foreach ( array_keys( restwell_get_blog_category_definitions() ) as $slug ) {
@@ -109,11 +70,6 @@ function restwell_get_canonical_blog_category_ids() {
 	return $ids;
 }
 
-/**
- * Ensure all contextual categories exist (idempotent; safe to run on init).
- *
- * @return void
- */
 function restwell_ensure_default_blog_categories() {
 	if ( ! is_blog_installed() ) {
 		return;
@@ -150,13 +106,7 @@ function restwell_ensure_default_blog_categories() {
 	}
 }
 
-/**
- * Explicit category mapping for pre-populated seeded blog posts.
- *
- * We do NOT auto-classify new posts. This only assigns known seeded slugs once.
- *
- * @return array<string, string> post_slug => category_slug
- */
+/** New posts are never auto-classified; this only covers known seeded slugs. */
 function restwell_get_seeded_post_category_map() {
 	return array(
 		'accessible-beaches-coastal-walks-kent'      => 'kent-coast',
@@ -167,11 +117,6 @@ function restwell_get_seeded_post_category_map() {
 	);
 }
 
-/**
- * One-time assignment for seeded posts only.
- *
- * @return void
- */
 function restwell_assign_seeded_posts_to_categories_once() {
 	if ( ! is_admin() ) {
 		return;
@@ -197,7 +142,7 @@ function restwell_assign_seeded_posts_to_categories_once() {
 			$current_ids = array();
 		}
 		$current_ids = array_map( 'intval', $current_ids );
-		$current_ids = array_values( array_diff( $current_ids, array( 1 ) ) ); // Remove Uncategorized only.
+		$current_ids = array_values( array_diff( $current_ids, array( 1 ) ) );
 
 		if ( ! in_array( (int) $term->term_id, $current_ids, true ) ) {
 			$current_ids[] = (int) $term->term_id;
@@ -211,14 +156,7 @@ function restwell_assign_seeded_posts_to_categories_once() {
 add_action( 'init', 'restwell_ensure_default_blog_categories', 20 );
 add_action( 'admin_init', 'restwell_assign_seeded_posts_to_categories_once', 25 );
 
-/**
- * Blog index and category archives show one featured post plus a grid that is
- * two across on tablets and three across from 1000px. Twelve grid cards fill
- * both (6 rows of 2, 4 rows of 3), so with the featured post the page size is
- * 13. At 11 the three-across grid ended on a lone card.
- *
- * @param WP_Query $query Main query.
- */
+/** 13 = one featured post plus a 12-card grid that fills both the 2- and 3-across layouts evenly. */
 function restwell_blog_even_grid_page_size( $query ) {
 	if ( is_admin() || ! $query->is_main_query() ) {
 		return;

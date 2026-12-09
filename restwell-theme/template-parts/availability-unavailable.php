@@ -1,9 +1,4 @@
 <?php
-/**
- * Keep the pricing Dates links useful when the live diary is unavailable.
- *
- * @package Restwell_Retreats
- */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }

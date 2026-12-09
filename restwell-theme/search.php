@@ -1,10 +1,4 @@
 <?php
-/**
- * Search results — own H1, not the blog archive heading.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }

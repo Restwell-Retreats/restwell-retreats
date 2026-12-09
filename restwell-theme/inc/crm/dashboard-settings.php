@@ -9,9 +9,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Collapsed “where to edit what” reference.
- */
 function restwell_crm_dashboard_render_orientation() {
 	?>
 	<details class="rw-orientation-details">
@@ -96,9 +93,6 @@ function restwell_crm_dashboard_render_orientation() {
 	<?php
 }
 
-/**
- * Enquiry notify / Mailchimp / CRM roles form and SMTP test.
- */
 function restwell_crm_dashboard_render_settings() {
 	?>
 		<div id="rw-crm-settings" class="rw-settings-wrap rw-settings-wrap--demoted">
@@ -374,9 +368,6 @@ function restwell_crm_dashboard_render_settings() {
 	<?php
 }
 
-/**
- * Recent CRM CSV export audit entries.
- */
 function restwell_crm_dashboard_render_export_log() {
 	?>
 	<div class="rw-settings-wrap rw-settings-wrap--demoted">

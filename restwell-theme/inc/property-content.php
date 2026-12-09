@@ -1,20 +1,8 @@
 <?php
-/**
- * Property page content helpers (sections, room tour, glance summary).
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Replace em dashes in visitor-facing copy with plainer punctuation.
- *
- * @param string $text Source text.
- * @return string
- */
 function restwell_normalize_editorial_dashes( $text ) {
 	$text = (string) $text;
 	if ( $text === '' || ! str_contains( $text, '—' ) ) {
@@ -29,11 +17,7 @@ function restwell_normalize_editorial_dashes( $text ) {
 	return $text;
 }
 
-/**
- * Stale property page headings mapped to refreshed SEO-friendly defaults.
- *
- * @return array<string, array<string, string>>
- */
+/** Stored headings that still hold old copy are swapped for the current defaults. */
 function restwell_get_property_heading_refresh_maps() {
 	$defaults = restwell_get_property_page_defaults();
 
@@ -91,13 +75,6 @@ function restwell_get_property_heading_refresh_maps() {
 	);
 }
 
-/**
- * Resolve a property page section heading with stale copy replaced.
- *
- * @param int    $post_id  Property page ID.
- * @param string $meta_key Meta key.
- * @return string
- */
 function restwell_get_property_heading( $post_id, $meta_key ) {
 	$post_id  = (int) $post_id;
 	$meta_key = (string) $meta_key;
@@ -119,23 +96,10 @@ function restwell_get_property_heading( $post_id, $meta_key ) {
 	return $heading;
 }
 
-/**
- * Alternating section background for the property page (white / cool subtle).
- *
- * @param int $band_index Zero-based section index after the hero.
- * @return string Tailwind background class.
- */
 function restwell_get_property_section_bg_class( $band_index ) {
 	return 0 === ( (int) $band_index % 2 ) ? 'bg-white' : 'bg-[var(--bg-subtle)]';
 }
 
-/**
- * Trim prose to a word count for room-tour blurbs.
- *
- * @param string $text Source text.
- * @param int    $max  Maximum words.
- * @return string
- */
 function restwell_trim_words_prose( $text, $max = 55 ) {
 	$text = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( (string) $text ) ) );
 	if ( $text === '' ) {
@@ -148,12 +112,6 @@ function restwell_trim_words_prose( $text, $max = 55 ) {
 	return implode( ' ', array_slice( $words, 0, $max ) ) . '…';
 }
 
-/**
- * Build the practical "At a glance" summary from meta defaults.
- *
- * @param int $post_id Property page ID.
- * @return string
- */
 function restwell_get_property_glance_summary( $post_id = 0 ) {
 	$post_id = (int) $post_id;
 	if ( $post_id <= 0 ) {
@@ -178,12 +136,6 @@ function restwell_get_property_glance_summary( $post_id = 0 ) {
 	return implode( ', ', $parts );
 }
 
-/**
- * Wet room capacity tile detail, with optional walkthrough link.
- *
- * @param int $post_id Property page ID.
- * @return array{detail:string, detail_html:string}
- */
 function restwell_get_property_wetroom_stat_detail( $post_id = 0 ) {
 	$post_id = (int) $post_id;
 	if ( $post_id <= 0 ) {
@@ -220,12 +172,6 @@ function restwell_get_property_wetroom_stat_detail( $post_id = 0 ) {
 	);
 }
 
-/**
- * Practical stat tiles for the property page essentials panel.
- *
- * @param int $post_id Property page ID.
- * @return array<int, array{value:string, label:string, detail:string, icon:string}>
- */
 function restwell_get_property_essentials_stats( $post_id = 0 ) {
 	$post_id = (int) $post_id;
 	if ( $post_id <= 0 ) {
@@ -287,12 +233,6 @@ function restwell_get_property_essentials_stats( $post_id = 0 ) {
 	);
 }
 
-/**
- * Feature list from property page meta.
- *
- * @param int $post_id Property page ID.
- * @return array<int, array{title:string, desc:string}>
- */
 function restwell_get_property_features_list( $post_id = 0 ) {
 	$post_id = (int) $post_id;
 	if ( $post_id <= 0 ) {
@@ -319,22 +259,10 @@ function restwell_get_property_features_list( $post_id = 0 ) {
 	return $features;
 }
 
-/**
- * Practical section heading with stale AI copy replaced.
- *
- * @param int $post_id Property page ID.
- * @return string
- */
 function restwell_get_property_practical_heading( $post_id = 0 ) {
 	return restwell_get_property_heading( (int) $post_id, 'prop_practical_heading' );
 }
 
-/**
- * Room tour section heading with stale copy replaced.
- *
- * @param int $post_id Property page ID.
- * @return string
- */
 function restwell_get_property_room_tour_heading( $post_id = 0 ) {
 	$post_id = (int) $post_id;
 	if ( $post_id <= 0 ) {
@@ -354,11 +282,6 @@ function restwell_get_property_room_tour_heading( $post_id = 0 ) {
 	return $heading;
 }
 
-/**
- * Keyword map for assigning glance features to room tour blocks.
- *
- * @return array<string, array<int, string>>
- */
 function restwell_get_property_room_feature_keyword_map() {
 	return array(
 		'living'   => array(
@@ -446,14 +369,6 @@ function restwell_get_property_room_feature_keyword_map() {
 	);
 }
 
-/**
- * Pick the best room key for a feature title and description.
- *
- * @param string                             $title       Feature title.
- * @param string                             $desc        Feature description.
- * @param array<string, array<int, string>>  $keyword_map Room keyword map.
- * @return string
- */
 function restwell_match_property_feature_room_key( $title, $desc, $keyword_map ) {
 	$haystack   = strtolower( trim( $title . ' ' . $desc ) );
 	$best_key   = '';
@@ -476,13 +391,6 @@ function restwell_match_property_feature_room_key( $title, $desc, $keyword_map )
 	return $best_key !== '' ? $best_key : 'throughout';
 }
 
-/**
- * Standout fallback highlight when a room section has no matched features.
- *
- * @param string $room_key  Room tour key.
- * @param int    $post_id   Property page ID.
- * @return array{title:string, desc:string}
- */
 function restwell_get_property_room_fallback_highlight( $room_key, $post_id = 0 ) {
 	$post_id  = (int) $post_id;
 	$room_key = (string) $room_key;
@@ -543,14 +451,6 @@ function restwell_get_property_room_fallback_highlight( $room_key, $post_id = 0 
 	);
 }
 
-/**
- * Guarantee at least one highlight tick per room section.
- *
- * @param array<int, array{title:string, desc:string}> $highlights Assigned highlights.
- * @param string                                       $room_key   Room tour key.
- * @param int                                          $post_id    Property page ID.
- * @return array<int, array{title:string, desc:string}>
- */
 function restwell_ensure_property_section_highlights( $highlights, $room_key, $post_id = 0 ) {
 	$highlights = is_array( $highlights ) ? $highlights : array();
 	if ( ! empty( $highlights ) ) {
@@ -565,12 +465,6 @@ function restwell_ensure_property_section_highlights( $highlights, $room_key, $p
 	return array( $fallback );
 }
 
-/**
- * Short nav label for a room tour section.
- *
- * @param array<string, mixed> $tour Room tour block.
- * @return string
- */
 function restwell_get_property_room_nav_label( $tour ) {
 	$key = (string) ( $tour['key'] ?? '' );
 	$labels = array(
@@ -591,12 +485,6 @@ function restwell_get_property_room_nav_label( $tour ) {
 	return trim( (string) ( $tour['heading'] ?? '' ) );
 }
 
-/**
- * Drop generic section labels that belong on the hero, not mid-page bands.
- *
- * @param string $label Raw label text.
- * @return string
- */
 function restwell_sanitize_property_section_label( $label ) {
 	$label = trim( (string) $label );
 	if ( $label === '' ) {
@@ -615,12 +503,6 @@ function restwell_sanitize_property_section_label( $label ) {
 	return $label;
 }
 
-/**
- * Room tour sections with glance features woven into each room block.
- *
- * @param int $post_id Property page ID.
- * @return array<int, array<string, mixed>>
- */
 function restwell_get_property_room_tour_with_features( $post_id = 0 ) {
 	if ( ! function_exists( 'restwell_get_property_room_tour_sections' ) ) {
 		return array();
@@ -689,12 +571,6 @@ function restwell_get_property_room_tour_with_features( $post_id = 0 ) {
 	return $enriched;
 }
 
-/**
- * Nearby place cards for the property page.
- *
- * @param int $post_id Property page ID.
- * @return array<int, array<string, string>>
- */
 function restwell_get_property_nearby_places( $post_id = 0 ) {
 	$post_id = (int) $post_id;
 	if ( $post_id <= 0 ) {

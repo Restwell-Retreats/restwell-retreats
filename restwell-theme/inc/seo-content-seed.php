@@ -1,10 +1,4 @@
 <?php
-/**
- * SEO-oriented default meta and optional blog seeding for Theme Setup.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }

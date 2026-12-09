@@ -1,10 +1,4 @@
 <?php
-/**
- * Theme setup: legal policy default HTML and page field maps.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -16,11 +10,6 @@ function restwell_get_public_enquiry_email(): string {
 	return 'hello@restwellretreats.co.uk';
 }
 
-/**
- * Registered / trading name for legal copy (same option as footer copyright).
- *
- * @return string Plain text (escape when outputting in HTML).
- */
 function restwell_get_legal_entity_display_name(): string {
 	return (string) get_option(
 		'restwell_footer_legal_name',
@@ -28,60 +17,30 @@ function restwell_get_legal_entity_display_name(): string {
 	);
 }
 
-/**
- * Site hostname for policy text (avoids hardcoding the production domain).
- *
- * @return string Hostname only, no scheme.
- */
 function restwell_get_public_site_host(): string {
 	$host = wp_parse_url( home_url(), PHP_URL_HOST );
 	return is_string( $host ) && $host !== '' ? $host : 'restwellretreats.co.uk';
 }
 
-/**
- * Stable version stamp stored on enquiry consent (YYYY-MM-DD).
- * Bump when the privacy policy body that guests consent to changes.
- *
- * @return string
- */
+/** Bump when the privacy policy wording that guests consent to changes. */
 function restwell_privacy_policy_version(): string {
 	return '2026-11-17';
 }
 
-/**
- * Last-updated date for the Terms. A fixed date, changed only when the wording
- * changes: it used to print the current month on every re-seed (audit I40).
- *
- * @return string
- */
+/** A fixed date: change it only when the Terms wording changes. */
 function restwell_terms_updated_label(): string {
 	return '23 October 2026';
 }
 
-/**
- * Last-updated date for the website accessibility statement (see above).
- *
- * @return string
- */
 function restwell_accessibility_statement_updated_label(): string {
 	return '23 October 2026';
 }
 
-/**
- * Human-readable last-updated date for the privacy policy body.
- *
- * @return string
- */
 function restwell_privacy_policy_updated_label(): string {
 	$ts = strtotime( restwell_privacy_policy_version() . ' UTC' );
 	return $ts ? gmdate( 'j F Y', $ts ) : restwell_privacy_policy_version();
 }
 
-/**
- * Returns minimal Privacy Policy body HTML (used by template-privacy-policy when legal_body_html is empty).
- *
- * @return string HTML string.
- */
 function restwell_get_privacy_policy_content(): string {
 	$site        = esc_html( get_bloginfo( 'name' ) );
 	$entity      = esc_html( restwell_get_legal_entity_display_name() );
@@ -148,11 +107,6 @@ function restwell_get_privacy_policy_content(): string {
 <p>We may update this policy from time to time, and the current version is always on this page. This is version ' . esc_html( restwell_privacy_policy_version() ) . ', last updated on ' . esc_html( restwell_privacy_policy_updated_label() ) . '.</p>';
 }
 
-/**
- * Returns minimal Terms & Conditions body HTML (used by template-terms-and-conditions when legal_body_html is empty).
- *
- * @return string HTML string.
- */
 function restwell_get_terms_conditions_content(): string {
 	$entity  = esc_html( restwell_get_legal_entity_display_name() );
 	$enquire = esc_url( home_url( '/enquire/' ) );
@@ -235,11 +189,6 @@ function restwell_get_terms_conditions_content(): string {
 <p><em>Last updated: ' . esc_html( restwell_terms_updated_label() ) . '.</em></p>';
 }
 
-/**
- * Website accessibility statement body HTML (template-accessibility-policy).
- *
- * @return string HTML string.
- */
 function restwell_get_accessibility_policy_content(): string {
 	$acc    = esc_url( home_url( '/accessibility/' ) );
 	$enq    = esc_url( home_url( '/enquire/' ) );
@@ -279,11 +228,6 @@ function restwell_get_accessibility_policy_content(): string {
 <p><em>Last updated: ' . esc_html( restwell_accessibility_statement_updated_label() ) . '.</em></p>';
 }
 
-/**
- * Default Page Content Fields for Privacy Policy template.
- *
- * @return array<string, mixed>
- */
 function restwell_get_privacy_policy_page_defaults() {
 	return array(
 		'legal_label'         => 'Your information',
@@ -294,11 +238,6 @@ function restwell_get_privacy_policy_page_defaults() {
 	);
 }
 
-/**
- * Default Page Content Fields for Terms & Conditions template.
- *
- * @return array<string, mixed>
- */
 function restwell_get_terms_conditions_page_defaults() {
 	return array(
 		'legal_label'         => 'Bookings',
@@ -309,11 +248,6 @@ function restwell_get_terms_conditions_page_defaults() {
 	);
 }
 
-/**
- * Default Page Content Fields for Accessibility Policy (website statement) template.
- *
- * @return array<string, mixed>
- */
 function restwell_get_accessibility_policy_page_defaults() {
 	return array(
 		'legal_label'         => 'Digital access',
@@ -324,15 +258,6 @@ function restwell_get_accessibility_policy_page_defaults() {
 	);
 }
 
-/**
- * Seed default meta for every template page except Home (which is handled above).
- *
- * Adds keys to $result: 'pages_seeded' and 'pages_seed_skipped'.
- *
- * @param array $created_ids Map of page title => post ID from the setup run.
- * @param bool  $force       Re-seed even if already seeded.
- * @param array $result      Result array passed by reference.
- */
 function restwell_seed_all_pages_meta( array $created_ids, $force, array &$result ) {
 	$page_defaults_map = array(
 		'The Property'  => 'restwell_get_property_page_defaults',
@@ -353,7 +278,6 @@ function restwell_seed_all_pages_meta( array $created_ids, $force, array &$resul
 	);
 
 	foreach ( $page_defaults_map as $title => $defaults_fn ) {
-		// Resolve the page ID: prefer the ID from this run, then look it up.
 		$page_id = isset( $created_ids[ $title ] ) ? (int) $created_ids[ $title ] : 0;
 		if ( $page_id < 1 ) {
 			$slug = sanitize_title( $title );
@@ -379,12 +303,6 @@ function restwell_seed_all_pages_meta( array $created_ids, $force, array &$resul
 	}
 }
 
-/**
- * Format setup result as an admin notice.
- *
- * @param array $result Result from restwell_run_theme_setup().
- * @return string HTML for the notice.
- */
 function restwell_theme_setup_format_message( $result ) {
 	$lines = array();
 
@@ -482,8 +400,4 @@ function restwell_theme_setup_format_message( $result ) {
 	return '<div class="notice notice-success"><p>' . implode( '<br />', $lines ) . '</p></div>';
 }
 
-/**
- * One-time seed for homepage FAQ post meta (sites that already had restwell_fields_seeded before FAQ keys existed).
- *
- * Fills only keys that do not exist yet so editor changes are preserved.
- */
+/** Fills only missing keys, so editor changes are kept. */

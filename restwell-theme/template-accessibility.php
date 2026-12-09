@@ -1,10 +1,6 @@
 <?php
 /**
  * Template Name: Accessibility
- *
- * Accessibility template.
- *
- * @package Restwell_Retreats
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -28,10 +24,7 @@ $restwell_acc_intro     = $acc_txt(
 	'acc_intro',
 	$restwell_acc_hero_lede
 );
-/*
- * Stored hero ledes that belong in the statement band, or the old one-liner,
- * would flood the photo overlay. Keep a short H1 deck; the numbers follow.
- */
+// Known long ledes would flood the photo overlay; use the short deck instead.
 $restwell_acc_intro_legacy = array(
 	'The full access statement for Restwell: exact door widths, hoist capacity and the level-access wet room.',
 	'This is the access statement for Restwell, a single-storey adapted bungalow in Whitstable. The front door has a 965mm clear opening and internal doorways are 926mm. There is a ceiling track hoist rated to 180kg, a mobile hoist, a level-access wet room, and up to two profiling beds depending on what you need.',
@@ -147,14 +140,6 @@ $acc_fit_note          = $acc_txt(
 	'This is a guide only, so aim for at least 50mm of clearance where you can. We’re happy to talk your measurements through before you book.'
 );
 
-/**
- * Link a known phrase inside already-escaped HTML.
- *
- * @param string $escaped Escaped plain text.
- * @param string $phrase  Phrase to wrap.
- * @param string $url     Absolute or site URL.
- * @return string
- */
 $acc_link_phrase = static function ( $escaped, $phrase, $url ) {
 	$needle = esc_html( $phrase );
 	if ( '' === $needle || false === strpos( $escaped, $needle ) ) {
@@ -191,10 +176,7 @@ $acc_hero_args = array(
 		? restwell_theme_image_alt( 'bungalow/WR-1-LS.jpg' )
 		: __( 'Level-access wet room with grab rails and a shower commode chair', 'restwell-retreats' ),
 );
-/*
- * Featured / seeded OG stock on this page is a Whitstable sunset. Only honour
- * an editor-picked hero when it is not that coastal stand-in.
- */
+/* The seeded hero is a Whitstable sunset stand-in; only honour an editor-picked one. */
 if ( $acc_hero_att > 0 ) {
 	$acc_hero_file = strtolower( (string) get_attached_file( $acc_hero_att ) );
 	$acc_hero_stem = pathinfo( $acc_hero_file, PATHINFO_FILENAME );
@@ -226,9 +208,6 @@ get_template_part( 'template-parts/concept/photo-hero', null, $acc_hero_args );
 	<section class="section-y band-subtle" id="statement" aria-labelledby="statement-h">
 	  <div class="container">
 		<?php
-		// The house in numbers: each label splits at its comma into a name and
-		// a note ("Front door" / "clear opening"), so the copy stays one
-		// editable field.
 		$acc_figure_kses = array(
 			'span' => array(
 				'class' => true,
@@ -335,18 +314,7 @@ get_template_part( 'template-parts/concept/photo-hero', null, $acc_hero_args );
 	</section>
 
 	<?php
-	/*
-	 * Equipment register.
-	 *
-	 * This is the section that separates /accessibility/ from /the-property/:
-	 * the property page is the tour, this is the risk-assessment document an OT,
-	 * case manager or deputy needs before they can sign off a stay. Named makes
-	 * and models, safe working loads and clearances — no marketing adjectives.
-	 * Figures come from the manufacturers' own spec sheets. Each room is a
-	 * chapter (photo, headline numbers), then one spec card per piece of kit
-	 * with its figures in a two-column key grid. The
-	 * property page remains the full room tour.
-	 */
+	/* The reference document for OTs and case managers: makes, models, loads and clearances, no marketing words. The room tour belongs on /the-property/. */
 	$acc_equipment    = restwell_accessibility_equipment();
 	$acc_equip_groups = restwell_accessibility_equipment_groups();
 	$acc_grouped = array();
@@ -369,10 +337,7 @@ get_template_part( 'template-parts/concept/photo-hero', null, $acc_hero_args );
 
 
 		<?php
-		/*
-		 * Rooms at a glance: a photo and three headline figures per room. The
-		 * full spec tables sit in the collapsed register below (and in the PDF).
-		 */
+		// Rooms at a glance; the full spec tables sit in the collapsed register below.
 		?>
 		<ul class="acc-glance" role="list">
 		  <?php foreach ( $acc_equip_groups as $acc_gid => $acc_gmeta ) : ?>
@@ -501,10 +466,7 @@ get_template_part( 'template-parts/concept/photo-hero', null, $acc_hero_args );
 				  </summary>
 				  <div class="acc-room__body">
 					<?php
-					/*
-					 * The kit as tabs, one per item. The tab list ships hidden,
-					 * so without script every sheet shows in turn. One item, no tabs.
-					 */
+					/* The tab list ships hidden, so without script every sheet shows in turn. */
 					$acc_kit_tabbed = count( $acc_group_items ) > 1;
 					?>
 					<?php if ( '' !== $acc_glede ) : ?>
@@ -588,8 +550,7 @@ get_template_part( 'template-parts/concept/photo-hero', null, $acc_hero_args );
 		</details>
 
 		<?php
-		// Off for now: no PDF ships, so this box stays hidden until
-		// tools/build-access-statement.mjs builds one again.
+		// No PDF ships, so this box stays hidden until tools/build-access-statement.mjs builds one.
 		$acc_pdf_url  = function_exists( 'restwell_access_statement_pdf_url' ) ? restwell_access_statement_pdf_url() : '';
 		$acc_pdf_size = function_exists( 'restwell_access_statement_pdf_size' ) ? restwell_access_statement_pdf_size() : '';
 		if ( '' !== $acc_pdf_url ) :
@@ -646,12 +607,6 @@ get_template_part( 'template-parts/concept/photo-hero', null, $acc_hero_args );
 	<section class="section-y band-subtle" id="destination" aria-labelledby="destination-h">
 	  <div class="container">
 		<?php
-		/*
-		 * Getting around. The good and the challenges are a pair, so
-		 * they sit as two tabs in the panel ([data-tabs] in shared.js; without
-		 * it both lists show). The reality is the conclusion, a line under them
-		 * with the guide linked, not a third box of equal weight.
-		 */
 		$acc_dest_pair    = array_slice( $acc_dest_items, 0, 2 );
 		$acc_dest_reality = isset( $acc_dest_items[2] ) ? $acc_dest_items[2] : null;
 		?>
@@ -674,7 +629,6 @@ get_template_part( 'template-parts/concept/photo-hero', null, $acc_hero_args );
 					'free Blue Badge parking along Marine Parade' => '/accessible-parking-whitstable-tankerton/',
 					'get crowded at weekends and in summer'       => '/quieter-times-whitstable-low-crowd-access/',
 				);
-				// Short lines read faster than a paragraph; the copy is unchanged, just split at sentence ends.
 				$acc_dest_lines = preg_split( '/(?<=[.!?])\s+/', trim( (string) $acc_dest_item['dd'] ), -1, PREG_SPLIT_NO_EMPTY );
 				?>
 			<div class="acc-dest__panel acc-dest__panel--<?php echo 0 === $acc_dest_i ? 'good' : 'watch'; ?>" id="dest-<?php echo 0 === $acc_dest_i ? 'good' : 'challenges'; ?>">

@@ -1,17 +1,7 @@
-/**
- * Restwell SEO Admin - meta box JavaScript
- *
- * Handles:
- *  - Character counters (title + description)  with traffic-light colouring
- *  - Live SERP preview update
- *  - Social card tab switching and live preview sync
- *  - OG image picker via wp.media
- */
 /* global rwSeoAdmin, wp */
 (function () {
   'use strict';
 
-  /* ── Helpers ──────────────────────────────────────────────────────────── */
   function byId(id) {
     return document.getElementById(id);
   }
@@ -20,13 +10,6 @@
     return str.length > max ? str.substring(0, max) + '…' : str;
   }
 
-  /* ── Counter ──────────────────────────────────────────────────────────── */
-  /**
-   * @param {HTMLElement} input      The text input / textarea
-   * @param {HTMLElement} counterEl  The <p> counter element
-   * @param {number}      max        Max ideal length
-   * @param {{ min?: number, max?: number }} ideal
-   */
   function initCounter(input, counterEl, max, ideal) {
     if (!input || !counterEl) return;
 
@@ -51,7 +34,6 @@
     update();
   }
 
-  /* ── SERP + social sync ───────────────────────────────────────────────── */
   function initPreviews() {
     var titleInput = byId('rw_meta_title');
     var descInput  = byId('rw_meta_description');
@@ -85,7 +67,6 @@
     updatePreviews();
   }
 
-  /* ── Social tabs ──────────────────────────────────────────────────────── */
   function initSocialTabs() {
     var tabs = document.querySelectorAll('.rw-seo__tab');
     if (!tabs.length) return;
@@ -105,7 +86,6 @@
     });
   }
 
-  /* ── OG image picker ──────────────────────────────────────────────────── */
   function initOgImage() {
     var chooseBtn = byId('rw-og-choose');
     var removeBtn = byId('rw-og-remove');
@@ -118,14 +98,7 @@
 
     var frame;
 
-    /**
-     * Build a preview <img> element. DOM APIs instead of innerHTML string
-     * concatenation so the URL can never be interpreted as markup.
-     *
-     * @param {string} url - Attachment image URL.
-     * @param {string} alt - Alt text for the preview.
-     * @returns {HTMLImageElement}
-     */
+    /* DOM APIs, not innerHTML, so the URL can never be read as markup. */
     function buildPreviewImg(url, alt) {
       var img = document.createElement('img');
       img.src = url;
@@ -137,17 +110,14 @@
       if (!hiddenId) return;
       hiddenId.value = id;
 
-      // Thumb.
       if (thumbEl) {
         thumbEl.replaceChildren(buildPreviewImg(url, 'Selected social image'));
       }
 
-      // Social previews.
       [fbImgEl, twImgEl].forEach(function (el) {
         if (el) el.replaceChildren(buildPreviewImg(url, 'Social image preview'));
       });
 
-      // Show / update remove button.
       if (!removeBtn) {
         var actionsEl = chooseBtn.parentElement;
         if (actionsEl) {
@@ -201,13 +171,8 @@
     }
   }
 
-  /* ── Live analysis (client-side re-run as the editor types) ─────────── */
-  /**
-   * Re-run the SEO analysis on the server while the fields change.
-   *
-   * The rules live in PHP only (restwell_seo_admin_run_checks), shared with the
-   * SEO table, so the editor and the table can never disagree again.
-   */
+  /* The rules live in PHP only (restwell_seo_admin_run_checks), so the editor
+     and the SEO table always agree. */
   function initLiveAnalysis() {
     var checksEl = byId('rw-seo-checks');
     var rootEl   = byId('rw-seo-root');
@@ -251,9 +216,6 @@
     kpInput.addEventListener('input', queue);
   }
 
-  /**
-   * List the schema types the live page actually outputs, read from its JSON-LD.
-   */
   function initSchemaPanel() {
     var listEl = byId('rw-seo-schema');
     var rootEl = byId('rw-seo-root');
@@ -293,7 +255,6 @@
       .catch(function () { show(['Could not read the live page']); });
   }
 
-  /* ── Init ─────────────────────────────────────────────────────────────── */
   function init() {
     var titleInput   = byId('rw_meta_title');
     var descInput    = byId('rw_meta_description');

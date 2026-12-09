@@ -1,10 +1,4 @@
 <?php
-/**
- * Guest Guide CRM settings screen orchestrator.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -12,14 +6,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once __DIR__ . '/admin-list.php';
 require_once __DIR__ . '/admin-forms.php';
 
-/**
- * The Guest Guide page is registered as a submenu of the Restwell CRM menu
- * in the Restwell CRM mu-plugin (crm.php). No separate menu registration needed here.
- */
-
-/**
- * Render the Guest Guide settings page.
- */
 function restwell_guest_guide_settings_page() {
 	if ( ! restwell_crm_can_manage() ) {
 		wp_die( esc_html__( 'You do not have permission to access this page.', 'restwell-retreats' ), '', array( 'response' => 403 ) );

@@ -1,10 +1,6 @@
 <?php
 /**
  * Template Name: Our Story
- *
- * Our Story template.
- *
- * @package Restwell_Retreats
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -169,8 +165,6 @@ get_template_part(
 	</section>
 
 	<?php
-	// How the bungalow was built: the month on the left and the finished house
-	// on the right; on phones the photo leads.
 	$story_month_steps = array(
 		array( $story_month_1_meta, $story_month_1_title, $story_month_1_body ),
 		array( $story_month_2_meta, $story_month_2_title, $story_month_2_body ),
@@ -224,7 +218,7 @@ get_template_part(
 			<p class="lede"><?php echo esc_html( $story_host_lede ); ?></p>
 			<?php endif; ?>
 			<?php
-			// Faces for "someone else in the office" (photos published with consent).
+			// Team photos are published with consent.
 			$story_team = array(
 				'keelie-varney' => 'Keelie Varney',
 				'nikki-mackay'  => 'Nikki Mackay',
@@ -244,8 +238,7 @@ get_template_part(
 	</section>
 
 	<?php
-	// Who does what: no call to action of its own, because the closing band
-	// below carries Enquire.
+	// No call to action here: the closing band below carries Enquire.
 	$story_co_restwell = $story_companies_items[0];
 	$story_co_care     = $story_companies_items[1];
 	$story_co_cqc_url  = 'https://www.cqc.org.uk/location/1-2624556588';
@@ -341,9 +334,7 @@ get_template_part(
 	</section>
 
 	<?php
-	// Guest words, consecutive and unedited bar the capital and the closing
-	// stop (docs/guest-reviews-bank.md); initials only. One line about the
-	// design leads, then two about the stay. The same band as the homepage.
+	// Guest words verbatim (docs/guest-reviews-bank.md); initials only.
 	get_template_part(
 		'template-parts/google-reviews',
 		null,
@@ -371,7 +362,6 @@ get_template_part(
 	?>
 
 	<?php
-	// The closing lines are three short commitments; each gets its own row.
 	$story_next_points = array_values( array_filter( array_map( 'trim', (array) preg_split( '/(?<=[.!?])\s+/u', $story_next_lede ) ) ) );
 	?>
 	<section class="section-y band-subtle story-close" id="next" aria-labelledby="next-h">

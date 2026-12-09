@@ -1,20 +1,8 @@
 <?php
-/**
- * Guest Guide CRM: scheduled guest table.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Render the scheduled guest emails table.
- *
- * @param array  $guests     Guest rows.
- * @param string $admin_post admin-post.php URL.
- */
 function restwell_gg_admin_render_guest_list( $guests, $admin_post ) {
 	?>
 		<h2><?php esc_html_e( 'Scheduled guest emails', 'restwell-retreats' ); ?></h2>
@@ -57,7 +45,7 @@ function restwell_gg_admin_render_guest_list( $guests, $admin_post ) {
 			<tbody>
 			<?php
 			foreach ( $guests as $guest ) :
-				// send_date is stored as a MySQL datetime in site-local time.
+				// send_date is site-local time, not UTC.
 				if ( ! empty( $guest['send_date'] ) ) {
 					$formatted_date = esc_html( date_i18n( 'j M Y, g:i a', strtotime( $guest['send_date'] ) ) );
 				} else {

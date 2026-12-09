@@ -9,11 +9,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Whether the request URL matches the site’s /llms.txt path (supports subdirectory installs).
- *
- * @return bool
- */
 function restwell_is_llms_txt_request() {
 	$llms = wp_parse_url( home_url( '/llms.txt' ), PHP_URL_PATH );
 	if ( ! is_string( $llms ) || $llms === '' ) {
@@ -27,9 +22,6 @@ function restwell_is_llms_txt_request() {
 	return rtrim( $path, '/' ) === rtrim( $llms, '/' );
 }
 
-/**
- * Output plain-text llms.txt and exit.
- */
 function restwell_serve_llms_txt() {
 	if ( ! restwell_is_llms_txt_request() ) {
 		return;

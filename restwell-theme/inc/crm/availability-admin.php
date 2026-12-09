@@ -12,9 +12,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Register Restwell → Availability.
- */
 function restwell_crm_register_availability_menu() {
 	add_submenu_page(
 		'restwell-crm',
@@ -27,20 +24,12 @@ function restwell_crm_register_availability_menu() {
 }
 add_action( 'admin_menu', 'restwell_crm_register_availability_menu', 6 );
 
-/**
- * Whether the feed URL is locked to wp-config.
- *
- * @return bool
- */
 function restwell_crm_ical_from_constant() {
 	return defined( 'RESTWELL_ICAL_FEED_URL' )
 		&& function_exists( 'restwell_occupancy_sanitize_feed_url' )
 		&& '' !== restwell_occupancy_sanitize_feed_url( (string) RESTWELL_ICAL_FEED_URL );
 }
 
-/**
- * Render Availability settings.
- */
 function restwell_crm_availability_page() {
 	if ( ! restwell_crm_can_manage() ) {
 		wp_die( esc_html__( 'You do not have permission to access this page.', 'restwell-retreats' ), '', array( 'response' => 403 ) );
@@ -181,9 +170,6 @@ function restwell_crm_availability_page() {
 	<?php
 }
 
-/**
- * Save or clear the ICS option.
- */
 function restwell_crm_handle_save_availability() {
 	if ( ! restwell_crm_can_manage() ) {
 		wp_die( esc_html__( 'Insufficient permissions.', 'restwell-retreats' ), '', array( 'response' => 403 ) );
@@ -230,9 +216,6 @@ function restwell_crm_handle_save_availability() {
 }
 add_action( 'admin_post_restwell_save_availability', 'restwell_crm_handle_save_availability' );
 
-/**
- * Force a re-fetch of the ICS feed.
- */
 function restwell_crm_handle_flush_availability() {
 	if ( ! restwell_crm_can_manage() ) {
 		wp_die( esc_html__( 'Insufficient permissions.', 'restwell-retreats' ), '', array( 'response' => 403 ) );

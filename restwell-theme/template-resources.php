@@ -1,10 +1,6 @@
 <?php
 /**
  * Template Name: Resources
- *
- * Resources template.
- *
- * @package Restwell_Retreats
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -55,7 +51,7 @@ $res_grants_body    = $res_txt(
 	'res_grants_body',
 	'These are the organisations people actually use. We can’t say yes on their behalf, but we can send whatever paperwork they ask for.'
 );
-// Plain lede field: if legacy meta still holds markup, fall back to the clean default.
+// If stored meta holds markup, use the clean default.
 if ( false !== strpos( (string) $res_grants_body, '<' ) ) {
 	$res_grants_body = 'These are the organisations people actually use. We can’t say yes on their behalf, but we can send whatever paperwork they ask for.';
 }
@@ -89,9 +85,7 @@ get_template_part(
 			),
 		),
 		'post_id'    => (int) get_queried_object_id(),
-		/* Force a coastal hero (a seeded woodland attachment must not override).
-		   A daylight seafront, because a sunset photo goes near-black under the
-		   scrim. */
+		/* Always a daylight coastal hero: a seeded woodland photo must not win, and sunsets go near-black under the scrim. */
 		'image_url'  => function_exists( 'restwell_theme_image_url' )
 			? restwell_theme_image_url( 'bungalow/WHIT-SEAFRONT-4-LS.jpg' )
 			: '',

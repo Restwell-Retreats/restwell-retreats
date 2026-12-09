@@ -1,8 +1,6 @@
 <?php
 /**
- * Dedicated SEO admin: pages/posts list + SEO-only edit screen.
- *
- * Keeps Search & Social off the normal page editor so content screens stay lighter.
+ * Dedicated SEO admin: pages/posts list and SEO-only edit screen.
  *
  * @package Restwell_Retreats
  */
@@ -11,9 +9,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Register top-level SEO menu and hidden edit screen.
- */
 function restwell_seo_pages_register_menu() {
 	add_menu_page(
 		__( 'SEO', 'restwell-retreats' ),
@@ -45,11 +40,6 @@ function restwell_seo_pages_register_menu() {
 }
 add_action( 'admin_menu', 'restwell_seo_pages_register_menu' );
 
-/**
- * Enqueue SEO admin assets on the dedicated SEO screens.
- *
- * @param string $hook_suffix Current admin page hook.
- */
 function restwell_seo_pages_enqueue( $hook_suffix ) {
 	$seo_hooks = array(
 		'toplevel_page_restwell-seo',
@@ -66,7 +56,6 @@ function restwell_seo_pages_enqueue( $hook_suffix ) {
 	$path = get_template_directory() . '/assets/css/seo-admin.css';
 	$ver  = file_exists( $path ) ? (string) filemtime( $path ) : (string) wp_get_theme()->get( 'Version' );
 
-	// List + Site-wide + Edit: shared checklist / dashboard styles.
 	wp_enqueue_style(
 		'restwell-seo-admin',
 		$uri . '/assets/css/seo-admin.css',
@@ -74,7 +63,6 @@ function restwell_seo_pages_enqueue( $hook_suffix ) {
 		$ver
 	);
 
-	// Edit view needs the full Search & Social UI assets.
 	$editing = isset( $_GET['edit'] ) && absint( $_GET['edit'] ) > 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	if ( ! $editing ) {
 		return;
@@ -103,9 +91,6 @@ function restwell_seo_pages_enqueue( $hook_suffix ) {
 }
 add_action( 'admin_enqueue_scripts', 'restwell_seo_pages_enqueue' );
 
-/**
- * Router for pages SEO screen (list or edit).
- */
 function restwell_seo_pages_render_router() {
 	if ( ! current_user_can( 'edit_pages' ) ) {
 		wp_die( esc_html__( 'You do not have permission to access this page.', 'restwell-retreats' ), '', array( 'response' => 403 ) );
@@ -120,9 +105,6 @@ function restwell_seo_pages_render_router() {
 	restwell_seo_pages_render_list( 'page', 'restwell-seo' );
 }
 
-/**
- * Router for posts SEO screen (list or edit).
- */
 function restwell_seo_posts_render_router() {
 	if ( ! current_user_can( 'edit_posts' ) ) {
 		wp_die( esc_html__( 'You do not have permission to access this page.', 'restwell-retreats' ), '', array( 'response' => 403 ) );
@@ -137,9 +119,6 @@ function restwell_seo_posts_render_router() {
 	restwell_seo_pages_render_list( 'post', 'restwell-seo-posts' );
 }
 
-/**
- * Handle save from the dedicated SEO edit screen.
- */
 function restwell_seo_pages_handle_save() {
 	if ( ! isset( $_POST['restwell_seo_standalone_save'] ) ) {
 		return;
@@ -181,12 +160,6 @@ function restwell_seo_pages_handle_save() {
 }
 add_action( 'admin_init', 'restwell_seo_pages_handle_save' );
 
-/**
- * Slugs that must not appear in SEO admin lists (retired URLs + WP install stubs).
- *
- * @param string $post_type page|post.
- * @return string[]
- */
 function restwell_seo_admin_excluded_slugs( string $post_type ) {
 	if ( 'post' === $post_type ) {
 		return array( 'hello-world' );
@@ -194,12 +167,6 @@ function restwell_seo_admin_excluded_slugs( string $post_type ) {
 	return array( 'contact', 'sample-page' );
 }
 
-/**
- * Post IDs to hide from the SEO list for a post type.
- *
- * @param string $post_type page|post.
- * @return int[]
- */
 function restwell_seo_admin_excluded_ids( string $post_type ) {
 	$ids = array();
 	foreach ( restwell_seo_admin_excluded_slugs( $post_type ) as $slug ) {
@@ -211,12 +178,6 @@ function restwell_seo_admin_excluded_ids( string $post_type ) {
 	return array_values( array_filter( $ids ) );
 }
 
-/**
- * Render the SEO list table (pages or posts).
- *
- * @param string $post_type page|post.
- * @param string $menu_slug Admin menu slug for links.
- */
 function restwell_seo_pages_render_list( string $post_type, string $menu_slug ) {
 	$search = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	$paged  = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -503,13 +464,6 @@ function restwell_seo_pages_render_list( string $post_type, string $menu_slug ) 
 }
 
 
-/**
- * Render the SEO-only edit screen for one page or post.
- *
- * @param int    $post_id   Post ID.
- * @param string $post_type Expected post type.
- * @param string $menu_slug List menu slug for back link.
- */
 function restwell_seo_pages_render_edit_screen( int $post_id, string $post_type, string $menu_slug ) {
 	$post = get_post( $post_id );
 	if ( ! $post || $post->post_type !== $post_type ) {
@@ -577,13 +531,6 @@ function restwell_seo_pages_render_edit_screen( int $post_id, string $post_type,
 	<?php
 }
 
-/**
- * Add an "SEO" quick link on the Pages / Posts list tables.
- *
- * @param array<string, string> $actions Row actions.
- * @param WP_Post               $post    Post object.
- * @return array<string, string>
- */
 function restwell_seo_pages_row_actions( $actions, $post ) {
 	if ( ! $post instanceof WP_Post || ! in_array( $post->post_type, array( 'page', 'post' ), true ) ) {
 		return $actions;
@@ -607,11 +554,6 @@ function restwell_seo_pages_row_actions( $actions, $post ) {
 add_filter( 'page_row_actions', 'restwell_seo_pages_row_actions', 10, 2 );
 add_filter( 'post_row_actions', 'restwell_seo_pages_row_actions', 10, 2 );
 
-/**
- * Notice on classic page/post edit: SEO lives in the SEO menu now.
- *
- * @param WP_Post $post Post being edited.
- */
 function restwell_seo_pages_edit_screen_notice( $post ) {
 	if ( ! $post instanceof WP_Post || ! in_array( $post->post_type, array( 'page', 'post' ), true ) ) {
 		return;

@@ -1,6 +1,3 @@
-/**
- * Restwell Retreats — gallery (vanilla JS, no bundler).
- */
 (function () {
 	'use strict';
 
@@ -326,7 +323,6 @@
 			if (!lightboxNav) {
 				return;
 			}
-			/* Hide the whole prev/next cluster for single-image galleries. */
 			lightboxNav.hidden = slides.length <= 1;
 		}
 

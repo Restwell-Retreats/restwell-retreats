@@ -9,16 +9,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// 5. NOTES HELPERS
-// ─────────────────────────────────────────────────────────────────────────────
-
-/**
- * Add an entry to the activity log for an enquiry.
- *
- * @param int    $enquiry_id Enquiry row ID.
- * @param string $note       Note text (already sanitised by caller).
- */
 function restwell_crm_add_note( int $enquiry_id, string $note ): void {
 	global $wpdb;
 	$wpdb->insert(
@@ -33,12 +23,6 @@ function restwell_crm_add_note( int $enquiry_id, string $note ): void {
 	);
 }
 
-/**
- * Return all notes for an enquiry, oldest first.
- *
- * @param int $enquiry_id Enquiry row ID.
- * @return array
- */
 function restwell_crm_get_notes( int $enquiry_id ): array {
 	global $wpdb;
 	$notes_table = $wpdb->prefix . RESTWELL_NOTES_TABLE;

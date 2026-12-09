@@ -9,9 +9,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Register the SEO review dashboard widget (administrators only).
- */
 function restwell_seo_register_dashboard_widget() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
@@ -24,9 +21,6 @@ function restwell_seo_register_dashboard_widget() {
 }
 add_action( 'wp_dashboard_setup', 'restwell_seo_register_dashboard_widget' );
 
-/**
- * Render dashboard widget content.
- */
 function restwell_seo_dashboard_widget_render() {
 	$sitemap = esc_url( home_url( '/wp-sitemap.xml' ) );
 	?>
@@ -53,8 +47,4 @@ function restwell_seo_dashboard_widget_render() {
 	<?php
 }
 
-/*
- * The off-site SEO checklist lives under SEO → Site-wide only. As an
- * admin_notice on the CRM dashboard it causes a layout flash (notice above
- * the title, then CRM CSS restyles it).
- */
+// The off-site checklist stays on SEO → Site-wide; as a CRM dashboard notice it flashed while CRM CSS restyled it.

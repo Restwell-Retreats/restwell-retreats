@@ -1,21 +1,8 @@
 <?php
-/**
- * Page content field schema dispatcher. Per-template maps live in inc/page-meta/.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Build a field definition array.
- *
- * @param string $label Human-readable label shown in the metabox.
- * @param string $type  Field type: text | textarea | image | media | number.
- * @return array{label:string,type:string}
- */
 function restwell_field( string $label, string $type = 'text' ): array {
 	return array(
 		'label' => $label,
@@ -23,12 +10,6 @@ function restwell_field( string $label, string $type = 'text' ): array {
 	);
 }
 
-/**
- * Get field definitions for a page.
- *
- * @param WP_Post|null $post Page post or null.
- * @return array<string, array<string, array{label:string,type:string}>>
- */
 function restwell_get_page_content_field_definitions( $post = null ) {
 	$front_page_id = (int) get_option( 'page_on_front', 0 );
 	if ( $post && (int) $post->ID === $front_page_id ) {
@@ -54,7 +35,6 @@ function restwell_get_page_content_field_definitions( $post = null ) {
 	if ( isset( $map[ $template ] ) && is_callable( $map[ $template ] ) ) {
 		return call_user_func( $map[ $template ] );
 	}
-	// Default template: optional hero background (used by page.php and index.php).
 	return array(
 		'Hero' => array(
 			'page_hero_image_id' => restwell_field( __( 'Hero background (image or video, optional)', 'restwell-retreats' ), 'media' ),
@@ -62,12 +42,6 @@ function restwell_get_page_content_field_definitions( $post = null ) {
 	);
 }
 
-/**
- * Theme default values for a page's Page content fields (same maps Theme Setup seeds).
- *
- * @param WP_Post|null $post Page post or null.
- * @return array<string, mixed>
- */
 function restwell_get_page_content_defaults( $post = null ) {
 	if ( ! $post instanceof WP_Post ) {
 		return array();
@@ -107,14 +81,6 @@ function restwell_get_page_content_defaults( $post = null ) {
 	return is_array( $defaults ) ? $defaults : array();
 }
 
-/**
- * Effective Page content value: stored meta, else theme default when the key was never saved.
- *
- * @param int    $post_id Post ID.
- * @param string $key     Meta key.
- * @param array  $defaults Optional defaults map (looked up from the post when empty).
- * @return mixed
- */
 function restwell_page_content_meta_or_default( $post_id, $key, array $defaults = array() ) {
 	$post_id = (int) $post_id;
 	if ( empty( $defaults ) && $post_id > 0 ) {
@@ -135,16 +101,7 @@ function restwell_page_content_meta_or_default( $post_id, $key, array $defaults 
 	return $defaults[ $key ] ?? '';
 }
 
-/**
- * Page-content string for templates: stored meta / theme default, else hard fallback.
- *
- * Use the fallback for current live copy so a missing key never blanks the H1.
- *
- * @param int    $post_id  Page ID.
- * @param string $key      Meta key.
- * @param string $fallback Hardcoded fallback when meta and defaults are empty.
- * @return string
- */
+/** The fallback is the live copy, so a missing key never blanks the H1. */
 function restwell_page_content_text( $post_id, $key, $fallback = '' ) {
 	$post_id = absint( $post_id );
 	$val     = '';
@@ -160,12 +117,6 @@ function restwell_page_content_text( $post_id, $key, $fallback = '' ) {
 	return $val;
 }
 
-/**
- * Honest editor note for the Page content metabox (what actually goes live).
- *
- * @param WP_Post|null $post Page being edited.
- * @return string Plain text for esc_html().
- */
 function restwell_page_content_editor_notice( $post = null ) {
 	if ( ! $post instanceof WP_Post ) {
 		return '';

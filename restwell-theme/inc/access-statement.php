@@ -1,36 +1,14 @@
 <?php
-/**
- * Printable access statement: the equipment register as a standalone A4
- * document, for occupational therapists, case managers and CHC panels who
- * file a spec sheet rather than read a web page.
- *
- * Served at /accessibility/?access-statement=1 (noindex). It exists to be
- * printed: tools/build-access-statement.mjs loads it in headless Chrome and
- * saves the tagged PDF to assets/downloads/restwell-access-statement.pdf, which
- * the accessibility page offers as a download. Data comes from
- * inc/accessibility-equipment.php, so page and PDF cannot drift apart.
- *
- * @package Restwell_Retreats
- */
+/** Standalone print page at /accessibility/?access-statement=1; tools/build-access-statement.mjs saves it as the PDF. */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Theme-relative path of the generated PDF.
- *
- * @return string
- */
 function restwell_access_statement_pdf_path() {
 	return 'assets/downloads/restwell-access-statement.pdf';
 }
 
-/**
- * Public URL of the generated PDF, or '' when it has not been built yet.
- *
- * @return string
- */
 function restwell_access_statement_pdf_url() {
 	$file = get_template_directory() . '/' . restwell_access_statement_pdf_path();
 	if ( ! is_readable( $file ) ) {
@@ -39,21 +17,11 @@ function restwell_access_statement_pdf_url() {
 	return get_template_directory_uri() . '/' . restwell_access_statement_pdf_path() . '?ver=' . (int) filemtime( $file );
 }
 
-/**
- * File size of the PDF in a human-readable form ("212 KB"), or ''.
- *
- * @return string
- */
 function restwell_access_statement_pdf_size() {
 	$file = get_template_directory() . '/' . restwell_access_statement_pdf_path();
 	return is_readable( $file ) ? size_format( (int) filesize( $file ), 0 ) : '';
 }
 
-/**
- * Bring-your-own slings and mobile hoist notes, shared by the page and the PDF.
- *
- * @return array<string, array{title: string, body: string}>
- */
 function restwell_access_statement_notes() {
 	return array(
 		'slings' => array(
@@ -71,43 +39,21 @@ function restwell_access_statement_notes() {
 	);
 }
 
-/**
- * Issue date printed on the statement. Deliberately fixed, not "today": a
- * statement funding panels file as evidence must not re-date itself when the PDF
- * is rebuilt for an unrelated reason. Change it when the figures are re-issued.
- *
- * @return string
- */
+/** Fixed on purpose: a statement filed as evidence must not re-date itself on rebuild. */
 function restwell_access_statement_issued() {
 	return (string) apply_filters( 'restwell_access_statement_issued', 'October 2026' );
 }
 
-/**
- * Month the figures were last reviewed against the equipment register. Fixed
- * like the issue date: change it when the figures are re-checked, not on rebuild.
- * It makes no claim about an on-site survey; that is the separate "measured"
- * date below.
- *
- * @return string
- */
+/** Fixed like the issue date. Not an on-site survey date; that is restwell_access_statement_measured(). */
 function restwell_access_statement_checked() {
 	return (string) apply_filters( 'restwell_access_statement_checked', 'October 2026' );
 }
 
-/**
- * Date the measurements were last checked on site. Empty until someone sets it
- * (option `restwell_access_statement_measured`, e.g. "6 October 2026"); the
- * statement only prints the line when it has a real date.
- *
- * @return string
- */
+/** Empty until the option is set; the line only prints with a real date. */
 function restwell_access_statement_measured() {
 	return (string) apply_filters( 'restwell_access_statement_measured', get_option( 'restwell_access_statement_measured', '' ) );
 }
 
-/**
- * Serve the print document and stop. Hooked to template_redirect.
- */
 function restwell_maybe_render_access_statement() {
 	if ( ! isset( $_GET['access-statement'] ) || is_admin() ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		return;
@@ -125,9 +71,6 @@ function restwell_maybe_render_access_statement() {
 }
 add_action( 'template_redirect', 'restwell_maybe_render_access_statement', 5 );
 
-/**
- * Print the standalone HTML document.
- */
 function restwell_render_access_statement() {
 	$groups    = restwell_accessibility_equipment_groups();
 	$equipment = restwell_accessibility_equipment();
@@ -252,7 +195,7 @@ function restwell_render_access_statement() {
 			$head_html = ob_get_clean();
 			?>
 			<?php if ( $has_table ) : ?>
-				<?php // The card header lives in the table's thead so it repeats on the next page when a long table breaks. ?>
+				<?php // Card header sits in thead so it repeats when a long table breaks across pages. ?>
 			<table class="as-specs">
 				<caption class="as-visually-hidden"><?php echo esc_html( sprintf( /* translators: %s: equipment name */ __( 'Specifications: %s', 'restwell-retreats' ), $item['name'] ) ); ?></caption>
 				<thead>

@@ -1,17 +1,9 @@
 <?php
 /**
- * Public booked-nights board (Pricing).
- *
- * Two months side by side on wide screens, one on phones. Each free night is
- * a button carrying its nightly rate; booked nights are hatched and struck
- * through; the chosen stay is one continuous band from the arrival coin to
- * the leave-morning coin. Further months are built client-side from
- * data-booked / data-pricing.
+ * Booked-nights board. Later months are built in JS from data-booked / data-pricing.
  *
  * $args['months']     int Months rendered server-side (default 2).
  * $args['max_months'] int Furthest month the pager reaches (default 12).
- *
- * @package Restwell_Retreats
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

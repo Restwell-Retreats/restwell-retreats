@@ -1,20 +1,8 @@
 <?php
-/**
- * Primary navigation: site chrome classes, URL resolution, fallback + mobile sheet.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Path candidates for a nav slug (canonical first, then retired aliases).
- *
- * @param string $slug Nav slug.
- * @return string[]
- */
 function restwell_nav_page_path_candidates( $slug ) {
 	$slug = (string) $slug;
 	if ( 'resources' === $slug || 'funding-and-support' === $slug ) {
@@ -23,12 +11,6 @@ function restwell_nav_page_path_candidates( $slug ) {
 	return array( $slug );
 }
 
-/**
- * Find a page by nav slug, including retired aliases.
- *
- * @param string $slug Nav slug.
- * @return WP_Post|null
- */
 function restwell_get_page_by_nav_slug( $slug ) {
 	foreach ( restwell_nav_page_path_candidates( $slug ) as $path ) {
 		$page = get_page_by_path( $path, OBJECT, 'page' );
@@ -39,12 +21,6 @@ function restwell_get_page_by_nav_slug( $slug ) {
 	return null;
 }
 
-/**
- * Resolve a page slug to its permalink (home when slug is empty).
- *
- * @param string $slug Page path slug or empty for front page.
- * @return string
- */
 function restwell_nav_resolve_page_url( $slug ) {
 	static $cache = array();
 	$slug = (string) $slug;
@@ -72,23 +48,12 @@ function restwell_nav_resolve_page_url( $slug ) {
 	return $cache[ $slug ];
 }
 
-/**
- * Current request path for aria-current matching.
- *
- * @return string
- */
 function restwell_nav_current_path() {
 	$path = wp_parse_url( home_url( add_query_arg( array() ) ), PHP_URL_PATH );
 	$path = is_string( $path ) ? untrailingslashit( $path ) : '';
 	return $path === '' ? '/' : $path;
 }
 
-/**
- * Whether a URL matches the current request.
- *
- * @param string $url Absolute or relative URL.
- * @return bool
- */
 function restwell_nav_url_is_current( $url ) {
 	$link_path = wp_parse_url( $url, PHP_URL_PATH );
 	$link_path = is_string( $link_path ) ? untrailingslashit( $link_path ) : '';
@@ -98,11 +63,6 @@ function restwell_nav_url_is_current( $url ) {
 	return $link_path === restwell_nav_current_path();
 }
 
-/**
- * Primary navigation tree for the site IA.
- *
- * @return array<int, array<string, mixed>>
- */
 function restwell_get_primary_nav_structure() {
 	static $built = null;
 	if ( null !== $built ) {
@@ -208,11 +168,7 @@ function restwell_get_primary_nav_structure() {
 	return $built;
 }
 
-/**
- * Flat list of nav links (SEO helpers). Enquire is not included — gold CTA only.
- *
- * @return array<int, array{label: string, url: string}>
- */
+/** Enquire is left out: it is the gold CTA, not a nav link. */
 function restwell_get_primary_nav_links() {
 	$flat = array();
 	foreach ( restwell_get_primary_nav_structure() as $item ) {
@@ -233,9 +189,6 @@ function restwell_get_primary_nav_links() {
 	return $flat;
 }
 
-/**
- * Desktop fallback nav (site chrome classes). Used when no Primary menu is assigned.
- */
 function restwell_render_primary_nav_fallback() {
 	$structure = restwell_get_primary_nav_structure();
 	echo '<ul class="nav">';
@@ -276,9 +229,6 @@ function restwell_render_primary_nav_fallback() {
 	echo '</ul>';
 }
 
-/**
- * Desktop primary nav: Appearance → Menus when assigned, else the built-in fallback.
- */
 function restwell_render_primary_nav() {
 	if ( has_nav_menu( 'primary' ) ) {
 		wp_nav_menu(
@@ -296,9 +246,6 @@ function restwell_render_primary_nav() {
 	restwell_render_primary_nav_fallback();
 }
 
-/**
- * Mobile sheet fallback markup matching the desktop groups.
- */
 function restwell_render_mobile_nav_fallback() {
 	$structure   = restwell_get_primary_nav_structure();
 	$enquire_url = restwell_nav_resolve_page_url( 'enquire' );
@@ -330,12 +277,7 @@ function restwell_render_mobile_nav_fallback() {
 	echo '</div>';
 }
 
-/**
- * Mobile sheet: same Primary menu as desktop when assigned; else the built-in fallback.
- *
- * Choice: generate from the WP menu (flattened group labels + links) so desktop and
- * mobile stay in sync. Nested depth > 1 is not supported by the sheet markup.
- */
+/** Built from the same WP menu as desktop so the two stay in sync; the sheet supports one level of nesting only. */
 function restwell_render_mobile_nav() {
 	$enquire_url = restwell_nav_resolve_page_url( 'enquire' );
 
@@ -361,9 +303,6 @@ function restwell_render_mobile_nav() {
 	restwell_render_mobile_nav_fallback();
 }
 
-/**
- * Walker: Primary menu → .nav / .nav__dropdown markup.
- */
 class Restwell_Concept_Nav_Walker extends Walker_Nav_Menu {
 
 	/**
@@ -380,11 +319,6 @@ class Restwell_Concept_Nav_Walker extends Walker_Nav_Menu {
 	 */
 	private $restwell_pending_trigger_id = null;
 
-	/**
-	 * @param string   $output Output.
-	 * @param int      $depth  Depth.
-	 * @param stdClass $args   Args.
-	 */
 	public function start_lvl( &$output, $depth = 0, $args = null ) {
 		if ( 0 === (int) $depth && $this->restwell_pending_submenu_id ) {
 			$output .= '<ul class="nav__dropdown" id="' . esc_attr( $this->restwell_pending_submenu_id ) . '" role="list" aria-labelledby="' . esc_attr( (string) $this->restwell_pending_trigger_id ) . '">';
@@ -395,22 +329,10 @@ class Restwell_Concept_Nav_Walker extends Walker_Nav_Menu {
 		$output .= '<ul class="nav__dropdown" role="list">';
 	}
 
-	/**
-	 * @param string   $output Output.
-	 * @param int      $depth  Depth.
-	 * @param stdClass $args   Args.
-	 */
 	public function end_lvl( &$output, $depth = 0, $args = null ) {
 		$output .= '</ul>';
 	}
 
-	/**
-	 * @param string   $output Output.
-	 * @param WP_Post  $item   Item.
-	 * @param int      $depth  Depth.
-	 * @param stdClass $args   Args.
-	 * @param int      $id     ID.
-	 */
 	public function start_el( &$output, $item, $depth = 0, $args = null, $id = 0 ) {
 		$classes      = empty( $item->classes ) ? array() : (array) $item->classes;
 		$has_children = in_array( 'menu-item-has-children', $classes, true );
@@ -461,12 +383,6 @@ class Restwell_Concept_Nav_Walker extends Walker_Nav_Menu {
 		$output .= '<a' . $attributes . '>' . esc_html( $item->title ) . '</a>';
 	}
 
-	/**
-	 * @param string   $output Output.
-	 * @param WP_Post  $item   Item.
-	 * @param int      $depth  Depth.
-	 * @param stdClass $args   Args.
-	 */
 	public function end_el( &$output, $item, $depth = 0, $args = null ) {
 		$enquire_url = restwell_nav_resolve_page_url( 'enquire' );
 		if ( 0 === (int) $depth && $enquire_url && untrailingslashit( (string) $item->url ) === untrailingslashit( $enquire_url ) ) {
@@ -476,9 +392,6 @@ class Restwell_Concept_Nav_Walker extends Walker_Nav_Menu {
 	}
 }
 
-/**
- * Walker: Primary menu → flat mobile sheet (group labels + links, no nested lists).
- */
 class Restwell_Concept_Mobile_Nav_Walker extends Walker_Nav_Menu {
 
 	/**
@@ -488,37 +401,16 @@ class Restwell_Concept_Mobile_Nav_Walker extends Walker_Nav_Menu {
 	 */
 	private $restwell_closed_ids = array();
 
-	/**
-	 * No nested <ul> — sheet is a flat list.
-	 *
-	 * @param string   $output Output.
-	 * @param int      $depth  Depth.
-	 * @param stdClass $args   Args.
-	 */
 	public function start_lvl( &$output, $depth = 0, $args = null ) {
-		// Intentionally empty: mobile sheet flattens children as sibling <li>s.
+		// Intentionally empty: the sheet flattens children into sibling <li>s.
 	}
 
-	/**
-	 * After a top-level group's children, emit the rule separator.
-	 *
-	 * @param string   $output Output.
-	 * @param int      $depth  Depth.
-	 * @param stdClass $args   Args.
-	 */
 	public function end_lvl( &$output, $depth = 0, $args = null ) {
 		if ( 0 === (int) $depth ) {
 			$output .= '<li class="mobile-nav__rule" aria-hidden="true"></li>';
 		}
 	}
 
-	/**
-	 * @param string   $output Output.
-	 * @param WP_Post  $item   Item.
-	 * @param int      $depth  Depth.
-	 * @param stdClass $args   Args.
-	 * @param int      $id     ID.
-	 */
 	public function start_el( &$output, $item, $depth = 0, $args = null, $id = 0 ) {
 		$classes      = empty( $item->classes ) ? array() : (array) $item->classes;
 		$has_children = in_array( 'menu-item-has-children', $classes, true );
@@ -558,12 +450,6 @@ class Restwell_Concept_Mobile_Nav_Walker extends Walker_Nav_Menu {
 		$output .= '<li><a' . $attributes . '>' . esc_html( $item->title ) . '</a>';
 	}
 
-	/**
-	 * @param string   $output Output.
-	 * @param WP_Post  $item   Item.
-	 * @param int      $depth  Depth.
-	 * @param stdClass $args   Args.
-	 */
 	public function end_el( &$output, $item, $depth = 0, $args = null ) {
 		if ( isset( $this->restwell_closed_ids[ (int) $item->ID ] ) ) {
 			return;
@@ -572,15 +458,6 @@ class Restwell_Concept_Mobile_Nav_Walker extends Walker_Nav_Menu {
 	}
 }
 
-/**
- * Align Primary menu CSS classes with the theme nav.
- *
- * @param string[] $classes Classes.
- * @param WP_Post  $item    Item.
- * @param stdClass $args    Args.
- * @param int      $depth   Depth.
- * @return string[]
- */
 function restwell_primary_nav_menu_css_class( $classes, $item, $args, $depth ) {
 	if ( ! isset( $args->theme_location ) || 'primary' !== $args->theme_location ) {
 		return $classes;

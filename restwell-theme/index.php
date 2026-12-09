@@ -1,10 +1,4 @@
 <?php
-/**
- * Blog index — lists published posts.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }

@@ -1,20 +1,8 @@
 <?php
-/**
- * Guest Guide page-template metabox (separate from Page content).
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Register the content meta box only when editing a page that uses the
- * Guest Arrival Guide template.
- *
- * @param WP_Post $post Page currently being edited.
- */
 function restwell_guest_guide_register_meta_box( $post ) {
 	if ( 'page-guest-guide.php' !== get_page_template_slug( $post ) ) {
 		return;
@@ -31,11 +19,6 @@ function restwell_guest_guide_register_meta_box( $post ) {
 }
 add_action( 'add_meta_boxes_page', 'restwell_guest_guide_register_meta_box' );
 
-/**
- * Return the canonical field definitions for the Guest Guide meta box.
- *
- * @return array<string, array<string, array<string, string>>>
- */
 function restwell_guest_guide_field_definitions() {
 	return array(
 		__( 'Welcome', 'restwell-retreats' ) => array(
@@ -145,11 +128,6 @@ function restwell_guest_guide_field_definitions() {
 	);
 }
 
-/**
- * Render the Guest Guide meta box HTML.
- *
- * @param WP_Post $post Current post object.
- */
 function restwell_guest_guide_meta_box_callback( $post ) {
 	wp_nonce_field( RESTWELL_GG_NONCE_ACTION, RESTWELL_GG_NONCE_NAME );
 
@@ -202,11 +180,6 @@ function restwell_guest_guide_meta_box_callback( $post ) {
 	echo '</table>';
 }
 
-/**
- * Save Guest Guide post meta when a page is saved.
- *
- * @param int $post_id Post ID.
- */
 function restwell_guest_guide_save_meta( $post_id ) {
 	if ( ! isset( $_POST[ RESTWELL_GG_NONCE_NAME ] ) ) {
 		return;

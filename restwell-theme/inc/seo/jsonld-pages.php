@@ -9,9 +9,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * TouristDestination / Place schema for Whitstable guide page.
- */
 function restwell_output_jsonld_tourist_destination() {
 	$pid = get_queried_object_id();
 	if ( ! $pid ) {
@@ -38,9 +35,6 @@ function restwell_output_jsonld_tourist_destination() {
 	restwell_print_jsonld( $schema );
 }
 
-/**
- * ContactPage - output on the enquire template (primary contact surface).
- */
 function restwell_output_jsonld_contact_page() {
 	$pid = get_queried_object_id();
 	if ( ! $pid ) {
@@ -91,9 +85,6 @@ function restwell_output_jsonld_contact_page() {
 	restwell_print_jsonld( $schema );
 }
 
-/**
- * AboutPage for Our Story.
- */
 function restwell_output_jsonld_about_page() {
 	$pid = get_queried_object_id();
 	if ( ! $pid ) {
@@ -127,9 +118,6 @@ function restwell_output_jsonld_about_page() {
 	);
 }
 
-/**
- * WebPage for Who It's For (audience fit).
- */
 function restwell_output_jsonld_audience_webpage() {
 	$pid = get_queried_object_id();
 	if ( ! $pid ) {
@@ -167,9 +155,6 @@ function restwell_output_jsonld_audience_webpage() {
 	);
 }
 
-/**
- * CollectionPage for Funding & Support resources.
- */
 function restwell_output_jsonld_collection_page() {
 	$pid = get_queried_object_id();
 	if ( ! $pid ) {
@@ -197,9 +182,6 @@ function restwell_output_jsonld_collection_page() {
 	);
 }
 
-/**
- * Service schema for optional Continuity care during a Restwell stay.
- */
 function restwell_output_jsonld_care_service() {
 	$pid = get_queried_object_id();
 	if ( ! $pid ) {
@@ -238,9 +220,6 @@ function restwell_output_jsonld_care_service() {
 	);
 }
 
-/**
- * WebPage for the Accessibility access statement surface.
- */
 function restwell_output_jsonld_access_webpage() {
 	$pid = get_queried_object_id();
 	if ( ! $pid ) {
@@ -267,9 +246,6 @@ function restwell_output_jsonld_access_webpage() {
 	);
 }
 
-/**
- * Blog schema for the posts index.
- */
 function restwell_output_jsonld_blog() {
 	$blog_id = (int) get_option( 'page_for_posts', 0 );
 	$url     = $blog_id > 0 ? get_permalink( $blog_id ) : home_url( '/blog/' );
@@ -297,9 +273,6 @@ function restwell_output_jsonld_blog() {
 	);
 }
 
-/**
- * WebPage for legal / policy templates.
- */
 function restwell_output_jsonld_legal_webpage() {
 	$pid = get_queried_object_id();
 	if ( ! $pid ) {

@@ -9,15 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Homepage FAQ pairs (legacy q/a shape for theme setup seed map).
- *
- * Content comes from inc/homepage-faq.php via restwell_get_faq_items( 'homepage' ).
- * Front page post meta home_faq_{1..7}_{q,a} is no longer read for FAQ copy.
- *
- * @param int $page_id Front page post ID (unused for FAQ copy; kept for filter signature).
- * @return array<int, array{q: string, a: string}>
- */
+// Copy comes from inc/homepage-faq.php; $page_id is unused but kept for the filter signature.
 function restwell_get_homepage_faq_pairs( $page_id = 0 ) {
 	$page_id = (int) $page_id;
 	$pairs   = array();
@@ -34,21 +26,9 @@ function restwell_get_homepage_faq_pairs( $page_id = 0 ) {
 		}
 	}
 
-	/**
-	 * Filter homepage FAQ pairs before output (theme setup seed map).
-	 *
-	 * @param array<int, array{q: string, a: string}> $pairs   Pairs to show.
-	 * @param int                                     $page_id Front page ID.
-	 */
 	return apply_filters( 'restwell_homepage_faq_pairs', $pairs, $page_id );
 }
 
-/**
- * Flat post meta for homepage FAQ section (Theme Setup seed + one-time migration).
- * Keys match page-meta-definitions and front-page.php.
- *
- * @return array<string, string>
- */
 function restwell_get_homepage_faq_meta_seed_map() {
 	$pairs = restwell_get_homepage_faq_pairs( 0 );
 	$out   = array(
@@ -63,13 +43,8 @@ function restwell_get_homepage_faq_meta_seed_map() {
 	return $out;
 }
 
-/**
- * Default FAQ Q/A for the FAQ page template and matching FAQPage JSON-LD (single source of truth).
- *
- * @return array<int, array{q: string, a: string, cat: string}>
- */
 function restwell_get_faq_page_default_pairs() {
-	// Broader set -- kept distinct from per-page FAQs (homepage, how-it-works) to prevent duplicate-content cannibalisation.
+	// Kept distinct from per-page FAQs to avoid duplicate content.
 	return array(
 		array(
 			'q'   => 'Is Restwell a care home or a respite centre?',
@@ -149,17 +124,7 @@ function restwell_get_faq_page_default_pairs() {
 	);
 }
 
-/**
- * Question/answer pairs from the FAQ accordions actually rendered on a page.
- *
- * FAQPage schema is built from the finished HTML, so it always matches the
- * visible questions and answers: parity by construction, whichever template
- * printed the accordion. Duplicate questions
- * are listed once. Pure PHP, so tests/FaqSchemaParityTest.php can exercise it.
- *
- * @param string $html Page HTML.
- * @return array<int, array{q:string, a:string}>
- */
+// Built from the finished HTML so the schema always matches the visible FAQs. Pure PHP for FaqSchemaParityTest.
 function restwell_extract_faq_pairs_from_html( $html ) {
 	if ( false === strpos( (string) $html, 'faq-item__trigger' ) || ! class_exists( 'DOMDocument' ) ) {
 		return array();
@@ -197,12 +162,6 @@ function restwell_extract_faq_pairs_from_html( $html ) {
 	return $pairs;
 }
 
-/**
- * FAQPage schema array for a list of pairs.
- *
- * @param array<int, array{q:string, a:string}> $pairs Pairs.
- * @return array<string, mixed>
- */
 function restwell_build_faq_schema( array $pairs ) {
 	$entities = array();
 	foreach ( $pairs as $pair ) {
@@ -222,12 +181,6 @@ function restwell_build_faq_schema( array $pairs ) {
 	);
 }
 
-/**
- * Append FAQPage JSON-LD built from the rendered page, before </body>.
- *
- * @param string $html Page HTML.
- * @return string
- */
 function restwell_inject_faq_jsonld( $html ) {
 	if ( is_404() || is_search() || false === stripos( $html, '</body>' ) ) {
 		return $html;

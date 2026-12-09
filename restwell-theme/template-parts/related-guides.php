@@ -1,12 +1,4 @@
 <?php
-/**
- * Related guides module (pillar → cluster posts, sibling pillars, conversion).
- *
- * Expects query var `restwell_related_guides`.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -42,8 +34,6 @@ if ( empty( $guide_posts ) && empty( $siblings ) && empty( $conversion ) ) {
 		</header>
 
 		<?php
-		// The first guide as a photo card, the rest listed beside it with a
-		// thumbnail each.
 		$guide_items = array();
 		foreach ( $guide_posts as $guide_post ) {
 			if ( ! $guide_post instanceof WP_Post ) {

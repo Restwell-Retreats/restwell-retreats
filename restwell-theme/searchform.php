@@ -1,11 +1,4 @@
 <?php
-/**
- * Site search form (get_search_form()). Used on search results and the 404,
- * matching the SearchAction declared in the WebSite schema (audit I30).
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }

@@ -1,13 +1,6 @@
 <?php
 /**
- * SEO Admin: "Search & Social" form fields and analysis helpers.
- *
- * The UI is rendered on the dedicated SEO screens (inc/seo/seo-pages-admin.php).
- * This file holds the form markup, checks, and save helpers.
- *
- * Fields saved:
- *  focus_keyphrase, meta_title, meta_description, og_image_id,
- *  meta_og_type, meta_canonical, meta_noindex
+ * SEO Admin: "Search & Social" form fields, checks and save helpers for the SEO screens.
  *
  * @package Restwell_Retreats
  */
@@ -16,25 +9,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// =============================================================================
-// Registration
-// =============================================================================
+// Deliberately not a metabox on the normal editors: the UI lives on the SEO screens.
 
-/*
- * Search & Social UI lives under the dedicated SEO admin menu
- * (inc/seo/seo-pages-admin.php). It is intentionally not registered as a
- * metabox on the normal page/post editors.
- */
-
-// =============================================================================
-// Meta box callback
-// =============================================================================
-
-/**
- * Render the SEO meta box HTML.
- *
- * @param WP_Post $post Current post object.
- */
 function restwell_seo_admin_meta_box_callback( $post ) {
 	wp_nonce_field( 'restwell_seo_save', 'restwell_seo_nonce' );
 
@@ -253,16 +229,6 @@ function restwell_seo_admin_meta_box_callback( $post ) {
 	<?php
 }
 
-// =============================================================================
-// Server-side analysis helpers
-// =============================================================================
-
-/**
- * Normalize text for focus keyphrase substring checks (case, whitespace).
- *
- * @param string $text Raw text.
- * @return string
- */
 function restwell_seo_admin_normalize_for_keyphrase_match( string $text ): string {
 	$text = strtolower( trim( $text ) );
 	$text = (string) preg_replace( '/\s+/u', ' ', $text );
@@ -271,14 +237,6 @@ function restwell_seo_admin_normalize_for_keyphrase_match( string $text ): strin
 	return $text;
 }
 
-/**
- * Whether a URL points at this site (root-relative or absolute same-host).
- *
- * Used only for structural SEO checks — not for sanitising saved meta.
- *
- * @param string $url Raw URL from a meta field.
- * @return bool
- */
 function restwell_seo_admin_url_is_internal( string $url ): bool {
 	$url = trim( $url );
 	if ( $url === '' ) {
@@ -294,23 +252,11 @@ function restwell_seo_admin_url_is_internal( string $url ): bool {
 	return str_starts_with( untrailingslashit( $url ), $home_base );
 }
 
-/**
- * Build plain-text and HTML corpora for SEO analysis from a post's content + meta.
- *
- * Template pages store almost all copy in structured meta (hero headings, body
- * copy, FAQ answers, CTA URLs, etc.) rather than `post_content`. Word-count and
- * keyphrase checks need stripped plain text; heading / internal-link checks need
- * a corpus that can still contain markup (or synthetic markup derived from known
- * heading / URL meta keys).
- *
- * @param WP_Post $post Post to analyse.
- * @return array{plain:string,html:string}
- */
+// Template pages keep most copy in meta, not post_content, so build plain and HTML corpora from both.
 function restwell_get_effective_content_for_seo( WP_Post $post ): array {
 	$plain_parts = array();
 	$html_parts  = array();
 
-	// Block / classic editor body (often empty on template pages).
 	if ( (string) $post->post_content !== '' ) {
 		$html_parts[]  = (string) $post->post_content;
 		$plain_parts[] = wp_strip_all_tags( $post->post_content );
@@ -328,7 +274,6 @@ function restwell_get_effective_content_for_seo( WP_Post $post ): array {
 				if ( ! in_array( $type, array( 'text', 'textarea' ), true ) ) {
 					continue;
 				}
-				// Skip SEO meta fields — those are analysed separately.
 				if ( in_array( $key, array( 'meta_title', 'meta_description', 'focus_keyphrase' ), true ) ) {
 					continue;
 				}
@@ -339,15 +284,11 @@ function restwell_get_effective_content_for_seo( WP_Post $post ): array {
 
 				$plain_parts[] = wp_strip_all_tags( $val );
 
-				// Textareas may hold HTML (policy body, rich intros) — keep raw for structure.
 				if ( 'textarea' === $type ) {
 					$html_parts[] = $val;
 				}
 
-				/*
-				 * Plain-text heading fields are rendered as h2/h3 in templates.
-				 * Skip the page H1 key so the "subheading" check stays honest.
-				 */
+				// Heading fields render as h2/h3; skip the H1 key so the subheading check stays honest.
 				if (
 					$h1_key !== $key
 					&& str_ends_with( $key, '_heading' )
@@ -356,7 +297,6 @@ function restwell_get_effective_content_for_seo( WP_Post $post ): array {
 					$html_parts[] = '<h2>' . wp_strip_all_tags( $val ) . '</h2>';
 				}
 
-				// CTA / link URL fields that point within this site.
 				if ( str_ends_with( $key, '_url' ) && restwell_seo_admin_url_is_internal( $val ) ) {
 					$html_parts[] = '<a href="' . esc_url( $val ) . '">link</a>';
 				}
@@ -370,18 +310,7 @@ function restwell_get_effective_content_for_seo( WP_Post $post ): array {
 	);
 }
 
-/**
- * Run 8 SEO checks on the post and return their state.
- *
- * Uses theme SEO defaults when post meta is empty so analysis matches
- * `restwell_get_meta_description_for_request()` and seeded defaults.
- *
- * @param WP_Post $post         Post object.
- * @param string  $focus_kp     Focus keyphrase.
- * @param string  $meta_title   SEO title.
- * @param string  $meta_desc    Meta description.
- * @return array<int, array{id:string,label:string,state:string}>
- */
+// Falls back to theme SEO defaults, matching what the front end prints.
 function restwell_seo_admin_run_checks( WP_Post $post, string $focus_kp, string $meta_title, string $meta_desc ): array {
 	$defaults = function_exists( 'restwell_get_seo_default_meta_for_post_id' )
 		? restwell_get_seo_default_meta_for_post_id( $post->ID )
@@ -440,7 +369,6 @@ function restwell_seo_admin_run_checks( WP_Post $post, string $focus_kp, string 
 		);
 	}
 
-	// 1 - title reflects focus keyphrase (token match).
 	if ( $kp === '' ) {
 		$checks[] = array(
 			'id'    => 'kp_missing',
@@ -476,9 +404,7 @@ function restwell_seo_admin_run_checks( WP_Post $post, string $focus_kp, string 
 		);
 	}
 
-	// 2b - the H1 carries the keyphrase's topic words. Brand words are left to
-	// the SEO title, where Google asks for the brand. Pages hidden from search
-	// (the guest guide) are skipped.
+	// The H1 needs the keyphrase's topic words; brand words are left to the SEO title. Hidden pages are skipped.
 	$hidden = (bool) get_post_meta( $post->ID, 'meta_noindex', true ) || 'page-guest-guide.php' === get_page_template_slug( $post );
 	if ( $kp !== '' && ! $hidden && function_exists( 'restwell_seo_page_h1' ) ) {
 		$h1         = restwell_seo_page_h1( $post );
@@ -497,7 +423,6 @@ function restwell_seo_admin_run_checks( WP_Post $post, string $focus_kp, string 
 		);
 	}
 
-	// 2c - each page's SEO title and description are its own.
 	if ( function_exists( 'restwell_seo_duplicate_meta_titles' ) ) {
 		foreach (
 			array(
@@ -518,7 +443,6 @@ function restwell_seo_admin_run_checks( WP_Post $post, string $focus_kp, string 
 		}
 	}
 
-	// 3 - title length (tips, not hard fails for 30–45).
 	if ( $title_len > 0 ) {
 		if ( $title_len >= 30 && $title_len <= 60 ) {
 			$state = 'ok';
@@ -556,7 +480,6 @@ function restwell_seo_admin_run_checks( WP_Post $post, string $focus_kp, string 
 		);
 	}
 
-	// 4 - description length.
 	if ( $desc_len > 0 ) {
 		if ( $desc_len >= 120 && $desc_len <= 160 ) {
 			$state = 'ok';
@@ -576,7 +499,6 @@ function restwell_seo_admin_run_checks( WP_Post $post, string $focus_kp, string 
 		);
 	}
 
-	// 5 - featured / OG.
 	$checks[] = array(
 		'id'    => 'og_image',
 		'label' => $has_og
@@ -587,14 +509,11 @@ function restwell_seo_admin_run_checks( WP_Post $post, string $focus_kp, string 
 		'state' => $has_og ? 'ok' : ( $has_site_og ? 'info' : 'warn' ),
 	);
 
-	// 6–8 - content checks. Posts only: a post's text is its whole body, but a
-	// page's copy lives in its template as well as its fields, so these checks
-	// gave pages false alarms ("0 words" on the blog index, 28 on the terms).
+	// Content checks run on posts only: a page's copy lives partly in its template, so pages got false alarms.
 	if ( 'post' !== $post->post_type ) {
 		return $checks;
 	}
 
-	// 6 - content contains at least one heading (HTML corpus / derived heading meta).
 	$has_heading = preg_match( '/<h[23]/i', $html ) === 1;
 	$checks[]    = array(
 		'id'    => 'headings',
@@ -602,7 +521,6 @@ function restwell_seo_admin_run_checks( WP_Post $post, string $focus_kp, string 
 		'state' => $has_heading ? 'ok' : 'bad',
 	);
 
-	// 7 - word count (posts stricter).
 	if ( $word_count >= 300 ) {
 		$state = 'ok';
 	} elseif ( $word_count >= 150 ) {
@@ -620,7 +538,6 @@ function restwell_seo_admin_run_checks( WP_Post $post, string $focus_kp, string 
 		'state' => $state,
 	);
 
-	// 8 - at least one internal link.
 	$home_base    = untrailingslashit( home_url() );
 	$has_internal = preg_match( '/href=["\']\//', $html ) === 1
 		|| ( $home_base !== '' && preg_match( '#href=["\']' . preg_quote( $home_base, '#' ) . '/#', $html ) === 1 );
@@ -633,12 +550,6 @@ function restwell_seo_admin_run_checks( WP_Post $post, string $focus_kp, string 
 	return $checks;
 }
 
-/**
- * Print the analysis list items. The page editor and the live re-check
- * (restwell_seo_admin_ajax_live_checks) both use this.
- *
- * @param array<int, array{id:string,label:string,state:string}> $checks Checks from restwell_seo_admin_run_checks().
- */
 function restwell_seo_admin_render_checks( array $checks ) {
 	$icons = array(
 		'ok'   => '✓',
@@ -658,12 +569,7 @@ function restwell_seo_admin_render_checks( array $checks ) {
 	}
 }
 
-/**
- * Re-run the checks while someone types in the SEO fields.
- *
- * The browser asks the server rather than scoring the fields itself, so the
- * editor and the SEO table always use the same rules.
- */
+// The server scores, not the browser, so the editor and the SEO table use the same rules.
 function restwell_seo_admin_ajax_live_checks() {
 	$post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
 	check_ajax_referer( 'restwell_seo_live_checks_' . $post_id, 'nonce' );
@@ -680,18 +586,7 @@ function restwell_seo_admin_ajax_live_checks() {
 }
 add_action( 'wp_ajax_restwell_seo_live_checks', 'restwell_seo_admin_ajax_live_checks' );
 
-// =============================================================================
-// Save handler
-// =============================================================================
-
-/**
- * Persist SEO fields from a verified request (dedicated SEO screen).
- *
- * Caller must verify nonce and capabilities before calling.
- *
- * @param int     $post_id Post ID.
- * @param WP_Post $post    Post object.
- */
+// Caller must verify the nonce and capabilities first.
 function restwell_seo_admin_save_fields( $post_id, $post ) {
 	if ( ! $post instanceof WP_Post || ! in_array( $post->post_type, array( 'page', 'post' ), true ) ) {
 		return;

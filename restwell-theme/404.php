@@ -1,10 +1,4 @@
 <?php
-/**
- * 404 template.
- *
- * @package Restwell_Retreats
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
