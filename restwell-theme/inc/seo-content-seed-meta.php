@@ -62,9 +62,9 @@ function restwell_get_seo_meta_defaults_by_slug() {
 			'focus_keyphrase'  => 'grants for disabled holidays',
 		),
 		'blog'                  => array(
-			'meta_title'       => 'Accessible Tourism & Travel Guides from Restwell Retreats',
+			'meta_title'       => 'Accessible holiday guides from Restwell Retreats',
 			'meta_description' => 'Accessible tourism & travel guides from Restwell Retreats: accessible activities on the Kent coast, paying for disabled holidays, and accessible accommodation.',
-			'focus_keyphrase'  => 'accessible travel guides',
+			'focus_keyphrase'  => 'accessible holidays uk',
 		),
 		'our-story'             => array(
 			'meta_title'       => 'Our Experience of Accessible Holidays: Why We Built Restwell',
@@ -106,6 +106,11 @@ function restwell_get_seo_meta_defaults_by_slug() {
 			'meta_description' => 'Respite for carers means someone else helps while you take a break. Here’s how to ask your council, what a carer’s assessment covers and who pays.',
 			'focus_keyphrase'  => 'respite for carers',
 		),
+		'holiday-grants-for-carers' => array(
+			'meta_title'       => 'Holiday grants for carers: who can help pay for a break',
+			'meta_description' => 'Holiday grants for carers in the UK: Revitalise, the Respite Association, your council and Turn2us. Who can apply, what each pays and how to ask.',
+			'focus_keyphrase'  => 'holiday grants for carers',
+		),
 		'holiday-cottage-with-hoist' => array(
 			'meta_title'       => 'Holiday cottages with a hoist: what to check',
 			'meta_description' => 'Ceiling hoist or mobile hoist? How to check weight limits, slings, space and safety checks before you book a holiday cottage with a hoist.',
@@ -122,9 +127,9 @@ function restwell_get_seo_meta_defaults_by_slug() {
 			'focus_keyphrase'  => 'blue badge parking whitstable',
 		),
 		'chc-respite-holiday-accommodation-uk' => array(
-			'meta_title'       => 'CHC respite care: what the NHS pays for on a break',
-			'meta_description' => 'CHC respite care explained: what NHS Continuing Healthcare pays for while your carer has a break, what it won’t cover on holiday, and what to ask.',
-			'focus_keyphrase'  => 'chc respite care',
+			'meta_title'       => 'Does the NHS pay for respite care? What CHC covers',
+			'meta_description' => 'Does the NHS pay for respite care? Yes, if you get NHS Continuing Healthcare, but not for the holiday itself. Here’s what CHC covers and what to ask.',
+			'focus_keyphrase'  => 'does the nhs pay for respite care',
 		),
 		'hire-mobility-scooter-equipment-uk-holiday' => array(
 			'meta_title'       => 'Mobility scooter and wheelchair hire in Whitstable',
@@ -142,9 +147,9 @@ function restwell_get_seo_meta_defaults_by_slug() {
 			'focus_keyphrase'  => 'travel insurance disabled uk',
 		),
 		'personal-budget-short-break-care-act' => array(
-			'meta_title'       => 'Respite under the Care Act 2014: what your council must do',
-			'meta_description' => 'Care Act 2014 respite explained: your right to an assessment, how councils arrange a break, who pays for it, and what to do if the council says no.',
-			'focus_keyphrase'  => 'care act 2014 respite',
+			'meta_title'       => 'Do social services pay for holidays? Your council’s duties',
+			'meta_description' => 'Do social services pay for holidays? Not usually for the stay, but your council can pay for care that gives you a break. Here’s what the Care Act says.',
+			'focus_keyphrase'  => 'do social services pay for holidays',
 		),
 		'accessible-eating-out-whitstable-kent' => array(
 			'meta_title'       => 'Accessible places to eat in Whitstable and Kent',
@@ -167,9 +172,9 @@ function restwell_get_seo_meta_defaults_by_slug() {
 			'focus_keyphrase'  => 'wheelchair door width',
 		),
 		'fatigue-friendly-whitstable-coastal-day' => array(
-			'meta_title'       => 'Wheelchair accessible days out in Kent, from Whitstable',
-			'meta_description' => 'Wheelchair accessible days out in Kent near Whitstable: what’s step-free, where to borrow a wheelchair, free carer tickets and Changing Places toilets.',
-			'focus_keyphrase'  => 'wheelchair accessible days out kent',
+			'meta_title'       => 'Accessible days out in Kent, from Whitstable',
+			'meta_description' => 'Accessible days out in Kent near Whitstable: what’s step-free for a wheelchair, where to borrow one, free carer tickets and Changing Places toilets.',
+			'focus_keyphrase'  => 'accessible days out kent',
 		),
 		'privacy-policy'        => array(
 			'meta_title'       => 'Restwell Retreats | Our Privacy Policy',

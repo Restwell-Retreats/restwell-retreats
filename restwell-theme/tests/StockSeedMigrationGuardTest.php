@@ -17,7 +17,7 @@ class StockSeedMigrationGuardTest extends PHPUnit\Framework\TestCase {
 		'Disabled holiday cottage, UK: wet room, hoists and hospital bed' => 'Disabled holiday cottage | Wet Room, Hoists and Hospital Bed',
 		'Seaside holidays for disabled adults, older people and carers' => 'Seaside Holidays for Disabled Adults, Older People & Carers',
 		'Is Whitstable wheelchair friendly? A local access guide'        => 'Is Whitstable Wheelchair Friendly? A Local Access Guide',
-		'Accessible travel guides from a Whitstable bungalow'            => 'Accessible Tourism & Travel Guides from Restwell Retreats',
+		'Accessible travel guides from a Whitstable bungalow'            => 'Accessible holiday guides from Restwell Retreats',
 	);
 
 
@@ -51,10 +51,10 @@ class StockSeedMigrationGuardTest extends PHPUnit\Framework\TestCase {
 
 	public function test_every_migration_flag_is_registered_for_the_schema_gate() {
 		$source = $this->migrations();
-		foreach ( array( 'restwell_page_copy_v80', 'restwell_page_copy_v81', 'restwell_our_story_hero_v82', 'restwell_dedupe_home_blog_v83', 'restwell_batch1_copy_v84', 'restwell_batch2_copy_v85', 'restwell_blog_summaries_v86', 'restwell_batch3_copy_v87', 'restwell_batch4_copy_v88', 'restwell_pricing_faq_v89', 'restwell_pricing_faq_heading_v90', 'restwell_home_cta_labels_v91', 'restwell_pricing_rates_intro_v92', 'restwell_our_story_plain_words_v93', 'restwell_our_story_build_card_v94', 'restwell_short_intros_v95', 'restwell_care_intros_v96', 'restwell_batch_a_posts_v97', 'restwell_publish_kept_guides_v98', 'restwell_page_copy_batch_b_v99', 'restwell_page_seo_batch_b_v100', 'restwell_legal_plain_english_v101', 'restwell_seed_catch_up_v102', 'restwell_our_story_shaped_v103', 'restwell_our_story_shaped_v104', 'restwell_seo_titles_v105', 'restwell_seo_meta_tips_v106', 'restwell_guide_share_images_v107', 'restwell_funding_share_image_v108', 'restwell_who_its_for_funding_links_v109', 'restwell_seo_keyphrase_words_v110', 'restwell_keyphrase_headings_v111', 'restwell_heading_intros_v112', 'restwell_publish_guides_v113', 'restwell_batch_d_posts_v114', 'restwell_batch_d_share_images_v115', 'restwell_batch_e_posts_v116', 'restwell_batch_e_share_images_v117', 'restwell_batch_f_posts_v118', 'restwell_batch_f_share_images_v119', 'restwell_subnav_headings_v120', 'restwell_privacy_meta_pixel_v121', 'restwell_seo_usp_lanes_v122', 'restwell_keyphrase_intros_v123', 'restwell_content_modified_backfill_v124', 'restwell_privacy_enquiry_source_v125', 'restwell_guide_in_text_links_v126', 'restwell_taxi_checklist_dogs_tab_v127', 'restwell_hoist_guide_v128', 'restwell_hoist_guide_share_image_v129', 'restwell_media_alt_text_v130', 'restwell_carer_bedroom_wording_v131', 'restwell_media_details_v132', 'restwell_real_search_seo_v133', 'restwell_privacy_ahrefs_v134', 'restwell_body_keyphrases_v135' ) as $flag ) {
+		foreach ( array( 'restwell_page_copy_v80', 'restwell_page_copy_v81', 'restwell_our_story_hero_v82', 'restwell_dedupe_home_blog_v83', 'restwell_batch1_copy_v84', 'restwell_batch2_copy_v85', 'restwell_blog_summaries_v86', 'restwell_batch3_copy_v87', 'restwell_batch4_copy_v88', 'restwell_pricing_faq_v89', 'restwell_pricing_faq_heading_v90', 'restwell_home_cta_labels_v91', 'restwell_pricing_rates_intro_v92', 'restwell_our_story_plain_words_v93', 'restwell_our_story_build_card_v94', 'restwell_short_intros_v95', 'restwell_care_intros_v96', 'restwell_batch_a_posts_v97', 'restwell_publish_kept_guides_v98', 'restwell_page_copy_batch_b_v99', 'restwell_page_seo_batch_b_v100', 'restwell_legal_plain_english_v101', 'restwell_seed_catch_up_v102', 'restwell_our_story_shaped_v103', 'restwell_our_story_shaped_v104', 'restwell_seo_titles_v105', 'restwell_seo_meta_tips_v106', 'restwell_guide_share_images_v107', 'restwell_funding_share_image_v108', 'restwell_who_its_for_funding_links_v109', 'restwell_seo_keyphrase_words_v110', 'restwell_keyphrase_headings_v111', 'restwell_heading_intros_v112', 'restwell_publish_guides_v113', 'restwell_batch_d_posts_v114', 'restwell_batch_d_share_images_v115', 'restwell_batch_e_posts_v116', 'restwell_batch_e_share_images_v117', 'restwell_batch_f_posts_v118', 'restwell_batch_f_share_images_v119', 'restwell_subnav_headings_v120', 'restwell_privacy_meta_pixel_v121', 'restwell_seo_usp_lanes_v122', 'restwell_keyphrase_intros_v123', 'restwell_content_modified_backfill_v124', 'restwell_privacy_enquiry_source_v125', 'restwell_guide_in_text_links_v126', 'restwell_taxi_checklist_dogs_tab_v127', 'restwell_hoist_guide_v128', 'restwell_hoist_guide_share_image_v129', 'restwell_media_alt_text_v130', 'restwell_carer_bedroom_wording_v131', 'restwell_media_details_v132', 'restwell_real_search_seo_v133', 'restwell_privacy_ahrefs_v134', 'restwell_body_keyphrases_v135', 'restwell_guide_searches_v136', 'restwell_carer_grants_share_image_v137' ) as $flag ) {
 			$this->assertSame( 1, preg_match_all( "/'" . $flag . "',\n/", $source ), $flag . ' is in the flag list' );
 		}
-		$this->assertStringContainsString( 'const RESTWELL_SCHEMA_VERSION = 135;', $source );
+		$this->assertStringContainsString( 'const RESTWELL_SCHEMA_VERSION = 137;', $source );
 		$this->assertStringContainsString( "add_action( 'init', 'restwell_migrate_privacy_enquiry_source_v125',", $source );
 		$this->assertStringContainsString( "add_action( 'after_switch_theme', 'restwell_migrate_privacy_enquiry_source_v125',", $source );
 		$this->assertStringContainsString( "add_action( 'init', 'restwell_migrate_guide_in_text_links_v126',", $source );
@@ -540,5 +540,20 @@ class StockSeedMigrationGuardTest extends PHPUnit\Framework\TestCase {
 		$this->assertStringContainsString( "'funding-and-support'", $seo, 'The Funding page slug needs its own seed row.' );
 		$share = (string) file_get_contents( dirname( __DIR__ ) . '/inc/seo/seo-social-meta.php' );
 		$this->assertStringContainsString( 'restwell_get_default_share_image_filename_map()', $share );
+	}
+
+	public function test_guide_searches_v136_retargets_by_fingerprint_and_publishes_the_grants_guide() {
+		$body = $this->function_body( $this->migrations(), 'restwell_migrate_guide_searches_v136' );
+		foreach ( array( 'fatigue-friendly-whitstable-coastal-day', 'personal-budget-short-break-care-act', 'chc-respite-holiday-accommodation-uk', 'carers-respite-holiday-guide', 'holiday-grants-for-carers' ) as $slug ) {
+			$this->assertStringContainsString( "'" . $slug . "'", $body );
+		}
+		$seo = (string) file_get_contents( dirname( __DIR__ ) . '/inc/seo-content-seed-meta.php' );
+		foreach ( array( 'accessible days out kent', 'do social services pay for holidays', 'does the nhs pay for respite care', 'holiday grants for carers' ) as $kp ) {
+			$this->assertStringContainsString( "'" . $kp . "'", $seo );
+		}
+		$a = (string) file_get_contents( dirname( __DIR__ ) . '/inc/seo-content-seed-blog-cluster-a.php' );
+		$this->assertStringContainsString( 'function restwell_get_blog_post_holiday_grants_for_carers_html()', $a );
+		// Care is never implied free: the guide only offers Continuity's quote.
+		$this->assertStringNotContainsString( 'separately', $a );
 	}
 }

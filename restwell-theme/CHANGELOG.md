@@ -23,6 +23,14 @@ This file is left out of the release zip (tools/build-release-zips.sh strips `.m
   image picked for each page, and the FAQ and Our story headings. Blog post
   default titles no longer run the site name on ("…KentRestwell Retreats"),
   and the Funding page's defaults now apply under its real slug.
+- **Guides aimed at what people type** (migration v136): the days-out guide
+  now aims at "accessible days out kent", the Care Act guide at "do social
+  services pay for holidays", the CHC guide at "does the nhs pay for respite
+  care". New guide: "Holiday grants for carers" (Revitalise, the Respite
+  Association, the council, Turn2us; checked 9 Dec 2026), linked from the
+  carers' respite guide; its share photo is set by v137. Each guide is only
+  replaced if its text is still exactly what the theme shipped.
+- Blog page default title: "Accessible holiday guides from Restwell Retreats".
 
 ## 1.1.12 (9 Dec 2026)
 

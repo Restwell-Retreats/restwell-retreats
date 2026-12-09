@@ -292,10 +292,10 @@ function restwell_get_blog_post_fatigue_friendly_coastal_day_html() {
 	$beaches = esc_url( home_url( '/accessible-beaches-coastal-walks-kent/' ) );
 	$hire    = esc_url( home_url( '/hire-mobility-scooter-equipment-uk-holiday/' ) );
 
-	return "<blockquote><p><strong>TL;DR:</strong> Canterbury Cathedral, Turner Contemporary in Margate and Leeds Castle all lend wheelchairs and have step-free routes. Howletts and Leeds Castle let one carer in free with a disabled visitor's ticket. Reculver and the Beaney in Canterbury have Changing Places toilets.</p></blockquote>
+	return "<blockquote><p><strong>TL;DR:</strong> Canterbury Cathedral, Turner Contemporary in Margate and Leeds Castle are good accessible days out in Kent. All three lend wheelchairs and have step-free routes. Howletts and Leeds Castle let one carer in free with a disabled visitor's ticket. Reculver and the Beaney in Canterbury have Changing Places toilets.</p></blockquote>
 
-<h2>Which days out in Kent work well with a wheelchair?</h2>
-<p>The places below are all within reach of Whitstable, and each one publishes clear access information. We've summed up what they say, but details change, so check before you go.</p>
+<h2>Accessible days out in Kent that work with a wheelchair</h2>
+<p>These accessible days out are all within reach of Whitstable, and each one publishes clear access information. We've summed up what they say, but details change, so check before you go.</p>
 <p>For the seafront itself, see our guide to <a href=\"{$beaches}\">accessible beaches and coastal walks in Kent</a>. Closer to home, our Whitstable guide covers <a href=\"{$area}\">the level routes and step-free stops in town</a>.</p>
 
 <h2>Canterbury Cathedral</h2>

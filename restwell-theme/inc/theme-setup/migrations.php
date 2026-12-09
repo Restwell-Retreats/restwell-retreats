@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** Bump when adding a migration that must run on existing sites. */
-const RESTWELL_SCHEMA_VERSION = 135;
+const RESTWELL_SCHEMA_VERSION = 137;
 
 
 function restwell_maybe_load_legacy_content_migrations(): void {
@@ -5778,6 +5778,62 @@ function restwell_migrate_body_keyphrases_v135() {
 	}
 }
 
+// Three guides aimed at what carers and families type (9 Dec 2026), plus the new carers' grants guide.
+function restwell_migrate_guide_searches_v136() {
+	$flag = 'restwell_guide_searches_v136';
+	if ( get_option( $flag, '' ) === '1' ) {
+		return;
+	}
+	update_option( $flag, '1', false );
+
+	$none = array(
+		'text'             => array(),
+		'title'            => array(),
+		'excerpt'          => array(),
+		'meta_title'       => array(),
+		'meta_description' => array(),
+		'focus_keyphrase'  => array(),
+	);
+	$made = restwell_publish_rewritten_guides(
+		array(
+			'fatigue-friendly-whitstable-coastal-day' => array(
+				'text'             => array( '1de6d219b5c684bd31965dd32ffb7779' ),
+				'title'            => array( 'Wheelchair accessible days out in Kent, from Whitstable' ),
+				'excerpt'          => array(),
+				'meta_title'       => array( 'Wheelchair accessible days out in Kent, from Whitstable' ),
+				'meta_description' => array( 'Wheelchair accessible days out in Kent near Whitstable: what’s step-free, where to borrow a wheelchair, free carer tickets and Changing Places toilets.' ),
+				'focus_keyphrase'  => array( 'wheelchair accessible days out kent' ),
+			),
+			'personal-budget-short-break-care-act'    => array(
+				'text'             => array( '0d41005e762599a5bb3bb28869a59d48' ),
+				'title'            => array( 'Respite under the Care Act 2014: what your council must do' ),
+				'excerpt'          => array( 'What the Care Act 2014 says about breaks from caring. It covers assessments, eligible needs, personal budgets, who pays and how to challenge a decision.' ),
+				'meta_title'       => array( 'Respite under the Care Act 2014: what your council must do' ),
+				'meta_description' => array( 'Care Act 2014 respite explained: your right to an assessment, how councils arrange a break, who pays for it, and what to do if the council says no.' ),
+				'focus_keyphrase'  => array( 'care act 2014 respite' ),
+			),
+			'chc-respite-holiday-accommodation-uk'    => array(
+				'text'             => array( 'ea8e262e7ad361cea0acfbf7d4531c44' ),
+				'title'            => array( 'CHC respite care: what NHS Continuing Healthcare pays for on a break' ),
+				'excerpt'          => array( 'How NHS Continuing Healthcare covers a break for your family carer, and how a personal health budget can help. It also lists the holiday costs you still pay yourself.' ),
+				'meta_title'       => array( 'CHC respite care: what the NHS pays for on a break' ),
+				'meta_description' => array( 'CHC respite care explained: what NHS Continuing Healthcare pays for while your carer has a break, what it won’t cover on holiday, and what to ask.' ),
+				'focus_keyphrase'  => array( 'chc respite care' ),
+			),
+			'carers-respite-holiday-guide'            => array_merge( $none, array( 'text' => array( '6628c753889ca19076894d860854f2bf' ) ) ),
+			'holiday-grants-for-carers'               => $none,
+		)
+	);
+	if ( $made ) {
+		// The guide published just now needs its share photo; let v137 look again.
+		delete_option( 'restwell_carer_grants_share_image_v137' );
+	}
+}
+
+function restwell_migrate_carer_grants_share_image_v137() {
+	restwell_set_guide_share_photos( 'restwell_carer_grants_share_image_v137', array( 'holiday-grants-for-carers' => 'stock/restwell-whitstable-beach-huts-pier-view.jpg' ) );
+}
+
 /** Flags that must be complete before the schema gate closes. */
 function restwell_content_migration_flag_keys(): array {
 	return array(
@@ -5945,6 +6001,8 @@ function restwell_content_migration_flag_keys(): array {
 		'restwell_real_search_seo_v133',
 		'restwell_privacy_ahrefs_v134',
 		'restwell_body_keyphrases_v135',
+		'restwell_guide_searches_v136',
+		'restwell_carer_grants_share_image_v137',
 	);
 }
 
@@ -6237,6 +6295,10 @@ function restwell_register_content_migrations(): void {
 	add_action( 'after_switch_theme', 'restwell_migrate_privacy_ahrefs_v134', 172 );
 	add_action( 'init', 'restwell_migrate_body_keyphrases_v135', 178 );
 	add_action( 'after_switch_theme', 'restwell_migrate_body_keyphrases_v135', 173 );
+	add_action( 'init', 'restwell_migrate_guide_searches_v136', 179 );
+	add_action( 'after_switch_theme', 'restwell_migrate_guide_searches_v136', 174 );
+	add_action( 'init', 'restwell_migrate_carer_grants_share_image_v137', 180 );
+	add_action( 'after_switch_theme', 'restwell_migrate_carer_grants_share_image_v137', 175 );
 
 	add_action( 'init', 'restwell_maybe_mark_schema_current', 100 );
 	add_action( 'admin_init', 'restwell_maybe_mark_schema_current', 100 );

@@ -105,6 +105,7 @@ function restwell_get_post_image_map() {
 		'quieter-times-whitstable-low-crowd-access'      => 'stock/restwell-whitstable-shingle-beach-sunset.jpg',
 		'fatigue-friendly-whitstable-coastal-day'        => 'stock/restwell-whitstable-coastal-pathway.webp',
 		'holiday-cottage-with-hoist'                     => 'bungalow/BD2-3-LS.jpg',
+		'holiday-grants-for-carers'                      => 'stock/restwell-whitstable-beach-huts-pier-view.jpg',
 	);
 }
 

@@ -10,14 +10,14 @@ function restwell_get_blog_post_chc_respite_holiday_accommodation_html() {
 	$carers  = esc_url( home_url( '/carers-respite-holiday-guide/' ) );
 	$access  = esc_url( home_url( '/accessibility/' ) );
 
-	return "<blockquote><p><strong>TL;DR:</strong> If you get NHS Continuing Healthcare, the NHS can pay for extra care while your family carer has a break. It doesn't pay for rent, food or the holiday itself. Your integrated care board decides what goes in your plan, so ask before you book.</p></blockquote>
+	return "<blockquote><p><strong>TL;DR:</strong> The NHS pays for respite care if you get NHS Continuing Healthcare. It covers extra care while your family carer has a break. It doesn't pay for rent, food or the holiday itself. Your integrated care board decides what goes in your plan, so ask before you book.</p></blockquote>
 
 <h2>What is CHC respite care?</h2>
 <p>CHC respite care is extra care, paid for by the NHS, so a family carer can take a break. It's for people who get NHS Continuing Healthcare at home. The care can come to the house, or you can stay elsewhere for a while.</p>
 <p>NHS Continuing Healthcare, or CHC, is care that the NHS arranges and pays for in full. It's for people with complex health needs. It isn't a benefit you claim, and it depends on your needs, not on a diagnosis.</p>
 
-<h2>Does CHC pay for respite?</h2>
-<p>Yes, the national rules say the NHS should pay for all your assessed care at home. That includes extra support while your carer has a break. The NHS should also make sure your carer knows that help is there.</p>
+<h2>Does the NHS pay for respite care?</h2>
+<p>Yes, if you get CHC. The national rules say the NHS should pay for all your assessed care at home. That includes extra support while your carer has a break. The NHS should also make sure your carer knows that help is there.</p>
 <p>The NHS body that decides is your integrated care board, or ICB. There's no national number of days, so how much respite you get depends on your care plan. As one example, NHS Sussex's 2024 policy offers family carers up to 28 days a year.</p>
 <p>For other ways to pay for a break, see our guide to <a href=\"{$funding}\">grants, council funding and the NHS</a>.</p>
 
@@ -93,6 +93,83 @@ function restwell_get_blog_post_chc_respite_holiday_accommodation_html() {
 
 <h2>Closing</h2>
 <p>We can send a written quote for the stay as well. <a href=\"{$enquire}\">Ask us for a quote for your ICB</a>, with the dates you have in mind.</p>";
+}
+
+function restwell_get_blog_post_holiday_grants_for_carers_html() {
+	$funding = esc_url( home_url( '/funding-and-support/' ) );
+	$council = esc_url( home_url( '/personal-budget-short-break-care-act/' ) );
+	$carers  = esc_url( home_url( '/carers-respite-holiday-guide/' ) );
+	$care    = esc_url( home_url( '/optional-care/' ) );
+	$enquire = esc_url( home_url( '/enquire/' ) );
+
+	return "<blockquote><p><strong>TL;DR:</strong> A few charities give holiday grants for carers, and Revitalise and the Respite Association are the main ones. Your council won't usually pay for the holiday itself. A carer's assessment can still lead to help with a break.</p></blockquote>
+
+<h2>Are there holiday grants for carers?</h2>
+<p>Yes, though there aren't many, and most depend on your income. The two national charities below are the best places to start. After that, Turn2us can search hundreds of smaller funds for you.</p>
+<p>Most grants pay towards a break rather than the whole cost. Check what's left to pay before you book. This guide was checked in December 2026, and grant rules change, so look at each charity's website too.</p>
+
+<h2>Revitalise grants for breaks</h2>
+<p>Revitalise closed its holiday centres in November 2024. It now gives grants to disabled adults and unpaid family carers instead.</p>
+<ul>
+<li><strong>Who can apply:</strong> disabled people and unpaid carers aged 18 or over, but not paid carers.</li>
+<li><strong>How much:</strong> often about £500 a person towards a break, in the UK or abroad.</li>
+<li><strong>Smaller grants:</strong> up to £100 for day trips, activities or respite at home.</li>
+<li><strong>Who comes first:</strong> people who haven't had a break or a grant in the last 12 months.</li>
+</ul>
+<p>You'll need to show that money is tight. You'll also need a provisional booking before you apply, so sort your dates out first. Revitalise takes applications all year, with a set number of grants each month.</p>
+
+<h2>Respite Association breaks and grants</h2>
+<p>The Respite Association offers free week-long seaside breaks for carers on their own. The breaks run from Saturday to Saturday, in places such as North Wales, Bridlington and Penzance.</p>
+<p>You pay a £50 deposit, which you get back, and food and outings aren't covered. To apply, these things usually need to be true:</p>
+<ul>
+<li>You care for someone with a medical or mental health diagnosis.</li>
+<li>You've been caring for a year or more.</li>
+<li>You're on benefits or a limited income.</li>
+<li>You haven't had help from them in the last 18 months.</li>
+</ul>
+<p>The charity also gives grants towards replacement care, so someone can step in while you're away. Its website says the average grant is about £450. You can apply online yourself, and places are first come, first served.</p>
+
+<h2>Can the council help pay for a carer's break?</h2>
+<p>Not usually for the holiday itself. But under the Care Act 2014, your council must assess any carer who may need support. You don't need permission from the person you care for to ask.</p>
+<p>A carer's assessment can lead to help that gives you a break. That might be care for the person you look after, or a direct payment to you. You can raise money worries during the assessment as well.</p>
+<p>Care that gives you a break counts as care for the person you look after. So if the council charges for it, the charge depends on their money, not yours. Our guide to <a href=\"{$council}\">whether social services pay for holidays</a> explains the rules.</p>
+<p>In Kent, you can ask for a carer's assessment through a local carers' organisation, online or by phone. Our guide to <a href=\"{$carers}\">respite for carers</a> covers what to say in it.</p>
+
+<h2>Where else can carers find a grant?</h2>
+<ul>
+<li><strong>Turn2us:</strong> a free grants search covering more than 1,700 charities, including funds for particular jobs.</li>
+<li><strong>Family Fund:</strong> grants towards breaks for families on low incomes raising a disabled or seriously ill child.</li>
+<li><strong>Forces charities:</strong> the Royal British Legion supports carers in serving and ex-serving families.</li>
+<li><strong>Your local carers' centre:</strong> it often knows about small local funds that big lists miss.</li>
+</ul>
+<p>Our page on <a href=\"{$funding}\">grants for disabled holidays</a> lists funds for the person you care for, too.</p>
+
+<h2>Will a break affect your Carer's Allowance?</h2>
+<p>Usually not, if the break is short. Carer's Allowance can carry on for up to four weeks' break in any 26 weeks. Tell the Carer's Allowance Unit if you'll be away for longer.</p>
+
+<h2>Tips for applying</h2>
+<ul>
+<li>Apply early, because most funds only give a set number of grants.</li>
+<li>Get a written quote or a provisional booking before you apply.</li>
+<li>Write a short note about what caring involves in a normal week.</li>
+<li>Ask a carers' centre, social worker or nurse to support your application.</li>
+<li>Check what the grant covers, and plan for food, travel and days out.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>Do carers get free holidays?</h3>
+<p>Some do. The Respite Association offers free week-long breaks to carers on low incomes, apart from a deposit you get back. Most other help is a grant towards the cost.</p>
+<h3>Can a grant pay for a holiday together?</h3>
+<p>Yes, Revitalise can consider both the disabled person and their carer for a grant. The Respite Association's seaside breaks are for the carer on their own.</p>
+<h3>Is there help for parent carers?</h3>
+<p>Family Fund helps families on low incomes raising a disabled or seriously ill child. In England, its breaks have to be in the school holidays. Ask your council's children's services about short breaks, too.</p>
+
+<h2>Using a grant at Restwell</h2>
+<p>Restwell is a private, adapted bungalow in Whitstable that sleeps up to five. Revitalise grants go towards breaks you book yourself, so one can help with a stay here.</p>
+<p>We can send a written quote to go with your application. Care is optional, and if you'd like it, our sister company, Continuity of Care Services, will give you a quote. Read more about <a href=\"{$care}\">holidays with care from Continuity</a>.</p>
+
+<h2>Closing</h2>
+<p>Applying for a grant? <a href=\"{$enquire}\">Tell us your dates and who the quote is for</a>, and we'll send it over.</p>";
 }
 
 /** Hire prices: recheck before each copy pass. */
@@ -321,7 +398,10 @@ function restwell_get_blog_post_personal_budget_short_break_html() {
 	$enquire = esc_url( home_url( '/enquire/' ) );
 	$chc     = esc_url( home_url( '/chc-respite-holiday-accommodation-uk/' ) );
 
-	return "<blockquote><p><strong>TL;DR:</strong> The Care Act 2014 doesn't promise a set amount of respite. It gives you and your carer a right to be assessed, and makes the council meet eligible needs. A break is one way to meet them.</p></blockquote>
+	return "<blockquote><p><strong>TL;DR:</strong> Social services don't usually pay for a holiday itself. Under the Care Act 2014, though, your council must meet eligible needs, and a break is one way to meet them. Often it pays for the care, and you pay for the stay.</p></blockquote>
+
+<h2>Do social services pay for holidays?</h2>
+<p>Not usually for the holiday itself, such as the travel or the rent. What social services can pay for is care, including care that gives your carer a break. That care can sometimes carry on while you're away, if the council agrees it meets your needs.</p>
 
 <h2>What does the Care Act 2014 say about respite?</h2>
 <p>The Care Act 2014 never uses the word respite. Instead, it gives people a right to be assessed, and makes councils meet any eligible needs. The official guidance calls a break \"replacement care\", which means care for you, so your carer can rest.</p>
@@ -383,7 +463,7 @@ function restwell_get_blog_post_personal_budget_short_break_html() {
 <h3>Does the Care Act apply in Scotland and Wales?</h3>
 <p>Its main parts apply in England only. Scotland and Wales have their own laws on care and carers, so check with your council there.</p>
 <h3>Can the NHS pay for respite instead?</h3>
-<p>Yes, if you get NHS Continuing Healthcare, the NHS pays for your care instead of the council. Our guide to <a href=\"{$chc}\">CHC respite care</a> explains how that works.</p>
+<p>Yes, if you get NHS Continuing Healthcare, the NHS pays for your care instead of the council. Our guide to <a href=\"{$chc}\">whether the NHS pays for respite care</a> explains how that works.</p>
 
 <h2>Using a council-funded break at Restwell</h2>
 <p>Restwell is a private, adapted bungalow in Whitstable, and some guests come on a break their council has helped with. Often the council's money pays for the care, and the family pays for the stay.</p>
