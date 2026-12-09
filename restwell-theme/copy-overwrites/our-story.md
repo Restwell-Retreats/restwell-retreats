@@ -18,7 +18,7 @@ Why Restwell exists
 
 ## Opening paragraph (print directly under the H1)
 
-We started Restwell because of a gap we kept running into from the other side of it.
+Our experience of accessible holidays showed us what was missing, and why a place like Restwell needed to exist.
 
 ## Intro
 

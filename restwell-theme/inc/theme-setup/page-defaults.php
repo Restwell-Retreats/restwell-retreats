@@ -489,7 +489,7 @@ function restwell_get_accessibility_page_defaults() {
 function restwell_get_faq_page_defaults() {
 	$defaults = array(
 		'faq_label'        => 'FAQ',
-		'faq_heading'      => 'FAQ: the questions people ask before they book',
+		'faq_heading'      => 'FAQ: What people ask before booking disabled holidays in the UK',
 		'faq_intro'        => 'These are the questions people ask us most about disabled holidays in the UK, and about Restwell. Each answer is short and links to the page with more detail.',
 		'faq_list_label'   => '',
 		'faq_list_heading' => 'Questions about disabled holidays in the UK',
@@ -776,8 +776,8 @@ function restwell_get_care_page_defaults() {
 function restwell_get_our_story_page_defaults() {
 	return array(
 		'story_label'   => 'Our story',
-		'story_heading' => 'Why Restwell exists',
-		'story_intro'   => 'We started Restwell because of a gap we kept running into from the other side of it.',
+		'story_heading' => 'Our experience of accessible holidays: why Restwell exists',
+		'story_intro'   => 'Our experience of accessible holidays showed us what was missing, and why a place like Restwell needed to exist.',
 
 		'story_origin_label'   => 'The gap',
 		'story_origin_heading' => 'Why accessible holidays were so hard to find',

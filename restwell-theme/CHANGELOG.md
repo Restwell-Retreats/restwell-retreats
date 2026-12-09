@@ -18,6 +18,11 @@ This file is left out of the release zip (tools/build-release-zips.sh strips `.m
 - **Street name in the schema:** LodgingBusiness shows Russell Drive,
   Whitstable, CT5 (house number still private), matching Tourism for All.
   Editable in SEO → Site-wide; also in llms.txt.
+- **Defaults match the live site.** Fresh installs and empty fields now get
+  the SEO titles, descriptions and keyphrases set in wp-admin, the share
+  image picked for each page, and the FAQ and Our story headings. Blog post
+  default titles no longer run the site name on ("…KentRestwell Retreats"),
+  and the Funding page's defaults now apply under its real slug.
 
 ## 1.1.12 (9 Dec 2026)
 

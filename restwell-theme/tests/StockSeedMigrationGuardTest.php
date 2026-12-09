@@ -11,6 +11,16 @@
 
 class StockSeedMigrationGuardTest extends PHPUnit\Framework\TestCase {
 
+	/** Shipped title => the title set in wp-admin on 9 Dec 2026, which fresh installs now seed. */
+	private const LIVE_TITLES = array(
+		'Ground floor holiday cottage with disabled access, Whitstable' => 'Coastal Holiday Cottage with Disabled Access & Equipment',
+		'Disabled holiday cottage, UK: wet room, hoists and hospital bed' => 'Disabled holiday cottage | Wet Room, Hoists and Hospital Bed',
+		'Seaside holidays for disabled adults, older people and carers' => 'Seaside Holidays for Disabled Adults, Older People & Carers',
+		'Is Whitstable wheelchair friendly? A local access guide'        => 'Is Whitstable Wheelchair Friendly? A Local Access Guide',
+		'Accessible travel guides from a Whitstable bungalow'            => 'Accessible Tourism & Travel Guides from Restwell Retreats',
+	);
+
+
 	private function migrations() {
 		return (string) file_get_contents( dirname( __DIR__ ) . '/inc/theme-setup/migrations.php' );
 	}
@@ -278,6 +288,9 @@ class StockSeedMigrationGuardTest extends PHPUnit\Framework\TestCase {
 		$seo = (string) file_get_contents( dirname( __DIR__ ) . '/inc/seo-content-seed-meta.php' );
 		foreach ( array( 'Restwell Retreats privacy policy', 'Restwell Retreats booking terms and conditions', 'Restwell Retreats website accessibility statement' ) as $title ) {
 			$this->assertStringContainsString( "'" . $title . "'", $body );
+		}
+		// New installs start from the titles set in wp-admin on 9 Dec 2026.
+		foreach ( array( 'Restwell Retreats | Our Privacy Policy', 'Restwell Retreats | Booking Terms and Conditions', 'Restwell Retreats | Our Website Accessibility Statement' ) as $title ) {
 			$this->assertStringContainsString( "'" . $title . "'", $seo );
 		}
 	}
@@ -369,7 +382,9 @@ class StockSeedMigrationGuardTest extends PHPUnit\Framework\TestCase {
 			) as $stem => $title
 		) {
 			$this->assertStringContainsString( $title, $body, $title . ' is migrated' );
-			$this->assertStringContainsString( $title, $seo, $title . ' is seeded' );
+			// Titles later edited in wp-admin (9 Dec 2026) seed as edited.
+			$seeded = self::LIVE_TITLES[ $title ] ?? $title;
+			$this->assertStringContainsString( $seeded, $seo, $seeded . ' is seeded' );
 			$this->assertStringContainsString( $title, (string) file_get_contents( $theme . '/copy-overwrites/' . $stem . '.md' ), $title . ' is in the brief' );
 		}
 		// Headings: upgraded sites, fresh installs and the template fallbacks agree.
@@ -449,7 +464,7 @@ class StockSeedMigrationGuardTest extends PHPUnit\Framework\TestCase {
 		foreach ( array( 'Funding and grants for a disabled holiday', 'Is Whitstable wheelchair friendly? A local access guide', 'Accessible travel guides from a Whitstable bungalow' ) as $title ) {
 			$this->assertStringContainsString( "'" . $title . "'", $body, $title . ' is migrated' );
 			// v133 moves the Funding title on; new installs start there.
-			$seeded = 'Funding and grants for a disabled holiday' === $title ? 'Grants for disabled holidays and other ways to pay' : $title;
+			$seeded = 'Funding and grants for a disabled holiday' === $title ? 'Grants for disabled holidays and other ways to pay' : ( self::LIVE_TITLES[ $title ] ?? $title );
 			$this->assertStringContainsString( "'" . $seeded . "'", $seo, $seeded . ' is seeded' );
 		}
 		// Funding titles from every era: with and without the site name, and the fresh-install seed.
@@ -517,5 +532,13 @@ class StockSeedMigrationGuardTest extends PHPUnit\Framework\TestCase {
 		// A request that waited must not trust its cached "not found" lookups.
 		$this->assertStringContainsString( "wp_cache_delete( 'last_changed', 'posts' )", $body );
 		$this->assertStringNotContainsString( "add_option( 'restwell_ensure_pages_lock'", $runner );
+	}
+
+	public function test_seo_seed_matches_live_slugs_and_titles_have_no_glued_site_name() {
+		$seo = (string) file_get_contents( dirname( __DIR__ ) . '/inc/seo-content-seed-meta.php' );
+		$this->assertStringNotContainsString( '. $name', $seo, 'The title tag adds the site name; seeding it glued on read "…KentRestwell Retreats".' );
+		$this->assertStringContainsString( "'funding-and-support'", $seo, 'The Funding page slug needs its own seed row.' );
+		$share = (string) file_get_contents( dirname( __DIR__ ) . '/inc/seo/seo-social-meta.php' );
+		$this->assertStringContainsString( 'restwell_get_default_share_image_filename_map()', $share );
 	}
 }

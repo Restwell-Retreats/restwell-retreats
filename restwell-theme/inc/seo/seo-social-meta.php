@@ -33,9 +33,28 @@ function restwell_get_default_og_stock_filename_map() {
 	);
 }
 
+// Share images picked in wp-admin on the live site (9 Dec 2026). Heroes keep the map above.
+function restwell_get_default_share_image_filename_map() {
+	return array(
+		'home'                  => 'bungalow/entrance.png',
+		'our-story'             => 'journey/restwell-first-guests.webp',
+		'the-property'          => 'journey/guest-garden-path.jpg',
+		'accessibility'         => 'bungalow/BD2-2-LS.jpg',
+		'pricing'               => 'bungalow/WR-1-LS.jpg',
+		'whitstable-area-guide' => 'bungalow/WHIT-SEAFRONT-2-LS.jpg',
+		'faq'                   => 'stock/row-of-colorful-beach-homes-2026-03-25-01-44-35-utc.webp',
+		'enquire'               => 'bungalow/accessible-holiday-whitstable.png',
+		'blog'                  => 'stock/whitstable-days-out.webp',
+		'guest-guide'           => 'stock/restwell-whitstable-coastline-panorama.webp',
+		'privacy-policy'        => 'bungalow/WHIT-SEAFRONT-4-LS.jpg',
+		'terms-and-conditions'  => 'library-extras/scenery-of-the-traditional-historical-village-of-l-2026-03-20-02-02-01-utc.webp',
+		'accessibility-policy'  => 'bungalow/WHIT-SEAFRONT-1-LS.jpg',
+	);
+}
+
 function restwell_get_default_og_image_url_for_request( $post_id = 0 ) {
 	$post_id  = absint( $post_id );
-	$map      = restwell_get_default_og_stock_filename_map();
+	$map      = array_merge( restwell_get_default_og_stock_filename_map(), restwell_get_default_share_image_filename_map() );
 	$filename = '';
 
 	if ( $post_id > 0 ) {

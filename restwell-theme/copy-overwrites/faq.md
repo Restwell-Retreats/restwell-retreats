@@ -12,7 +12,7 @@ The Restwell FAQ answers what people ask before they book. It covers door widths
 
 ## H1 (`faq_heading`)
 
-FAQ: the questions people ask before they book
+FAQ: What people ask before booking disabled holidays in the UK
 
 ## Intro (`faq_intro`)
 

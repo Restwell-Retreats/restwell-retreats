@@ -11,9 +11,9 @@ get_header();
 
 $restwell_story_id      = (int) get_queried_object_id();
 $restwell_story_heading = function_exists( 'restwell_page_content_text' )
-	? restwell_page_content_text( $restwell_story_id, 'story_heading', 'Why Restwell exists' )
-	: 'Why Restwell exists';
-$restwell_story_hook    = 'We started Restwell because of a gap we kept running into from the other side of it.';
+	? restwell_page_content_text( $restwell_story_id, 'story_heading', 'Our experience of accessible holidays: why Restwell exists' )
+	: 'Our experience of accessible holidays: why Restwell exists';
+$restwell_story_hook    = 'Our experience of accessible holidays showed us what was missing, and why a place like Restwell needed to exist.';
 $restwell_story_intro   = function_exists( 'restwell_page_content_text' )
 	? restwell_page_content_text(
 		$restwell_story_id,
