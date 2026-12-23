@@ -22,9 +22,9 @@ function restwell_get_public_site_host(): string {
 	return is_string( $host ) && $host !== '' ? $host : 'restwellretreats.co.uk';
 }
 
-/** Bump when the privacy policy wording that guests consent to changes. */
+/** Bump when the privacy policy wording that guests consent to changes. Switching the guest form on or off changes it too. */
 function restwell_privacy_policy_version(): string {
-	return '2026-12-23';
+	return max( '2026-12-09', (string) get_option( 'restwell_guest_records_changed_on', '' ) );
 }
 
 /** A fixed date: change it only when the Terms wording changes. */
@@ -60,9 +60,6 @@ function restwell_get_privacy_policy_content(): string {
 <p>If you ask a question on the FAQ page, we collect your name, email, phone number and question. This uses the same consent tick, and we use it only to reply.</p>
 <p>If you sign up for our news, we keep your name, email and phone number to send it. That box stays unticked unless you tick it. The legal basis is your consent (UK GDPR and PECR), and you can unsubscribe from any marketing email.</p>
 <p>Once a stay is confirmed, we keep booking records: your name, email, dates and payments. If we send the arrival guide, we keep a record so we can email you a one-time access code. We do this to carry out the booking contract.</p>
-<p>The law asks us to keep a record of everyone aged 16 or over who stays overnight. This includes carers who sleep at the bungalow. We ask each person for their name, nationality, and arrival and leaving dates.</p>
-<p>Some guests from abroad also need to give a passport or ID number, and where it was issued. We ask where they are going next, with the full address if they know it. We don’t ask for a copy of the passport.</p>
-<p>We collect these details with Microsoft Forms. Our legal basis is that the law requires it (UK GDPR Article 6(1)(c)). The rule is the Immigration (Hotel Records) Order 1972.</p>
 
 <h2>Care notes and health information</h2>
 <p>The care and accessibility boxes on the enquiry form are optional. What you write there can include health information, which the law calls special category data. We only store it if you tick the separate health-data box.</p>
@@ -74,18 +71,15 @@ function restwell_get_privacy_policy_content(): string {
 <p>We never sell your personal information. We share it only with:</p>
 <ul>
 <li>The firms that run our website, email and hosting, who use it only as we tell them.</li>
-<li>Microsoft, which runs the form we use for guest records and stores the answers for us.</li>
 <li>Mailchimp (The Rocket Science Group, part of Intuit), only if you sign up for news.</li>
 <li>Google Analytics 4, Metricool, TikTok Pixel and Meta Pixel (Meta runs Facebook and Instagram), only if you accept analytics cookies. TikTok learns when a page is viewed or an enquiry is sent. Meta learns when a page is viewed. Neither learns what you wrote on a form.</li>
 <li>Ahrefs Web Analytics (Ahrefs Pte. Ltd. in Singapore), which counts visits on every page without cookies. It never learns what you wrote on a form.</li>
 <li>Continuity, only if you later agree in writing to a stay with care.</li>
 <li>Insurers, accountants or public bodies, when the law says we must.</li>
-<li>The police, or someone the Home Secretary authorises, if they ask to see our guest records. The law says we must show them.</li>
 </ul>
 
 <h2>Sending data outside the UK</h2>
 <p>Google, Mailchimp, Metricool, TikTok and Meta may handle data outside the UK, including the US. They only get it after you accept analytics cookies or sign up for news. Ahrefs stores its visit counts in the US, and it runs on every page because it sets no cookies. If a tool can’t protect it as well as UK law does, we won’t use that tool.</p>
-<p>Microsoft may also handle guest records outside the UK. Its contract with us sets out how it must protect them.</p>
 
 <h2>Cookies and analytics</h2>
 <p>Essential cookies keep the site working. They remember your cookie choice and run security checks on our forms. After the email code, they also keep a booked guest signed in to the arrival guide for a while.</p>
@@ -96,7 +90,6 @@ function restwell_get_privacy_policy_content(): string {
 
 <h2>How long we keep it</h2>
 <p>We keep enquiry, FAQ, guest guide and booking records for up to three years. That lets us answer follow-up questions and meet our insurance and accounting needs. We don’t delete whole records automatically when that time is up.</p>
-<p>Guest records are different. We keep them for 12 months after you leave, then delete them. Your booking record is separate, so we still keep that for up to three years.</p>
 <p>Care and accessibility notes are blanked sooner. That’s after 12 months if the enquiry doesn’t become a booking, or 90 days after the stay if it does.</p>
 <p>If you want your records corrected or removed sooner, email us. We handle these requests ourselves, as there’s no delete button on the site.</p>
 

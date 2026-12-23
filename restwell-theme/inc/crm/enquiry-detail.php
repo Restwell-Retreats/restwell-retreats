@@ -375,6 +375,11 @@ function restwell_crm_render_enquiry_main( $row, string $promote_url ) {
 							</p>
 						<?php endif; ?>
 
+						<?php
+						if ( function_exists( 'restwell_guest_records_booking_panel' ) ) {
+							restwell_guest_records_booking_panel( $row );
+						}
+						?>
 						<h3 class="rw-detail-section-title"><?php esc_html_e( 'Booking', 'restwell-retreats' ); ?></h3>
 						<table class="form-table rw-readonly-table" role="presentation">
 							<?php foreach ( $booking_fields as $label => $value ) : ?>

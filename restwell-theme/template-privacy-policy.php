@@ -31,6 +31,9 @@ $restwell_legal_body = trim( (string) get_post_meta( $restwell_legal_post_id, 'l
 if ( '' === $restwell_legal_body && function_exists( 'restwell_get_privacy_policy_content' ) ) {
 	$restwell_legal_body = restwell_get_privacy_policy_content();
 }
+if ( function_exists( 'restwell_guest_records_apply_policy' ) ) {
+	$restwell_legal_body = restwell_guest_records_apply_policy( $restwell_legal_body );
+}
 
 get_header();
 ?>

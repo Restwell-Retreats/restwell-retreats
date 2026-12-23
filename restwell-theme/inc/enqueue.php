@@ -271,6 +271,7 @@ function restwell_enqueue_admin_styles( $hook_suffix ) {
 		'restwell-enquiries',
 		'restwell-mailing-list',
 		'restwell-guest-guide',
+		'restwell-guest-records',
 		'restwell-availability',
 		'restwell-faq-inbox',
 	);

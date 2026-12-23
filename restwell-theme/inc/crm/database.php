@@ -143,6 +143,24 @@ function restwell_crm_maybe_create_table() {
 		)
 	);
 
+	dbDelta(
+		"CREATE TABLE {$wpdb->prefix}rw_guest_records (
+		id bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+		enquiry_id bigint(20) UNSIGNED NOT NULL DEFAULT 0,
+		booking_name varchar(200) NOT NULL DEFAULT '',
+		email varchar(200) NOT NULL DEFAULT '',
+		arrive_on date NOT NULL,
+		leave_on date NOT NULL,
+		guest_count tinyint(3) UNSIGNED NOT NULL DEFAULT 0,
+		needs_next tinyint(1) NOT NULL DEFAULT 0,
+		details longtext NOT NULL,
+		submitted_at datetime NOT NULL,
+		PRIMARY KEY  (id),
+		KEY enquiry_id (enquiry_id),
+		KEY email (email)
+	) {$charset_collate};"
+	);
+
 	// One-time migration from the restwell_guests option.
 	$legacy_guests = get_option( 'restwell_guests', array() );
 	if ( is_array( $legacy_guests ) && ! empty( $legacy_guests ) ) {

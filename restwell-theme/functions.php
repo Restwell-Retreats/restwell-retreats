@@ -52,12 +52,14 @@ require_once get_template_directory() . '/inc/seo/seo-dashboard.php';
 require_once get_template_directory() . '/inc/seo/seo-social-meta.php';
 require_once get_template_directory() . '/inc/seo/sitemap-robots.php';
 require_once get_template_directory() . '/inc/seo/content-modified.php';
+require_once get_template_directory() . '/inc/seo/guest-form-head.php';
 require_once get_template_directory() . '/inc/smtp-config.php';
 require_once get_template_directory() . '/inc/social-profiles.php';
 require_once get_template_directory() . '/inc/theme-setup.php';
 require_once get_template_directory() . '/inc/seo/seo-keyword-map.php';
 // Removing the CRM does not drop the rw_enquiries tables.
 require_once get_template_directory() . '/inc/crm.php';
+require_once get_template_directory() . '/inc/guest-records.php';
 require_once get_template_directory() . '/inc/services/bootstrap.php';
 require_once get_template_directory() . '/inc/tldr.php';
 require_once get_template_directory() . '/inc/wif-helpers.php';

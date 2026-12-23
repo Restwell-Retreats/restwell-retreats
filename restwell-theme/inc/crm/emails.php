@@ -634,7 +634,7 @@ function restwell_email_otp( string $email, string $code ): array {
 	);
 }
 
-function restwell_email_booking_confirmed( string $name, string $email ): array {
+function restwell_email_booking_confirmed( string $name, string $email, string $guest_form_url = '' ): array {
 	$site       = wp_strip_all_tags( (string) get_bloginfo( 'name' ) );
 	$first_name = $name ? explode( ' ', trim( $name ) )[0] : 'there';
 	$enquire    = esc_url( home_url( '/enquire/' ) );
@@ -653,6 +653,9 @@ function restwell_email_booking_confirmed( string $name, string $email ): array 
     Your booking at ' . esc_html( $site ) . ' is confirmed. We are looking forward to welcoming you.
   </p>'
 		. restwell_email_info_table( $next_steps )
+		. ( '' === $guest_form_url ? '' : '<p style="margin:24px 0 0 0;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#2d4a52;line-height:1.7;">'
+			. esc_html__( 'Before you arrive, please tell us who’s staying. The law asks us to keep a record of everyone aged 16 or over, including carers who sleep at the bungalow. It only takes a few minutes, and one person can do it for the group.', 'restwell-retreats' )
+			. '</p>' . restwell_email_button( $guest_form_url, __( 'Tell us who’s staying', 'restwell-retreats' ) ) )
 		. restwell_email_panel(
 			'<p style="margin:0 0 4px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#3A5A63;">Questions before your stay?</p>
         <p style="margin:0;font-family:Georgia,\'Times New Roman\',serif;font-size:20px;color:#1B4D5C;">' . esc_html( (string) get_option( 'restwell_phone_number', '01622 809881' ) ) . '</p>

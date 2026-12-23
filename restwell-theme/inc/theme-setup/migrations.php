@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** Bump when adding a migration that must run on existing sites. */
-const RESTWELL_SCHEMA_VERSION = 138;
+const RESTWELL_SCHEMA_VERSION = 137;
 
 
 function restwell_maybe_load_legacy_content_migrations(): void {
@@ -5834,36 +5834,6 @@ function restwell_migrate_carer_grants_share_image_v137() {
 	restwell_set_guide_share_photos( 'restwell_carer_grants_share_image_v137', array( 'holiday-grants-for-carers' => 'stock/restwell-whitstable-beach-huts-pier-view.jpg' ) );
 }
 
-// Adds the guest record wording to a stored privacy policy, keeping any edits made in wp-admin.
-function restwell_migrate_privacy_guest_records_v138() {
-	$flag = 'restwell_privacy_guest_records_v138';
-	if ( get_option( $flag, '' ) === '1' ) {
-		return;
-	}
-	update_option( $flag, '1', false );
-	$page = get_page_by_path( 'privacy-policy', OBJECT, 'page' );
-	if ( ! $page instanceof WP_Post ) {
-		return;
-	}
-	$html = str_replace( "\r\n", "\n", (string) get_post_meta( $page->ID, 'legal_body_html', true ) );
-	if ( '' === trim( $html ) || false !== strpos( $html, 'Hotel Records' ) ) {
-		return;
-	}
-	foreach ( array(
-		array( 'We do this to carry out the booking contract.</p>', 'We do this to carry out the booking contract.</p><p>The law asks us to keep a record of everyone aged 16 or over who stays overnight. This includes carers who sleep at the bungalow. We ask each person for their name, nationality, and arrival and leaving dates.</p><p>Some guests from abroad also need to give a passport or ID number, and where it was issued. We ask where they are going next, with the full address if they know it. We don’t ask for a copy of the passport.</p><p>We collect these details with Microsoft Forms. Our legal basis is that the law requires it (UK GDPR Article 6(1)(c)). The rule is the Immigration (Hotel Records) Order 1972.</p>' ),
-		array( 'who use it only as we tell them.</li>', 'who use it only as we tell them.</li><li>Microsoft, which runs the form we use for guest records and stores the answers for us.</li>' ),
-		array( 'Insurers, accountants or public bodies, when the law says we must.</li>', 'Insurers, accountants or public bodies, when the law says we must.</li><li>The police, or someone the Home Secretary authorises, if they ask to see our guest records. The law says we must show them.</li>' ),
-		array( 'we won’t use that tool.</p>', 'we won’t use that tool.</p><p>Microsoft may also handle guest records outside the UK. Its contract with us sets out how it must protect them.</p>' ),
-		array( 'We don’t delete whole records automatically when that time is up.</p>', 'We don’t delete whole records automatically when that time is up.</p><p>Guest records are different. We keep them for 12 months after you leave, then delete them. Your booking record is separate, so we still keep that for up to three years.</p>' ),
-		array( 'This is version 2026-12-09, last updated on 9 December 2026.', 'This is version 2026-12-23, last updated on 23 December 2026.' ),
-	) as $pair ) {
-		if ( false !== strpos( $html, $pair[0] ) ) {
-			$html = str_replace( $pair[0], $pair[1], $html );
-		}
-	}
-	update_post_meta( $page->ID, 'legal_body_html', $html );
-}
-
 /** Flags that must be complete before the schema gate closes. */
 function restwell_content_migration_flag_keys(): array {
 	return array(
@@ -6033,7 +6003,6 @@ function restwell_content_migration_flag_keys(): array {
 		'restwell_body_keyphrases_v135',
 		'restwell_guide_searches_v136',
 		'restwell_carer_grants_share_image_v137',
-		'restwell_privacy_guest_records_v138',
 	);
 }
 
@@ -6330,8 +6299,6 @@ function restwell_register_content_migrations(): void {
 	add_action( 'after_switch_theme', 'restwell_migrate_guide_searches_v136', 174 );
 	add_action( 'init', 'restwell_migrate_carer_grants_share_image_v137', 180 );
 	add_action( 'after_switch_theme', 'restwell_migrate_carer_grants_share_image_v137', 175 );
-	add_action( 'init', 'restwell_migrate_privacy_guest_records_v138', 181 );
-	add_action( 'after_switch_theme', 'restwell_migrate_privacy_guest_records_v138', 176 );
 
 	add_action( 'init', 'restwell_maybe_mark_schema_current', 100 );
 	add_action( 'admin_init', 'restwell_maybe_mark_schema_current', 100 );
