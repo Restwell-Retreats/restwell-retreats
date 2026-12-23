@@ -105,7 +105,7 @@ function restwell_guest_form_handle_post( ?array $booking ): array {
 	$opened = isset( $_POST['restwell_form_opened_at'] ) ? sanitize_text_field( wp_unslash( $_POST['restwell_form_opened_at'] ) ) : '';
 	$is_bot = ! empty( $_POST['gr_website'] ) || restwell_form_timing_suspicious( $opened );
 	// phpcs:enable
-	$again = add_query_arg( 'sent', '1', restwell_guest_form_url() );
+	$again = add_query_arg( 'sent', restwell_guest_needs_next( $form['guests'] ) ? 'next' : '1', restwell_guest_form_url() );
 
 	if ( ! restwell_public_form_nonce_ok( $nonce, RESTWELL_GUEST_FORM_NONCE ) ) {
 		$form['errors'][''] = __( 'The page had been open too long. Please press Send again.', 'restwell-retreats' );
@@ -123,6 +123,10 @@ function restwell_guest_form_handle_post( ?array $booking ): array {
 		if ( ! is_email( $form['email'] ) ) {
 			$form['errors']['email'] = __( 'Add the email address on your booking.', 'restwell-retreats' );
 		}
+	}
+	// A different day only means something when there is someone to differ from.
+	if ( count( $form['guests'] ) < 2 ) {
+		$form['note'] = '';
 	}
 	$form['errors'] += restwell_guest_check_dates( $form['arrive'], $form['leave'], current_time( 'Y-m-d' ) );
 	$form['errors'] += restwell_guest_check_guests( $form['guests'] );
@@ -191,7 +195,7 @@ function restwell_guest_form_render(): void {
 
 	// phpcs:disable WordPress.Security.NonceVerification -- the link token is its own check; the POST is checked in the handler.
 	$token   = isset( $_GET['b'] ) ? sanitize_text_field( wp_unslash( $_GET['b'] ) ) : '';
-	$sent    = isset( $_GET['sent'] );
+	$sent    = isset( $_GET['sent'] ) ? sanitize_key( $_GET['sent'] ) : '';
 	$is_post = isset( $_POST['restwell_guest_form'] );
 	// phpcs:enable
 	$booking = restwell_guest_form_booking( $token );
@@ -202,7 +206,7 @@ function restwell_guest_form_render(): void {
 		array(
 			'booking' => $booking,
 			'token'   => $booking ? $token : '',
-			'sent'    => $sent && ! $is_post,
+			'sent'    => $is_post ? '' : $sent,
 			'form'    => wp_parse_args(
 				$form,
 				array(
@@ -233,6 +237,14 @@ function restwell_guest_form_enqueue_script(): void {
 	wp_enqueue_script( 'restwell-guest-form', get_template_directory_uri() . $rel, array(), restwell_theme_asset_version( $rel ), true );
 }
 
+/** The script keeps this in step with the name as they type. */
+function restwell_guest_next_label( string $name ): string {
+	return '' === $name
+		? __( 'Where is this guest going after this stay? (optional for now)', 'restwell-retreats' )
+		/* translators: %s: guest name */
+		: sprintf( __( 'Where is %s going after this stay? (optional for now)', 'restwell-retreats' ), $name );
+}
+
 /** One guest's questions. Shared by the public form and the wp-admin edit screen. */
 function restwell_guest_form_fieldset( int $i, array $guest, array $errors ): void {
 	$n     = $i + 1;
@@ -249,18 +261,17 @@ function restwell_guest_form_fieldset( int $i, array $guest, array $errors ): vo
 			<?php restwell_guest_form_input( "g{$i}-name", "gr[guests][{$i}][name]", __( 'Full name', 'restwell-retreats' ), $guest['name'], $errors, array( 'required' => true ) ); ?>
 			<div class="field<?php echo isset( $errors[ "g{$i}-nationality" ] ) ? ' is-invalid' : ''; ?>">
 				<label for="<?php echo esc_attr( "g{$i}-nationality" ); ?>"><?php esc_html_e( 'Nationality', 'restwell-retreats' ); ?></label>
-				<select id="<?php echo esc_attr( "g{$i}-nationality" ); ?>" name="<?php echo esc_attr( "gr[guests][{$i}][nationality]" ); ?>" data-guest-nationality required aria-describedby="<?php echo esc_attr( "g{$i}-nationality-hint g{$i}-nationality-error" ); ?>">
+				<select id="<?php echo esc_attr( "g{$i}-nationality" ); ?>" name="<?php echo esc_attr( "gr[guests][{$i}][nationality]" ); ?>" data-guest-nationality required aria-describedby="<?php echo esc_attr( "g{$i}-nationality-error" ); ?>">
 					<option value=""><?php esc_html_e( 'Choose a country', 'restwell-retreats' ); ?></option>
 					<?php foreach ( restwell_guest_countries() as $code => $label ) : ?>
 					<option value="<?php echo esc_attr( $code ); ?>"<?php echo restwell_guest_needs_passport( $code ) ? ' data-passport' : ''; ?> <?php selected( $guest['nationality'], $code ); ?>><?php echo esc_html( $label ); ?></option>
 					<?php endforeach; ?>
 				</select>
-				<p class="field-hint" id="<?php echo esc_attr( "g{$i}-nationality-hint" ); ?>"><?php esc_html_e( 'If they have two and one is British or Irish, choose that one.', 'restwell-retreats' ); ?></p>
 				<?php restwell_guest_form_error( "g{$i}-nationality", $errors, __( 'Choose their nationality.', 'restwell-retreats' ) ); ?>
 			</div>
 		</div>
 		<div class="form-stack" data-guest-passport>
-			<p class="field-hint"><?php esc_html_e( 'The law asks for these from guests who aren’t British, Irish or Commonwealth citizens. Please don’t send a photo or copy.', 'restwell-retreats' ); ?></p>
+			<p class="field-hint"><?php esc_html_e( 'The law asks for these from guests who aren’t British, Irish or Commonwealth citizens. If this guest is also British or Irish, choose that nationality instead and you can skip these.', 'restwell-retreats' ); ?></p>
 			<div class="form-grid form-grid--2">
 				<?php
 				restwell_guest_form_input( "g{$i}-id_number", "gr[guests][{$i}][id_number]", __( 'Passport or ID card number', 'restwell-retreats' ), $guest['id_number'], $errors, array( 'required' => true ) );
@@ -271,7 +282,7 @@ function restwell_guest_form_fieldset( int $i, array $guest, array $errors ): vo
 			restwell_guest_form_input(
 				"g{$i}-next",
 				"gr[guests][{$i}][next]",
-				__( 'Where they’re going after this stay (optional for now)', 'restwell-retreats' ),
+				restwell_guest_next_label( $guest['name'] ),
 				$guest['next'],
 				$errors,
 				array( 'hint' => __( 'Add the full address if you know it. If you don’t know yet, we’ll ask before you leave.', 'restwell-retreats' ) )

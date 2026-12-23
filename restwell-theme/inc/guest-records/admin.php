@@ -167,7 +167,10 @@ function restwell_guest_records_page(): void {
 		<p class="description rw-lead"><?php esc_html_e( 'Everyone aged 16 or over who stays, as the law asks. The police can ask to see these. Each record deletes itself 12 months after the guests leave.', 'restwell-retreats' ); ?></p>
 
 		<h2><?php echo $on ? esc_html__( 'The guest form is on', 'restwell-retreats' ) : esc_html__( 'The guest form is off', 'restwell-retreats' ); ?></h2>
-		<p><?php echo $on ? esc_html__( 'Its link goes out in each booking confirmation email. You can also copy a booking’s own link below.', 'restwell-retreats' ) : esc_html__( 'Guests can’t open it yet. Turning it on also adds a section about guest records to the privacy policy.', 'restwell-retreats' ); ?></p>
+		<p><?php echo $on ? esc_html__( 'Send this link to anyone who has booked. It works for every booking, however they booked.', 'restwell-retreats' ) : esc_html__( 'Guests can’t open it yet. Turning it on also adds a section about guest records to the privacy policy.', 'restwell-retreats' ); ?></p>
+		<?php if ( $on ) : ?>
+		<p><?php restwell_guest_records_link_field( restwell_guest_form_url(), __( 'Guest form link for any booking', 'restwell-retreats' ) ); ?></p>
+		<?php endif; ?>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<?php wp_nonce_field( 'restwell_guest_records_switch' ); ?>
 			<input type="hidden" name="action" value="restwell_guest_records_switch" />
@@ -182,6 +185,7 @@ function restwell_guest_records_page(): void {
 
 		<?php if ( $waiting ) : ?>
 		<h2><?php esc_html_e( 'Still to fill it in', 'restwell-retreats' ); ?></h2>
+		<p><?php esc_html_e( 'Bookings marked Booked in Enquiries. These links already know the name and dates.', 'restwell-retreats' ); ?></p>
 		<table class="widefat striped">
 			<thead><tr><th scope="col"><?php esc_html_e( 'Booking', 'restwell-retreats' ); ?></th><th scope="col"><?php esc_html_e( 'Stay', 'restwell-retreats' ); ?></th><th scope="col"><?php esc_html_e( 'Their link', 'restwell-retreats' ); ?></th></tr></thead>
 			<tbody>

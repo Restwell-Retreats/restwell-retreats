@@ -2,7 +2,7 @@
 /**
  * The guest form page. See inc/guest-records/form.php.
  *
- * @param array $args { booking: ?array, token: string, sent: bool, form: array }
+ * @param array $args { booking: ?array, token: string, sent: string, form: array }
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -35,11 +35,21 @@ get_template_part(
 			<?php if ( ! restwell_guest_records_enabled() ) : ?>
 			<p class="gg-banner"><?php esc_html_e( 'This form is switched off. Only administrators can see it.', 'restwell-retreats' ); ?></p>
 			<?php endif; ?>
-			<?php if ( $args['sent'] ) : ?>
+			<?php if ( '' !== $args['sent'] ) : ?>
 			<div class="step-success" tabindex="-1" data-guest-form-sent>
 				<span class="icon-circle icon-circle--lg" aria-hidden="true"><?php restwell_the_icon( 'check' ); ?></span>
 				<h2><?php esc_html_e( 'Thank you, we’ve got your details', 'restwell-retreats' ); ?></h2>
-				<p class="lede"><?php esc_html_e( 'That’s everything we need for now. If anyone else joins you, or something changes, call us and we’ll update it.', 'restwell-retreats' ); ?></p>
+				<p class="lede">
+					<?php
+					if ( 'next' === $args['sent'] ) {
+						esc_html_e( 'One thing is left. We need to know where anyone from abroad is going next, so we’ll ask before you leave.', 'restwell-retreats' );
+					} else {
+						esc_html_e( 'That’s everything we need.', 'restwell-retreats' );
+					}
+					echo ' ';
+					esc_html_e( 'If anyone else joins you, or something changes, call us and we’ll update it.', 'restwell-retreats' );
+					?>
+				</p>
 			</div>
 			<?php else : ?>
 				<?php if ( $form_errors ) : ?>
@@ -121,7 +131,6 @@ get_template_part(
 						?>
 					</div>
 					<?php endif; ?>
-					<?php restwell_guest_form_input( 'note', 'gr[note]', __( 'Is anyone arriving or leaving on a different day? (optional)', 'restwell-retreats' ), $form['note'], $form_errors, array( 'hint' => __( 'Tell us who and when.', 'restwell-retreats' ) ) ); ?>
 				</fieldset>
 				<?php
 				for ( $i = 0; $i < RESTWELL_GUEST_RECORDS_MAX; $i++ ) {
@@ -133,8 +142,12 @@ get_template_part(
 					<button class="btn btn-outline-teal" type="button" data-guest-remove></button>
 				</div>
 				<p class="sr-only" role="status" data-guest-status></p>
+				<div data-guest-group>
+					<?php restwell_guest_form_input( 'note', 'gr[note]', __( 'Is anyone arriving or leaving on a different day? (optional)', 'restwell-retreats' ), $form['note'], $form_errors, array( 'hint' => __( 'Tell us who and when. Leave this blank if you’re all here for the same dates.', 'restwell-retreats' ) ) ); ?>
+				</div>
 				<p class="field-hint">
-					<?php esc_html_e( 'Please let the others know you’re sharing their details. We delete this record 12 months after you leave.', 'restwell-retreats' ); ?>
+					<span data-guest-group><?php esc_html_e( 'Please let the others know you’re sharing their details.', 'restwell-retreats' ); ?></span>
+					<?php esc_html_e( 'We delete this record 12 months after you leave.', 'restwell-retreats' ); ?>
 					<a class="text-link" href="<?php echo esc_url( home_url( '/privacy-policy/#guest-records-the-law-asks-for' ) ); ?>"><?php esc_html_e( 'How we look after it', 'restwell-retreats' ); ?></a>
 				</p>
 				<div class="form-actions">

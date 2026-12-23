@@ -15,6 +15,8 @@
   var removeButton = form.querySelector('[data-guest-remove]');
   var status = form.querySelector('[data-guest-status]');
 
+  var groupOnly = Array.prototype.slice.call(form.querySelectorAll('[data-guest-group]'));
+
   function controls(root) {
     return Array.prototype.slice.call(root.querySelectorAll('input, select, textarea'));
   }
@@ -38,6 +40,16 @@
     addButton.hidden = count >= sets.length;
     removeButton.hidden = count < 2;
     removeButton.textContent = 'Remove guest ' + count;
+    groupOnly.forEach(function (part) {
+      part.hidden = count < 2;
+      controls(part).forEach(function (input) { input.disabled = part.hidden; });
+    });
+  }
+
+  /* Asks about the guest by name, once there is one. */
+  function syncName(set) {
+    var name = set.querySelector('input[id$="-name"]').value.trim();
+    set.querySelector('label[for$="-next"]').textContent = 'Where is ' + (name || 'this guest') + ' going after this stay? (optional for now)';
   }
 
   function setError(input, bad) {
@@ -77,6 +89,7 @@
       input.value = '';
       setError(input, false);
     });
+    syncName(set);
     status.textContent = 'Guest ' + shown + ' removed.';
     show(shown - 1);
     (addButton.hidden ? removeButton : addButton).focus();
@@ -87,6 +100,7 @@
   });
 
   form.addEventListener('input', function (event) {
+    if (event.target.matches('input[id$="-name"]')) syncName(event.target.closest('[data-guest]'));
     var field = event.target.closest('.field');
     if (field && field.classList.contains('is-invalid') && !isBad(event.target)) setError(event.target, false);
   });
