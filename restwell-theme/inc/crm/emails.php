@@ -644,7 +644,7 @@ function restwell_email_booking_confirmed( string $name, string $email, string $
 	$next_steps = array(
 		__( 'What to bring', 'restwell-retreats' )       => __( 'Any medications, mobility equipment you use regularly, and anything personal that helps you feel settled. Linen, towels, and kitchen basics are provided.', 'restwell-retreats' ),
 		__( 'Arrival', 'restwell-retreats' )             => __( 'Check-in is from 3 pm. If you need an earlier or later time - for example, to allow time for equipment setup - let us know and we will do our best to accommodate.', 'restwell-retreats' ),
-		__( 'Your arrival guide', 'restwell-retreats' )  => __( 'We\'ll send your personalised arrival guide by email closer to your stay date. It contains everything you need - directions, house notes, and local information.', 'restwell-retreats' ),
+		__( 'Your stay', 'restwell-retreats' )            => __( 'Once your deposit is in, we’ll email you a link to Your stay, our page for booked guests. It has the address, the house rules and our policies. The key safe code, WiFi and Welcome Guide are added when your balance is paid.', 'restwell-retreats' ),
 	);
 
 	$content = restwell_email_banner( 'Booking confirmed', 'We\'re looking forward to welcoming you.' )

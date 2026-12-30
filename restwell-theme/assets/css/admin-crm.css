@@ -3594,3 +3594,28 @@
 	.restwell-admin-enquiries .rw-filter-pills { flex-wrap: wrap; overflow: visible; }
 	.restwell-admin-enquiries .rw-filter-pills a { min-height: 44px; display: inline-flex; align-items: center; gap: 4px; box-sizing: border-box; }
 }
+
+/* Your stay: the bookings list is a plain table, so every action stays in view. */
+.restwell-admin-guest-guide .rw-stay-table td {
+	vertical-align: top;
+}
+.restwell-admin-guest-guide .rw-stay-table {
+	width: 100%;
+	min-width: 0;
+}
+.restwell-admin-guest-guide .rw-stay-table .column-scheduled {
+	white-space: nowrap;
+}
+.restwell-admin-guest-guide .rw-stay-table .column-enquiry {
+	min-width: 9rem;
+}
+.restwell-admin-guest-guide .rw-stay-table .column-actions {
+	width: 38%;
+}
+.restwell-admin-guest-guide .rw-stay-table .rw-action-cell-inner {
+	align-items: center;
+}
+.restwell-admin-guest-guide .rw-stay-table .rw-action-cell-inner form:first-child {
+	flex: 0 0 auto;
+}
+

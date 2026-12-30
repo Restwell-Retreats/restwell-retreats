@@ -15,6 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function restwell_keyword_map_excluded_slugs() {
 	return array(
 		'guest-guide',
+		'your-stay',
 		'sample-page',
 		'privacy-policy',
 		'terms-and-conditions',

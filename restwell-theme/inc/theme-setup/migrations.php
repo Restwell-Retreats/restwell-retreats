@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** Bump when adding a migration that must run on existing sites. */
-const RESTWELL_SCHEMA_VERSION = 137;
+const RESTWELL_SCHEMA_VERSION = 139;
 
 
 function restwell_maybe_load_legacy_content_migrations(): void {
@@ -5834,6 +5834,100 @@ function restwell_migrate_carer_grants_share_image_v137() {
 	restwell_set_guide_share_photos( 'restwell_carer_grants_share_image_v137', array( 'holiday-grants-for-carers' => 'stock/restwell-whitstable-beach-huts-pier-view.jpg' ) );
 }
 
+// Dec 2026: the guest guide page becomes "Your stay" at /your-stay/, and the privacy policy names it.
+function restwell_migrate_your_stay_v138() {
+	$flag = 'restwell_your_stay_v138';
+	if ( get_option( $flag, '' ) === '1' ) {
+		return;
+	}
+	update_option( $flag, '1', false );
+
+	$old = get_page_by_path( 'guest-guide', OBJECT, 'page' );
+	$new = get_page_by_path( 'your-stay', OBJECT, 'page' );
+	if ( $old instanceof WP_Post ) {
+		// A blank page made at the new address by theme setup would block the rename. One holding arrival details is left alone.
+		if ( $new instanceof WP_Post && '' === (string) get_post_meta( $new->ID, 'gg_address', true ) && '' === (string) get_post_meta( $new->ID, 'gg_keysafe_code', true ) ) {
+			wp_trash_post( $new->ID );
+			$new = null;
+		}
+		if ( ! $new instanceof WP_Post ) {
+			wp_update_post(
+				array(
+					'ID'         => $old->ID,
+					'post_title' => 'Your stay',
+					'post_name'  => 'your-stay',
+				)
+			);
+			// The stored SEO title and description still describe the guest guide; let the seed for the new address apply.
+			delete_post_meta( $old->ID, 'meta_title' );
+			delete_post_meta( $old->ID, 'meta_description' );
+		}
+	}
+
+	$page = get_page_by_path( 'privacy-policy', OBJECT, 'page' );
+	if ( ! $page instanceof WP_Post ) {
+		return;
+	}
+	$html = str_replace( "\r\n", "\n", (string) get_post_meta( $page->ID, 'legal_body_html', true ) );
+	if ( '' === trim( $html ) ) {
+		return;
+	}
+	foreach ( array(
+		array( 'If we send the arrival guide, we keep a record so we can email you a one-time access code.', 'If we give you access to Your stay, our page for booked guests, we keep your stay dates and a record of the emails we send, so we can email you a one-time sign-in code.' ),
+		array( 'After the email code, they also keep a booked guest signed in to the arrival guide for a while.', 'After the email code, one also keeps a booked guest signed in to Your stay until the day they leave.' ),
+		array( 'We keep enquiry, FAQ, guest guide and booking records for up to three years.', 'We keep enquiry, FAQ, Your stay and booking records for up to three years.' ),
+		array( 'This is version 2026-12-09, last updated on 9 December 2026.', 'This is version 2026-12-23, last updated on 23 December 2026.' ),
+	) as $pair ) {
+		if ( false !== strpos( $html, $pair[0] ) ) {
+			$html = str_replace( $pair[0], $pair[1], $html );
+		}
+	}
+	update_post_meta( $page->ID, 'legal_body_html', $html );
+}
+
+// Dec 2026: the Terms page and the travel insurance guide quote the December cancellation policy.
+function restwell_migrate_december_cancellation_v139() {
+	$flag = 'restwell_december_cancellation_v139';
+	if ( get_option( $flag, '' ) === '1' ) {
+		return;
+	}
+	update_option( $flag, '1', false );
+	require_once __DIR__ . '/cancellation-terms-2026-12.php';
+	$changes = restwell_december_cancellation_changes();
+	$swap    = static function ( string $html, array $pairs ): string {
+		$html = str_replace( "\r\n", "\n", $html );
+		foreach ( $pairs as $pair ) {
+			if ( false !== strpos( $html, $pair[0] ) ) {
+				$html = str_replace( $pair[0], $pair[1], $html );
+			}
+		}
+		return $html;
+	};
+
+	$page = get_page_by_path( 'terms-and-conditions', OBJECT, 'page' );
+	if ( $page instanceof WP_Post ) {
+		$stored = (string) get_post_meta( $page->ID, 'legal_body_html', true );
+		if ( '' !== trim( $stored ) ) {
+			update_post_meta( $page->ID, 'legal_body_html', wp_slash( $swap( $stored, $changes['terms'] ) ) );
+		}
+	}
+
+	$guide = get_page_by_path( 'travel-insurance-disability-uk-self-catering', OBJECT, 'post' );
+	if ( $guide instanceof WP_Post ) {
+		$body = $swap( (string) $guide->post_content, $changes['guide'] );
+		if ( $body !== str_replace( "\r\n", "\n", (string) $guide->post_content ) ) {
+			wp_update_post(
+				wp_slash(
+					array(
+						'ID'           => $guide->ID,
+						'post_content' => $body,
+					)
+				)
+			);
+		}
+	}
+}
+
 /** Flags that must be complete before the schema gate closes. */
 function restwell_content_migration_flag_keys(): array {
 	return array(
@@ -6003,6 +6097,8 @@ function restwell_content_migration_flag_keys(): array {
 		'restwell_body_keyphrases_v135',
 		'restwell_guide_searches_v136',
 		'restwell_carer_grants_share_image_v137',
+		'restwell_your_stay_v138',
+		'restwell_december_cancellation_v139',
 	);
 }
 
@@ -6299,6 +6395,10 @@ function restwell_register_content_migrations(): void {
 	add_action( 'after_switch_theme', 'restwell_migrate_guide_searches_v136', 174 );
 	add_action( 'init', 'restwell_migrate_carer_grants_share_image_v137', 180 );
 	add_action( 'after_switch_theme', 'restwell_migrate_carer_grants_share_image_v137', 175 );
+	add_action( 'init', 'restwell_migrate_your_stay_v138', 181 );
+	add_action( 'after_switch_theme', 'restwell_migrate_your_stay_v138', 176 );
+	add_action( 'init', 'restwell_migrate_december_cancellation_v139', 182 );
+	add_action( 'after_switch_theme', 'restwell_migrate_december_cancellation_v139', 177 );
 
 	add_action( 'init', 'restwell_maybe_mark_schema_current', 100 );
 	add_action( 'admin_init', 'restwell_maybe_mark_schema_current', 100 );

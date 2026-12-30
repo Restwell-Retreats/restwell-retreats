@@ -3,13 +3,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/** True when this email has a booking it can still open: its own, or one it was added to. */
 function restwell_is_approved_email( $email ): bool {
-	global $wpdb;
-	$table = $wpdb->prefix . RESTWELL_GUESTS_TABLE;
-	$count = (int) $wpdb->get_var(
-		$wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE LOWER(email) = LOWER(%s)', $table, trim( $email ) )
-	);
-	return $count > 0;
+	return null !== restwell_stay_booking_for_email( (string) $email );
 }
 
 /** Per-email cap on top of the per-IP one, against email-bombing one guest. Each call uses a slot, so call it only right before sending. */
@@ -23,16 +19,17 @@ function restwell_guide_otp_email_throttled( string $email, int $max = 5, int $w
 	return false;
 }
 
-function restwell_guide_otp_hash( string $code ): string {
-	return hash_hmac( 'sha256', $code, wp_salt( 'auth' ) );
+/** $bind is a random key held by the browser that asked for the code, so a code read from an inbox is no use elsewhere. */
+function restwell_guide_otp_hash( string $code, string $bind = '' ): string {
+	return hash_hmac( 'sha256', '' === $bind ? $code : $code . '|' . $bind, wp_salt( 'auth' ) );
 }
 
 /** Does not rate-limit: callers check both throttles first. Clears the code if mail fails. */
-function restwell_send_guide_otp( $email ) {
+function restwell_send_guide_otp( $email, string $bind = '' ) {
 	$code = str_pad( (string) wp_rand( 0, 999999 ), 6, '0', STR_PAD_LEFT );
 	$key  = 'restwell_guide_otp_' . md5( strtolower( trim( $email ) ) );
 
-	set_transient( $key, restwell_guide_otp_hash( $code ), 30 * MINUTE_IN_SECONDS );
+	set_transient( $key, restwell_guide_otp_hash( $code, $bind ), 30 * MINUTE_IN_SECONDS );
 	delete_transient( $key . '_fails' );
 
 	$mail = restwell_email_otp( $email, $code );
@@ -61,7 +58,7 @@ function restwell_guide_otp_mail_failed_message(): string {
 }
 
 /** Clears the code after five wrong tries, so guesses spread across IPs can't wear down the per-IP limit. */
-function restwell_verify_guide_otp( $email, $code ) {
+function restwell_verify_guide_otp( $email, $code, string $bind = '' ) {
 	$key    = 'restwell_guide_otp_' . md5( strtolower( trim( $email ) ) );
 	$stored = get_transient( $key );
 
@@ -71,12 +68,8 @@ function restwell_verify_guide_otp( $email, $code ) {
 
 	$stored     = (string) $stored;
 	$code       = (string) $code;
-	$code_hash  = restwell_guide_otp_hash( $code );
+	$code_hash  = restwell_guide_otp_hash( $code, $bind );
 	$matched    = hash_equals( $stored, $code_hash );
-	// Legacy: plaintext 6-digit codes issued before hashed storage.
-	if ( ! $matched && preg_match( '/^\d{6}$/', $stored ) ) {
-		$matched = hash_equals( $stored, $code );
-	}
 
 	if ( ! $matched ) {
 		$fails = (int) get_transient( $key . '_fails' ) + 1;

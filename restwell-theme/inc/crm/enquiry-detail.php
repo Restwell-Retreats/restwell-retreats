@@ -36,6 +36,8 @@ function restwell_crm_enquiry_detail( int $id ) {
 			'prefill_name'       => rawurlencode( $row->name ),
 			'prefill_email'      => rawurlencode( $row->email ),
 			'prefill_enquiry_id' => $row->id,
+			'prefill_from'       => (string) $row->date_from,
+			'prefill_to'         => (string) $row->date_to,
 		),
 		admin_url( 'admin.php' )
 	);

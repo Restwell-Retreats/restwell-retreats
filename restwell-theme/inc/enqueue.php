@@ -129,6 +129,20 @@ function restwell_enqueue_scripts() {
 		);
 	}
 
+	if ( is_page_template( 'page-guest-guide.php' ) ) {
+		$stay_rel = '/assets/js/stay-page' . $js_suffix;
+		if ( $use_min && ! is_readable( get_template_directory() . $stay_rel ) ) {
+			$stay_rel = '/assets/js/stay-page.js';
+		}
+		wp_enqueue_script(
+			'restwell-stay-page',
+			$theme_uri . $stay_rel,
+			array(),
+			restwell_theme_asset_version( $stay_rel ),
+			true
+		);
+	}
+
 	// Concept pages use the shared.js [data-gallery] lightbox instead.
 
 	if ( is_page_template( 'template-pricing.php' )

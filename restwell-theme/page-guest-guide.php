@@ -36,13 +36,15 @@ if (
 
 		$_SESSION['gg_pending_email'] = $submitted_email;
 		$_SESSION['gg_otp_sent']      = time();
-		unset( $_SESSION['gg_verified'], $_SESSION['gg_verified_email'] );
+		// The code will only work in this browser.
+		$_SESSION['gg_bind'] = bin2hex( random_bytes( 16 ) );
+		restwell_stay_sign_out();
 
 		$mail_failed = false;
 		if ( ! $ip_blocked && $approved ) {
 			// Check the per-email throttle only when sending: the check increments it.
 			if ( ! restwell_guide_otp_email_throttled( $submitted_email ) ) {
-				if ( ! restwell_send_guide_otp( $submitted_email ) ) {
+				if ( ! restwell_send_guide_otp( $submitted_email, (string) $_SESSION['gg_bind'] ) ) {
 					$mail_failed = true;
 				}
 			}
@@ -81,7 +83,7 @@ if (
 
 		if ( ! $ip_blocked && restwell_is_approved_email( $pending_email ) ) {
 			if ( ! restwell_guide_otp_email_throttled( $pending_email ) ) {
-				$sent = restwell_send_guide_otp( $pending_email );
+				$sent = restwell_send_guide_otp( $pending_email, isset( $_SESSION['gg_bind'] ) ? (string) $_SESSION['gg_bind'] : '' );
 				if ( ! $sent ) {
 					$mail_failed = true;
 				}
@@ -131,51 +133,32 @@ if (
 	} elseif ( restwell_form_rate_limit_exceeded( 'guide_otp_verify', 10, HOUR_IN_SECONDS ) ) {
 		// Same message as a wrong code, so the limit tells an attacker nothing.
 		$gg_error = __( 'Too many attempts. Please wait a little while and try again, or request a new code.', 'restwell-retreats' );
-	} elseif ( restwell_verify_guide_otp( $pending_email, $submitted_code ) ) {
+	} elseif ( restwell_verify_guide_otp( $pending_email, $submitted_code, isset( $_SESSION['gg_bind'] ) ? (string) $_SESSION['gg_bind'] : '' ) ) {
 		if ( PHP_SESSION_ACTIVE === session_status() ) {
 			session_regenerate_id( true );
 		}
-		$_SESSION['gg_verified']       = true;
-		$_SESSION['gg_verified_email'] = $pending_email;
-		unset( $_SESSION['gg_pending_email'], $_SESSION['gg_otp_sent'] );
+		$stay_booking = restwell_stay_booking_for_email( $pending_email );
+		unset( $_SESSION['gg_pending_email'], $_SESSION['gg_otp_sent'], $_SESSION['gg_bind'] );
+		if ( $stay_booking ) {
+			restwell_stay_sign_in( $stay_booking, $pending_email );
+		}
 	} else {
 		$gg_error = __( 'That code is not correct, or it has expired. Please try again or request a new code.', 'restwell-retreats' );
 	}
 }
 
-if (
-	! empty( $_POST['restwell_gg_step'] ) && 'confirm_read' === $_POST['restwell_gg_step']
-	&& isset( $_POST['restwell_gg_nonce'] )
-	&& wp_verify_nonce(
-		sanitize_text_field( wp_unslash( $_POST['restwell_gg_nonce'] ) ),
-		'restwell_gg_confirm_read'
-	)
-	&& ! empty( $_SESSION['gg_verified'] )
-	&& ! empty( $_SESSION['gg_verified_email'] )
-	&& restwell_is_approved_email( (string) $_SESSION['gg_verified_email'] )
-	&& ! empty( $_POST['guide_read'] )
-) {
-	if ( function_exists( 'restwell_guest_guide_confirm_read' ) ) {
-		restwell_guest_guide_confirm_read( (string) $_SESSION['gg_verified_email'] );
-	}
-	wp_safe_redirect( add_query_arg( 'gg_confirmed', '1', get_permalink() ) . '#gg-read-confirmation' );
-	exit;
-}
-
 if ( isset( $_GET['gg_reset'] ) && '1' === $_GET['gg_reset'] ) {
-	unset( $_SESSION['gg_verified'], $_SESSION['gg_verified_email'], $_SESSION['gg_pending_email'], $_SESSION['gg_otp_sent'] );
+	unset( $_SESSION['gg_pending_email'], $_SESSION['gg_otp_sent'], $_SESSION['gg_bind'] );
+	restwell_stay_sign_out();
 	wp_safe_redirect( get_permalink() );
 	exit;
 }
 
-$admin_bypass  = is_user_logged_in() && current_user_can( 'manage_options' );
-// Preview must not create a guest session that survives administrator logout.
-// Re-check approval so withdrawn guest access takes effect on the next request.
-$is_verified = $admin_bypass || (
-	! empty( $_SESSION['gg_verified'] )
-	&& ! empty( $_SESSION['gg_verified_email'] )
-	&& restwell_is_approved_email( (string) $_SESSION['gg_verified_email'] )
-);
+// Read fresh on every request, so stopped or finished access ends at once.
+// The staff preview sets no cookie, so nothing outlives their wp-admin login.
+$stay         = restwell_stay_current();
+$admin_bypass = $stay['preview'];
+$is_verified  = 'none' !== $stay['stage'];
 $pending_email = isset( $_SESSION['gg_pending_email'] ) ? (string) $_SESSION['gg_pending_email'] : '';
 $otp_sent      = ! empty( $pending_email );
 $show_otp_form = $otp_sent && ! $is_verified;
@@ -196,29 +179,21 @@ if ( $show_otp_form && ! empty( $_SESSION['gg_otp_sent'] ) ) {
 
 $pid = get_the_ID();
 
-$gg_welcome   = (string) get_post_meta( $pid, 'gg_welcome_message', true );
-$gg_address   = (string) get_post_meta( $pid, 'gg_address', true );
-$gg_checkin   = (string) get_post_meta( $pid, 'gg_checkin_time', true );
-$gg_checkout  = (string) get_post_meta( $pid, 'gg_checkout_time', true );
-$gg_keysafe          = (string) get_post_meta( $pid, 'gg_keysafe_code', true );
-$gg_departure_notes  = (string) get_post_meta( $pid, 'gg_departure_notes', true );
-$gg_nearest_ae_url   = (string) get_post_meta( $pid, 'gg_nearest_ae_map_url', true );
-$gg_door      = (string) get_post_meta( $pid, 'gg_door_instructions', true );
-$gg_wifi_name = (string) get_post_meta( $pid, 'gg_wifi_name', true );
-$gg_wifi_pass = (string) get_post_meta( $pid, 'gg_wifi_password', true );
-$gg_parking   = (string) get_post_meta( $pid, 'gg_parking_info', true );
-$gg_host        = (string) get_post_meta( $pid, 'gg_host_contact', true );
-$gg_house_rules = (string) get_post_meta( $pid, 'gg_house_rules', true );
-$gg_local_info  = (string) get_post_meta( $pid, 'gg_local_info', true );
-$gg_emergency   = array(
-	__( 'Emergency services', 'restwell-retreats' )      => (string) get_post_meta( $pid, 'gg_emergency_services', true ),
-	__( 'NHS (non-emergency)', 'restwell-retreats' )      => (string) get_post_meta( $pid, 'gg_nhs_number', true ),
-	__( 'Police (non-emergency)', 'restwell-retreats' )   => (string) get_post_meta( $pid, 'gg_police_number', true ),
-	__( 'Nearest A&E', 'restwell-retreats' )          => (string) get_post_meta( $pid, 'gg_nearest_ae', true ),
-	__( 'Property maintenance', 'restwell-retreats' )     => (string) get_post_meta( $pid, 'gg_maintenance_contact', true ),
-	__( 'Out-of-hours maintenance', 'restwell-retreats' ) => (string) get_post_meta( $pid, 'gg_maintenance_oos', true ),
-	__( 'Gas emergency', 'restwell-retreats' )            => (string) get_post_meta( $pid, 'gg_gas_oos', true ),
+$stay_row    = is_array( $stay['row'] ) ? $stay['row'] : array();
+$stay_fields = array(
+	'keysafe'       => (string) get_post_meta( $pid, 'gg_keysafe_code', true ),
+	'keysafe_where' => (string) get_post_meta( $pid, 'gg_door_instructions', true ),
+	'wifi_name'     => (string) get_post_meta( $pid, 'gg_wifi_name', true ),
+	'wifi_pass'     => (string) get_post_meta( $pid, 'gg_wifi_password', true ),
+	'address'       => (string) get_post_meta( $pid, 'gg_address', true ),
+	'w3w'           => (string) get_post_meta( $pid, 'gg_w3w', true ),
+	'parking'       => (string) get_post_meta( $pid, 'gg_parking_info', true ),
 );
+// Built per stage: before the balance is paid the code and WiFi are not in the page at all.
+$stay_rows   = restwell_stay_arrival_rows( $stay_fields, $stay_row, $stay['stage'] );
+$stay_docs   = $is_verified ? restwell_stay_docs_for( $stay['stage'] ) : array();
+$stay_first  = restwell_stay_first_doc( $stay_docs );
+$stay_phone  = (string) get_option( 'restwell_phone_number', '01622 809881' );
 
 get_header();
 ?>
@@ -229,8 +204,10 @@ get_template_part(
 	null,
 	array(
 		'heading_id' => 'page-h',
-		'heading'    => $is_verified ? __( 'Welcome to Restwell', 'restwell-retreats' ) : __( 'Your guest guide', 'restwell-retreats' ),
-		'intro'      => $is_verified ? __( 'Arrival, settling in, and getting out to the coast. Keep this guide handy throughout your stay.', 'restwell-retreats' ) : __( 'Arrival details and house information for confirmed guests. Use the email address on your booking to open your guide.', 'restwell-retreats' ),
+		'heading'    => __( 'Your stay', 'restwell-retreats' ),
+		'intro'      => $is_verified
+			? ( $stay_row ? restwell_stay_hero_line( $stay_row ) : __( 'Everything for your stay at Restwell.', 'restwell-retreats' ) )
+			: __( 'How to get in, and everything to read before you travel. Sign in with the email address on your booking.', 'restwell-retreats' ),
 		'post_id'    => $pid,
 		'crumbs'     => array(
 			array(
@@ -238,7 +215,7 @@ get_template_part(
 				'url'   => home_url( '/' ),
 			),
 			array(
-				'label' => __( 'Guest guide', 'restwell-retreats' ),
+				'label' => __( 'Your stay', 'restwell-retreats' ),
 				'url'   => '',
 			),
 		),
@@ -249,7 +226,7 @@ get_template_part(
 <?php if ( $admin_bypass ) : ?>
 <section class="section-y section-y--compact band-subtle no-print gg-preview-note" aria-label="<?php esc_attr_e( 'Admin notice', 'restwell-retreats' ); ?>">
 	<div class="container container--sm">
-		<p class="lede"><strong><?php esc_html_e( 'Admin preview mode:', 'restwell-retreats' ); ?></strong> <?php esc_html_e( 'OTP is bypassed while you are logged in with administrator access.', 'restwell-retreats' ); ?></p>
+		<p class="lede"><strong><?php esc_html_e( 'Staff preview:', 'restwell-retreats' ); ?></strong> <?php esc_html_e( 'You’re seeing this as staff, with sample access and no sign-in. Add ?preview_stage=deposit to the address to see the page before the balance is paid.', 'restwell-retreats' ); ?></p>
 	</div>
 </section>
 <?php endif; ?>
@@ -347,7 +324,7 @@ get_template_part(
 				</div>
 			</div>
 			<div class="form-actions">
-				<button class="btn btn-gold" type="submit" <?php echo $otp_expired ? 'disabled aria-disabled="true"' : ''; ?>><?php esc_html_e( 'Unlock guide', 'restwell-retreats' ); ?></button>
+				<button class="btn btn-gold" type="submit" <?php echo $otp_expired ? 'disabled aria-disabled="true"' : ''; ?>><?php esc_html_e( 'Open Your stay', 'restwell-retreats' ); ?></button>
 			</div>
 		</form>
 
@@ -374,214 +351,124 @@ get_template_part(
 </section>
 
 <?php elseif ( $is_verified ) : ?>
-<section class="section-y band-white" id="guide" aria-labelledby="gg-guide-h">
+<section class="section-y band-white" id="getting-here" aria-labelledby="stay-arrive-h">
+	<div class="container">
+		<div class="split split--media-top">
+			<div>
+				<header class="section-head">
+					<h2 id="stay-arrive-h"><?php esc_html_e( 'Getting here', 'restwell-retreats' ); ?></h2>
+					<p class="lede">
+						<?php
+						echo esc_html(
+							'paid' === $stay['stage']
+								? __( 'Your balance is paid, so here’s everything you need to get in.', 'restwell-retreats' )
+								: __( 'Your key safe code and WiFi will show here once your balance is paid. Your Welcome Guide will too.', 'restwell-retreats' )
+						);
+						?>
+					</p>
+				</header>
+				<dl class="fact-dl">
+					<?php foreach ( $stay_rows as $stay_fact ) : ?>
+						<div>
+							<dt><?php echo esc_html( $stay_fact['label'] ); ?></dt>
+							<dd><?php echo wp_kses_post( $stay_fact['html'] ); ?></dd>
+						</div>
+					<?php endforeach; ?>
+				</dl>
+				<?php
+				$stay_enquiry = isset( $stay_row['enquiry_id'] ) ? absint( $stay_row['enquiry_id'] ) : 0;
+				if ( $stay_enquiry > 0 && function_exists( 'restwell_guest_records_enabled' ) && restwell_guest_records_enabled() && function_exists( 'restwell_guest_form_url' ) ) :
+					?>
+					<p class="stay-who"><a class="text-link" href="<?php echo esc_url( restwell_guest_form_url( $stay_enquiry ) ); ?>"><?php esc_html_e( 'Tell us who’s staying', 'restwell-retreats' ); ?></a></p>
+				<?php endif; ?>
+			</div>
+			<div class="split__media">
+				<img src="<?php echo esc_url( restwell_theme_image_url( 'bungalow/EX-1-LS.jpg' ) ); ?>" alt="<?php esc_attr_e( 'The white bungalow and its driveway', 'restwell-retreats' ); ?>" width="1600" height="1067" loading="lazy" decoding="async" />
+			</div>
+		</div>
+	</div>
+</section>
+
+	<?php if ( ! empty( $stay_docs ) ) : ?>
+<section class="section-y band-subtle" id="documents" aria-labelledby="stay-docs-h">
 	<div class="container">
 		<header class="section-head">
-			<p class="eyebrow"><?php esc_html_e( 'Make yourself at home', 'restwell-retreats' ); ?></p>
-			<h2 id="gg-guide-h"><?php esc_html_e( 'About your stay', 'restwell-retreats' ); ?></h2>
-			<p class="lede"><?php esc_html_e( 'If anything in the house disagrees with your booking confirmation, call the number on that confirmation first.', 'restwell-retreats' ); ?></p>
-		</header>
-
-		<aside class="gg-contact no-print" aria-label="<?php esc_attr_e( 'Help with your stay', 'restwell-retreats' ); ?>">
-			<div><h3><?php esc_html_e( 'Need a hand?', 'restwell-retreats' ); ?></h3><p><?php esc_html_e( 'For help during your stay, use your host’s number on your booking confirmation. For booking questions, contact the Restwell team.', 'restwell-retreats' ); ?></p></div>
-			<?php $guide_phone = (string) get_option( 'restwell_phone_number', '01622 809881' ); ?>
-			<a class="btn btn-outline-teal" href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $guide_phone ) ); ?>"><?php echo esc_html( $guide_phone ); ?></a>
-		</aside>
-		<nav class="gg-jump-links no-print" aria-label="<?php esc_attr_e( 'In your guest guide', 'restwell-retreats' ); ?>">
-			<?php if ( $gg_address || $gg_checkin || $gg_checkout ) : ?>
-				<a href="#gg-arrival"><?php esc_html_e( 'Arrival', 'restwell-retreats' ); ?></a>
-			<?php endif; ?>
-			<a href="#gg-entry"><?php esc_html_e( 'Getting in', 'restwell-retreats' ); ?></a>
-			<a href="#gg-wifi"><?php esc_html_e( 'Wi-Fi', 'restwell-retreats' ); ?></a>
-			<?php if ( $gg_house_rules ) : ?>
-				<a href="#gg-rules"><?php esc_html_e( 'House rules', 'restwell-retreats' ); ?></a>
-			<?php endif; ?>
-			<?php if ( $gg_departure_notes ) : ?>
-				<a href="#gg-departure"><?php esc_html_e( 'Leaving', 'restwell-retreats' ); ?></a>
-			<?php endif; ?>
-			<?php if ( array_filter( $gg_emergency ) ) : ?>
-				<a href="#gg-help"><?php esc_html_e( 'Emergency contacts', 'restwell-retreats' ); ?></a>
-			<?php endif; ?>
-			<a href="#gg-read-confirmation"><?php esc_html_e( 'Print guide', 'restwell-retreats' ); ?></a>
-		</nav>
-		<ul class="card-grid card-grid--2 gg-cards" role="list">
-			<?php if ( '' !== $gg_welcome ) : ?>
-			<li><article class="info-card">
-				<h3><?php esc_html_e( 'Welcome', 'restwell-retreats' ); ?></h3>
-				<p><?php echo wp_kses_post( nl2br( esc_html( $gg_welcome ) ) ); ?></p>
-			</article></li>
-			<?php endif; ?>
-
-			<?php if ( $gg_address || $gg_checkin || $gg_checkout ) : ?>
-			<li><article class="info-card">
-				<h3 id="gg-arrival"><?php esc_html_e( 'Arrival details', 'restwell-retreats' ); ?></h3>
-				<p>
-					<?php if ( $gg_address ) : ?>
-						<strong><?php esc_html_e( 'Address:', 'restwell-retreats' ); ?></strong> <?php echo wp_kses_post( nl2br( esc_html( $gg_address ) ) ); ?><br />
-					<?php endif; ?>
-					<?php if ( $gg_checkin ) : ?>
-						<strong><?php esc_html_e( 'Check-in:', 'restwell-retreats' ); ?></strong> <?php echo esc_html( $gg_checkin ); ?>
-						<?php
-						if ( $gg_checkout ) :
-							?>
-							· <?php endif; ?>
-					<?php endif; ?>
-					<?php if ( $gg_checkout ) : ?>
-						<strong><?php esc_html_e( 'Check-out:', 'restwell-retreats' ); ?></strong> <?php echo esc_html( $gg_checkout ); ?>
-					<?php endif; ?>
-				</p>
-			</article></li>
-			<?php endif; ?>
-
-			<li><article class="info-card">
-				<h3 id="gg-entry"><?php esc_html_e( 'Getting in', 'restwell-retreats' ); ?></h3>
-				<?php if ( ! $gg_keysafe && ! $gg_door ) : ?>
-					<p><?php esc_html_e( 'Check your booking confirmation for entry instructions. If you cannot find them, contact your host before travelling using the number on your confirmation.', 'restwell-retreats' ); ?></p>
-				<?php endif; ?>
-				<p>
-					<?php if ( $gg_keysafe ) : ?>
-						<strong><?php esc_html_e( 'Key safe code:', 'restwell-retreats' ); ?></strong>
-						<span class="gg-keysafe">
-							<span id="gg-keysafe-value" class="gg-keysafe__value is-blurred" aria-label="<?php esc_attr_e( 'Hidden key safe code - tap to reveal', 'restwell-retreats' ); ?>"><?php echo esc_html( $gg_keysafe ); ?></span>
-							<button type="button" id="gg-keysafe-reveal" class="text-link" aria-controls="gg-keysafe-value" aria-expanded="false" data-label-reveal="<?php echo esc_attr__( 'Tap to reveal', 'restwell-retreats' ); ?>" data-label-hide="<?php echo esc_attr__( 'Hide', 'restwell-retreats' ); ?>"><?php esc_html_e( 'Tap to reveal', 'restwell-retreats' ); ?></button>
-						</span><br />
-					<?php endif; ?>
-					<?php if ( $gg_door ) : ?>
-						<?php echo wp_kses_post( nl2br( esc_html( $gg_door ) ) ); ?>
-					<?php endif; ?>
-				</p>
-			</article></li>
-
-			<li><article class="info-card">
-				<h3 id="gg-wifi"><?php esc_html_e( 'Wi‑Fi', 'restwell-retreats' ); ?></h3>
-				<?php if ( ! $gg_wifi_name || ! $gg_wifi_pass ) : ?>
-					<p><?php esc_html_e( 'Ask your host for the Wi-Fi details if they are not included in your arrival information.', 'restwell-retreats' ); ?></p>
-				<?php endif; ?>
-				<p>
-					<?php if ( $gg_wifi_name ) : ?>
-						<strong><?php esc_html_e( 'Network:', 'restwell-retreats' ); ?></strong> <?php echo esc_html( $gg_wifi_name ); ?><br />
-					<?php endif; ?>
-					<?php if ( $gg_wifi_pass ) : ?>
-						<strong><?php esc_html_e( 'Password:', 'restwell-retreats' ); ?></strong> <?php echo esc_html( $gg_wifi_pass ); ?>
-					<?php endif; ?>
-				</p>
-			</article></li>
-
-			<?php if ( $gg_parking ) : ?>
-			<li><article class="info-card">
-				<h3><?php esc_html_e( 'Parking', 'restwell-retreats' ); ?></h3>
-				<p><?php echo wp_kses_post( nl2br( esc_html( $gg_parking ) ) ); ?></p>
-			</article></li>
-			<?php endif; ?>
-
-			<?php if ( '' !== $gg_house_rules ) : ?>
-			<li><article class="info-card">
-				<h3 id="gg-rules"><?php esc_html_e( 'House rules', 'restwell-retreats' ); ?></h3>
-				<ul class="gg-checklist">
-					<?php foreach ( preg_split( '/\R+/', trim( $gg_house_rules ) ) as $guide_line ) : ?>
-						<li><?php echo esc_html( $guide_line ); ?></li>
-					<?php endforeach; ?>
-				</ul>
-			</article></li>
-			<?php endif; ?>
-
-			<?php if ( '' !== $gg_departure_notes ) : ?>
-			<li><article class="info-card">
-				<h3 id="gg-departure"><?php esc_html_e( 'Before you leave', 'restwell-retreats' ); ?></h3>
-				<ul class="gg-checklist">
-					<?php foreach ( preg_split( '/\R+/', trim( $gg_departure_notes ) ) as $guide_line ) : ?>
-						<li><?php echo esc_html( $guide_line ); ?></li>
-					<?php endforeach; ?>
-				</ul>
-			</article></li>
-			<?php endif; ?>
-
-			<?php if ( '' !== $gg_local_info ) : ?>
-			<li><article class="info-card">
-				<h3><?php esc_html_e( 'Local area', 'restwell-retreats' ); ?></h3>
-				<p><?php echo wp_kses_post( nl2br( esc_html( $gg_local_info ) ) ); ?></p>
-				<p><a class="text-link" href="<?php echo esc_url( home_url( '/whitstable-area-guide/' ) ); ?>"><?php esc_html_e( 'Whitstable accessibility guide', 'restwell-retreats' ); ?></a></p>
-			</article></li>
-			<?php endif; ?>
-
-			<?php if ( array_filter( $gg_emergency ) ) : ?>
-			<li><article class="info-card">
-				<h3 id="gg-help"><?php esc_html_e( 'Emergencies', 'restwell-retreats' ); ?></h3>
-				<p>
-					<?php
-					$ae_label = __( 'Nearest A&E', 'restwell-retreats' );
-					$lines    = array();
-					foreach ( $gg_emergency as $label => $value ) {
-						if ( '' === $value ) {
-							continue;
-						}
-						$is_phone = (bool) preg_match( '/^[\d\s\+\(\)\-\.]+$/', trim( $value ) );
-						if ( $is_phone ) {
-							$tel     = preg_replace( '/[^\d\+]/', '', $value );
-							$display = '<a class="text-link" href="tel:' . esc_attr( $tel ) . '">' . esc_html( $value ) . '</a>';
-						} else {
-							$display = esc_html( $value );
-						}
-						if ( $label === $ae_label && $gg_nearest_ae_url ) {
-							$display .= ' <a class="text-link" href="' . esc_url( $gg_nearest_ae_url ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'View on Maps', 'restwell-retreats' ) . '<span class="sr-only"> ' . esc_html__( '(opens in new tab)', 'restwell-retreats' ) . '</span></a>';
-						}
-						$lines[] = '<strong>' . esc_html( $label ) . ':</strong> ' . $display;
+			<h2 id="stay-docs-h"><?php esc_html_e( 'Your documents', 'restwell-retreats' ); ?></h2>
+			<p class="lede">
+				<?php
+				$stay_closed = array_filter(
+					$stay_docs,
+					static function ( $d ) {
+						return empty( $d['open'] );
 					}
-					echo wp_kses_post( implode( '<br />', $lines ) );
-					?>
-				</p>
-			</article></li>
-			<?php endif; ?>
-
-			<?php if ( $gg_host ) : ?>
-			<li><article class="info-card">
-				<h3><?php esc_html_e( 'Your host', 'restwell-retreats' ); ?></h3>
-				<p><?php echo wp_kses_post( nl2br( esc_html( $gg_host ) ) ); ?></p>
-			</article></li>
-			<?php endif; ?>
-
-			<?php
-			$gg_guest_row       = isset( $_SESSION['gg_verified_email'] )
-				? restwell_get_guest_by_email( $_SESSION['gg_verified_email'] )
-				: null;
-			$already_confirmed = $gg_guest_row && ! empty( $gg_guest_row->confirmed_at );
-			?>
-			<li id="gg-read-confirmation"><article class="info-card info-card--sand">
-				<h3><?php esc_html_e( 'Keep a copy of your guide', 'restwell-retreats' ); ?></h3>
-				<p><?php esc_html_e( 'Print this guide for the fridge if you like.', 'restwell-retreats' ); ?></p>
-				<div class="form-actions no-print">
-					<button type="button" class="btn btn-outline-teal" data-gg-print><?php esc_html_e( 'Print this guide', 'restwell-retreats' ); ?></button>
-				</div>
-				<?php if ( $admin_bypass ) : ?>
-					<p class="no-print"><?php esc_html_e( 'Guests can confirm they have read the guide here. Confirmation is unavailable in admin preview.', 'restwell-retreats' ); ?></p>
-				<?php elseif ( ! $already_confirmed ) : ?>
-					<?php if ( isset( $_GET['gg_confirmed'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
-						<p class="gg-banner gg-banner--ok no-print" role="status"><?php esc_html_e( "Thank you - we've recorded that you've read the guide.", 'restwell-retreats' ); ?></p>
-					<?php else : ?>
-						<form class="form-stack no-print" method="post" action="<?php echo esc_url( get_permalink() ); ?>">
-							<?php wp_nonce_field( 'restwell_gg_confirm_read', 'restwell_gg_nonce' ); ?>
-							<input type="hidden" name="restwell_gg_step" value="confirm_read" />
-							<div class="field">
-								<label for="guide-read">
-									<input id="guide-read" name="guide_read" value="1" type="checkbox" required />
-									<span><?php esc_html_e( "I've read the guide", 'restwell-retreats' ); ?></span>
-								</label>
-							</div>
-							<div class="form-actions">
-								<button type="submit" class="btn btn-gold"><?php esc_html_e( 'Confirm', 'restwell-retreats' ); ?></button>
-							</div>
-						</form>
-					<?php endif; ?>
+				);
+				if ( empty( $stay_closed ) ) {
+					esc_html_e( 'Everything you need to know before you arrive. Have a read when you’ve got ten minutes and a cuppa.', 'restwell-retreats' );
+				} else {
+					$stay_wait = reset( $stay_closed );
+					echo esc_html(
+						sprintf(
+							/* translators: %s: document name, e.g. Welcome Guide */
+							__( 'Have a read of the rules and policies before you set off. Your %s will be here once your balance is paid.', 'restwell-retreats' ),
+							$stay_wait['title']
+						)
+					);
+				}
+				?>
+			</p>
+		</header>
+		<?php // Each name is a real link to the full-screen reader; assets/js/stay-page.js turns them into tabs for the book below. ?>
+		<nav class="doc-tabs" aria-label="<?php esc_attr_e( 'Choose a document', 'restwell-retreats' ); ?>" data-stay-tabs>
+			<?php foreach ( $stay_docs as $stay_doc ) : ?>
+				<?php if ( ! empty( $stay_doc['open'] ) ) : ?>
+					<a
+						href="<?php echo esc_url( restwell_stay_reader_url( $stay_doc['id'] ) ); ?>"
+						data-embed="<?php echo esc_url( restwell_stay_reader_url( $stay_doc['id'], array( 'embed' => '1' ) ) ); ?>"
+						data-title="<?php echo esc_attr( $stay_doc['title'] ); ?>"
+						<?php echo $stay_doc['id'] === $stay_first ? 'aria-current="true"' : ''; ?>
+					><?php echo esc_html( $stay_doc['title'] ); ?></a>
 				<?php else : ?>
-					<p class="gg-banner gg-banner--ok no-print"><?php esc_html_e( 'You confirmed reading this guide.', 'restwell-retreats' ); ?></p>
+					<button type="button" data-locked="<?php echo esc_attr( $stay_doc['title'] ); ?>"><?php echo esc_html( $stay_doc['title'] ); ?></button>
 				<?php endif; ?>
-			</article></li>
-		</ul>
+			<?php endforeach; ?>
+		</nav>
+		<p class="doc-locked" id="stay-locked" role="status" hidden></p>
+		<?php
+		foreach ( $stay_docs as $stay_doc ) :
+			if ( $stay_doc['id'] !== $stay_first ) {
+				continue;
+			}
+			?>
+			<iframe
+				class="doc-book"
+				id="stay-book"
+				title="<?php echo esc_attr( sprintf( /* translators: %s: document name */ __( '%s, open as a book', 'restwell-retreats' ), $stay_doc['title'] ) ); ?>"
+				src="<?php echo esc_url( restwell_stay_reader_url( $stay_doc['id'], array( 'embed' => '1' ) ) ); ?>"
+				loading="lazy"
+				data-title-pattern="<?php echo esc_attr( /* translators: %s: document name */ __( '%s, open as a book', 'restwell-retreats' ) ); ?>"
+			></iframe>
+			<p class="doc-full" id="stay-full-wrap">
+				<a class="text-link" id="stay-full" href="<?php echo esc_url( restwell_stay_reader_url( $stay_doc['id'] ) ); ?>" data-pattern="<?php echo esc_attr( /* translators: %s: document name */ __( 'Open the %s full screen', 'restwell-retreats' ) ); ?>">
+					<?php echo esc_html( sprintf( /* translators: %s: document name */ __( 'Open the %s full screen', 'restwell-retreats' ), $stay_doc['title'] ) ); ?>
+				</a>
+			</p>
+		<?php endforeach; ?>
+		<p class="doc-locked-text" id="stay-locked-pattern" hidden><?php echo esc_html( /* translators: %s: document name */ __( 'You can open the %s here once your balance is paid.', 'restwell-retreats' ) ); ?></p>
+	</div>
+</section>
+	<?php endif; ?>
 
+<section class="section-y band-white" id="help" aria-labelledby="stay-help-h">
+	<div class="container">
+		<header class="section-head">
+			<h2 id="stay-help-h"><?php esc_html_e( 'If you need help', 'restwell-retreats' ); ?></h2>
+			<p class="lede"><?php esc_html_e( 'If someone is hurt or in danger, call 999 first, then let us know. If something in the house needs sorting quickly, call us and we’ll talk you through it.', 'restwell-retreats' ); ?></p>
+		</header>
+		<p><a class="btn btn-outline-teal" href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $stay_phone ) ); ?>"><?php echo esc_html( sprintf( /* translators: %s: phone number */ __( 'Call %s', 'restwell-retreats' ), $stay_phone ) ); ?></a></p>
 		<?php if ( ! $admin_bypass ) : ?>
-		<p class="gg-secondary__hint no-print">
-			<?php esc_html_e( 'Finished reading?', 'restwell-retreats' ); ?>
-			<a class="text-link" href="<?php echo esc_url( add_query_arg( 'gg_reset', '1', get_permalink() ) ); ?>"><?php esc_html_e( 'Sign out of the guide', 'restwell-retreats' ); ?></a>
+		<p class="gg-secondary__hint">
+			<?php esc_html_e( 'On a shared computer?', 'restwell-retreats' ); ?>
+			<a class="text-link" href="<?php echo esc_url( add_query_arg( 'gg_reset', '1', get_permalink() ) ); ?>"><?php esc_html_e( 'Sign out of Your stay', 'restwell-retreats' ); ?></a>
 		</p>
 		<?php endif; ?>
 	</div>

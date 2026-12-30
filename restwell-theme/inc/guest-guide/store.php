@@ -13,6 +13,11 @@ function restwell_guest_guide_start_session() {
 		$page instanceof WP_Post &&
 		'page-guest-guide.php' === get_page_template_slug( $page->ID )
 	) {
+		// This page can hold a guest's key safe code. A page cache must never store it and hand it to the next visitor.
+		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+			define( 'DONOTCACHEPAGE', true );
+		}
+		do_action( 'litespeed_control_set_nocache', 'your stay' );
 		$path   = ( defined( 'COOKIEPATH' ) && COOKIEPATH ) ? COOKIEPATH : '/';
 		$domain = ( defined( 'COOKIE_DOMAIN' ) && COOKIE_DOMAIN ) ? COOKIE_DOMAIN : '';
 		session_set_cookie_params(
@@ -37,39 +42,11 @@ function restwell_gg_get_guests(): array {
 	return is_array( $rows ) ? $rows : array();
 }
 
-function restwell_gg_add_guest( string $name, string $email, string $send_date, int $enquiry_id = 0 ): void {
-	global $wpdb;
-	$send_date_mysql = $send_date ? wp_date( 'Y-m-d H:i:s', strtotime( str_replace( 'T', ' ', $send_date ) ) ) : null;
-
-	$wpdb->insert(
-		$wpdb->prefix . RESTWELL_GUESTS_TABLE,
-		array(
-			'enquiry_id' => $enquiry_id > 0 ? $enquiry_id : null,
-			'name'       => $name,
-			'email'      => $email,
-			'send_date'  => $send_date_mysql,
-			'created_at' => current_time( 'mysql' ),
-		),
-		array( '%d', '%s', '%s', '%s', '%s' )
-	);
-}
-
 function restwell_gg_delete_guest( int $id ): void {
 	global $wpdb;
 	$wpdb->delete(
 		$wpdb->prefix . RESTWELL_GUESTS_TABLE,
 		array( 'id' => $id ),
-		array( '%d' )
-	);
-}
-
-function restwell_gg_mark_sent( int $id ): void {
-	global $wpdb;
-	$wpdb->update(
-		$wpdb->prefix . RESTWELL_GUESTS_TABLE,
-		array( 'sent_at' => current_time( 'mysql' ) ),
-		array( 'id'      => $id ),
-		array( '%s' ),
 		array( '%d' )
 	);
 }
@@ -152,20 +129,7 @@ function restwell_gg_get_guide_url() {
 			'post_status' => 'publish',
 		)
 	);
-	return ! empty( $pages ) ? get_permalink( $pages[0]->ID ) : home_url( '/guest-guide/' );
-}
-
-function restwell_gg_send_invitation( $email, $name = '' ) {
-	$guide_url = restwell_gg_get_guide_url();
-
-	$raw_cc  = (string) get_option( 'restwell_guide_cc_emails', 'hello@restwellretreats.co.uk' );
-	$cc_list = array_filter( array_map( 'trim', explode( "\n", $raw_cc ) ) );
-
-	$mail = function_exists( 'restwell_theme_email_guest_guide_invite' )
-		? restwell_theme_email_guest_guide_invite( $email, $name, $guide_url, $cc_list )
-		: restwell_email_guest_guide_invite( $email, $name, $guide_url, $cc_list );
-
-	return wp_mail( $email, $mail['subject'], $mail['body'], $mail['headers'] );
+	return ! empty( $pages ) ? get_permalink( $pages[0]->ID ) : home_url( '/your-stay/' );
 }
 
 function restwell_gg_build_invitation_preview( string $email, string $name = '' ): ?array {
@@ -224,59 +188,6 @@ function restwell_gg_schedule_cron() {
 }
 add_action( 'init', 'restwell_gg_schedule_cron' );
 
-function restwell_gg_process_scheduled_dispatch() {
-	global $wpdb;
-	$table     = $wpdb->prefix . RESTWELL_GUESTS_TABLE;
-	// Site-local time: send_date is stored in the site timezone.
-	$now_local = current_time( 'mysql' );
-
-	$pending = $wpdb->get_results(
-		$wpdb->prepare(
-			'SELECT * FROM %i WHERE send_date <= %s AND sent_at IS NULL',
-			$table,
-			$now_local
-		),
-		ARRAY_A
-	);
-
-	foreach ( $pending as $guest ) {
-		restwell_gg_send_invitation( $guest['email'], $guest['name'] );
-		restwell_gg_mark_sent( (int) $guest['id'] );
-	}
-}
-add_action( 'restwell_gg_dispatch_scheduled', 'restwell_gg_process_scheduled_dispatch' );
-
-function restwell_gg_handle_add_guest() {
-	if ( ! restwell_crm_can_manage() ) {
-		wp_die( esc_html__( 'Insufficient permissions.', 'restwell-retreats' ) );
-	}
-	check_admin_referer( 'restwell_gg_add_guest' );
-
-	$name        = isset( $_POST['gg_name'] ) ? sanitize_text_field( wp_unslash( $_POST['gg_name'] ) ) : '';
-	$email       = isset( $_POST['gg_email'] ) ? sanitize_email( wp_unslash( $_POST['gg_email'] ) ) : '';
-	$send_date   = isset( $_POST['gg_send_date'] ) ? sanitize_text_field( wp_unslash( $_POST['gg_send_date'] ) ) : '';
-	$enquiry_id  = isset( $_POST['gg_enquiry_id'] ) ? absint( $_POST['gg_enquiry_id'] ) : 0;
-
-	if ( is_email( $email ) && $send_date ) {
-		restwell_gg_add_guest( $name, $email, $send_date, $enquiry_id );
-		$status = 'added';
-	} else {
-		$status = 'invalid';
-	}
-
-	wp_safe_redirect(
-		add_query_arg(
-			array(
-				'page' => 'restwell-guest-guide',
-				'gg_status' => $status,
-			),
-			admin_url( 'admin.php' )
-		)
-	);
-	exit;
-}
-add_action( 'admin_post_restwell_gg_add_guest', 'restwell_gg_handle_add_guest' );
-
 function restwell_gg_handle_delete_guest() {
 	if ( ! restwell_crm_can_manage() ) {
 		wp_die( esc_html__( 'Insufficient permissions.', 'restwell-retreats' ) );
@@ -300,36 +211,6 @@ function restwell_gg_handle_delete_guest() {
 	exit;
 }
 add_action( 'admin_post_restwell_gg_delete_guest', 'restwell_gg_handle_delete_guest' );
-
-function restwell_gg_handle_send_now() {
-	if ( ! restwell_crm_can_manage() ) {
-		wp_die( esc_html__( 'Insufficient permissions.', 'restwell-retreats' ) );
-	}
-	check_admin_referer( 'restwell_gg_send_now' );
-
-	$id    = isset( $_POST['gg_guest_id'] ) ? absint( $_POST['gg_guest_id'] ) : 0;
-	$guest = $id ? restwell_gg_find_guest( $id ) : null;
-
-	if ( $guest ) {
-		restwell_gg_send_invitation( $guest['email'], $guest['name'] );
-		restwell_gg_mark_sent( $id );
-		$status = 'sent';
-	} else {
-		$status = 'not_found';
-	}
-
-	wp_safe_redirect(
-		add_query_arg(
-			array(
-				'page' => 'restwell-guest-guide',
-				'gg_status' => $status,
-			),
-			admin_url( 'admin.php' )
-		)
-	);
-	exit;
-}
-add_action( 'admin_post_restwell_gg_send_now', 'restwell_gg_handle_send_now' );
 
 function restwell_gg_handle_save_cc() {
 	if ( ! restwell_crm_can_manage() ) {
@@ -355,3 +236,89 @@ function restwell_gg_handle_save_cc() {
 	exit;
 }
 add_action( 'admin_post_restwell_gg_save_cc', 'restwell_gg_handle_save_cc' );
+
+add_action( 'restwell_gg_dispatch_scheduled', 'restwell_stay_send_due_reminders' );
+
+function restwell_stay_admin_back( string $status ): void {
+	wp_safe_redirect(
+		add_query_arg(
+			array(
+				'page'      => 'restwell-guest-guide',
+				'gg_status' => $status,
+			),
+			admin_url( 'admin.php' )
+		)
+	);
+	exit;
+}
+
+function restwell_stay_admin_guard( string $nonce_action ): int {
+	if ( ! restwell_crm_can_manage() ) {
+		wp_die( esc_html__( 'Insufficient permissions.', 'restwell-retreats' ) );
+	}
+	check_admin_referer( $nonce_action );
+	return isset( $_POST['gg_guest_id'] ) ? absint( $_POST['gg_guest_id'] ) : 0;
+}
+
+// phpcs:disable WordPress.Security.NonceVerification.Missing -- every handler below checks its nonce first, in restwell_stay_admin_guard().
+
+/** Adds a booking and sends the first email, or saves changes to one. */
+function restwell_stay_handle_save() {
+	$id = restwell_stay_admin_guard( 'restwell_stay_save' );
+	$in = array(
+		'name'         => isset( $_POST['gg_name'] ) ? sanitize_text_field( wp_unslash( $_POST['gg_name'] ) ) : '',
+		'email'        => isset( $_POST['gg_email'] ) ? sanitize_email( wp_unslash( $_POST['gg_email'] ) ) : '',
+		'arrive_on'    => isset( $_POST['gg_arrive_on'] ) ? sanitize_text_field( wp_unslash( $_POST['gg_arrive_on'] ) ) : '',
+		'leave_on'     => isset( $_POST['gg_leave_on'] ) ? sanitize_text_field( wp_unslash( $_POST['gg_leave_on'] ) ) : '',
+		'extra_emails' => isset( $_POST['gg_extra_emails'] ) ? sanitize_textarea_field( wp_unslash( $_POST['gg_extra_emails'] ) ) : '',
+		'enquiry_id'   => isset( $_POST['gg_enquiry_id'] ) ? absint( $_POST['gg_enquiry_id'] ) : 0,
+	);
+	$saved = restwell_stay_save_booking( $in, $id );
+	if ( ! $saved ) {
+		restwell_stay_admin_back( 'invalid' );
+	}
+	if ( $id ) {
+		restwell_stay_admin_back( 'saved' );
+	}
+	restwell_stay_admin_back( restwell_stay_send( $saved, 'invite' ) ? 'added' : 'added_not_sent' );
+}
+add_action( 'admin_post_restwell_stay_save', 'restwell_stay_handle_save' );
+
+/** Balance paid opens the arrival details and tells the guest. Undo closes them again, quietly. */
+function restwell_stay_handle_paid() {
+	$id = restwell_stay_admin_guard( 'restwell_stay_paid' );
+	if ( ! $id || ! restwell_stay_booking( $id ) ) {
+		restwell_stay_admin_back( 'not_found' );
+	}
+	if ( empty( $_POST['gg_paid'] ) ) {
+		restwell_stay_set_paid( $id, false );
+		restwell_stay_admin_back( 'unpaid' );
+	}
+	restwell_stay_set_paid( $id, true );
+	restwell_stay_admin_back( restwell_stay_send( $id, 'paid' ) ? 'paid' : 'paid_not_sent' );
+}
+add_action( 'admin_post_restwell_stay_paid', 'restwell_stay_handle_paid' );
+
+function restwell_stay_handle_access() {
+	$id = restwell_stay_admin_guard( 'restwell_stay_access' );
+	if ( ! $id || ! restwell_stay_booking( $id ) ) {
+		restwell_stay_admin_back( 'not_found' );
+	}
+	$on = ! empty( $_POST['gg_on'] );
+	restwell_stay_set_access( $id, $on );
+	restwell_stay_admin_back( $on ? 'allowed' : 'stopped' );
+}
+add_action( 'admin_post_restwell_stay_access', 'restwell_stay_handle_access' );
+
+/** "Send again": the first email, or the arrival-details one once the balance is paid. */
+function restwell_stay_handle_send() {
+	$id  = restwell_stay_admin_guard( 'restwell_stay_send' );
+	$row = $id ? restwell_stay_booking( $id ) : null;
+	if ( ! $row ) {
+		restwell_stay_admin_back( 'not_found' );
+	}
+	$which = 'paid' === restwell_stay_stage( $row, restwell_stay_today() ) ? 'paid' : 'invite';
+	restwell_stay_admin_back( restwell_stay_send( $id, $which ) ? 'sent' : 'not_sent' );
+}
+add_action( 'admin_post_restwell_stay_send', 'restwell_stay_handle_send' );
+// phpcs:enable WordPress.Security.NonceVerification.Missing

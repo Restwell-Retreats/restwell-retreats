@@ -46,12 +46,4 @@ class GuideOtpTest extends PHPUnit\Framework\TestCase {
 	public function test_verify_rejects_missing_transient() {
 		$this->assertFalse( restwell_verify_guide_otp( 'nobody@example.com', '000000' ) );
 	}
-
-	public function test_legacy_plaintext_transient_still_matches() {
-		$email = 'legacy@example.com';
-		$key   = 'restwell_guide_otp_' . md5( strtolower( $email ) );
-		set_transient( $key, '888999' );
-
-		$this->assertTrue( restwell_verify_guide_otp( $email, '888999' ) );
-	}
 }

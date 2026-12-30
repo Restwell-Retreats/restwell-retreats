@@ -54,7 +54,7 @@ class StockSeedMigrationGuardTest extends PHPUnit\Framework\TestCase {
 		foreach ( array( 'restwell_page_copy_v80', 'restwell_page_copy_v81', 'restwell_our_story_hero_v82', 'restwell_dedupe_home_blog_v83', 'restwell_batch1_copy_v84', 'restwell_batch2_copy_v85', 'restwell_blog_summaries_v86', 'restwell_batch3_copy_v87', 'restwell_batch4_copy_v88', 'restwell_pricing_faq_v89', 'restwell_pricing_faq_heading_v90', 'restwell_home_cta_labels_v91', 'restwell_pricing_rates_intro_v92', 'restwell_our_story_plain_words_v93', 'restwell_our_story_build_card_v94', 'restwell_short_intros_v95', 'restwell_care_intros_v96', 'restwell_batch_a_posts_v97', 'restwell_publish_kept_guides_v98', 'restwell_page_copy_batch_b_v99', 'restwell_page_seo_batch_b_v100', 'restwell_legal_plain_english_v101', 'restwell_seed_catch_up_v102', 'restwell_our_story_shaped_v103', 'restwell_our_story_shaped_v104', 'restwell_seo_titles_v105', 'restwell_seo_meta_tips_v106', 'restwell_guide_share_images_v107', 'restwell_funding_share_image_v108', 'restwell_who_its_for_funding_links_v109', 'restwell_seo_keyphrase_words_v110', 'restwell_keyphrase_headings_v111', 'restwell_heading_intros_v112', 'restwell_publish_guides_v113', 'restwell_batch_d_posts_v114', 'restwell_batch_d_share_images_v115', 'restwell_batch_e_posts_v116', 'restwell_batch_e_share_images_v117', 'restwell_batch_f_posts_v118', 'restwell_batch_f_share_images_v119', 'restwell_subnav_headings_v120', 'restwell_privacy_meta_pixel_v121', 'restwell_seo_usp_lanes_v122', 'restwell_keyphrase_intros_v123', 'restwell_content_modified_backfill_v124', 'restwell_privacy_enquiry_source_v125', 'restwell_guide_in_text_links_v126', 'restwell_taxi_checklist_dogs_tab_v127', 'restwell_hoist_guide_v128', 'restwell_hoist_guide_share_image_v129', 'restwell_media_alt_text_v130', 'restwell_carer_bedroom_wording_v131', 'restwell_media_details_v132', 'restwell_real_search_seo_v133', 'restwell_privacy_ahrefs_v134', 'restwell_body_keyphrases_v135', 'restwell_guide_searches_v136', 'restwell_carer_grants_share_image_v137' ) as $flag ) {
 			$this->assertSame( 1, preg_match_all( "/'" . $flag . "',\n/", $source ), $flag . ' is in the flag list' );
 		}
-		$this->assertStringContainsString( 'const RESTWELL_SCHEMA_VERSION = 137;', $source );
+		$this->assertStringContainsString( 'const RESTWELL_SCHEMA_VERSION = 139;', $source );
 		$this->assertStringContainsString( "add_action( 'init', 'restwell_migrate_privacy_enquiry_source_v125',", $source );
 		$this->assertStringContainsString( "add_action( 'after_switch_theme', 'restwell_migrate_privacy_enquiry_source_v125',", $source );
 		$this->assertStringContainsString( "add_action( 'init', 'restwell_migrate_guide_in_text_links_v126',", $source );
@@ -65,6 +65,9 @@ class StockSeedMigrationGuardTest extends PHPUnit\Framework\TestCase {
 			$this->assertStringContainsString( "add_action( 'init', '" . $migration . "',", $source );
 			$this->assertStringContainsString( "add_action( 'after_switch_theme', '" . $migration . "',", $source );
 		}
+		$this->assertSame( 1, preg_match_all( "/'restwell_your_stay_v138',\n/", $source ), 'restwell_your_stay_v138 is in the flag list' );
+		$this->assertStringContainsString( "add_action( 'init', 'restwell_migrate_your_stay_v138',", $source );
+		$this->assertStringContainsString( "add_action( 'after_switch_theme', 'restwell_migrate_your_stay_v138',", $source );
 		$this->assertStringContainsString( "add_action( 'init', 'restwell_migrate_pricing_faq_v89',", $source );
 		$this->assertStringContainsString( "add_action( 'after_switch_theme', 'restwell_migrate_pricing_faq_v89',", $source );
 		$this->assertStringContainsString( "add_action( 'init', 'restwell_migrate_pricing_faq_heading_v90',", $source );
@@ -408,7 +411,7 @@ class StockSeedMigrationGuardTest extends PHPUnit\Framework\TestCase {
 		// Edits the stored policy in place, so wording changed in wp-admin is kept.
 		$this->assertStringNotContainsString( 'delete_post_meta', $body );
 		$this->assertStringContainsString( "false !== strpos( \$html, 'Ahrefs' )", $body );
-		foreach ( array( 'Ahrefs Web Analytics works differently.', 'Tracking that sets cookies stays off until you agree', 'Meta, Ahrefs or Mailchimp', "max( '2026-12-09'," ) as $line ) {
+		foreach ( array( 'Ahrefs Web Analytics works differently.', 'Tracking that sets cookies stays off until you agree', 'Meta, Ahrefs or Mailchimp', "max( '2026-12-23'," ) as $line ) {
 			$this->assertStringContainsString( $line, $legal );
 		}
 		$this->assertStringContainsString( 'Ahrefs Web Analytics works differently.', $body );

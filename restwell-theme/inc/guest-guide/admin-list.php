@@ -3,165 +3,123 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-function restwell_gg_admin_render_guest_list( $guests, $admin_post ) {
+/** One small form with a button, for the row actions. */
+function restwell_stay_admin_row_button( string $admin_post, string $action, int $id, string $label, array $extra = array(), string $class = 'button button-secondary button-small', string $confirm = '' ): void {
 	?>
-		<h2><?php esc_html_e( 'Scheduled guest emails', 'restwell-retreats' ); ?></h2>
+	<form method="post" action="<?php echo esc_url( $admin_post ); ?>"<?php echo '' === $confirm ? '' : ' onsubmit="return confirm(\'' . esc_js( $confirm ) . '\')"'; ?>>
+		<?php wp_nonce_field( $action ); ?>
+		<input type="hidden" name="action" value="<?php echo esc_attr( $action ); ?>" />
+		<input type="hidden" name="gg_guest_id" value="<?php echo esc_attr( (string) $id ); ?>" />
+		<?php foreach ( $extra as $name => $value ) : ?>
+			<input type="hidden" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( (string) $value ); ?>" />
+		<?php endforeach; ?>
+		<button type="submit" class="<?php echo esc_attr( $class ); ?>"><?php echo esc_html( $label ); ?></button>
+	</form>
+	<?php
+}
+
+function restwell_stay_admin_when( $mysql ): string {
+	return empty( $mysql ) ? '' : date_i18n( 'j M', strtotime( (string) $mysql ) );
+}
+
+function restwell_gg_admin_render_guest_list( $guests, $admin_post ) {
+	$today = restwell_stay_today();
+	?>
+		<h2><?php esc_html_e( 'Bookings', 'restwell-retreats' ); ?></h2>
 		<p class="description rw-lead">
-			<?php esc_html_e( 'Add each confirmed guest. The invitation email is sent automatically at the scheduled date and time, or you can send it manually at any time. Only guests in this table can access the arrival guide.', 'restwell-retreats' ); ?>
+			<?php esc_html_e( 'Add a guest when their deposit is in. Press Balance paid when the rest arrives: that opens the key safe code, WiFi and Welcome Guide, and emails them. Press Stop access if they cancel.', 'restwell-retreats' ); ?>
 		</p>
 
 		<?php if ( empty( $guests ) ) : ?>
 			<section class="rw-guest-guide-empty" aria-labelledby="rw-guest-guide-empty-title">
 				<div class="rw-enquiries-empty">
 					<div class="rw-enquiries-empty__inner">
-						<div class="rw-enquiries-empty__icon" aria-hidden="true">
-							<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-								<path d="M26 8h-8a4 4 0 0 0-4 4v24a4 4 0 0 0 4 4h16a4 4 0 0 0 4-4V22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-								<path d="M30 8l6 6-14 14h-6V22L30 8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-							</svg>
-						</div>
 						<p id="rw-guest-guide-empty-title" class="rw-enquiries-empty__title">
 							<?php esc_html_e( 'No guests yet', 'restwell-retreats' ); ?>
 						</p>
 						<p class="rw-enquiries-empty__text">
-							<?php esc_html_e( 'Add each confirmed guest below. The invitation email sends automatically at the scheduled time, or you can send it manually.', 'restwell-retreats' ); ?>
+							<?php esc_html_e( 'Add your first guest below once their deposit is paid.', 'restwell-retreats' ); ?>
 						</p>
 					</div>
 				</div>
 			</section>
 		<?php else : ?>
 		<div class="rw-table-shell rw-table-shell--guest-guide">
-		<table class="widefat striped rw-guest-guide-table">
+		<table class="widefat striped rw-stay-table">
 			<thead>
 				<tr>
-					<th scope="col" class="column-name"><?php esc_html_e( 'Name', 'restwell-retreats' ); ?></th>
-					<th scope="col" class="column-email"><?php esc_html_e( 'Email', 'restwell-retreats' ); ?></th>
-					<th scope="col" class="column-enquiry"><?php esc_html_e( 'Enquiry', 'restwell-retreats' ); ?></th>
-					<th scope="col" class="column-scheduled"><?php esc_html_e( 'Scheduled send', 'restwell-retreats' ); ?></th>
+					<th scope="col" class="column-name"><?php esc_html_e( 'Guest', 'restwell-retreats' ); ?></th>
+					<th scope="col" class="column-scheduled"><?php esc_html_e( 'Stay', 'restwell-retreats' ); ?></th>
 					<th scope="col" class="column-status"><?php esc_html_e( 'Status', 'restwell-retreats' ); ?></th>
+					<th scope="col" class="column-enquiry"><?php esc_html_e( 'Emails sent', 'restwell-retreats' ); ?></th>
 					<th scope="col" class="column-actions"><?php esc_html_e( 'Actions', 'restwell-retreats' ); ?></th>
 				</tr>
 			</thead>
 			<tbody>
 			<?php
 			foreach ( $guests as $guest ) :
-				// send_date is site-local time, not UTC.
-				if ( ! empty( $guest['send_date'] ) ) {
-					$formatted_date = esc_html( date_i18n( 'j M Y, g:i a', strtotime( $guest['send_date'] ) ) );
-				} else {
-					$formatted_date = '-';
-				}
-
-				if ( ! empty( $guest['sent_at'] ) ) {
-					$status_label = '<span class="rw-status-sent">&#10003; ' . esc_html__( 'Sent', 'restwell-retreats' ) . '</span>'
-						. '<br><small>'
-						. esc_html( date_i18n( 'j M Y, g:i a', strtotime( $guest['sent_at'] ) ) )
-						. '</small>';
-					$send_btn_label = esc_html__( 'Resend', 'restwell-retreats' );
-				} else {
-					$now_local = current_time( 'mysql' );
-					if ( ! empty( $guest['send_date'] ) && $guest['send_date'] > $now_local ) {
-						$status_label = '<span class="rw-status-scheduled">' . esc_html__( 'Scheduled', 'restwell-retreats' ) . '</span>';
-					} else {
-						$status_label = '<span class="rw-status-pending">' . esc_html__( 'Pending', 'restwell-retreats' ) . '</span>';
-					}
-					$send_btn_label = esc_html__( 'Send now', 'restwell-retreats' );
-				}
+				$id     = (int) $guest['id'];
+				$status = restwell_stay_list_status( $guest, $today );
+				$stage  = restwell_stay_stage( $guest, $today );
+				$extras = restwell_stay_clean_emails( (string) ( $guest['extra_emails'] ?? '' ) );
+				$stay   = ( ! empty( $guest['arrive_on'] ) && ! empty( $guest['leave_on'] ) )
+					? date_i18n( 'j M', strtotime( (string) $guest['arrive_on'] ) ) . ' ' . __( 'to', 'restwell-retreats' ) . ' ' . date_i18n( 'j M Y', strtotime( (string) $guest['leave_on'] ) )
+					: __( 'Add dates', 'restwell-retreats' );
+				$mails  = array_filter(
+					array(
+						__( 'Your stay', 'restwell-retreats' ) => restwell_stay_admin_when( $guest['sent_at'] ?? '' ),
+						__( 'Arrival details', 'restwell-retreats' ) => restwell_stay_admin_when( $guest['paid_email_at'] ?? '' ),
+						__( 'Reminder', 'restwell-retreats' ) => restwell_stay_admin_when( $guest['reminder_at'] ?? '' ),
+					)
+				);
+				$enq_id = isset( $guest['enquiry_id'] ) ? absint( $guest['enquiry_id'] ) : 0;
 				?>
 				<tr>
-					<td class="column-name" data-label="<?php echo esc_attr__( 'Name', 'restwell-retreats' ); ?>">
-						<?php echo esc_html( restwell_first_nonempty_string( $guest['name'] ?? '', '-' ) ); ?>
-					</td>
-					<td class="column-email" data-label="<?php echo esc_attr__( 'Email', 'restwell-retreats' ); ?>">
-						<?php if ( ! empty( $guest['email'] ) ) : ?>
-							<a class="rw-cell-email rw-tap-link" href="<?php echo esc_url( 'mailto:' . $guest['email'] ); ?>">
-								<?php echo esc_html( $guest['email'] ); ?>
-							</a>
-						<?php else : ?>
-							<span class="rw-text-dim">&ndash;</span>
+					<td class="column-name" data-label="<?php echo esc_attr__( 'Guest', 'restwell-retreats' ); ?>">
+						<strong><?php echo esc_html( restwell_first_nonempty_string( $guest['name'] ?? '', '-' ) ); ?></strong><br />
+						<a class="rw-cell-email rw-tap-link" href="<?php echo esc_url( 'mailto:' . $guest['email'] ); ?>"><?php echo esc_html( (string) $guest['email'] ); ?></a>
+						<?php if ( $extras ) : ?>
+							<br /><small><?php echo esc_html( __( 'Also:', 'restwell-retreats' ) . ' ' . implode( ', ', $extras ) ); ?></small>
+						<?php endif; ?>
+						<?php if ( $enq_id > 0 ) : ?>
+							<br /><small><a href="<?php echo esc_url( admin_url( 'admin.php?page=restwell-enquiries&view=' . $enq_id ) ); ?>"><?php echo esc_html( sprintf( /* translators: %d: enquiry ID */ __( 'Enquiry #%d', 'restwell-retreats' ), $enq_id ) ); ?></a></small>
 						<?php endif; ?>
 					</td>
-					<?php
-					$enq_id = isset( $guest['enquiry_id'] ) ? absint( $guest['enquiry_id'] ) : 0;
-					?>
-					<td class="column-enquiry<?php echo $enq_id > 0 ? '' : ' rw-cell--empty'; ?>" data-label="<?php echo esc_attr__( 'Enquiry', 'restwell-retreats' ); ?>">
-						<?php
-						if ( $enq_id > 0 ) :
-							$enq_url = add_query_arg(
-								array(
-									'page' => 'restwell-enquiries',
-									'view' => $enq_id,
-								),
-								admin_url( 'admin.php' )
-							);
-							?>
-							<a href="<?php echo esc_url( $enq_url ); ?>">
-								<?php
-								echo esc_html(
-									sprintf(
-										/* translators: %d: enquiry ID */
-										__( '#%d', 'restwell-retreats' ),
-										$enq_id
-									)
-								);
-								?>
-							</a>
-						<?php else : ?>
-							<span class="rw-text-dim">&ndash;</span>
-						<?php endif; ?>
-					</td>
-					<td class="column-scheduled" data-label="<?php echo esc_attr__( 'Scheduled send', 'restwell-retreats' ); ?>">
-						<?php echo esc_html( $formatted_date ); ?>
-					</td>
+					<td class="column-scheduled" data-label="<?php echo esc_attr__( 'Stay', 'restwell-retreats' ); ?>"><?php echo esc_html( $stay ); ?></td>
 					<td class="column-status" data-label="<?php echo esc_attr__( 'Status', 'restwell-retreats' ); ?>">
-						<?php
-						echo wp_kses(
-							$status_label,
-							array(
-								'span'  => array( 'class' => array() ),
-								'br'    => array(),
-								'small' => array(),
-							)
-						);
-						?>
+						<strong><?php echo esc_html( $status['label'] ); ?></strong>
+						<?php if ( '' !== $status['note'] ) : ?>
+							<br /><span class="rw-status-pending"><?php echo esc_html( $status['note'] ); ?></span>
+						<?php endif; ?>
+					</td>
+					<td class="column-enquiry" data-label="<?php echo esc_attr__( 'Emails sent', 'restwell-retreats' ); ?>">
+						<?php if ( empty( $mails ) ) : ?>
+							<span class="rw-text-dim"><?php esc_html_e( 'None yet', 'restwell-retreats' ); ?></span>
+						<?php endif; ?>
+						<?php foreach ( $mails as $label => $when ) : ?>
+							<?php echo esc_html( $label . ': ' . $when ); ?><br />
+						<?php endforeach; ?>
+						<?php if ( ! empty( $guest['send_failed_at'] ) ) : ?>
+							<strong class="rw-status-pending"><?php esc_html_e( 'Last email did not send. Press Send again.', 'restwell-retreats' ); ?></strong>
+						<?php endif; ?>
 					</td>
 					<td class="column-actions rw-action-cell" data-label="<?php echo esc_attr__( 'Actions', 'restwell-retreats' ); ?>">
 						<div class="rw-action-cell-inner">
-						<form method="post" action="<?php echo esc_url( $admin_post ); ?>">
-							<?php wp_nonce_field( 'restwell_gg_send_now' ); ?>
-							<input type="hidden" name="action" value="restwell_gg_send_now" />
-							<input type="hidden" name="gg_guest_id" value="<?php echo esc_attr( $guest['id'] ); ?>" />
-							<button type="submit" class="button button-secondary button-small">
-								<?php echo esc_html( $send_btn_label ); ?>
-							</button>
-						</form>
-						<a
-							class="button button-link button-small rw-gg-preview-link"
-							href="
-							<?php
-							echo esc_url(
-								add_query_arg(
-									array(
-										'page' => 'restwell-guest-guide',
-										'preview_guest' => $guest['id'],
-									),
-									admin_url( 'admin.php' )
-								) . '#rw-gg-email-preview'
-							);
-							?>
-									"
-						>
-							<?php esc_html_e( 'View email', 'restwell-retreats' ); ?>
-						</a>
-						<form method="post" action="<?php echo esc_url( $admin_post ); ?>"
-							  onsubmit="return confirm('<?php echo esc_js( __( 'Remove this guest?', 'restwell-retreats' ) ); ?>')">
-							<?php wp_nonce_field( 'restwell_gg_delete_guest' ); ?>
-							<input type="hidden" name="action" value="restwell_gg_delete_guest" />
-							<input type="hidden" name="gg_guest_id" value="<?php echo esc_attr( $guest['id'] ); ?>" />
-							<button type="submit" class="button button-link-delete button-small">
-								<?php esc_html_e( 'Delete', 'restwell-retreats' ); ?>
-							</button>
-						</form>
+						<?php
+						if ( 'deposit' === $stage && ! empty( $guest['arrive_on'] ) ) {
+							restwell_stay_admin_row_button( $admin_post, 'restwell_stay_paid', $id, __( 'Balance paid', 'restwell-retreats' ), array( 'gg_paid' => 1 ), 'button button-primary button-small', __( 'Open the key safe code, WiFi and Welcome Guide for this guest, and email them?', 'restwell-retreats' ) );
+						} elseif ( 'paid' === $stage ) {
+							restwell_stay_admin_row_button( $admin_post, 'restwell_stay_paid', $id, __( 'Undo balance paid', 'restwell-retreats' ), array(), 'button button-link button-small', __( 'Hide the key safe code, WiFi and Welcome Guide from this guest again?', 'restwell-retreats' ) );
+						}
+						if ( 'none' !== $stage ) {
+							restwell_stay_admin_row_button( $admin_post, 'restwell_stay_send', $id, __( 'Send again', 'restwell-retreats' ) );
+							restwell_stay_admin_row_button( $admin_post, 'restwell_stay_access', $id, __( 'Stop access', 'restwell-retreats' ), array(), 'button button-secondary button-small', __( 'Stop this guest opening Your stay? You can allow it again.', 'restwell-retreats' ) );
+						} elseif ( ! empty( $guest['access_off_at'] ) ) {
+							restwell_stay_admin_row_button( $admin_post, 'restwell_stay_access', $id, __( 'Allow again', 'restwell-retreats' ), array( 'gg_on' => 1 ) );
+						}
+						?>
+						<a class="button button-link button-small" href="<?php echo esc_url( admin_url( 'admin.php?page=restwell-guest-guide&edit_guest=' . $id . '#rw-stay-form' ) ); ?>"><?php esc_html_e( 'Edit', 'restwell-retreats' ); ?></a>
+						<?php restwell_stay_admin_row_button( $admin_post, 'restwell_gg_delete_guest', $id, __( 'Delete', 'restwell-retreats' ), array(), 'button button-link-delete button-small', __( 'Remove this guest?', 'restwell-retreats' ) ); ?>
 						</div>
 					</td>
 				</tr>

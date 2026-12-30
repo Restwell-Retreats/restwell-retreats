@@ -10,7 +10,7 @@ function restwell_guest_guide_register_meta_box( $post ) {
 
 	add_meta_box(
 		'restwell_guest_guide_fields',
-		__( 'Guest Arrival Guide Content', 'restwell-retreats' ),
+		__( 'Your stay: arrival details', 'restwell-retreats' ),
 		'restwell_guest_guide_meta_box_callback',
 		'page',
 		'normal',
@@ -19,110 +19,42 @@ function restwell_guest_guide_register_meta_box( $post ) {
 }
 add_action( 'add_meta_boxes_page', 'restwell_guest_guide_register_meta_box' );
 
+/**
+ * The boxes on the Your stay page in wp-admin. Older fields (house rules, local area, emergency numbers and so on)
+ * are no longer shown to guests, so they have no box; their saved values are left alone.
+ */
 function restwell_guest_guide_field_definitions() {
 	return array(
-		__( 'Welcome', 'restwell-retreats' ) => array(
-			'gg_welcome_message' => array(
-				'label' => __( 'Welcome message', 'restwell-retreats' ),
-				'type'  => 'textarea',
-			),
-		),
-		__( 'Arrival', 'restwell-retreats' ) => array(
-			'gg_address'       => array(
-				'label' => __( 'Property address', 'restwell-retreats' ),
-				'type'  => 'text',
-			),
-			'gg_checkin_time'  => array(
-				'label' => __( 'Check-in time (e.g. from 15:00)', 'restwell-retreats' ),
-				'type'  => 'text',
-			),
-			'gg_checkout_time' => array(
-				'label' => __( 'Check-out time (e.g. by 11:00)', 'restwell-retreats' ),
-				'type'  => 'text',
-			),
-		),
-		__( 'Access', 'restwell-retreats' ) => array(
+		__( 'Getting in (shown once the balance is paid)', 'restwell-retreats' ) => array(
 			'gg_keysafe_code'      => array(
 				'label' => __( 'Key safe code', 'restwell-retreats' ),
 				'type'  => 'text',
 			),
 			'gg_door_instructions' => array(
-				'label' => __( 'Door / entry instructions', 'restwell-retreats' ),
+				'label' => __( 'Where the key safe is, and how to get in', 'restwell-retreats' ),
 				'type'  => 'textarea',
 			),
-		),
-		__( 'Connectivity', 'restwell-retreats' ) => array(
-			'gg_wifi_name'     => array(
-				'label' => __( 'WiFi network name (SSID)', 'restwell-retreats' ),
+			'gg_wifi_name'         => array(
+				'label' => __( 'WiFi network name', 'restwell-retreats' ),
 				'type'  => 'text',
 			),
-			'gg_wifi_password' => array(
+			'gg_wifi_password'     => array(
 				'label' => __( 'WiFi password', 'restwell-retreats' ),
 				'type'  => 'text',
 			),
 		),
-		__( 'Getting around', 'restwell-retreats' ) => array(
-			'gg_parking_info' => array(
-				'label' => __( 'Parking information', 'restwell-retreats' ),
+		__( 'Finding the house (shown once the deposit is paid)', 'restwell-retreats' ) => array(
+			'gg_address'      => array(
+				'label' => __( 'Address, with the house number', 'restwell-retreats' ),
 				'type'  => 'textarea',
 			),
-		),
-		__( 'House rules', 'restwell-retreats' ) => array(
-			'gg_house_rules' => array(
-				'label' => __( 'House rules', 'restwell-retreats' ),
-				'type'  => 'textarea',
-			),
-		),
-		__( 'Departure', 'restwell-retreats' ) => array(
-			'gg_departure_notes' => array(
-				'label' => __( 'Departure / before-you-leave checklist', 'restwell-retreats' ),
-				'type'  => 'textarea',
-			),
-		),
-		__( 'Local area', 'restwell-retreats' ) => array(
-			'gg_local_info' => array(
-				'label' => __( 'Local area information', 'restwell-retreats' ),
-				'type'  => 'textarea',
-			),
-		),
-		__( 'Emergency information', 'restwell-retreats' ) => array(
-			'gg_emergency_services'  => array(
-				'label' => __( 'Emergency services', 'restwell-retreats' ),
-				'type' => 'text',
-			),
-			'gg_nhs_number'          => array(
-				'label' => __( 'NHS (non-emergency)', 'restwell-retreats' ),
-				'type' => 'text',
-			),
-			'gg_police_number'       => array(
-				'label' => __( 'Police (non-emergency)', 'restwell-retreats' ),
-				'type' => 'text',
-			),
-			'gg_nearest_ae'          => array(
-				'label' => __( 'Nearest A&E', 'restwell-retreats' ),
-				'type' => 'text',
-			),
-			'gg_nearest_ae_map_url'  => array(
-				'label' => __( 'Nearest A&E: Google Maps URL', 'restwell-retreats' ),
-				'type' => 'text',
-			),
-			'gg_maintenance_contact' => array(
-				'label' => __( 'Property maintenance', 'restwell-retreats' ),
-				'type' => 'text',
-			),
-			'gg_maintenance_oos'     => array(
-				'label' => __( 'Out-of-hours maintenance', 'restwell-retreats' ),
-				'type' => 'text',
-			),
-			'gg_gas_oos'             => array(
-				'label' => __( 'Gas emergency', 'restwell-retreats' ),
-				'type' => 'text',
-			),
-		),
-		__( 'Contact', 'restwell-retreats' ) => array(
-			'gg_host_contact' => array(
-				'label' => __( 'Host contact details (name and phone number)', 'restwell-retreats' ),
+			'gg_w3w'          => array(
+				'label' => __( 'what3words (e.g. ///word.word.word)', 'restwell-retreats' ),
 				'type'  => 'text',
+			),
+			'gg_parking_info' => array(
+				'label' => __( 'Parking', 'restwell-retreats' ),
+				'type'  => 'textarea',
 			),
 		),
 	);

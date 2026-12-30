@@ -236,7 +236,12 @@ function restwell_ensure_guest_guide_page() {
 		return;
 	}
 
-	$page = get_page_by_path( 'guest-guide', OBJECT, 'page' );
+	// The page is "Your stay" at /your-stay/. A site not yet renamed (migration v138) still has it at /guest-guide/.
+	$find = static function () {
+		$found = get_page_by_path( 'your-stay', OBJECT, 'page' );
+		return $found ? $found : get_page_by_path( 'guest-guide', OBJECT, 'page' );
+	};
+	$page    = $find();
 	$created = false;
 
 	if ( ! $page || (int) $page->ID < 1 ) {
@@ -244,13 +249,13 @@ function restwell_ensure_guest_guide_page() {
 		if ( ! restwell_take_page_creation_lock() ) {
 			return;
 		}
-		$page = get_page_by_path( 'guest-guide', OBJECT, 'page' );
+		$page = $find();
 	}
 	if ( ! $page || (int) $page->ID < 1 ) {
 		$page_id = (int) wp_insert_post(
 			array(
-				'post_title'   => __( 'Guest Guide', 'restwell-retreats' ),
-				'post_name'    => 'guest-guide',
+				'post_title'   => __( 'Your stay', 'restwell-retreats' ),
+				'post_name'    => 'your-stay',
 				'post_status'  => 'publish',
 				'post_type'    => 'page',
 				'post_content' => '',

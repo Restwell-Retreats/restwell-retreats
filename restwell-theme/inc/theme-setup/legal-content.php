@@ -24,12 +24,12 @@ function restwell_get_public_site_host(): string {
 
 /** Bump when the privacy policy wording that guests consent to changes. Switching the guest form on or off changes it too. */
 function restwell_privacy_policy_version(): string {
-	return max( '2026-12-09', (string) get_option( 'restwell_guest_records_changed_on', '' ) );
+	return max( '2026-12-23', (string) get_option( 'restwell_guest_records_changed_on', '' ) );
 }
 
 /** A fixed date: change it only when the Terms wording changes. */
 function restwell_terms_updated_label(): string {
-	return '23 October 2026';
+	return '23 December 2026';
 }
 
 function restwell_accessibility_statement_updated_label(): string {
@@ -59,7 +59,7 @@ function restwell_get_privacy_policy_content(): string {
 <p>Where needed, we also rely on our legitimate interest in running the holiday let (Article 6(1)(f)).</p>
 <p>If you ask a question on the FAQ page, we collect your name, email, phone number and question. This uses the same consent tick, and we use it only to reply.</p>
 <p>If you sign up for our news, we keep your name, email and phone number to send it. That box stays unticked unless you tick it. The legal basis is your consent (UK GDPR and PECR), and you can unsubscribe from any marketing email.</p>
-<p>Once a stay is confirmed, we keep booking records: your name, email, dates and payments. If we send the arrival guide, we keep a record so we can email you a one-time access code. We do this to carry out the booking contract.</p>
+<p>Once a stay is confirmed, we keep booking records: your name, email, dates and payments. If we give you access to Your stay, our page for booked guests, we keep your stay dates and a record of the emails we send, so we can email you a one-time sign-in code. We do this to carry out the booking contract.</p>
 
 <h2>Care notes and health information</h2>
 <p>The care and accessibility boxes on the enquiry form are optional. What you write there can include health information, which the law calls special category data. We only store it if you tick the separate health-data box.</p>
@@ -82,14 +82,14 @@ function restwell_get_privacy_policy_content(): string {
 <p>Google, Mailchimp, Metricool, TikTok and Meta may handle data outside the UK, including the US. They only get it after you accept analytics cookies or sign up for news. Ahrefs stores its visit counts in the US, and it runs on every page because it sets no cookies. If a tool can’t protect it as well as UK law does, we won’t use that tool.</p>
 
 <h2>Cookies and analytics</h2>
-<p>Essential cookies keep the site working. They remember your cookie choice and run security checks on our forms. After the email code, they also keep a booked guest signed in to the arrival guide for a while.</p>
+<p>Essential cookies keep the site working. They remember your cookie choice and run security checks on our forms. After the email code, one also keeps a booked guest signed in to Your stay until the day they leave.</p>
 <p>Analytics and advertising measurement cookies (Google Analytics 4, Metricool, TikTok Pixel and Meta Pixel, if set up) are optional. None is set until you choose Accept analytics on the cookie banner. If you accept analytics, your browser also remembers which advert or website brought you here until you close the tab.</p>
 <p>Ahrefs Web Analytics works differently. It sets no cookies and stores nothing on your device, so it runs without asking. It records the page, the website that sent you, your browser and your screen size. Link clicks and sent forms are counted too, but never what you typed. Your IP address is used to find your town and count visitors, then thrown away. Nothing links your visits from one day to the next. Our legal basis is our legitimate interest in knowing which pages help people.</p>
 <p>You can reject them and still use the whole site, or change your mind in Cookie settings in the footer. Tracking that sets cookies stays off until you agree, even if we add a new service later.</p>
 <p>If you accept analytics, TikTok Pixel records when a page is viewed and when an enquiry form is sent. Meta Pixel records when a page is viewed. We never send either of them names, email addresses, phone numbers, addresses, care or accessibility notes, or other form fields. If you’re signed in to Facebook or Instagram in this browser, Meta may link the visit to your account.</p>
 
 <h2>How long we keep it</h2>
-<p>We keep enquiry, FAQ, guest guide and booking records for up to three years. That lets us answer follow-up questions and meet our insurance and accounting needs. We don’t delete whole records automatically when that time is up.</p>
+<p>We keep enquiry, FAQ, Your stay and booking records for up to three years. That lets us answer follow-up questions and meet our insurance and accounting needs. We don’t delete whole records automatically when that time is up.</p>
 <p>Care and accessibility notes are blanked sooner. That’s after 12 months if the enquiry doesn’t become a booking, or 90 days after the stay if it does.</p>
 <p>If you want your records corrected or removed sooner, email us. We handle these requests ourselves, as there’s no delete button on the site.</p>
 
@@ -135,26 +135,29 @@ function restwell_get_terms_conditions_content(): string {
 <p>' . $payment_para . '</p>
 
 <h2>If you cancel</h2>
-<p>If you need to cancel, please tell us as soon as you can. Your refund depends on how long before arrival you cancel:</p>
+<p>If you need to cancel, please email us as soon as you can. The notice period runs from the day we get your email to the day you were due to arrive. Your refund depends on how long that is:</p>
 <ul>
-<li><strong>More than 30 days before arrival:</strong> a full refund of everything you’ve paid.</li>
-<li><strong>14 to 30 days before arrival:</strong> a refund of 50% of the total booking cost.</li>
-<li><strong>Less than 14 days before arrival:</strong> no refund.</li>
+<li><strong>60 days or more before arrival:</strong> a full refund of everything you’ve paid.</li>
+<li><strong>14 to 59 days before arrival:</strong> we keep your 50% deposit and refund any balance you’ve paid.</li>
+<li><strong>Less than 14 days before arrival:</strong> normally no refund.</li>
 </ul>
+<p>We normally pay refunds within 10 working days of confirming your cancellation.</p>
 <p>We strongly advise everyone in your group to take out travel and cancellation insurance.</p>
 
 <h2>Illness, injury and care emergencies</h2>
-<p>We know plans can change suddenly when someone needs care or access support. If you cancel because of serious illness, injury or a care emergency, we may offer a partial refund. Or we may offer a free date change, if other dates are free.</p>
-<p>We may ask for reasonable evidence, such as a letter from a doctor. We look at each case on its own merits.</p>
+<p>We know plans can change suddenly when someone needs care or access support. If you cancel because of serious illness, injury or a care emergency, we may offer a full or partial refund. Or we may offer a free date change, if other dates are free, or another arrangement we agree with you.</p>
+<p>We may ask for reasonable evidence, such as a letter from a doctor. We look at each case on its own merits, so these arrangements aren’t guaranteed.</p>
 
 <h2>Changing your dates</h2>
-<p>Up to 14 days before arrival, you can ask to change your dates at no extra charge. This depends on the new dates being free. Changes asked for within 14 days of arrival may carry an admin fee.</p>
+<p>You can ask to change your dates once at no extra charge. You need to ask at least 14 days before your original arrival date. This depends on the new dates being free, and we’ll confirm the change in writing.</p>
+<p>If the new dates cost more, you pay the difference. If they cost less, we’ll tell you whether we’ll refund the difference or hold it as credit for a future stay.</p>
+<p>A change asked for within 14 days of arrival may carry an extra charge, or be treated as a cancellation. If you cancel after changing your dates, your refund is worked out from your original arrival date.</p>
 
 <h2>Leaving early or not arriving</h2>
-<p>We don’t give a refund if you leave early, or if you don’t arrive and haven’t told us beforehand.</p>
+<p>We don’t normally give a refund if you leave early, or if you don’t arrive and haven’t told us beforehand.</p>
 
 <h2>If we cancel</h2>
-<p>If we have to cancel your booking, you’ll get a full refund of everything you’ve paid. Or, if you prefer, you can rebook for other dates.</p>
+<p>If we have to cancel your booking, we’ll tell you as soon as we can. You’ll get a full refund of everything you’ve paid. Or, if you prefer and other dates are free, you can move your booking.</p>
 
 <h2>Check-in and check-out</h2>
 <p>Check-in is from ' . $check_in . ', and check-out is by ' . $check_out . '. If a different time would help because of your access needs, tell us when you book. We’ll fit in with you where we can.</p>

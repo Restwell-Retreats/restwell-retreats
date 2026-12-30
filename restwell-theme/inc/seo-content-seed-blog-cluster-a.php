@@ -334,9 +334,9 @@ function restwell_get_blog_post_travel_insurance_disability_uk_html() {
 <p>For help paying for the stay itself, see our guide to <a href=\"{$funding}\">grants that can go towards a stay</a>.</p>
 
 <h2>Why does cover for cancelling matter?</h2>
-<p>Most holiday homes keep some or all of your money if you cancel late. At Restwell, you get all your money back if you cancel more than 30 days before you arrive.</p>
-<p>If you cancel 14 to 30 days before, you get half back, and under 14 days, there's no refund.</p>
-<p>After a serious illness or a care emergency, we may offer some money back or a free date change. We look at each case on its own, though, so insurance is what protects you.</p>
+<p>Most holiday homes keep some or all of your money if you cancel late. At Restwell, you get all your money back if you cancel 60 days or more before you arrive.</p>
+<p>If you cancel 14 to 59 days before, we keep your 50% deposit and refund any balance you've paid. Under 14 days, there's normally no refund.</p>
+<p>After a serious illness or a care emergency, we may offer some or all of your money back, or a free date change. We look at each case on its own, though, so insurance is what protects you.</p>
 
 <h2>What do you need to tell the insurer?</h2>
 <p>Tell them about every health condition and disability they ask about, even if it seems small. Most insurers mean anything you've seen a doctor about, or had treatment for, in the last two years. Some ask further back about serious illness.</p>
@@ -383,7 +383,7 @@ function restwell_get_blog_post_travel_insurance_disability_uk_html() {
 <p>Try the MoneyHelper travel insurance directory, or ask a broker. A policy for one trip, rather than a whole year, can be easier to get.</p>
 
 <h2>Booking Restwell with insurance in place</h2>
-<p>Restwell is a private, adapted bungalow in Whitstable. Up to 14 days before you arrive, you can ask to move your dates for free.</p>
+<p>Restwell is a private, adapted bungalow in Whitstable. Up to 14 days before you arrive, you can ask to move your dates once for free.</p>
 <p>The new dates just need to be open. Our <a href=\"{$terms}\">booking and cancelling terms</a> have the full details.</p>
 
 <h2>Closing</h2>

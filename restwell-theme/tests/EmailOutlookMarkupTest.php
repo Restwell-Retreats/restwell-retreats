@@ -231,7 +231,7 @@ class EmailOutlookMarkupTest extends PHPUnit\Framework\TestCase {
 		$this->assert_outlook_safe( $mail['body'] );
 		$this->assertStringContainsString( 'Welcome to', $mail['body'] );
 		$this->assertStringContainsString( 'width="220"', $mail['body'] );
-		$this->assertStringContainsString( 'How to open your guide', $mail['body'] );
+		$this->assertStringContainsString( 'How to open Your stay', $mail['body'] );
 		$this->assertStringContainsString( 'bgcolor="#F5EDE0"', $mail['body'] );
 	}
 

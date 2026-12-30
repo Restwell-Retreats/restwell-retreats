@@ -140,7 +140,7 @@ function restwell_crm_privacy_export_guests( string $email_address, int $page = 
 	$table = $wpdb->prefix . RESTWELL_GUESTS_TABLE;
 	$rows  = $wpdb->get_results(
 		$wpdb->prepare(
-			'SELECT id, created_at, name, email
+			'SELECT id, created_at, name, email, arrive_on, leave_on, extra_emails, balance_paid_at, sent_at, paid_email_at, reminder_at
 			 FROM %i WHERE anonymised_at IS NULL AND LOWER(email) = %s',
 			$table,
 			$email
