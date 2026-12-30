@@ -238,6 +238,7 @@ function restwell_gg_handle_save_cc() {
 add_action( 'admin_post_restwell_gg_save_cc', 'restwell_gg_handle_save_cc' );
 
 add_action( 'restwell_gg_dispatch_scheduled', 'restwell_stay_send_due_reminders' );
+add_action( 'restwell_gg_dispatch_scheduled', 'restwell_stay_send_unpaid_alerts' );
 
 function restwell_stay_admin_back( string $status ): void {
 	wp_safe_redirect(

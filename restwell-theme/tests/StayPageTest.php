@@ -90,4 +90,18 @@ final class StayPageTest extends TestCase {
 		$this->assertSame( 'welcome', restwell_stay_first_doc( $docs ) );
 		$this->assertSame( '', restwell_stay_first_doc( array() ) );
 	}
+
+	public function test_a_paid_guest_more_than_a_week_out_sees_when_the_code_will_appear_not_the_code() {
+		$rows = restwell_stay_arrival_rows( $this->fields(), $this->row(), 'paid', '2027-07-01' );
+		$html = implode( '|', array_column( $rows, 'html' ) );
+		$this->assertStringNotContainsString( $this->fields()['keysafe'], $html );
+		$this->assertContains( 'Key safe code', array_column( $rows, 'label' ) );
+		$this->assertStringContainsString( '9 July', $html );
+		$this->assertContains( 'WiFi', array_column( $rows, 'label' ) );
+	}
+
+	public function test_a_paid_guest_in_the_last_week_sees_the_code() {
+		$html = implode( '|', array_column( restwell_stay_arrival_rows( $this->fields(), $this->row(), 'paid', '2027-07-09' ), 'html' ) );
+		$this->assertStringContainsString( $this->fields()['keysafe'], $html );
+	}
 }

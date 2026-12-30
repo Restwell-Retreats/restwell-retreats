@@ -118,7 +118,8 @@ function restwell_email_stay_invite( array $row, string $url, array $cc = array(
 }
 
 /** Sent when staff mark the balance as paid. */
-function restwell_email_stay_paid( array $row, string $url, string $address, array $cc = array() ): array {
+function restwell_email_stay_paid( array $row, string $url, string $address, array $cc = array(), string $today = '' ): array {
+	$waits   = '' !== $today && ! restwell_stay_code_open( $row, $today );
 	$arrive  = restwell_stay_date_label( (string) ( $row['arrive_on'] ?? '' ) );
 	/* translators: 1: check-in time, 2: arrival day */
 	$checkin = '' === $arrive ? '' : sprintf( __( 'Check-in is from %1$s on %2$s.', 'restwell-retreats' ), restwell_stay_time_label( 'check_in' ), $arrive );
@@ -130,7 +131,10 @@ function restwell_email_stay_paid( array $row, string $url, string $address, arr
 		array_values(
 			array_filter(
 				array(
-					__( 'Thank you, we’ve received your balance. The key safe code, WiFi and Welcome Guide are now on your stay page.', 'restwell-retreats' ),
+					$waits
+						/* translators: %s: day, e.g. Friday 9 July */
+						? sprintf( __( 'Thank you, we’ve received your balance. The WiFi and Welcome Guide are now on your stay page. The key safe code will be there from %s.', 'restwell-retreats' ), restwell_stay_date_label( restwell_stay_code_opens_on( $row ) ) )
+						: __( 'Thank you, we’ve received your balance. The key safe code, WiFi and Welcome Guide are now on your stay page.', 'restwell-retreats' ),
 					trim( $checkin . ' ' . $where ),
 					__( 'Please open the page before you set off.', 'restwell-retreats' ),
 				)
@@ -175,5 +179,26 @@ function restwell_theme_email_guest_guide_invite( string $email, string $name, s
 		),
 		$guide_url,
 		$cc_list
+	);
+}
+
+/** Plain note to staff: a stay is close and nobody has pressed Balance paid, so the guest has no key safe code. */
+function restwell_email_stay_unpaid_alert( array $row, string $admin_url ): array {
+	$name   = trim( (string) ( $row['name'] ?? '' ) );
+	$name   = '' === $name ? __( 'A guest', 'restwell-retreats' ) : $name;
+	$arrive = restwell_stay_date_label( (string) ( $row['arrive_on'] ?? '' ) );
+	return array(
+		/* translators: %s: guest name */
+		'subject' => sprintf( __( 'Balance not marked paid: %s arrives soon', 'restwell-retreats' ), $name ),
+		'body'    => implode(
+			"\n\n",
+			array(
+				/* translators: 1: guest name, 2: arrival day */
+				sprintf( __( '%1$s arrives on %2$s. Their booking is not marked Balance paid.', 'restwell-retreats' ), $name, $arrive ),
+				__( 'Until it is, they cannot see the key safe code, WiFi or Welcome Guide on Your stay.', 'restwell-retreats' ),
+				__( 'If the balance has come in, open the booking list and press Balance paid:', 'restwell-retreats' ),
+				$admin_url,
+			)
+		),
 	);
 }

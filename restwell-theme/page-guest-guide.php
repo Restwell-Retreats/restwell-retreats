@@ -141,6 +141,7 @@ if (
 		unset( $_SESSION['gg_pending_email'], $_SESSION['gg_otp_sent'], $_SESSION['gg_bind'] );
 		if ( $stay_booking ) {
 			restwell_stay_sign_in( $stay_booking, $pending_email );
+			restwell_stay_mark_signed_in( (int) $stay_booking['id'] );
 		}
 	} else {
 		$gg_error = __( 'That code is not correct, or it has expired. Please try again or request a new code.', 'restwell-retreats' );
@@ -190,7 +191,7 @@ $stay_fields = array(
 	'parking'       => (string) get_post_meta( $pid, 'gg_parking_info', true ),
 );
 // Built per stage: before the balance is paid the code and WiFi are not in the page at all.
-$stay_rows   = restwell_stay_arrival_rows( $stay_fields, $stay_row, $stay['stage'] );
+$stay_rows   = restwell_stay_arrival_rows( $stay_fields, $stay_row, $stay['stage'], restwell_stay_today() );
 $stay_docs   = $is_verified ? restwell_stay_docs_for( $stay['stage'] ) : array();
 $stay_first  = restwell_stay_first_doc( $stay_docs );
 $stay_phone  = (string) get_option( 'restwell_phone_number', '01622 809881' );

@@ -161,4 +161,48 @@ final class StayEmailTest extends TestCase {
 			$this->assertStringNotContainsString( ' - ', $text );
 		}
 	}
+
+	public function test_the_paid_email_says_when_the_code_appears_if_arrival_is_more_than_a_week_away() {
+		$row  = $this->paid( array( 'arrive_on' => '2027-07-16', 'leave_on' => '2027-07-19' ) );
+		$far  = restwell_email_stay_paid( $row, self::URL, 'x', array(), '2027-06-20' );
+		$near = restwell_email_stay_paid( $row, self::URL, 'x', array(), '2027-07-12' );
+		$this->assertStringContainsString( 'The key safe code will be there from', $far['body'] );
+		$this->assertStringContainsString( '9 July', $far['body'] );
+		$this->assertStringNotContainsString( 'The key safe code will be there from', $near['body'] );
+		$this->assertStringContainsString( 'The key safe code, WiFi and Welcome Guide are now on your stay page.', $near['body'] );
+	}
+
+	/** @dataProvider unpaid_alert_cases */
+	public function test_staff_are_told_when_a_stay_is_close_and_the_balance_is_not_marked_paid( array $with, string $today, bool $due ) {
+		$row = $with + array( 'id' => 7, 'name' => 'Sam Tester', 'email' => 'guest@example.com', 'arrive_on' => '2027-07-16', 'leave_on' => '2027-07-19', 'balance_paid_at' => null, 'access_off_at' => null, 'anonymised_at' => null );
+		$this->assertSame( $due, restwell_stay_unpaid_alert_due( $row, $today ) );
+	}
+
+	public static function unpaid_alert_cases(): array {
+		return array(
+			'four days out'      => array( array(), '2027-07-12', false ),
+			'three days out'     => array( array(), '2027-07-13', true ),
+			'arrival day'        => array( array(), '2027-07-16', true ),
+			'after arrival'      => array( array(), '2027-07-17', false ),
+			'balance marked'     => array( array( 'balance_paid_at' => '2027-07-01 10:00:00' ), '2027-07-14', false ),
+			'access stopped'     => array( array( 'access_off_at' => '2027-07-01 10:00:00' ), '2027-07-14', false ),
+			'no dates'           => array( array( 'arrive_on' => null, 'leave_on' => null ), '2027-07-14', false ),
+		);
+	}
+
+	public function test_the_staff_alert_names_the_guest_and_never_the_code() {
+		$mail = restwell_email_stay_unpaid_alert( array( 'name' => 'Sam Tester', 'arrive_on' => '2027-07-16' ), 'https://example.com/wp-admin/admin.php?page=x' );
+		$this->assertStringContainsString( 'Sam Tester', $mail['subject'] );
+		$this->assertStringContainsString( 'Balance paid', $mail['body'] );
+		$this->assertStringContainsString( 'https://example.com/wp-admin/admin.php?page=x', $mail['body'] );
+	}
+
+	public function test_the_last_sign_in_is_kept_with_the_booking() {
+		$db = (string) file_get_contents( dirname( __DIR__ ) . '/inc/crm/database.php' );
+		$this->assertStringContainsString( 'last_sign_in_at datetime DEFAULT NULL,', $db );
+		$this->assertStringContainsString( "define( 'RESTWELL_CRM_DB_VERSION', '3.14' );", (string) file_get_contents( dirname( __DIR__ ) . '/inc/crm/capabilities.php' ) );
+		$this->assertTrue( function_exists( 'restwell_stay_mark_signed_in' ) );
+		$this->assertStringContainsString( 'restwell_stay_mark_signed_in( (int) $stay_booking[\'id\'] );', (string) file_get_contents( dirname( __DIR__ ) . '/page-guest-guide.php' ) );
+		$this->assertStringContainsString( "\$guest['last_sign_in_at']", (string) file_get_contents( dirname( __DIR__ ) . '/inc/guest-guide/admin-list.php' ) );
+	}
 }

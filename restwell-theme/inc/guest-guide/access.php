@@ -29,6 +29,27 @@ function restwell_stay_stage( array $row, string $today ): string {
 	return empty( $row['balance_paid_at'] ) ? 'deposit' : 'paid';
 }
 
+/** How many days before arrival the key safe code appears. */
+const RESTWELL_STAY_CODE_DAYS = 7;
+
+/** The first day the key safe code shows (Y-m-d), or '' when the booking has no arrival date. */
+function restwell_stay_code_opens_on( array $row ): string {
+	$arrive = (string) ( $row['arrive_on'] ?? '' );
+	if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $arrive ) ) {
+		return '';
+	}
+	return gmdate( 'Y-m-d', (int) strtotime( $arrive . ' 12:00:00 UTC' ) - RESTWELL_STAY_CODE_DAYS * 86400 );
+}
+
+/**
+ * The key safe code is held back until a week before arrival, however early the balance is paid.
+ * Call it only for a booking already at the 'paid' stage. No arrival date means the staff preview.
+ */
+function restwell_stay_code_open( array $row, string $today ): bool {
+	$opens = restwell_stay_code_opens_on( $row );
+	return '' === $opens || $today >= $opens;
+}
+
 /** Lower-cased, valid, no repeats, at most three. Takes commas, semicolons, spaces or new lines. */
 function restwell_stay_clean_emails( string $raw ): array {
 	$out = array();

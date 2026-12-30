@@ -108,6 +108,7 @@ function restwell_crm_maybe_create_table() {
 		paid_email_at datetime DEFAULT NULL,
 		reminder_at datetime DEFAULT NULL,
 		send_failed_at datetime DEFAULT NULL,
+		last_sign_in_at datetime DEFAULT NULL,
 		PRIMARY KEY  (id),
 		KEY email (email),
 		KEY anonymised_at (anonymised_at)

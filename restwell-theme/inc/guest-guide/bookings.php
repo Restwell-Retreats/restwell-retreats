@@ -192,7 +192,7 @@ function restwell_stay_send( int $id, string $which ): bool {
 		if ( 'invite' === $which ) {
 			$mail = restwell_email_stay_invite( $for, $url, $copy );
 		} elseif ( 'paid' === $which ) {
-			$mail = restwell_email_stay_paid( $for, $url, $address, $copy );
+			$mail = restwell_email_stay_paid( $for, $url, $address, $copy, restwell_stay_today() );
 		} else {
 			$mail = restwell_email_stay_reminder( $for, $url, $address, $copy );
 		}
@@ -209,6 +209,52 @@ function restwell_stay_send( int $id, string $which ): bool {
 }
 
 /** Hourly: send any reminder that has come due. A failed send is tried again next hour. */
+/** True from three days before arrival up to arrival day, while the balance is not marked paid. */
+function restwell_stay_unpaid_alert_due( array $row, string $today ): bool {
+	if ( 'deposit' !== restwell_stay_stage( $row, $today ) || ! restwell_stay_valid_date( (string) ( $row['arrive_on'] ?? '' ) ) ) {
+		return false;
+	}
+	$days = restwell_stay_days_between( $today, (string) $row['arrive_on'] );
+	return $days >= 0 && $days <= 3;
+}
+
+/** Tells staff once per booking. Runs with the hourly reminder check. */
+function restwell_stay_send_unpaid_alerts(): void {
+	global $wpdb;
+	$to = function_exists( 'restwell_get_submission_notify_email' ) ? (string) restwell_get_submission_notify_email() : (string) get_option( 'admin_email' );
+	if ( ! is_email( $to ) ) {
+		return;
+	}
+	$today = restwell_stay_today();
+	$rows  = $wpdb->get_results(
+		$wpdb->prepare(
+			'SELECT * FROM %i WHERE balance_paid_at IS NULL AND access_off_at IS NULL AND arrive_on >= %s AND arrive_on <= %s',
+			$wpdb->prefix . RESTWELL_GUESTS_TABLE,
+			$today,
+			gmdate( 'Y-m-d', strtotime( $today . ' 12:00:00 UTC' ) + 3 * DAY_IN_SECONDS )
+		),
+		ARRAY_A
+	);
+	foreach ( is_array( $rows ) ? $rows : array() as $row ) {
+		$key = 'rw_stay_unpaid_alert_' . (int) $row['id'];
+		if ( ! restwell_stay_unpaid_alert_due( $row, $today ) || get_transient( $key ) ) {
+			continue;
+		}
+		$mail = restwell_email_stay_unpaid_alert( $row, admin_url( 'admin.php?page=restwell-guest-guide' ) );
+		if ( wp_mail( $to, $mail['subject'], $mail['body'] ) ) {
+			set_transient( $key, 1, 5 * DAY_IN_SECONDS );
+		}
+	}
+}
+
+/** Notes when a guest last signed in with an emailed code, for the booking list in wp-admin. */
+function restwell_stay_mark_signed_in( int $id ): void {
+	global $wpdb;
+	if ( $id > 0 ) {
+		$wpdb->update( $wpdb->prefix . RESTWELL_GUESTS_TABLE, array( 'last_sign_in_at' => current_time( 'mysql' ) ), array( 'id' => $id ) );
+	}
+}
+
 function restwell_stay_send_due_reminders(): void {
 	global $wpdb;
 	$today = restwell_stay_today();

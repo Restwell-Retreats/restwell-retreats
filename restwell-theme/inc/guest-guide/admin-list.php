@@ -27,7 +27,7 @@ function restwell_gg_admin_render_guest_list( $guests, $admin_post ) {
 	?>
 		<h2><?php esc_html_e( 'Bookings', 'restwell-retreats' ); ?></h2>
 		<p class="description rw-lead">
-			<?php esc_html_e( 'Add a guest when their deposit is in. Press Balance paid when the rest arrives: that opens the key safe code, WiFi and Welcome Guide, and emails them. Press Stop access if they cancel.', 'restwell-retreats' ); ?>
+			<?php esc_html_e( 'Add a guest when their deposit is in. Press Balance paid when the rest arrives: that opens the WiFi and Welcome Guide, and emails them. The key safe code shows from a week before they arrive. We email you if a stay is three days away and still not marked paid. Press Stop access if they cancel.', 'restwell-retreats' ); ?>
 		</p>
 
 		<?php if ( empty( $guests ) ) : ?>
@@ -72,6 +72,7 @@ function restwell_gg_admin_render_guest_list( $guests, $admin_post ) {
 						__( 'Reminder', 'restwell-retreats' ) => restwell_stay_admin_when( $guest['reminder_at'] ?? '' ),
 					)
 				);
+				$seen   = restwell_stay_admin_when( $guest['last_sign_in_at'] ?? '' );
 				$enq_id = isset( $guest['enquiry_id'] ) ? absint( $guest['enquiry_id'] ) : 0;
 				?>
 				<tr>
@@ -99,6 +100,8 @@ function restwell_gg_admin_render_guest_list( $guests, $admin_post ) {
 						<?php foreach ( $mails as $label => $when ) : ?>
 							<?php echo esc_html( $label . ': ' . $when ); ?><br />
 						<?php endforeach; ?>
+						<?php /* translators: %s: day and month */ ?>
+						<small class="rw-text-dim"><?php echo esc_html( '' === $seen ? __( 'Not signed in yet', 'restwell-retreats' ) : sprintf( __( 'Last signed in: %s', 'restwell-retreats' ), $seen ) ); ?></small><br />
 						<?php if ( ! empty( $guest['send_failed_at'] ) ) : ?>
 							<strong class="rw-status-pending"><?php esc_html_e( 'Last email did not send. Press Send again.', 'restwell-retreats' ); ?></strong>
 						<?php endif; ?>
@@ -107,7 +110,7 @@ function restwell_gg_admin_render_guest_list( $guests, $admin_post ) {
 						<div class="rw-action-cell-inner">
 						<?php
 						if ( 'deposit' === $stage && ! empty( $guest['arrive_on'] ) ) {
-							restwell_stay_admin_row_button( $admin_post, 'restwell_stay_paid', $id, __( 'Balance paid', 'restwell-retreats' ), array( 'gg_paid' => 1 ), 'button button-primary button-small', __( 'Open the key safe code, WiFi and Welcome Guide for this guest, and email them?', 'restwell-retreats' ) );
+							restwell_stay_admin_row_button( $admin_post, 'restwell_stay_paid', $id, __( 'Balance paid', 'restwell-retreats' ), array( 'gg_paid' => 1 ), 'button button-primary button-small', __( 'Open the WiFi and Welcome Guide for this guest, and email them? The key safe code shows from a week before they arrive.', 'restwell-retreats' ) );
 						} elseif ( 'paid' === $stage ) {
 							restwell_stay_admin_row_button( $admin_post, 'restwell_stay_paid', $id, __( 'Undo balance paid', 'restwell-retreats' ), array(), 'button button-link button-small', __( 'Hide the key safe code, WiFi and Welcome Guide from this guest again?', 'restwell-retreats' ) );
 						}

@@ -8,14 +8,22 @@ function restwell_is_approved_email( $email ): bool {
 	return null !== restwell_stay_booking_for_email( (string) $email );
 }
 
-/** Per-email cap on top of the per-IP one, against email-bombing one guest. Each call uses a slot, so call it only right before sending. */
-function restwell_guide_otp_email_throttled( string $email, int $max = 5, int $window = HOUR_IN_SECONDS ): bool {
-	$key   = 'rw_otp_email_' . md5( strtolower( trim( $email ) ) );
-	$count = (int) get_transient( $key );
-	if ( $count >= $max ) {
+/**
+ * Per-email caps on top of the per-IP one: five codes an hour and ten a day. They stop someone
+ * email-bombing a guest, and keep steady guessing across weeks from adding up.
+ * Each call uses a slot, so call it only right before sending.
+ */
+function restwell_guide_otp_email_throttled( string $email, int $max = 5, int $window = HOUR_IN_SECONDS, int $day_max = 10 ): bool {
+	$hash    = md5( strtolower( trim( $email ) ) );
+	$key     = 'rw_otp_email_' . $hash;
+	$day_key = 'rw_otp_emailday_' . $hash;
+	$count   = (int) get_transient( $key );
+	$today   = (int) get_transient( $day_key );
+	if ( $count >= $max || $today >= $day_max ) {
 		return true;
 	}
 	set_transient( $key, $count + 1, $window );
+	set_transient( $day_key, $today + 1, DAY_IN_SECONDS );
 	return false;
 }
 

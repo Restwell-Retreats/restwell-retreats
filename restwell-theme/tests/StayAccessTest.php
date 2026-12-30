@@ -133,4 +133,16 @@ final class StayAccessTest extends TestCase {
 		$got = restwell_stay_pick( array( $a, $b ), 'guest@example.com', '2027-01-10' );
 		$this->assertSame( 7, $got['id'] );
 	}
+
+	public function test_the_key_safe_code_opens_seven_days_before_arrival() {
+		$row = array( 'arrive_on' => '2027-07-16', 'leave_on' => '2027-07-19' );
+		$this->assertFalse( restwell_stay_code_open( $row, '2027-07-08' ) );
+		$this->assertTrue( restwell_stay_code_open( $row, '2027-07-09' ) );
+		$this->assertTrue( restwell_stay_code_open( $row, '2027-07-17' ) );
+		$this->assertSame( '2027-07-09', restwell_stay_code_opens_on( $row ) );
+	}
+
+	public function test_a_staff_preview_with_no_booking_still_shows_the_code() {
+		$this->assertTrue( restwell_stay_code_open( array(), '2027-07-01' ) );
+	}
 }

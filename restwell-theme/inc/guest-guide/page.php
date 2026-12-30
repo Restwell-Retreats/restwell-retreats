@@ -46,7 +46,7 @@ function restwell_stay_hero_line( array $row ): string {
  * The "Getting here" facts as array( 'label' => string, 'html' => string ), safe to print.
  * $fields: keysafe, keysafe_where, wifi_name, wifi_pass, address, w3w, parking (as typed in wp-admin).
  */
-function restwell_stay_arrival_rows( array $fields, array $row, string $stage ): array {
+function restwell_stay_arrival_rows( array $fields, array $row, string $stage, string $today = '' ): array {
 	if ( 'deposit' !== $stage && 'paid' !== $stage ) {
 		return array();
 	}
@@ -55,7 +55,13 @@ function restwell_stay_arrival_rows( array $fields, array $row, string $stage ):
 	};
 	$rows = array();
 	if ( 'paid' === $stage ) {
-		if ( '' !== $get( 'keysafe' ) ) {
+		if ( '' !== $get( 'keysafe' ) && '' !== $today && ! restwell_stay_code_open( $row, $today ) ) {
+			$rows[] = array(
+				'label' => __( 'Key safe code', 'restwell-retreats' ),
+				/* translators: %s: day, e.g. Friday 9 July */
+				'html'  => esc_html( sprintf( __( 'Your code will be here from %s, a week before you arrive.', 'restwell-retreats' ), restwell_stay_date_label( restwell_stay_code_opens_on( $row ) ) ) ),
+			);
+		} elseif ( '' !== $get( 'keysafe' ) ) {
 			$html   = '<span class="stay-code">' . esc_html( $get( 'keysafe' ) ) . '</span>';
 			$html  .= '' === $get( 'keysafe_where' ) ? '' : '<br>' . nl2br( esc_html( $get( 'keysafe_where' ) ) );
 			$rows[] = array(
