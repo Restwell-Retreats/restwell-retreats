@@ -70,4 +70,19 @@ final class StayReaderTest extends TestCase {
 	public function test_windows_line_endings_do_not_break_paragraphs() {
 		$this->assertStringContainsString( '<p>One</p><p>Two</p>', restwell_stay_text_html( "One\r\n\r\nTwo" ) );
 	}
+
+	public function test_only_the_featured_document_is_a_page_turning_book() {
+		$this->assertTrue( restwell_stay_is_book( array( 'featured' => true ) ) );
+		$this->assertFalse( restwell_stay_is_book( array( 'featured' => false ) ) );
+		$this->assertFalse( restwell_stay_is_book( array() ) );
+	}
+
+	public function test_the_reader_is_told_to_show_other_documents_as_single_sheets() {
+		$src = (string) file_get_contents( dirname( __DIR__ ) . '/inc/guest-guide/reader.php' );
+		$this->assertStringContainsString( "'sheets' => ! restwell_stay_is_book( \$doc ),", $src );
+		$js = (string) file_get_contents( dirname( __DIR__ ) . '/assets/js/stay-reader.js' );
+		$this->assertStringContainsString( 'const sheets = !!cfg.sheets;', $js );
+		// A single sheet never opens as a two-page spread.
+		$this->assertStringContainsString( 'two = !sheets &&', $js );
+	}
 }

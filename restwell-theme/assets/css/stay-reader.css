@@ -33,6 +33,10 @@
 .book.two .leaf>.strip>.strip__f::after,.book.two .leaf>.strip>.strip__b::after{content:"";position:absolute;top:0;bottom:0;width:72%}
 .book.two .leaf>.strip>.strip__f::after{left:0;background:linear-gradient(to left,transparent,rgba(18,49,60,.13))}
 .book.two .leaf>.strip>.strip__b::after{right:0;background:linear-gradient(to right,transparent,rgba(18,49,60,.13))}
+.under,.sheet{position:absolute;inset:0;background:#fff center/100% 100% no-repeat;pointer-events:none;box-shadow:0 0 0 1px rgba(18,49,60,.08),0 2px 8px rgba(18,49,60,.12)}
+.sheet{will-change:transform}.under[hidden]{display:none}#stage.zoomed .under{display:none}
+.book.sheets .pg--r{box-shadow:0 0 0 1px rgba(18,49,60,.08),0 2px 8px rgba(18,49,60,.12)}
+.book.sheets .bed,.is-embed .book.sheets .bed{z-index:-5;box-shadow:0 16px 30px rgba(18,49,60,.14)}
 .is-text .r-bar,.is-text #stage{display:none}
 .r-bar{display:flex;justify-content:center;align-items:center;gap:var(--space-3);padding:var(--space-2) var(--space-4) max(var(--space-3),env(safe-area-inset-bottom));background:var(--white);border-top:1px solid var(--card-line)}
 .r-bar[hidden]{display:none}

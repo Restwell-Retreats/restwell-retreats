@@ -1,5 +1,5 @@
 /**
- * Your stay: the page-turning book.
+ * Your stay: the page-turning book, and single sheets for the shorter documents.
  *
  * Pages are pictures made when the document was uploaded. This script lays them out as a book,
  * turns them (drag, swipe, buttons, arrow keys), zooms, and keeps each page's links and words
@@ -8,6 +8,7 @@
 const cfg = JSON.parse(document.getElementById('stay-data').textContent);
 const $ = (id) => document.getElementById(id);
 const embed = !!cfg.embed;
+const sheets = !!cfg.sheets;
 const total = cfg.pages.length;
 const note = $('note');
 const fileUrl = (pattern, n) => pattern.replace(/%7Bn%7D|\{n\}/i, n);
@@ -39,12 +40,12 @@ async function fill(el, n) {
 let two = false, zoom = 1, cur = 0, spreads = [], busy = false, zooming = false, pw = 0;
 const ZOOMS = [1, 1.5, 2, 3, 4], zoomed = () => zoom > 1.001;
 function build(keep) {
-  two = stage.clientWidth > (embed ? 520 : 760) && stage.clientWidth > stage.clientHeight * 1.05;
+  two = !sheets && stage.clientWidth > (embed ? 520 : 760) && stage.clientWidth > stage.clientHeight * 1.05;
   spreads = [];
   if (two) { spreads.push([null, 1]); for (let n = 2; n <= total; n += 2) spreads.push([n, n + 1 <= total ? n + 1 : null]); }
   else for (let n = 1; n <= total; n++) spreads.push([null, n]);
   cur = Math.max(0, spreads.findIndex(s => s.includes(keep)));
-  book.classList.toggle('two', two); size();
+  book.classList.toggle('two', two); book.classList.toggle('sheets', sheets); size();
 }
 const loneSide = () => { if (!two || !spreads.length) return ''; const s = spreads[cur]; return !s[0] ? 'r' : !s[1] ? 'l' : ''; };
 // The part of the book that holds pages right now, so zoom and layout changes can keep it steady.
@@ -71,13 +72,13 @@ function status() {
   const s = spreads[cur].filter(Boolean);
   $('count').textContent = (s.length > 1 ? `Pages ${s[0]} and ${s[1]}` : `Page ${s[0]}`) + ` of ${total}` + (zoomed() ? `, ${Math.round(zoom * 100)}%` : '');
   const last = cur === spreads.length - 1 && spreads.length > 1, nx = $('next');
-  $('prev').disabled = cur === 0; nx.disabled = spreads.length < 2; nx.textContent = last ? 'Front' : 'Next';
-  last ? nx.setAttribute('aria-label', 'Close the book and go back to the front cover') : nx.removeAttribute('aria-label');
+  $('prev').disabled = cur === 0; nx.disabled = spreads.length < 2; nx.textContent = last ? (sheets ? 'First page' : 'Front') : 'Next';
+  last ? nx.setAttribute('aria-label', sheets ? 'Go back to the first page' : 'Close the book and go back to the front cover') : nx.removeAttribute('aria-label');
   $('zout').disabled = !zoomed(); $('zin').disabled = zoom >= ZOOMS.at(-1) - .001;
 }
 async function show() {
   const s = spreads[cur]; setShift(shiftOf(cur)); setBed(...ext(cur)); status();
-  await Promise.all([fill(L, s[0]), fill(R, s[1])]);
+  await Promise.all([fill(L, s[0]), fill(R, s[1])]); restPile(s[1]);
   for (const t of [spreads[cur + 1], spreads[cur - 1]]) if (t) t.filter(Boolean).forEach(data);
   sharpen();
 }
@@ -121,9 +122,47 @@ function makeLeaf(frontUrl, backUrl) {
   return { leaf, strips };
 }
 
+// Single sheets sit in a loose pile: the page you are reading on top, the next pages showing beneath it.
+// Next lifts the top sheet, carries it clear of the pile and tucks it in at the back, and the pile moves up one.
+const pgAt = i => ((i - 1) % total + total) % total + 1;
+const SLOT = [[0, 0, 0], [1.5, 1.1, 1.7], [-1.3, 2, -1.5]], depth = Math.min(total - 1, 2);
+const tf = ([x, y, d], sc = 1) => `translate(${x}%,${y}%) rotate(${d}deg) scale(${sc})`;
+const mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+const U = sheets ? [0, 1, 2].map(k => { const el = document.createElement('div'); el.className = 'under'; el.style.zIndex = -1 - k; el.setAttribute('aria-hidden', 'true'); book.append(el); return el; }) : [];
+function setUnder(el, n, slot, op = 1) {
+  el.hidden = !n; if (!n) return; el.style.transform = tf(slot); el.style.opacity = op;
+  if (el._n !== n) { el._n = n; data(n).then(d => { if (el._n === n) el.style.backgroundImage = `url("${d.url}")`; }); }
+}
+// The pile at rest, with page `top` on top.
+function restPile(top) {
+  if (!sheets) return; R.style.transform = '';
+  setUnder(U[0], depth >= 1 ? pgAt(top + 1) : 0, SLOT[1]); setUnder(U[1], depth >= 2 ? pgAt(top + 2) : 0, SLOT[2]); setUnder(U[2], total >= 4 ? pgAt(top + 3) : 0, SLOT[2], 0);
+}
+// Part-way through a shuffle. off 0 is page `base` on top, off 1 is the page after it on top.
+function pose(leaf, base, off) {
+  const out = Math.sin(off * Math.PI), t = off < .5 ? 0 : (off - .5) * 2, e = t * t * (3 - 2 * t), end = SLOT[depth];
+  leaf.style.zIndex = off < .5 ? 5 : -4;
+  leaf.style.transform = tf([-out * 106 + e * end[0], -out * 4 + e * end[1], -out * 9 + e * end[2]], 1 + out * .035);
+  leaf.style.boxShadow = `0 0 0 1px rgba(18,49,60,.08),0 ${2 + out * 16}px ${8 + out * 30}px rgba(18,49,60,${.12 + out * .14})`;
+  R.style.transform = tf(mix(SLOT[1], SLOT[0], off)); U[0].hidden = true;
+  setUnder(U[1], depth >= 2 ? pgAt(base + 2) : 0, mix(SLOT[2], SLOT[1], off)); setUnder(U[2], total >= 4 ? pgAt(base + 3) : 0, SLOT[2], off);
+}
+async function beginSheet(dir, to) {
+  busy = true; const base = spreads[dir > 0 ? cur : to][1], after = pgAt(base + 1), start = dir > 0 ? 0 : -180;
+  const [d] = await Promise.all([data(base), data(after), data(pgAt(base + 2)), data(pgAt(base + 3))]);
+  const leaf = document.createElement('div'); leaf.className = 'sheet'; leaf.setAttribute('aria-hidden', 'true'); leaf.style.backgroundImage = `url("${d.url}")`;
+  const c = { a:start, set(ang) { c.a = ang; const p = Math.abs(ang - start) / 180; pose(leaf, base, dir > 0 ? p : 1 - p); },
+    async end(commit) { const goal = commit ? (dir > 0 ? -180 : 0) : start; await run(c.a, goal, 900 * Math.abs(goal - c.a) / 180 + 80, c.set); if (commit) cur = to; await show(); leaf.remove(); busy = false; } };
+  c.set(start); book.append(leaf); await fill(R, after);
+  return c;
+}
+
 // Start a page turn. The caller moves the leaf with set() and finishes with end().
 async function begin(dir, to = cur + dir) {
-  if (busy || to < 0 || to >= spreads.length || to === cur) return null; busy = true;
+  if (sheets && dir > 0 && to === spreads.length) to = 0;
+  if (busy || to < 0 || to >= spreads.length || to === cur) return null;
+  if (sheets) return beginSheet(dir, to);
+  busy = true;
   if (book.classList.contains('lone')) relayout();
   const a = spreads[cur], b = spreads[to], front = dir > 0 ? a[1] : b[1], back = dir > 0 ? b[0] : a[0];
   const got = {}; await Promise.all([front, back, b[0], b[1]].filter(Boolean).map(async n => { got[n] = (await data(n)).url; }));
@@ -146,7 +185,7 @@ const flip = async dir => { const c = await begin(dir); if (c) await c.end(true)
 
 // On the last page, Next becomes Front and closes the book back to its cover.
 const toFront = async () => { const c = await begin(-1, 0); if (c) await c.end(true); };
-$('prev').onclick = () => flip(-1); $('next').onclick = () => cur === spreads.length - 1 ? toFront() : flip(1);
+$('prev').onclick = () => flip(-1); $('next').onclick = () => cur === spreads.length - 1 && !sheets ? toFront() : flip(1);
 addEventListener('keydown', e => { if (e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === 'ArrowRight') flip(1); if (e.key === 'ArrowLeft') flip(-1); });
 // Zoom keeps the spot under the pointer (or the middle of the screen) where it is.
 function applyZoom(z, cx, cy) {

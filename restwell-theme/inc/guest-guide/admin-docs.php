@@ -320,7 +320,7 @@ function restwell_stay_admin_render_docs( string $admin_post ): void {
 							<tr>
 								<th scope="row"><?php esc_html_e( 'Position', 'restwell-retreats' ); ?></th>
 								<td>
-									<label><input type="checkbox" name="doc_featured" value="1"<?php checked( ! empty( $doc['featured'] ) ); ?> /> <?php esc_html_e( 'Show first, with a large cover', 'restwell-retreats' ); ?></label><br />
+									<label><input type="checkbox" name="doc_featured" value="1"<?php checked( ! empty( $doc['featured'] ) ); ?> /> <?php esc_html_e( 'Show first, as a page-turning book. Other documents show as single sheets.', 'restwell-retreats' ); ?></label><br />
 									<label><input type="radio" name="doc_move" value="" checked /> <?php esc_html_e( 'Keep its place', 'restwell-retreats' ); ?></label>
 									<?php if ( $i > 0 ) : ?>
 										<label><input type="radio" name="doc_move" value="up" /> <?php esc_html_e( 'Move up', 'restwell-retreats' ); ?></label>

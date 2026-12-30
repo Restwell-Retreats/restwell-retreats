@@ -30,6 +30,11 @@ function restwell_stay_doc( string $id ): ?array {
 }
 
 /** 'deposit' documents open to any current guest; 'paid' ones only once the balance is in. */
+/** The document picked to show first (the Welcome Guide) turns like a book. The rest are single sheets. */
+function restwell_stay_is_book( array $doc ): bool {
+	return ! empty( $doc['featured'] );
+}
+
 function restwell_stay_can_open( array $doc, string $stage ): bool {
 	if ( 'paid' === $stage ) {
 		return true;

@@ -110,6 +110,7 @@ function restwell_stay_reader_data( array $doc, bool $embed, int $start ): array
 		'page'  => restwell_stay_file_url( (string) $doc['id'], 'p-{n}.jpg' ),
 		'big'   => restwell_stay_file_url( (string) $doc['id'], 'h-{n}.jpg' ),
 		'embed' => $embed,
+		'sheets' => ! restwell_stay_is_book( $doc ),
 		'start' => max( 1, min( count( $pages ), $start ) ),
 	);
 }
@@ -166,7 +167,7 @@ function restwell_stay_render_reader( array $doc, bool $text, bool $embed, int $
 	<a href="<?php echo esc_url( $back ); ?>"><?php esc_html_e( 'Back to Your stay', 'restwell-retreats' ); ?></a>
 	<h1><?php echo esc_html( $doc['title'] ); ?></h1>
 	<nav class="r-links" aria-label="<?php esc_attr_e( 'Other ways to read this', 'restwell-retreats' ); ?>">
-		<a href="<?php echo esc_url( $switch ); ?>"><?php echo esc_html( $text ? __( 'Read as a book', 'restwell-retreats' ) : __( 'Read as text', 'restwell-retreats' ) ); ?></a>
+		<a href="<?php echo esc_url( $switch ); ?>"><?php echo esc_html( $text ? ( restwell_stay_is_book( $doc ) ? __( 'Read as a book', 'restwell-retreats' ) : __( 'See the pages', 'restwell-retreats' ) ) : __( 'Read as text', 'restwell-retreats' ) ); ?></a>
 		<a href="<?php echo esc_url( restwell_stay_file_url( $id, 'doc.pdf' ) ); ?>"><?php esc_html_e( 'Open as PDF', 'restwell-retreats' ); ?></a>
 	</nav>
 </header>
