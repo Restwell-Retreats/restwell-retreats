@@ -507,133 +507,6 @@ function restwell_send_enquiry_staff_notification( array $data ): bool {
 	return (bool) wp_mail( $to, $mail['subject'], $mail['body'], $mail['headers'] );
 }
 
-function restwell_email_guest_guide_invite( string $email, string $name, string $guide_url, array $cc_list = array() ): array {
-	// Prefer the theme builder so the admin preview matches what is sent.
-	if ( function_exists( 'restwell_theme_email_guest_guide_invite' ) ) {
-		return restwell_theme_email_guest_guide_invite( $email, $name, $guide_url, $cc_list );
-	}
-
-	$site       = wp_strip_all_tags( (string) get_bloginfo( 'name' ) );
-	$first_name = $name ? explode( ' ', trim( $name ) )[0] : '';
-	$greeting   = $first_name
-		? sprintf(
-			/* translators: %s: guest first name */
-			__( 'Dear %s,', 'restwell-retreats' ),
-			$first_name
-		)
-		: __( 'Dear guest,', 'restwell-retreats' );
-
-	$subject = sprintf(
-		/* translators: %s - site name */
-		__( 'Your arrival guide is ready - %s', 'restwell-retreats' ),
-		$site
-	);
-	$preview = __( 'Everything you need for your upcoming stay is now available online.', 'restwell-retreats' );
-
-	$steps = restwell_email_panel(
-		'<p style="margin:0 0 14px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#9E9589;">'
-		. esc_html__( 'How to open your guide', 'restwell-retreats' )
-		. '</p>
-      <p style="margin:0 0 12px 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#2d4a52;line-height:1.55;">
-        <span style="color:#D4A853;font-weight:bold;">1.</span>&nbsp; '
-		. esc_html__( 'Open the link below (or the button).', 'restwell-retreats' )
-		. '</p>
-      <p style="margin:0 0 12px 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#2d4a52;line-height:1.55;">
-        <span style="color:#D4A853;font-weight:bold;">2.</span>&nbsp; '
-		. esc_html__( 'Enter your email:', 'restwell-retreats' )
-		. ' <strong style="color:#1B4D5C;">' . esc_html( $email ) . '</strong></p>
-      <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#2d4a52;line-height:1.55;">
-        <span style="color:#D4A853;font-weight:bold;">3.</span>&nbsp; '
-		. esc_html__( 'We will send a one-time code to that address. Enter it to open your guide.', 'restwell-retreats' )
-		. '</p>',
-		'#F5EDE0'
-	);
-
-	$content = '<p style="margin:0 0 20px 0;font-family:Georgia,\'Times New Roman\',serif;font-size:17px;color:#1B4D5C;line-height:1.7;">'
-		. esc_html( $greeting )
-		. '</p>'
-		. '<p style="margin:0 0 24px 0;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#2d4a52;line-height:1.7;">'
-		. esc_html(
-			sprintf(
-				/* translators: %s: site name */
-				__( 'Your arrival guide for %s is ready. It covers check-in, the property layout, local tips, and who to call: everything you need before you arrive.', 'restwell-retreats' ),
-				$site
-			)
-		)
-		. '</p>'
-		. $steps
-		. restwell_email_button( $guide_url, __( 'Open your arrival guide', 'restwell-retreats' ) )
-		. '<p style="margin:28px 0 0 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#3A5A63;line-height:1.7;border-top:1px solid #E8DFD0;padding-top:20px;">'
-		. esc_html__( 'Questions before your stay? Call us or reply to this email. We are happy to help.', 'restwell-retreats' )
-		. '<br>'
-		. esc_html__( 'Call', 'restwell-retreats' )
-		. ' <strong style="color:#1B4D5C;">'
-		. esc_html( (string) get_option( 'restwell_phone_number', '01622 809881' ) )
-		. '</strong>'
-		. '</p>'
-		. '<p style="margin:28px 0 0 0;font-family:Georgia,\'Times New Roman\',serif;font-size:16px;color:#1B4D5C;line-height:1.7;">'
-		. esc_html__( 'Warm regards,', 'restwell-retreats' )
-		. '<br><strong>' . esc_html__( 'The Restwell team', 'restwell-retreats' ) . '</strong></p>';
-
-	$headers = restwell_email_guest_headers();
-	if ( ! empty( $cc_list ) ) {
-		$headers[] = 'Cc: ' . implode( ', ', $cc_list );
-	}
-
-	return array(
-		'subject' => $subject,
-		'body'    => restwell_email_wrap_welcome( $content, $preview ),
-		'headers' => $headers,
-	);
-}
-
-function restwell_email_otp( string $email, string $code ): array {
-	$site    = wp_strip_all_tags( (string) get_bloginfo( 'name' ) );
-	$subject = $site . ' | ' . __( 'Your guest guide access code', 'restwell-retreats' );
-	$preview = sprintf(
-		/* translators: %s - 6-digit OTP code */
-		__( 'Your one-time code is: %s - valid for 30 minutes.', 'restwell-retreats' ),
-		$code
-	);
-
-	// Split code into table cells. Outlook ignores width/height on inline-block spans.
-	$digits      = str_split( $code );
-	$digits_html = '';
-	$reset       = restwell_email_table_reset_style();
-	foreach ( $digits as $digit ) {
-		$digits_html .= '<td align="center" bgcolor="#F5EDE0" valign="middle" style="background-color:#F5EDE0;border:2px solid #D4A853;padding:12px 10px;font-family:\'Courier New\',Courier,monospace;font-size:24px;font-weight:bold;color:#1B4D5C;">' . esc_html( $digit ) . '</td>
-    <td width="8" style="font-size:0;line-height:0;width:8px;">&nbsp;</td>';
-	}
-
-	$content = restwell_email_banner( 'Access code', 'Your one-time login code.' )
-		. '<p style="margin:0 0 24px 0;font-family:Georgia,\'Times New Roman\',serif;font-size:16px;color:#1B4D5C;line-height:1.7;">
-    Here is your one-time access code for the ' . esc_html( $site ) . ' Guest Arrival Guide:
-  </p>
-  <table role="presentation" cellspacing="0" cellpadding="0" border="0" align="center" style="margin:0 auto 24px auto;' . $reset . '">
-    <tr>' . $digits_html . '</tr>
-  </table>'
-		. restwell_email_panel(
-			'<p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#92400E;">
-          This code is valid for <strong>30 minutes</strong>. Do not share it with anyone.
-        </p>',
-			'#FEF3C7',
-			'center'
-		)
-		. '<p style="margin:0 0 8px 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#3A5A63;line-height:1.7;">
-    If you didn\'t request this code, please disregard this email - your account has not been accessed.
-  </p>
-  <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#3A5A63;line-height:1.7;">
-    Need help? Call us on <strong style="color:#1B4D5C;">' . esc_html( (string) get_option( 'restwell_phone_number', '01622 809881' ) ) . '</strong>.
-  </p>'
-		. restwell_email_signoff();
-
-	return array(
-		'subject' => $subject,
-		'body'    => restwell_email_wrap( $content, $preview ),
-		'headers' => restwell_email_guest_headers(),
-	);
-}
-
 function restwell_email_booking_confirmed( string $name, string $email, string $guest_form_url = '' ): array {
 	$site       = wp_strip_all_tags( (string) get_bloginfo( 'name' ) );
 	$first_name = $name ? explode( ' ', trim( $name ) )[0] : 'there';
@@ -644,7 +517,7 @@ function restwell_email_booking_confirmed( string $name, string $email, string $
 	$next_steps = array(
 		__( 'What to bring', 'restwell-retreats' )       => __( 'Any medications, mobility equipment you use regularly, and anything personal that helps you feel settled. Linen, towels, and kitchen basics are provided.', 'restwell-retreats' ),
 		__( 'Arrival', 'restwell-retreats' )             => __( 'Check-in is from 3 pm. If you need an earlier or later time - for example, to allow time for equipment setup - let us know and we will do our best to accommodate.', 'restwell-retreats' ),
-		__( 'Your stay', 'restwell-retreats' )            => __( 'Once your deposit is in, we’ll email you a link to Your stay, our page for booked guests. It has the address, the house rules and our policies. The key safe code, WiFi and Welcome Guide are added when your balance is paid.', 'restwell-retreats' ),
+		__( 'Before you arrive', 'restwell-retreats' ) => __( 'We’ll email your Welcome Guide closer to your stay. It has directions, house notes and local information.', 'restwell-retreats' ),
 	);
 
 	$content = restwell_email_banner( 'Booking confirmed', 'We\'re looking forward to welcoming you.' )

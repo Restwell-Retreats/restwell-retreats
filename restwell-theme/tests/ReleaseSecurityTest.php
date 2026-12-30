@@ -25,13 +25,6 @@ class ReleaseSecurityTest extends PHPUnit\Framework\TestCase {
 		$this->assertStringContainsString( "find \"\$THEME\" -type f -name '*.md' ! -path \"\$THEME/copy-overwrites/*\" -delete", $this->theme( 'tools/build-release-zips.sh' ) );
 	}
 
-	public function test_guest_guide_code_dies_after_five_wrong_tries() {
-		$otp = $this->theme( 'inc/guest-guide/otp.php' );
-		$this->assertStringContainsString( "\$fails = (int) get_transient( \$key . '_fails' ) + 1;", $otp );
-		$this->assertStringContainsString( 'if ( $fails >= 5 ) {', $otp );
-		$this->assertStringContainsString( 'hash_equals( $stored, $code_hash )', $otp );
-	}
-
 	public function test_site_hardening_is_in_the_theme() {
 		$hard = $this->theme( 'inc/security-hardening.php' );
 		// Login names stay private: no author archives, no oEmbed author.

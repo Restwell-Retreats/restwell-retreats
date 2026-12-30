@@ -30,17 +30,6 @@ function restwell_crm_enquiry_detail( int $id ) {
 		$follow_up_value = wp_date( 'Y-m-d\TH:i', strtotime( $row->follow_up_at ) );
 	}
 
-	$promote_url = add_query_arg(
-		array(
-			'page'               => 'restwell-guest-guide',
-			'prefill_name'       => rawurlencode( $row->name ),
-			'prefill_email'      => rawurlencode( $row->email ),
-			'prefill_enquiry_id' => $row->id,
-			'prefill_from'       => (string) $row->date_from,
-			'prefill_to'         => (string) $row->date_to,
-		),
-		admin_url( 'admin.php' )
-	);
 	?>
 	<div class="wrap restwell-admin restwell-admin-enquiry-detail">
 		<h1 class="rw-detail-title-row">
@@ -69,15 +58,7 @@ function restwell_crm_enquiry_detail( int $id ) {
 		<?php endif; ?>
 		<?php if ( isset( $_GET['contact_updated'] ) ) : ?>
 			<div class="notice notice-success is-dismissible">
-				<p>
-					<?php
-					if ( 'conflict' === sanitize_key( wp_unslash( $_GET['contact_guest'] ?? '' ) ) ) {
-						esc_html_e( 'Contact details saved. The guest-guide row was left unchanged because that email is already used on another guest.', 'restwell-retreats' );
-					} else {
-						esc_html_e( 'Contact details saved. The change has been recorded in the activity log.', 'restwell-retreats' );
-					}
-					?>
-				</p>
+				<p><?php esc_html_e( 'Contact details saved. The change has been recorded in the activity log.', 'restwell-retreats' ); ?></p>
 			</div>
 		<?php endif; ?>
 		<?php if ( isset( $_GET['contact_unchanged'] ) ) : ?>
@@ -150,16 +131,16 @@ function restwell_crm_enquiry_detail( int $id ) {
 
 		<div class="rw-detail-layout">
 
-			<?php restwell_crm_render_enquiry_main( $row, $promote_url ); ?>
+			<?php restwell_crm_render_enquiry_main( $row ); ?>
 
-			<?php restwell_crm_render_enquiry_sidebar( $row, $notes, $statuses, $follow_up_value, $mailto, $promote_url ); ?>
+			<?php restwell_crm_render_enquiry_sidebar( $row, $notes, $statuses, $follow_up_value, $mailto ); ?>
 
 		</div>
 	</div>
 	<?php
 }
 
-function restwell_crm_render_enquiry_main( $row, string $promote_url ) {
+function restwell_crm_render_enquiry_main( $row ) {
 	?>
 			<div class="rw-detail-layout__main">
 				<div class="postbox">
@@ -282,7 +263,7 @@ function restwell_crm_render_enquiry_main( $row, string $promote_url ) {
 									<?php esc_html_e( 'Save contact details', 'restwell-retreats' ); ?>
 								</button>
 								<span class="description rw-contact-help">
-									<?php esc_html_e( 'Use this for typos (for example ggmail.co.uk). Changes are recorded in the activity log. A linked guest-guide row is updated to match. Marketing lists are not changed here.', 'restwell-retreats' ); ?>
+									<?php esc_html_e( 'Use this for typos (for example ggmail.co.uk). Changes are recorded in the activity log. Marketing lists are not changed here.', 'restwell-retreats' ); ?>
 								</span>
 							</p>
 						</form>
@@ -306,76 +287,6 @@ function restwell_crm_render_enquiry_main( $row, string $promote_url ) {
 								</tr>
 							<?php endforeach; ?>
 						</table>
-
-						<?php
-						$gg_guest = function_exists( 'restwell_get_guest_by_email' )
-							? restwell_get_guest_by_email( (string) $row->email )
-							: null;
-						?>
-						<h3 class="rw-detail-section-title"><?php esc_html_e( 'Guest guide', 'restwell-retreats' ); ?></h3>
-						<?php if ( $gg_guest ) : ?>
-							<table class="form-table rw-readonly-table" role="presentation">
-								<tr>
-									<th scope="row"><?php esc_html_e( 'Guest row', 'restwell-retreats' ); ?></th>
-									<td>
-										<a href="<?php echo esc_url( admin_url( 'admin.php?page=restwell-guest-guide' ) ); ?>">
-											<?php
-											echo esc_html(
-												sprintf(
-													/* translators: %d: guest row ID */
-													__( 'Guest #%d', 'restwell-retreats' ),
-													(int) $gg_guest->id
-												)
-											);
-											?>
-										</a>
-									</td>
-								</tr>
-								<tr>
-									<th scope="row"><?php esc_html_e( 'Invitation', 'restwell-retreats' ); ?></th>
-									<td>
-										<?php
-										if ( ! empty( $gg_guest->sent_at ) ) {
-											echo esc_html(
-												sprintf(
-													/* translators: %s: date/time */
-													__( 'Sent %s', 'restwell-retreats' ),
-													date_i18n( 'j M Y, H:i', strtotime( (string) $gg_guest->sent_at ) )
-												)
-											);
-										} else {
-											esc_html_e( 'Not sent yet', 'restwell-retreats' );
-										}
-										?>
-									</td>
-								</tr>
-								<tr>
-									<th scope="row"><?php esc_html_e( 'Guide read', 'restwell-retreats' ); ?></th>
-									<td>
-										<?php
-										if ( ! empty( $gg_guest->confirmed_at ) ) {
-											echo esc_html(
-												sprintf(
-													/* translators: %s: date/time */
-													__( 'Confirmed %s', 'restwell-retreats' ),
-													date_i18n( 'j M Y, H:i', strtotime( (string) $gg_guest->confirmed_at ) )
-												)
-											);
-										} else {
-											esc_html_e( 'Not confirmed yet', 'restwell-retreats' );
-										}
-										?>
-									</td>
-								</tr>
-							</table>
-						<?php else : ?>
-							<p class="description">
-								<?php esc_html_e( 'No guest-guide row for this email yet.', 'restwell-retreats' ); ?>
-								<?php if ( 'booked' === $row->status ) : ?>
-									<a href="<?php echo esc_url( $promote_url ); ?>"><?php esc_html_e( 'Add to Guest Guide', 'restwell-retreats' ); ?></a>
-								<?php endif; ?>
-							</p>
-						<?php endif; ?>
 
 						<?php
 						if ( function_exists( 'restwell_guest_records_booking_panel' ) ) {
@@ -489,7 +400,7 @@ function restwell_crm_render_enquiry_main( $row, string $promote_url ) {
 	<?php
 }
 
-function restwell_crm_render_enquiry_sidebar( $row, array $notes, array $statuses, string $follow_up_value, string $mailto, string $promote_url ) {
+function restwell_crm_render_enquiry_sidebar( $row, array $notes, array $statuses, string $follow_up_value, string $mailto ) {
 	?>
 			<div class="rw-detail-layout__sidebar">
 				<form method="post" action="">
@@ -643,10 +554,9 @@ function restwell_crm_render_enquiry_sidebar( $row, array $notes, array $statuse
 
 				<?php
 				$can_resend    = empty( $row->anonymised_at ) && function_exists( 'restwell_email_enquiry_notification' );
-				$can_promote   = 'booked' === $row->status;
 				// Booked or closed: a guest who has stayed can be asked for a review without closing the booking.
 				$can_post_stay = ( in_array( $row->status, array( 'booked', 'closed' ), true ) && empty( $row->anonymised_at ) && function_exists( 'restwell_email_post_stay' ) );
-				if ( $can_resend || $can_promote || $can_post_stay ) :
+				if ( $can_resend || $can_post_stay ) :
 					?>
 					<div class="rw-sidebar-workflow">
 						<?php if ( $can_resend ) : ?>
@@ -665,11 +575,6 @@ function restwell_crm_render_enquiry_sidebar( $row, array $notes, array $statuse
 							<p class="description rw-description-tiny">
 								<?php esc_html_e( 'Sends the staff notification to hello@ again. Does not email the guest.', 'restwell-retreats' ); ?>
 							</p>
-						<?php endif; ?>
-						<?php if ( $can_promote ) : ?>
-							<a href="<?php echo esc_url( $promote_url ); ?>" class="button button-primary button-large rw-btn-block">
-								<?php esc_html_e( 'Add to Guest Guide', 'restwell-retreats' ); ?>
-							</a>
 						<?php endif; ?>
 						<?php if ( $can_post_stay ) : ?>
 							<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="rw-post-stay-form">

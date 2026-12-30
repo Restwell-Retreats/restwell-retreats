@@ -21,10 +21,6 @@ function restwell_crm_privacy_register_exporters( array $exporters ): array {
 		'exporter_friendly_name' => __( 'Restwell FAQ questions', 'restwell-retreats' ),
 		'callback'               => 'restwell_crm_privacy_export_faq',
 	);
-	$exporters['restwell-crm-guests']    = array(
-		'exporter_friendly_name' => __( 'Restwell guest guide', 'restwell-retreats' ),
-		'callback'               => 'restwell_crm_privacy_export_guests',
-	);
 	return $exporters;
 }
 add_filter( 'wp_privacy_personal_data_exporters', 'restwell_crm_privacy_register_exporters' );
@@ -117,50 +113,6 @@ function restwell_crm_privacy_export_faq( string $email_address, int $page = 1 )
 			'group_id'    => 'restwell-faq',
 			'group_label' => __( 'Restwell FAQ questions', 'restwell-retreats' ),
 			'item_id'     => 'faq-' . absint( $row->id ),
-			'data'        => $item,
-		);
-	}
-	return array(
-		'data' => $data,
-		'done' => true,
-	);
-}
-
-function restwell_crm_privacy_export_guests( string $email_address, int $page = 1 ): array {
-	unset( $page );
-	global $wpdb;
-	$email = strtolower( sanitize_email( $email_address ) );
-	$data  = array();
-	if ( ! is_email( $email ) ) {
-		return array(
-			'data' => $data,
-			'done' => true,
-		);
-	}
-	$table = $wpdb->prefix . RESTWELL_GUESTS_TABLE;
-	$rows  = $wpdb->get_results(
-		$wpdb->prepare(
-			'SELECT id, created_at, name, email, arrive_on, leave_on, extra_emails, balance_paid_at, sent_at, paid_email_at, reminder_at, last_sign_in_at
-			 FROM %i WHERE anonymised_at IS NULL AND LOWER(email) = %s',
-			$table,
-			$email
-		)
-	);
-	if ( ! is_array( $rows ) ) {
-		$rows = array();
-	}
-	foreach ( $rows as $row ) {
-		$item = array();
-		foreach ( (array) $row as $key => $value ) {
-			$item[] = array(
-				'name'  => (string) $key,
-				'value' => (string) $value,
-			);
-		}
-		$data[] = array(
-			'group_id'    => 'restwell-guests',
-			'group_label' => __( 'Restwell guest guide', 'restwell-retreats' ),
-			'item_id'     => 'guest-' . absint( $row->id ),
 			'data'        => $item,
 		);
 	}

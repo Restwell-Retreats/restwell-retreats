@@ -31,8 +31,7 @@ function restwell_page_uses_structured_content_fields( $post_id ) {
 		return false;
 	}
 
-	return ( 0 === strpos( $template, 'template-' ) )
-		|| ( 'page-guest-guide.php' === $template );
+	return 0 === strpos( $template, 'template-' );
 }
 
 /** These templates never read post_content, so the classic editor only confuses. */

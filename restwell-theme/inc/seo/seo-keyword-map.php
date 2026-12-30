@@ -14,8 +14,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 function restwell_keyword_map_excluded_slugs() {
 	return array(
-		'guest-guide',
-		'your-stay',
 		'sample-page',
 		'privacy-policy',
 		'terms-and-conditions',
@@ -151,10 +149,6 @@ function restwell_keyword_map_is_excluded( WP_Post $post ) {
 	}
 
 	if ( (bool) get_post_meta( $post->ID, 'meta_noindex', true ) ) {
-		return true;
-	}
-
-	if ( 'page-guest-guide.php' === get_page_template_slug( $post ) ) {
 		return true;
 	}
 

@@ -57,11 +57,6 @@ function restwell_crm_dashboard_render_orientation() {
 						__( 'View, reply, update status, add follow-up notes, and mark urgent.', 'restwell-retreats' ),
 					),
 					array(
-						__( 'Guest guide (pre-stay info sent to bookers)', 'restwell-retreats' ),
-						'<a href="' . esc_url( add_query_arg( 'page', 'restwell-guest-guide', $base_url ) ) . '">' . esc_html__( 'Restwell → Guest Guide', 'restwell-retreats' ) . '</a>',
-						__( 'Create a personalised guide link. Guests receive a private URL with their arrival details.', 'restwell-retreats' ),
-					),
-					array(
 						__( 'Partner logos on the homepage', 'restwell-retreats' ),
 						esc_html__( 'Home → Page content → Partners (theme images used until a logo is uploaded)', 'restwell-retreats' ),
 						__( 'Heading, intro, CTA and the five partner names/URLs/logos go live. Empty heading hides the strip.', 'restwell-retreats' ),

@@ -2,9 +2,7 @@
 /**
  * CRM: delete enquiries for good.
  *
- * Deleting removes the enquiry row and its activity log. A linked Guest Guide
- * row is kept, but its enquiry link is cleared so it does not point at
- * nothing. Single deletes post here from the detail screen; bulk deletes run
+ * Deleting removes the enquiry row and its activity log. Single deletes post here from the detail screen; bulk deletes run
  * from the list's bulk-action form (see restwell_crm_handle_bulk_status_post).
  *
  * @package Restwell_CRM
@@ -29,7 +27,6 @@ function restwell_crm_delete_enquiries( array $ids ): int {
 	global $wpdb;
 	$enquiries = $wpdb->prefix . RESTWELL_CRM_TABLE;
 	$notes     = $wpdb->prefix . RESTWELL_NOTES_TABLE;
-	$guests    = $wpdb->prefix . RESTWELL_GUESTS_TABLE;
 
 	$deleted = 0;
 	foreach ( $ids as $id ) {
@@ -39,13 +36,6 @@ function restwell_crm_delete_enquiries( array $ids ): int {
 		}
 		$deleted += (int) $removed;
 		$wpdb->delete( $notes, array( 'enquiry_id' => $id ), array( '%d' ) );
-		$wpdb->update(
-			$guests,
-			array( 'enquiry_id' => null ),
-			array( 'enquiry_id' => $id ),
-			array( '%d' ),
-			array( '%d' )
-		);
 	}
 	return $deleted;
 }

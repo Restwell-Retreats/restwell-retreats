@@ -55,9 +55,9 @@ add_filter( 'wp_sitemaps_post_types', 'restwell_sitemap_exclude_attachment_post_
 add_filter( 'wp_sitemaps_stylesheet_url', '__return_false' );
 add_filter( 'wp_sitemaps_stylesheet_index_url', '__return_false' );
 
-/** Pages kept out of the sitemap by address: demo content, the folded contact page and the private guest area (old and new address). */
+/** Pages kept out of the sitemap by address: demo content and the folded contact page. */
 function restwell_sitemap_excluded_page_slugs(): array {
-	return array( 'sample-page', 'contact', 'guest-guide', 'your-stay' );
+	return array( 'sample-page', 'contact' );
 }
 
 function restwell_sitemap_exclude_demo_and_noindex_pages( $args, $post_type ) {

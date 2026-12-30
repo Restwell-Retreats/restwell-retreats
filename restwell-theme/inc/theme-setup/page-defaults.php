@@ -19,7 +19,6 @@ function restwell_get_theme_setup_pages() {
 		'Blog'                 => 'blog',
 		'Our Story'            => 'our-story',
 		'Optional care'        => 'optional-care',
-		'Your stay'            => 'your-stay',
 		'Privacy Policy'       => 'privacy-policy',
 		'Terms & Conditions'   => 'terms-and-conditions',
 		'Accessibility Policy' => 'accessibility-policy',
@@ -39,7 +38,6 @@ function restwell_get_theme_setup_page_templates() {
 		'Resources'              => 'template-resources.php',
 		'Our Story'              => 'template-our-story.php',
 		'Optional care'          => 'template-care.php',
-		'Your stay'              => 'page-guest-guide.php',
 		'Privacy Policy'         => 'template-privacy-policy.php',
 		'Terms & Conditions'     => 'template-terms-and-conditions.php',
 		'Accessibility Policy'   => 'template-accessibility-policy.php',
@@ -596,25 +594,6 @@ function restwell_get_resources_page_defaults() {
 		'res_cta_body'    => 'We’ll reply with a bungalow quote at the published rates and the access statement. If you asked about care, Continuity’s quote comes on the same thread. Just let us know the dates.',
 		'res_cta_btn'     => 'Enquire',
 		'res_cta_url'     => '/enquire/',
-	);
-}
-
-function restwell_get_guest_guide_page_defaults() {
-	$check_in  = 'from 15:00';
-	$check_out = 'by 11:00';
-	if ( function_exists( 'restwell_get_payment_timeline' ) ) {
-		$timeline  = restwell_get_payment_timeline();
-		$check_in  = 'from ' . $timeline['check_in'];
-		$check_out = 'by ' . $timeline['check_out'];
-	}
-
-	return array(
-		'gg_checkin_time'    => $check_in,
-		'gg_checkout_time'   => $check_out,
-		'gg_house_rules'     => "Please treat the property with care; it is someone's home.\nNo smoking anywhere inside the property.\nDogs are allowed, subject to risk assessment and prior notice. Please keep dogs off the furniture.\nPlease lock all doors and close all windows when you go out.\nReport any damages as soon as possible.",
-		'gg_departure_notes' => "Strip the beds and leave used linen in the laundry room.\nPlace all rubbish in the bins provided.\nReturn all keys and fobs to the key safe (location shared on arrival).\nClose all windows and lock all doors.\nLeave the property in a tidy condition. Thank you!",
-		'gg_parking_info'    => "Two off-road spaces on the private driveway at the property, enough room for most cars and adapted vehicles if you deploy ramps thoughtfully.\nIf you are bringing more than two cars, you can usually park on the road outside. There is no residents permit scheme on this road, and we have not seen time-limited bay controls here. Please still check any street signs when you arrive in case local rules change.",
-		'gg_local_info'      => "The seafront is about ten minutes on foot from the driveway, via a flat, paved route.\nTankerton promenade is the level stretch once you get there. Places along it, such as JoJo’s, take longer because you then walk west along the prom, roughly twenty minutes all in. The grassy slopes above the promenade are steep, so stick to the paved path. Free parking is available along Marine Parade at the top.\nTesco Extra (Whitstable) is a 7-minute drive and has accessible parking, automatic doors, and a wheelchair-friendly layout.\nWheelchair and equipment hire is available locally; we can share details of trusted suppliers before your stay. Just ask.",
 	);
 }
 

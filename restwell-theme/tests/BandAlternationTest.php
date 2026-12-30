@@ -75,7 +75,7 @@ class BandAlternationTest extends PHPUnit\Framework\TestCase {
 
 	public function test_neighbouring_sections_alternate_bands() {
 		$theme = dirname( __DIR__ );
-		$files = array_merge( (array) glob( $theme . '/template-*.php' ), array( $theme . '/front-page.php', $theme . '/page-guest-guide.php' ) );
+		$files = array_merge( (array) glob( $theme . '/template-*.php' ), array( $theme . '/front-page.php' ) );
 		$this->assertNotEmpty( $files );
 
 		$collisions = array();

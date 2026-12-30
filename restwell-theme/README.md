@@ -75,7 +75,6 @@ Loaded from `functions.php` unless noted. One-line purpose each.
 | `enqueue.php` | ✓ | `wp_enqueue_scripts`: Tailwind, Phosphor, main/analytics JS, cache-busting versions |
 | `faq.php` | ✓ | FAQ data by scope (homepage / FAQ page / How It Works); FAQPage schema helpers |
 | `faq-question-handler.php` | ✓ | FAQ “Ask a question” form: validate, store, email, redirect flash |
-| `guest-guide.php` | ✓ | Email-gated guest arrival guide: OTP, guest list, cron invites, admin UI hooks |
 | `homepage-faq.php` | ✓ | **Git-managed** homepage FAQ copy (five Q&A pairs) |
 | `llms-txt.php` | ✓ | Serve theme `llms.txt` at `/llms.txt` for AI crawlers |
 | `litespeed-compat.php` | ✓ | Exclude theme `/assets/` from LiteSpeed JS/CSS combine (crawler stability) |
@@ -122,7 +121,6 @@ WordPress resolves URLs from **page slug** (`post_name`), not the PHP filename. 
 | `template-enquire.php` | Enquire | `enquire` | `/enquire/` |
 | `template-pricing.php` | Pricing & dates | `pricing` | `/pricing/` |
 | `template-resources.php` | Resources | `resources` | `/resources/` |
-| `page-guest-guide.php` | Guest Arrival Guide | `guest-guide` | `/guest-guide/` *(email-gated)* |
 | `template-privacy-policy.php` | Privacy Policy | `privacy-policy` | `/privacy-policy/` *(may follow Settings → Privacy)* |
 | `template-terms-and-conditions.php` | Terms & Conditions | `terms-and-conditions` | `/terms-and-conditions/` |
 | `template-accessibility-policy.php` | Accessibility Policy | `accessibility-policy` | `/accessibility-policy/` |
@@ -224,8 +222,8 @@ The theme zip holds only what the site runs: no internal notes, docs, briefs, te
 | 6 | LiteSpeed / cache purge | Avoid stale CSS/JS after deploy |
 | 7 | Verify security headers (HTTPS) | `Strict-Transport-Security`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` (`functions.php`) |
 | 8 | CSP | Default **Report-Only** in `inc/csp.php`; review console, then enable enforce only when ready (`restwell_enable_csp_enforce`) |
-| 9 | Smoke-test key URLs | `/`, `/enquire/`, `/faq/`, `/guest-guide/`, one blog post |
-| 10 | CRM mu-plugin present on production | Enquiry forms and guest guide depend on `restwell-crm` |
+| 9 | Smoke-test key URLs | `/`, `/enquire/`, `/faq/`, one blog post |
+| 10 | CRM mu-plugin present on production | Enquiry forms depend on `restwell-crm` |
 | 11 | Optional: Theme Setup (non-destructive) | New environment only — creates pages/seeds meta without overwriting if already seeded |
 
 ---

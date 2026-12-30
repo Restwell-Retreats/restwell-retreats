@@ -19,7 +19,6 @@ require_once get_template_directory() . '/inc/gallery.php';
 require_once get_template_directory() . '/inc/property-facts.php';
 require_once get_template_directory() . '/inc/pricing.php';
 require_once get_template_directory() . '/inc/property-content.php';
-require_once get_template_directory() . '/inc/guest-guide.php';
 require_once get_template_directory() . '/inc/homepage-faq.php';
 require_once get_template_directory() . '/inc/homepage-content.php';
 require_once get_template_directory() . '/inc/seo/llms-txt.php';

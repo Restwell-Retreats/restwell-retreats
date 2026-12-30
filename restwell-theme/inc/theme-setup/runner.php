@@ -231,61 +231,6 @@ function restwell_ensure_blog_posts_page() {
 }
 add_action( 'init', 'restwell_ensure_blog_posts_page', 4 );
 
-function restwell_ensure_guest_guide_page() {
-	if ( wp_installing() ) {
-		return;
-	}
-
-	// The page is "Your stay" at /your-stay/. A site not yet renamed (migration v138) still has it at /guest-guide/.
-	$find = static function () {
-		$found = get_page_by_path( 'your-stay', OBJECT, 'page' );
-		return $found ? $found : get_page_by_path( 'guest-guide', OBJECT, 'page' );
-	};
-	$page    = $find();
-	$created = false;
-
-	if ( ! $page || (int) $page->ID < 1 ) {
-		// Only one first request creates it; the others leave it to that one.
-		if ( ! restwell_take_page_creation_lock() ) {
-			return;
-		}
-		$page = $find();
-	}
-	if ( ! $page || (int) $page->ID < 1 ) {
-		$page_id = (int) wp_insert_post(
-			array(
-				'post_title'   => __( 'Your stay', 'restwell-retreats' ),
-				'post_name'    => 'your-stay',
-				'post_status'  => 'publish',
-				'post_type'    => 'page',
-				'post_content' => '',
-			),
-			true
-		);
-		restwell_release_page_creation_lock();
-		if ( $page_id < 1 ) {
-			return;
-		}
-		$created = true;
-	} else {
-		if ( get_option( 'restwell_ensure_pages_lock' ) ) {
-			restwell_release_page_creation_lock();
-		}
-		$page_id = (int) $page->ID;
-	}
-
-	$template = (string) get_post_meta( $page_id, '_wp_page_template', true );
-	if ( 'page-guest-guide.php' !== $template ) {
-		update_post_meta( $page_id, '_wp_page_template', 'page-guest-guide.php' );
-		$created = true;
-	}
-
-	if ( $created ) {
-		flush_rewrite_rules( false );
-	}
-}
-add_action( 'init', 'restwell_ensure_guest_guide_page', 5 );
-
 /** Nav links to /{slug}/ even when the page is missing, so a missing page 404s behind a real link. */
 function restwell_ensure_registered_theme_pages() {
 	if ( wp_installing() ) {

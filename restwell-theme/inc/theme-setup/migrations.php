@@ -38,20 +38,8 @@ function restwell_maybe_load_spent_migrations_v29_v31(): void {
 }
 
 
+// The guest guide page it wrote SEO text for was retired in December 2026 (v138).
 function restwell_migrate_guest_guide_meta_v32() {
-	if ( get_option( 'restwell_guest_guide_meta_v32', '' ) === '1' ) {
-		return;
-	}
-
-	if ( function_exists( 'restwell_parse_copy_overwrite_file' ) && function_exists( 'restwell_copy_overwrite_maybe_write_meta' ) ) {
-		$page = get_page_by_path( 'guest-guide', OBJECT, 'page' );
-		if ( $page instanceof WP_Post ) {
-			$parsed = restwell_parse_copy_overwrite_file( get_template_directory() . '/copy-overwrites/guest-guide.md' );
-			restwell_copy_overwrite_maybe_write_meta( (int) $page->ID, 'meta_title', $parsed['title'], false );
-			restwell_copy_overwrite_maybe_write_meta( (int) $page->ID, 'meta_description', $parsed['meta_description'], false );
-		}
-	}
-
 	update_option( 'restwell_guest_guide_meta_v32', '1', false );
 }
 
@@ -5834,35 +5822,32 @@ function restwell_migrate_carer_grants_share_image_v137() {
 	restwell_set_guide_share_photos( 'restwell_carer_grants_share_image_v137', array( 'holiday-grants-for-carers' => 'stock/restwell-whitstable-beach-huts-pier-view.jpg' ) );
 }
 
-// Dec 2026: the guest guide page becomes "Your stay" at /your-stay/, and the privacy policy names it.
-function restwell_migrate_your_stay_v138() {
-	$flag = 'restwell_your_stay_v138';
+// Dec 2026: the private guest area is retired. Its page, guest list and settings go, and the privacy policy stops naming it.
+function restwell_migrate_remove_guest_area_v138() {
+	$flag = 'restwell_remove_guest_area_v138';
 	if ( get_option( $flag, '' ) === '1' ) {
 		return;
 	}
 	update_option( $flag, '1', false );
 
-	$old = get_page_by_path( 'guest-guide', OBJECT, 'page' );
-	$new = get_page_by_path( 'your-stay', OBJECT, 'page' );
-	if ( $old instanceof WP_Post ) {
-		// A blank page made at the new address by theme setup would block the rename. One holding arrival details is left alone.
-		if ( $new instanceof WP_Post && '' === (string) get_post_meta( $new->ID, 'gg_address', true ) && '' === (string) get_post_meta( $new->ID, 'gg_keysafe_code', true ) ) {
-			wp_trash_post( $new->ID );
-			$new = null;
+	foreach ( array( 'guest-guide', 'your-stay' ) as $slug ) {
+		$page = get_page_by_path( $slug, OBJECT, 'page' );
+		if ( ! $page instanceof WP_Post || 'page-guest-guide.php' !== (string) get_post_meta( $page->ID, '_wp_page_template', true ) ) {
+			continue;
 		}
-		if ( ! $new instanceof WP_Post ) {
-			wp_update_post(
-				array(
-					'ID'         => $old->ID,
-					'post_title' => 'Your stay',
-					'post_name'  => 'your-stay',
-				)
-			);
-			// The stored SEO title and description still describe the guest guide; let the seed for the new address apply.
-			delete_post_meta( $old->ID, 'meta_title' );
-			delete_post_meta( $old->ID, 'meta_description' );
+		// The key safe code and WiFi password must not sit in the trash for a month.
+		foreach ( array( 'gg_keysafe_code', 'gg_door_instructions', 'gg_wifi_name', 'gg_wifi_password', 'gg_address', 'gg_w3w' ) as $key ) {
+			delete_post_meta( $page->ID, $key );
 		}
+		wp_trash_post( $page->ID );
 	}
+
+	wp_clear_scheduled_hook( 'restwell_gg_dispatch_scheduled' );
+	foreach ( array( 'restwell_guide_cc_emails', 'restwell_stay_docs', 'restwell_guests' ) as $option ) {
+		delete_option( $option );
+	}
+	global $wpdb;
+	$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'rw_guests' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.SchemaChange
 
 	$page = get_page_by_path( 'privacy-policy', OBJECT, 'page' );
 	if ( ! $page instanceof WP_Post ) {
@@ -5872,17 +5857,8 @@ function restwell_migrate_your_stay_v138() {
 	if ( '' === trim( $html ) ) {
 		return;
 	}
-	foreach ( array(
-		array( 'If we send the arrival guide, we keep a record so we can email you a one-time access code.', 'If we give you access to Your stay, our page for booked guests, we keep your stay dates and a record of the emails we send, so we can email you a one-time sign-in code.' ),
-		array( 'After the email code, they also keep a booked guest signed in to the arrival guide for a while.', 'After the email code, one also keeps a booked guest signed in to Your stay until the day they leave.' ),
-		array( 'We keep enquiry, FAQ, guest guide and booking records for up to three years.', 'We keep enquiry, FAQ, Your stay and booking records for up to three years.' ),
-		array( 'This is version 2026-12-09, last updated on 9 December 2026.', 'This is version 2026-12-23, last updated on 23 December 2026.' ),
-	) as $pair ) {
-		if ( false !== strpos( $html, $pair[0] ) ) {
-			$html = str_replace( $pair[0], $pair[1], $html );
-		}
-	}
-	update_post_meta( $page->ID, 'legal_body_html', $html );
+	require_once __DIR__ . '/guest-area-removal-2026-12.php';
+	update_post_meta( $page->ID, 'legal_body_html', restwell_guest_area_privacy_wording_removed( $html ) );
 }
 
 // Dec 2026: the Terms page and the travel insurance guide quote the December cancellation policy.
@@ -6097,7 +6073,7 @@ function restwell_content_migration_flag_keys(): array {
 		'restwell_body_keyphrases_v135',
 		'restwell_guide_searches_v136',
 		'restwell_carer_grants_share_image_v137',
-		'restwell_your_stay_v138',
+		'restwell_remove_guest_area_v138',
 		'restwell_december_cancellation_v139',
 	);
 }
@@ -6395,8 +6371,8 @@ function restwell_register_content_migrations(): void {
 	add_action( 'after_switch_theme', 'restwell_migrate_guide_searches_v136', 174 );
 	add_action( 'init', 'restwell_migrate_carer_grants_share_image_v137', 180 );
 	add_action( 'after_switch_theme', 'restwell_migrate_carer_grants_share_image_v137', 175 );
-	add_action( 'init', 'restwell_migrate_your_stay_v138', 181 );
-	add_action( 'after_switch_theme', 'restwell_migrate_your_stay_v138', 176 );
+	add_action( 'init', 'restwell_migrate_remove_guest_area_v138', 181 );
+	add_action( 'after_switch_theme', 'restwell_migrate_remove_guest_area_v138', 176 );
 	add_action( 'init', 'restwell_migrate_december_cancellation_v139', 182 );
 	add_action( 'after_switch_theme', 'restwell_migrate_december_cancellation_v139', 177 );
 

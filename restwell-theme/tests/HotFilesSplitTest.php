@@ -29,14 +29,6 @@ class HotFilesSplitTest extends PHPUnit\Framework\TestCase {
 		$this->assertStringContainsString( 'function restwell_output_jsonld_local_business', $lodging );
 	}
 
-	public function test_guest_guide_bootstrap_loads_modules() {
-		$php = (string) file_get_contents( $this->theme_file( 'inc/guest-guide.php' ) );
-		$this->assertStringContainsString( "require_once __DIR__ . '/guest-guide/otp.php'", $php );
-		$this->assertStringNotContainsString( 'function restwell_send_guide_otp', $php );
-		$otp = (string) file_get_contents( $this->theme_file( 'inc/guest-guide/otp.php' ) );
-		$this->assertStringContainsString( 'function restwell_send_guide_otp', $otp );
-	}
-
 	public function test_spent_migrations_are_archived() {
 		$hot = (string) file_get_contents( $this->theme_file( 'inc/theme-setup/migrations.php' ) );
 		$this->assertStringNotContainsString( 'function restwell_migrate_privacy_consent_v29', $hot );
@@ -60,15 +52,6 @@ class HotFilesSplitTest extends PHPUnit\Framework\TestCase {
 		$this->assertStringNotContainsString( 'function restwell_crm_dashboard_render_settings', $php );
 		$settings = (string) file_get_contents( $this->theme_file( 'inc/crm/dashboard-settings.php' ) );
 		$this->assertStringContainsString( 'function restwell_crm_dashboard_render_settings', $settings );
-	}
-
-	public function test_guest_guide_settings_page_is_a_dispatcher() {
-		$php = (string) file_get_contents( $this->theme_file( 'inc/guest-guide/admin.php' ) );
-		$this->assertStringContainsString( "require_once __DIR__ . '/admin-list.php'", $php );
-		$this->assertStringContainsString( "require_once __DIR__ . '/admin-forms.php'", $php );
-		$this->assertStringNotContainsString( 'function restwell_gg_admin_render_guest_list', $php );
-		$list = (string) file_get_contents( $this->theme_file( 'inc/guest-guide/admin-list.php' ) );
-		$this->assertStringContainsString( 'function restwell_gg_admin_render_guest_list', $list );
 	}
 
 	public function test_seo_loads_bing_webmaster_rest_client() {

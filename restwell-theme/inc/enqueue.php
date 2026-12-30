@@ -129,20 +129,6 @@ function restwell_enqueue_scripts() {
 		);
 	}
 
-	if ( is_page_template( 'page-guest-guide.php' ) ) {
-		$stay_rel = '/assets/js/stay-page' . $js_suffix;
-		if ( $use_min && ! is_readable( get_template_directory() . $stay_rel ) ) {
-			$stay_rel = '/assets/js/stay-page.js';
-		}
-		wp_enqueue_script(
-			'restwell-stay-page',
-			$theme_uri . $stay_rel,
-			array(),
-			restwell_theme_asset_version( $stay_rel ),
-			true
-		);
-	}
-
 	// Concept pages use the shared.js [data-gallery] lightbox instead.
 
 	if ( is_page_template( 'template-pricing.php' )
@@ -270,12 +256,10 @@ function restwell_enqueue_admin_styles( $hook_suffix ) {
 		'toplevel_page_restwell-crm',
 		'restwell-crm_page_restwell-enquiries',
 		'restwell-crm_page_restwell-mailing-list',
-		'restwell-crm_page_restwell-guest-guide',
 		'restwell-crm_page_restwell-availability',
 		'restwell-crm_page_restwell-faq-inbox',
 		// Older hook prefixes, still used on Local and older menus.
 		'restwell_page_restwell-enquiries',
-		'restwell_page_restwell-guest-guide',
 	);
 
 	$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -284,7 +268,6 @@ function restwell_enqueue_admin_styles( $hook_suffix ) {
 		'restwell-crm',
 		'restwell-enquiries',
 		'restwell-mailing-list',
-		'restwell-guest-guide',
 		'restwell-guest-records',
 		'restwell-availability',
 		'restwell-faq-inbox',

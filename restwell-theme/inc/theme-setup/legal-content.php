@@ -24,7 +24,7 @@ function restwell_get_public_site_host(): string {
 
 /** Bump when the privacy policy wording that guests consent to changes. Switching the guest form on or off changes it too. */
 function restwell_privacy_policy_version(): string {
-	return max( '2026-12-23', (string) get_option( 'restwell_guest_records_changed_on', '' ) );
+	return max( '2026-12-30', (string) get_option( 'restwell_guest_records_changed_on', '' ) );
 }
 
 /** A fixed date: change it only when the Terms wording changes. */
@@ -59,7 +59,7 @@ function restwell_get_privacy_policy_content(): string {
 <p>Where needed, we also rely on our legitimate interest in running the holiday let (Article 6(1)(f)).</p>
 <p>If you ask a question on the FAQ page, we collect your name, email, phone number and question. This uses the same consent tick, and we use it only to reply.</p>
 <p>If you sign up for our news, we keep your name, email and phone number to send it. That box stays unticked unless you tick it. The legal basis is your consent (UK GDPR and PECR), and you can unsubscribe from any marketing email.</p>
-<p>Once a stay is confirmed, we keep booking records: your name, email, dates and payments. If we give you access to Your stay, our page for booked guests, we keep your stay dates and a record of the emails we send, so we can email you a one-time sign-in code. We do this to carry out the booking contract.</p>
+<p>Once a stay is confirmed, we keep booking records: your name, email, dates and payments. We do this to carry out the booking contract.</p>
 
 <h2>Care notes and health information</h2>
 <p>The care and accessibility boxes on the enquiry form are optional. What you write there can include health information, which the law calls special category data. We only store it if you tick the separate health-data box.</p>
@@ -82,14 +82,14 @@ function restwell_get_privacy_policy_content(): string {
 <p>Google, Mailchimp, Metricool, TikTok and Meta may handle data outside the UK, including the US. They only get it after you accept analytics cookies or sign up for news. Ahrefs stores its visit counts in the US, and it runs on every page because it sets no cookies. If a tool can’t protect it as well as UK law does, we won’t use that tool.</p>
 
 <h2>Cookies and analytics</h2>
-<p>Essential cookies keep the site working. They remember your cookie choice and run security checks on our forms. After the email code, one also keeps a booked guest signed in to Your stay until the day they leave.</p>
+<p>Essential cookies keep the site working. They remember your cookie choice and run security checks on our forms.</p>
 <p>Analytics and advertising measurement cookies (Google Analytics 4, Metricool, TikTok Pixel and Meta Pixel, if set up) are optional. None is set until you choose Accept analytics on the cookie banner. If you accept analytics, your browser also remembers which advert or website brought you here until you close the tab.</p>
 <p>Ahrefs Web Analytics works differently. It sets no cookies and stores nothing on your device, so it runs without asking. It records the page, the website that sent you, your browser and your screen size. Link clicks and sent forms are counted too, but never what you typed. Your IP address is used to find your town and count visitors, then thrown away. Nothing links your visits from one day to the next. Our legal basis is our legitimate interest in knowing which pages help people.</p>
 <p>You can reject them and still use the whole site, or change your mind in Cookie settings in the footer. Tracking that sets cookies stays off until you agree, even if we add a new service later.</p>
 <p>If you accept analytics, TikTok Pixel records when a page is viewed and when an enquiry form is sent. Meta Pixel records when a page is viewed. We never send either of them names, email addresses, phone numbers, addresses, care or accessibility notes, or other form fields. If you’re signed in to Facebook or Instagram in this browser, Meta may link the visit to your account.</p>
 
 <h2>How long we keep it</h2>
-<p>We keep enquiry, FAQ, Your stay and booking records for up to three years. That lets us answer follow-up questions and meet our insurance and accounting needs. We don’t delete whole records automatically when that time is up.</p>
+<p>We keep enquiry, FAQ and booking records for up to three years. That lets us answer follow-up questions and meet our insurance and accounting needs. We don’t delete whole records automatically when that time is up.</p>
 <p>Care and accessibility notes are blanked sooner. That’s after 12 months if the enquiry doesn’t become a booking, or 90 days after the stay if it does.</p>
 <p>If you want your records corrected or removed sooner, email us. We handle these requests ourselves, as there’s no delete button on the site.</p>
 
@@ -274,7 +274,6 @@ function restwell_seed_all_pages_meta( array $created_ids, $force, array &$resul
 		'Enquire'       => 'restwell_get_enquire_page_defaults',
 		'Pricing'       => 'restwell_get_pricing_page_defaults',
 		'Resources'     => 'restwell_get_resources_page_defaults',
-		'Guest Guide'          => 'restwell_get_guest_guide_page_defaults',
 		'Privacy Policy'       => 'restwell_get_privacy_policy_page_defaults',
 		'Terms & Conditions'   => 'restwell_get_terms_conditions_page_defaults',
 		'Accessibility Policy' => 'restwell_get_accessibility_policy_page_defaults',

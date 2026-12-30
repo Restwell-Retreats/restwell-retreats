@@ -75,7 +75,7 @@ foreach ( $export_posts as $export_post ) {
 	$noindex      = (bool) get_post_meta( $export_id, 'meta_noindex', true );
 	$og_image_id  = absint( get_post_meta( $export_id, 'og_image_id', true ) );
 
-	$effective_noindex = $noindex || ( 'page-guest-guide.php' === $template );
+	$effective_noindex = $noindex;
 
 	$rows[] = array(
 		'id'                         => $export_id,

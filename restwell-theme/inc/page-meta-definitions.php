@@ -67,7 +67,6 @@ function restwell_get_page_content_defaults( $post = null ) {
 		'template-resources.php'            => 'restwell_get_resources_page_defaults',
 		'template-care.php'                 => 'restwell_get_care_page_defaults',
 		'template-our-story.php'            => 'restwell_get_our_story_page_defaults',
-		'page-guest-guide.php'              => 'restwell_get_guest_guide_page_defaults',
 		'template-privacy-policy.php'       => 'restwell_get_privacy_policy_page_defaults',
 		'template-terms-and-conditions.php' => 'restwell_get_terms_conditions_page_defaults',
 		'template-accessibility-policy.php' => 'restwell_get_accessibility_policy_page_defaults',

@@ -206,5 +206,4 @@ require_once $theme . '/inc/crm/enquire-handler.php';
 require_once $theme . '/inc/crm/capabilities.php';
 require_once $theme . '/inc/crm/handlers.php';
 require_once $theme . '/inc/crm/delete.php';
-require_once $theme . '/inc/guest-guide.php';
 require_once $theme . '/inc/theme-setup/apply-overwrites.php';

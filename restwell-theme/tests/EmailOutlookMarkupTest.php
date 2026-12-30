@@ -175,15 +175,6 @@ class EmailOutlookMarkupTest extends PHPUnit\Framework\TestCase {
 		$this->assertStringNotContainsString( 'enquiry ID', $mail['body'] );
 	}
 
-	public function test_otp_digits_are_table_cells() {
-		$mail = restwell_email_otp( 'jane@example.com', '847291' );
-		$this->assert_outlook_safe( $mail['body'] );
-		$this->assertStringContainsString( '>8</td>', $mail['body'] );
-		$this->assertStringContainsString( '>1</td>', $mail['body'] );
-		$this->assertStringNotContainsString( 'display:inline-block;width:42px', $mail['body'] );
-		$this->assertStringContainsString( '30 minutes', $mail['body'] );
-	}
-
 	public function test_booking_confirmation_is_outlook_safe() {
 		$mail = restwell_email_booking_confirmed( 'Jane Hartley', 'jane@example.com' );
 		$this->assert_outlook_safe( $mail['body'] );
@@ -222,28 +213,11 @@ class EmailOutlookMarkupTest extends PHPUnit\Framework\TestCase {
 		$this->assertStringContainsString( 'Dear guest,', $mail['body'] );
 	}
 
-	public function test_guest_guide_invite_uses_welcome_shell() {
-		$mail = restwell_theme_email_guest_guide_invite(
-			'jane@example.com',
-			'Jane Hartley',
-			'https://restwellretreats.co.uk/guest-guide/'
-		);
-		$this->assert_outlook_safe( $mail['body'] );
-		$this->assertStringContainsString( 'Welcome to', $mail['body'] );
-		$this->assertStringContainsString( 'width="220"', $mail['body'] );
-		$this->assertStringContainsString( 'How to open Your stay', $mail['body'] );
-		$this->assertStringContainsString( 'bgcolor="#F5EDE0"', $mail['body'] );
-	}
-
 	public function test_every_guest_email_replies_to_hello() {
-		$guide_url = 'https://restwellretreats.co.uk/guest-guide/';
-		$mails     = array(
-			'enquiry ack'     => restwell_email_enquiry_ack( 'Jane Hartley', 'jane@example.com' ),
-			'access code'     => restwell_email_otp( 'jane@example.com', '847291' ),
-			'booking'         => restwell_email_booking_confirmed( 'Jane Hartley', 'jane@example.com' ),
-			'post-stay'       => restwell_email_post_stay( 'jane@example.com', 'Jane Hartley' ),
-			'guide invite'    => restwell_theme_email_guest_guide_invite( 'jane@example.com', 'Jane Hartley', $guide_url ),
-			'invite fallback' => restwell_email_guest_guide_invite( 'jane@example.com', 'Jane Hartley', $guide_url ),
+		$mails = array(
+			'enquiry ack' => restwell_email_enquiry_ack( 'Jane Hartley', 'jane@example.com' ),
+			'booking'     => restwell_email_booking_confirmed( 'Jane Hartley', 'jane@example.com' ),
+			'post-stay'   => restwell_email_post_stay( 'jane@example.com', 'Jane Hartley' ),
 		);
 		foreach ( $mails as $label => $mail ) {
 			$this->assertContains( 'From: Restwell Retreats <hello@restwellretreats.co.uk>', $mail['headers'], $label );
@@ -257,17 +231,6 @@ class EmailOutlookMarkupTest extends PHPUnit\Framework\TestCase {
 		foreach ( restwell_email_staff_headers( 'jane@example.com' ) as $header ) {
 			$this->assertStringStartsNotWith( 'From:', $header );
 		}
-	}
-
-	public function test_guide_invite_keeps_cc_alongside_reply_to() {
-		$mail = restwell_theme_email_guest_guide_invite(
-			'jane@example.com',
-			'Jane Hartley',
-			'https://restwellretreats.co.uk/guest-guide/',
-			array( 'hello@restwellretreats.co.uk' )
-		);
-		$this->assertContains( 'Reply-To: hello@restwellretreats.co.uk', $mail['headers'] );
-		$this->assertContains( 'Cc: hello@restwellretreats.co.uk', $mail['headers'] );
 	}
 
 	public function test_faq_staff_body_is_outlook_safe() {

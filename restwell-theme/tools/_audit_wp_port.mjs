@@ -33,7 +33,6 @@ const PAGES = [
   { id: 'terms', path: '/terms-and-conditions/' },
   { id: 'a11y-policy', path: '/accessibility-policy/' },
   { id: '404', path: '/this-page-does-not-exist-audit-404/' },
-  { id: 'guest-guide', path: '/guest-guide/' },
   { id: 'sample-page', path: '/sample-page/' },
 ];
 
@@ -161,8 +160,6 @@ async function collectPage(page, meta) {
     if (![404, 200].includes(status)) {
       issues.push({ sev: 'warn', area: 'seo', msg: `Unexpected status ${status} for 404 path` });
     }
-  } else if (meta.id === 'guest-guide') {
-    // OTP gate may redirect/login — soft
   } else if (status >= 400) {
     issues.push({ sev: 'fail', area: 'seo', msg: `HTTP ${status}` });
   }
@@ -171,25 +168,25 @@ async function collectPage(page, meta) {
   else if (seo.titleLen > 65) issues.push({ sev: 'warn', area: 'seo', msg: `Title long (${seo.titleLen} chars)` });
   else if (seo.titleLen < 15) issues.push({ sev: 'warn', area: 'seo', msg: `Title short (${seo.titleLen} chars)` });
 
-  if (!seo.desc && meta.id !== '404' && meta.id !== 'guest-guide') {
+  if (!seo.desc && meta.id !== '404') {
     issues.push({ sev: 'fail', area: 'seo', msg: 'Missing meta description' });
   } else if (seo.desc && (seo.descLen < 50 || seo.descLen > 160)) {
     issues.push({ sev: 'warn', area: 'seo', msg: `Meta description length ${seo.descLen} (target 50–160)` });
   }
 
-  if (seo.h1Count === 0 && meta.id !== 'guest-guide') {
+  if (seo.h1Count === 0) {
     issues.push({ sev: 'fail', area: 'seo', msg: 'No H1' });
   } else if (seo.h1Count > 1) {
     issues.push({ sev: 'warn', area: 'seo', msg: `Multiple H1s (${seo.h1Count})` });
   }
 
-  if (meta.id !== '404' && meta.id !== 'guest-guide' && !seo.canonical) {
+  if (meta.id !== '404' && !seo.canonical) {
     issues.push({ sev: 'warn', area: 'seo', msg: 'Missing canonical' });
   }
-  if (meta.id !== '404' && meta.id !== 'guest-guide' && !seo.ogTitle) {
+  if (meta.id !== '404' && !seo.ogTitle) {
     issues.push({ sev: 'warn', area: 'seo', msg: 'Missing og:title' });
   }
-  if (meta.id !== '404' && meta.id !== 'guest-guide' && seo.schemaCount === 0) {
+  if (meta.id !== '404' && seo.schemaCount === 0) {
     issues.push({ sev: 'warn', area: 'seo', msg: 'No JSON-LD schema' });
   }
   if (seo.fullyAccessibleHits > 0) {
@@ -204,8 +201,8 @@ async function collectPage(page, meta) {
   }
 
   // Concept chrome expectations
-  const expectConcept = !['guest-guide'].includes(meta.id);
-  if (expectConcept && !seo.hasShared) {
+  const expectConcept = true;
+  if (!seo.hasShared) {
     issues.push({ sev: 'fail', area: 'ui', msg: 'shared.css not loaded' });
   }
   if (expectConcept && seo.hasTailwind && !seo.bodyClass.includes('restwell-concept')) {

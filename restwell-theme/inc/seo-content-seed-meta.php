@@ -76,16 +76,6 @@ function restwell_get_seo_meta_defaults_by_slug() {
 			'meta_description' => 'Disabled holidays in Whitstable with carers provided if you want them. Our sister company, Continuity of Care Services, rated Good by the CQC, quotes for care.',
 			'focus_keyphrase'  => 'disabled holidays with carers provided',
 		),
-		'your-stay'                                => array(
-			'meta_title'       => 'Your stay at Restwell, for booked guests',
-			'meta_description' => 'Your stay is the private page for booked Restwell guests: how to get in, the Welcome Guide and the house rules. Sign in with the email on your booking.',
-			'focus_keyphrase'  => 'restwell your stay',
-		),
-		'guest-guide'                              => array(
-			'meta_title'       => 'Restwell guest guide for confirmed stays',
-			'meta_description' => 'The Restwell guest guide for booked guests: check-in, WiFi, the bins and the list of jobs before you leave. We email you the access code.',
-			'focus_keyphrase'  => 'restwell guest guide',
-		),
 		'accessible-beaches-coastal-walks-kent'    => array(
 			'meta_title'       => 'Accessible beaches and coastal walks in Kent',
 			'meta_description' => 'Which accessible beaches in Kent work with a wheelchair? See the level promenades, where shingle stops you, and where to borrow a beach wheelchair in Thanet.',

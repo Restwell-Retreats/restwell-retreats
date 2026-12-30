@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// Runs when the DB version changes; also moves legacy Guest Guide data out of wp_options.
+// Runs when the DB version changes.
 function restwell_crm_maybe_create_table() {
 	if ( get_option( 'restwell_crm_db_version' ) === RESTWELL_CRM_DB_VERSION ) {
 		return;
@@ -88,33 +88,6 @@ function restwell_crm_maybe_create_table() {
 	) {$charset_collate};"
 	);
 
-	$guests_table = $wpdb->prefix . RESTWELL_GUESTS_TABLE;
-	dbDelta(
-		"CREATE TABLE {$guests_table} (
-		id bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
-		enquiry_id bigint(20) UNSIGNED DEFAULT NULL,
-		name varchar(200) NOT NULL DEFAULT '',
-		email varchar(200) NOT NULL DEFAULT '',
-		send_date datetime DEFAULT NULL,
-		sent_at datetime DEFAULT NULL,
-		confirmed_at datetime DEFAULT NULL,
-		created_at datetime NOT NULL,
-		anonymised_at datetime DEFAULT NULL,
-		arrive_on date DEFAULT NULL,
-		leave_on date DEFAULT NULL,
-		balance_paid_at datetime DEFAULT NULL,
-		access_off_at datetime DEFAULT NULL,
-		extra_emails text DEFAULT NULL,
-		paid_email_at datetime DEFAULT NULL,
-		reminder_at datetime DEFAULT NULL,
-		send_failed_at datetime DEFAULT NULL,
-		last_sign_in_at datetime DEFAULT NULL,
-		PRIMARY KEY  (id),
-		KEY email (email),
-		KEY anonymised_at (anonymised_at)
-	) {$charset_collate};"
-	);
-
 	$faq_table = $wpdb->prefix . RESTWELL_FAQ_TABLE;
 	dbDelta(
 		"CREATE TABLE {$faq_table} (
@@ -169,40 +142,6 @@ function restwell_crm_maybe_create_table() {
 		KEY email (email)
 	) {$charset_collate};"
 	);
-
-	// One-time migration from the restwell_guests option.
-	$legacy_guests = get_option( 'restwell_guests', array() );
-	if ( is_array( $legacy_guests ) && ! empty( $legacy_guests ) ) {
-		foreach ( $legacy_guests as $g ) {
-			$email = isset( $g['email'] ) ? sanitize_email( (string) $g['email'] ) : '';
-			if ( ! $email ) {
-				continue;
-			}
-			$send_date = null;
-			if ( ! empty( $g['send_date'] ) ) {
-				$ts = strtotime( (string) $g['send_date'] );
-				if ( $ts ) {
-					$send_date = gmdate( 'Y-m-d H:i:s', $ts );
-				}
-			}
-			$sent_at = null;
-			if ( ! empty( $g['sent'] ) ) {
-				$sent_at = gmdate( 'Y-m-d H:i:s', (int) $g['sent'] );
-			}
-			$wpdb->insert(
-				$guests_table,
-				array(
-					'name'       => isset( $g['name'] ) ? sanitize_text_field( (string) $g['name'] ) : '',
-					'email'      => $email,
-					'send_date'  => $send_date,
-					'sent_at'    => $sent_at,
-					'created_at' => current_time( 'mysql' ),
-				),
-				array( '%s', '%s', '%s', '%s', '%s' )
-			);
-		}
-		delete_option( 'restwell_guests' );
-	}
 
 	update_option( 'restwell_crm_db_version', RESTWELL_CRM_DB_VERSION );
 }

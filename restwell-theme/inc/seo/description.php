@@ -23,10 +23,6 @@ function restwell_output_meta_description_tag() {
 add_action( 'wp_head', 'restwell_output_meta_description_tag', 0 );
 
 function restwell_get_meta_description_for_request() {
-	if ( is_singular() && is_page_template( 'page-guest-guide.php' ) ) {
-		return '';
-	}
-
 	if ( is_singular() ) {
 		$pid  = get_queried_object_id();
 		$desc = (string) get_post_meta( $pid, 'meta_description', true );

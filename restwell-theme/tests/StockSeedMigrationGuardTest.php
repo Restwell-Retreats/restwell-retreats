@@ -65,9 +65,9 @@ class StockSeedMigrationGuardTest extends PHPUnit\Framework\TestCase {
 			$this->assertStringContainsString( "add_action( 'init', '" . $migration . "',", $source );
 			$this->assertStringContainsString( "add_action( 'after_switch_theme', '" . $migration . "',", $source );
 		}
-		$this->assertSame( 1, preg_match_all( "/'restwell_your_stay_v138',\n/", $source ), 'restwell_your_stay_v138 is in the flag list' );
-		$this->assertStringContainsString( "add_action( 'init', 'restwell_migrate_your_stay_v138',", $source );
-		$this->assertStringContainsString( "add_action( 'after_switch_theme', 'restwell_migrate_your_stay_v138',", $source );
+		$this->assertSame( 1, preg_match_all( "/'restwell_remove_guest_area_v138',\n/", $source ), 'restwell_remove_guest_area_v138 is in the flag list' );
+		$this->assertStringContainsString( "add_action( 'init', 'restwell_migrate_remove_guest_area_v138',", $source );
+		$this->assertStringContainsString( "add_action( 'after_switch_theme', 'restwell_migrate_remove_guest_area_v138',", $source );
 		$this->assertStringContainsString( "add_action( 'init', 'restwell_migrate_pricing_faq_v89',", $source );
 		$this->assertStringContainsString( "add_action( 'after_switch_theme', 'restwell_migrate_pricing_faq_v89',", $source );
 		$this->assertStringContainsString( "add_action( 'init', 'restwell_migrate_pricing_faq_heading_v90',", $source );
@@ -411,7 +411,7 @@ class StockSeedMigrationGuardTest extends PHPUnit\Framework\TestCase {
 		// Edits the stored policy in place, so wording changed in wp-admin is kept.
 		$this->assertStringNotContainsString( 'delete_post_meta', $body );
 		$this->assertStringContainsString( "false !== strpos( \$html, 'Ahrefs' )", $body );
-		foreach ( array( 'Ahrefs Web Analytics works differently.', 'Tracking that sets cookies stays off until you agree', 'Meta, Ahrefs or Mailchimp', "max( '2026-12-23'," ) as $line ) {
+		foreach ( array( 'Ahrefs Web Analytics works differently.', 'Tracking that sets cookies stays off until you agree', 'Meta, Ahrefs or Mailchimp', "max( '2026-12-30'," ) as $line ) {
 			$this->assertStringContainsString( $line, $legal );
 		}
 		$this->assertStringContainsString( 'Ahrefs Web Analytics works differently.', $body );

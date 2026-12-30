@@ -92,7 +92,6 @@
 .gg-cards h3[id] { scroll-margin-top: var(--space-16); }
 .otp-box { gap: clamp(0.25rem, 1.5vw, 0.75rem); }
 .otp-box input { min-width: 0; width: min(2.75rem, 13%); }
-.page-template-page-guest-guide :is(input, button) { scroll-margin-top: var(--space-16); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }

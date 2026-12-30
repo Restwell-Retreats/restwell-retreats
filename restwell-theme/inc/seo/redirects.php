@@ -45,27 +45,6 @@ function restwell_redirect_legacy_carers_guide_slug() {
 }
 add_action( 'template_redirect', 'restwell_redirect_legacy_carers_guide_slug', 21 );
 
-/** The guest area was called the guest guide until December 2026. Returns where an old address should go, or ''. */
-function restwell_your_stay_redirect_target( string $path ): string {
-	return 'guest-guide' === trim( $path, '/' ) ? '/your-stay/' : '';
-}
-
-// Only on a 404, so the page still loads on a site where it has not been renamed yet. The query string is kept.
-function restwell_redirect_guest_guide_to_your_stay() {
-	if ( is_admin() || ! is_404() ) {
-		return;
-	}
-	global $wp;
-	$target = restwell_your_stay_redirect_target( isset( $wp->request ) && is_string( $wp->request ) ? $wp->request : '' );
-	if ( '' === $target ) {
-		return;
-	}
-	$query = isset( $_SERVER['QUERY_STRING'] ) ? sanitize_text_field( wp_unslash( $_SERVER['QUERY_STRING'] ) ) : '';
-	wp_safe_redirect( home_url( $target ) . ( '' === $query ? '' : '?' . $query ), 301 );
-	exit;
-}
-add_action( 'template_redirect', 'restwell_redirect_guest_guide_to_your_stay', 23 );
-
 // Folded guides 301 to the section now holding the advice. Only on a 404, so a republished guide still shows.
 function restwell_folded_guide_redirects() {
 	return array(

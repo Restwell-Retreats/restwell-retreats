@@ -26,8 +26,6 @@ function restwell_get_default_og_stock_filename_map() {
 		'faq'                   => 'stock/restwell-canterbury-riverside-walk.jpg',
 		'enquire'               => 'stock/restwell-whitstable-beach-huts-pier-view.jpg',
 		'blog'                  => 'stock/restwell-whitstable-beach-sailboats-sunset.jpg',
-		'guest-guide'           => 'stock/restwell-whitstable-beach-hut-gallery.jpg',
-		'your-stay'             => 'stock/restwell-whitstable-beach-hut-gallery.jpg',
 		'privacy-policy'        => 'stock/restwell-whitstable-pebble-beach-groynes.jpg',
 		'terms-and-conditions'  => 'stock/restwell-whitstable-shingle-beach-sunset.jpg',
 		'accessibility-policy'  => 'stock/restwell-kent-nursery-hedgerow-path.jpg',
@@ -46,8 +44,6 @@ function restwell_get_default_share_image_filename_map() {
 		'faq'                   => 'stock/row-of-colorful-beach-homes-2026-03-25-01-44-35-utc.webp',
 		'enquire'               => 'bungalow/accessible-holiday-whitstable.png',
 		'blog'                  => 'stock/whitstable-days-out.webp',
-		'guest-guide'           => 'stock/restwell-whitstable-coastline-panorama.webp',
-		'your-stay'             => 'stock/restwell-whitstable-coastline-panorama.webp',
 		'privacy-policy'        => 'bungalow/WHIT-SEAFRONT-4-LS.jpg',
 		'terms-and-conditions'  => 'library-extras/scenery-of-the-traditional-historical-village-of-l-2026-03-20-02-02-01-utc.webp',
 		'accessibility-policy'  => 'bungalow/WHIT-SEAFRONT-1-LS.jpg',
@@ -95,7 +91,7 @@ function restwell_get_default_og_image_url_for_request( $post_id = 0 ) {
 }
 
 function restwell_output_social_meta() {
-	if ( is_404() || is_search() || is_page_template( 'page-guest-guide.php' ) || is_page( 'sample-page' ) ) {
+	if ( is_404() || is_search() || is_page( 'sample-page' ) ) {
 		return;
 	}
 

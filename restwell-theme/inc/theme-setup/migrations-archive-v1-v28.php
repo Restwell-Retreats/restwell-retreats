@@ -455,7 +455,7 @@ function restwell_migrate_faq_access_parking_bedrooms_v1() {
 		}
 	}
 
-	$gg_page = get_page_by_path( 'guest-guide', OBJECT, 'page' );
+	$gg_page = function_exists( 'restwell_get_guest_guide_page_defaults' ) ? get_page_by_path( 'guest-guide', OBJECT, 'page' ) : null;
 	if ( $gg_page ) {
 		$gid = (int) $gg_page->ID;
 		if ( trim( (string) get_post_meta( $gid, 'gg_parking_info', true ) ) === '' ) {

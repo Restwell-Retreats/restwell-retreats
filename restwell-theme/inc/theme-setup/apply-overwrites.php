@@ -21,7 +21,6 @@ function restwell_copy_overwrite_slug_map(): array {
 		'who-its-for'           => 'who-its-for',
 		'whitstable-area-guide' => 'whitstable-area-guide',
 		'resources'             => 'funding-and-support',
-		'guest-guide'           => 'guest-guide',
 		'blog'                  => 'blog',
 	);
 }

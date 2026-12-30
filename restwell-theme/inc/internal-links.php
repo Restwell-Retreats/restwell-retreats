@@ -422,15 +422,12 @@ function restwell_append_pricing_cross_links( $content ) {
 }
 add_filter( 'the_content', 'restwell_append_pricing_cross_links', 25 );
 
-/** Guest Guide is noindex by design, so it is not an orphan. */
+/** Pages hidden from search are not orphans. */
 function restwell_orphan_audit_exclude_post( $post ) {
 	if ( ! $post instanceof WP_Post ) {
 		return true;
 	}
 	if ( (bool) get_post_meta( $post->ID, 'meta_noindex', true ) ) {
-		return true;
-	}
-	if ( 'page' === $post->post_type && 'page-guest-guide.php' === get_page_template_slug( $post ) ) {
 		return true;
 	}
 	return false;

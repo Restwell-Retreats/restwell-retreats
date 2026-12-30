@@ -17,13 +17,6 @@ function restwell_page_has_photo_hero() {
 		return true;
 	}
 
-	$compact = array(
-		'page-guest-guide.php',
-	);
-	if ( is_page_template( $compact ) ) {
-		return false;
-	}
-
 	if ( is_home() ) {
 		return true;
 	}
@@ -222,7 +215,6 @@ function restwell_page_hero_default_eyebrow( $post_id = 0 ) {
 		'pricing'               => __( 'Pricing', 'restwell-retreats' ),
 		'funding-and-support'   => __( 'Funding and support', 'restwell-retreats' ),
 		'whitstable-area-guide' => __( 'Area guide', 'restwell-retreats' ),
-		'guest-guide'           => __( 'Guest guide', 'restwell-retreats' ),
 		'blog'                  => __( 'Blog', 'restwell-retreats' ),
 	);
 	$slug = $post_id > 0 ? (string) get_post_field( 'post_name', $post_id ) : '';

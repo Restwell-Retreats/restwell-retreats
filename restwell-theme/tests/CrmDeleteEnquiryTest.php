@@ -77,7 +77,7 @@ class CrmDeleteEnquiryTest extends PHPUnit\Framework\TestCase {
 		}
 	}
 
-	public function test_delete_removes_enquiry_and_notes_and_unlinks_guest() {
+	public function test_delete_removes_enquiry_and_notes() {
 		$wpdb               = $GLOBALS['wpdb'];
 		$wpdb->enquiry_rows = array( 5 => 1 );
 
@@ -92,12 +92,6 @@ class CrmDeleteEnquiryTest extends PHPUnit\Framework\TestCase {
 				array(
 					'op'    => 'delete',
 					'table' => 'wp_rw_enquiry_notes',
-					'where' => array( 'enquiry_id' => 5 ),
-				),
-				array(
-					'op'    => 'update',
-					'table' => 'wp_rw_guests',
-					'data'  => array( 'enquiry_id' => null ),
 					'where' => array( 'enquiry_id' => 5 ),
 				),
 			),

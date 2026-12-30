@@ -20,10 +20,9 @@ function restwell_crm_dashboard_page() {
 	}
 
 	global $wpdb;
-	$enq_table    = $wpdb->prefix . RESTWELL_CRM_TABLE;
-	$guests_table = $wpdb->prefix . RESTWELL_GUESTS_TABLE;
-	$now_mysql    = current_time( 'mysql' );
-	$week_ago     = wp_date( 'Y-m-d H:i:s', time() - WEEK_IN_SECONDS );
+	$enq_table = $wpdb->prefix . RESTWELL_CRM_TABLE;
+	$now_mysql = current_time( 'mysql' );
+	$week_ago  = wp_date( 'Y-m-d H:i:s', time() - WEEK_IN_SECONDS );
 	if ( ! is_string( $week_ago ) || $week_ago === '' ) {
 		$week_ago = $now_mysql;
 	}
@@ -45,18 +44,6 @@ function restwell_crm_dashboard_page() {
 		)
 	);
 
-	// LOWER() on both sides stops index use; add a stored lowercase column if this gets slow.
-	$booked_without_guide = $wpdb->get_results(
-		$wpdb->prepare(
-			"SELECT e.id, e.name, e.email, e.preferred_dates, e.booked_at
-			 FROM %i e
-			 LEFT JOIN %i g ON LOWER(g.email) = LOWER(e.email)
-			 WHERE e.status = 'booked' AND g.id IS NULL
-			 ORDER BY e.booked_at ASC",
-			$enq_table,
-			$guests_table
-		)
-	);
 	$enquiries_url = admin_url( 'admin.php?page=restwell-enquiries' );
 	?>
 	<div class="wrap restwell-admin restwell-admin-dashboard">
@@ -69,7 +56,6 @@ function restwell_crm_dashboard_page() {
 		<div class="rw-dashboard-grid">
 			<?php
 			restwell_crm_dashboard_render_follow_ups( $follow_up_rows, $enquiries_url );
-			restwell_crm_dashboard_render_booked_without_guide( $booked_without_guide );
 			?>
 		</div>
 		<?php

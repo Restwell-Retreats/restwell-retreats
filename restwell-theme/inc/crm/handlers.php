@@ -528,60 +528,6 @@ function restwell_crm_handle_update_stay_dates(): void {
 }
 add_action( 'admin_post_restwell_crm_update_stay_dates', 'restwell_crm_handle_update_stay_dates' );
 
-function restwell_crm_sync_guest_guide_contact( int $enquiry_id, string $old_email, string $name, string $email ): string {
-	if ( ! defined( 'RESTWELL_GUESTS_TABLE' ) ) {
-		return '';
-	}
-
-	global $wpdb;
-	$table = $wpdb->prefix . RESTWELL_GUESTS_TABLE;
-
-	$guest = $wpdb->get_row(
-		$wpdb->prepare(
-			'SELECT id, email FROM %i WHERE enquiry_id = %d ORDER BY id DESC LIMIT 1',
-			$table,
-			$enquiry_id
-		)
-	);
-	if ( ! $guest && '' !== $old_email ) {
-		$guest = $wpdb->get_row(
-			$wpdb->prepare(
-				'SELECT id, email FROM %i WHERE LOWER(email) = LOWER(%s) ORDER BY id DESC LIMIT 1',
-				$table,
-				$old_email
-			)
-		);
-	}
-	if ( ! $guest ) {
-		return '';
-	}
-
-	$taken = (int) $wpdb->get_var(
-		$wpdb->prepare(
-			'SELECT id FROM %i WHERE LOWER(email) = LOWER(%s) AND id <> %d LIMIT 1',
-			$table,
-			$email,
-			(int) $guest->id
-		)
-	);
-	if ( $taken > 0 ) {
-		return 'conflict';
-	}
-
-	$wpdb->update(
-		$table,
-		array(
-			'name'  => $name,
-			'email' => $email,
-		),
-		array( 'id' => (int) $guest->id ),
-		array( '%s', '%s' ),
-		array( '%d' )
-	);
-
-	return '';
-}
-
 function restwell_crm_handle_update_contact(): void {
 	if ( ! restwell_crm_can_manage() ) {
 		wp_die( esc_html__( 'Insufficient permissions.', 'restwell-retreats' ) );
@@ -697,13 +643,7 @@ function restwell_crm_handle_update_contact(): void {
 		);
 	}
 
-	$guest_status = restwell_crm_sync_guest_guide_contact( $enquiry_id, $old_email, $name, $email );
-	$args         = array( 'contact_updated' => '1' );
-	if ( 'conflict' === $guest_status ) {
-		$args['contact_guest'] = 'conflict';
-	}
-
-	wp_safe_redirect( add_query_arg( $args, $redirect_base ) );
+	wp_safe_redirect( add_query_arg( 'contact_updated', '1', $redirect_base ) );
 	exit;
 }
 add_action( 'admin_post_restwell_crm_update_contact', 'restwell_crm_handle_update_contact' );

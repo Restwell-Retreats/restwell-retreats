@@ -96,7 +96,6 @@ function restwell_crm_dashboard_render_quicklinks( string $enquiries_url ) {
 	?>
 		<nav class="rw-dash-quicklinks" aria-label="<?php esc_attr_e( 'CRM shortcuts', 'restwell-retreats' ); ?>">
 			<a class="button button-secondary" href="<?php echo esc_url( $enquiries_url ); ?>"><?php esc_html_e( 'Enquiries', 'restwell-retreats' ); ?></a>
-			<a class="button button-secondary" href="<?php echo esc_url( admin_url( 'admin.php?page=restwell-guest-guide' ) ); ?>"><?php esc_html_e( 'Guest Guide', 'restwell-retreats' ); ?></a>
 			<a class="button button-secondary" href="<?php echo esc_url( admin_url( 'admin.php?page=restwell-mailing-list' ) ); ?>"><?php esc_html_e( 'Mailing list', 'restwell-retreats' ); ?></a>
 		</nav>
 
@@ -157,69 +156,3 @@ function restwell_crm_dashboard_render_follow_ups( $follow_up_rows, string $enqu
 	<?php
 }
 
-function restwell_crm_dashboard_render_booked_without_guide( $booked_without_guide ) {
-	?>
-			<section class="rw-dash-panel">
-				<h2 class="rw-dash-panel__title"><?php esc_html_e( 'Booked; guide not sent', 'restwell-retreats' ); ?></h2>
-				<div class="rw-dash-panel__body">
-					<?php if ( empty( $booked_without_guide ) ) : ?>
-						<p class="rw-empty"><?php esc_html_e( 'All booked guests have a guide invitation.', 'restwell-retreats' ); ?></p>
-						<p class="rw-dash-panel__action">
-							<a class="button button-secondary" href="<?php echo esc_url( admin_url( 'admin.php?page=restwell-guest-guide' ) ); ?>"><?php esc_html_e( 'Open Guest Guide', 'restwell-retreats' ); ?></a>
-						</p>
-					<?php else : ?>
-						<table class="widefat striped rw-dashboard-table">
-							<thead>
-								<tr>
-									<th><?php esc_html_e( 'Name', 'restwell-retreats' ); ?></th>
-									<th><?php esc_html_e( 'Dates', 'restwell-retreats' ); ?></th>
-									<th><?php esc_html_e( 'Action', 'restwell-retreats' ); ?></th>
-								</tr>
-							</thead>
-							<tbody>
-								<?php foreach ( $booked_without_guide as $r ) : ?>
-									<?php
-									$promote_url = add_query_arg(
-										array(
-											'page'               => 'restwell-guest-guide',
-											'prefill_name'       => rawurlencode( $r->name ),
-											'prefill_email'      => rawurlencode( $r->email ),
-											'prefill_enquiry_id' => $r->id,
-										),
-										admin_url( 'admin.php' )
-									);
-									?>
-									<tr>
-										<td data-label="<?php echo esc_attr__( 'Name', 'restwell-retreats' ); ?>">
-											<a class="rw-tap-link" href="
-											<?php
-											echo esc_url(
-												add_query_arg(
-													array(
-														'page' => 'restwell-enquiries',
-														'view' => $r->id,
-													),
-													admin_url( 'admin.php' )
-												)
-											);
-											?>
-																			">
-												<?php echo esc_html( $r->name ); ?>
-											</a>
-										</td>
-										<td class="rw-table-meta" data-label="<?php echo esc_attr__( 'Dates', 'restwell-retreats' ); ?>"><?php echo esc_html( restwell_first_nonempty_string( $r->preferred_dates ?? '', '-' ) ); ?></td>
-										<td data-label="<?php echo esc_attr__( 'Action', 'restwell-retreats' ); ?>">
-											<a href="<?php echo esc_url( $promote_url ); ?>" class="button button-small rw-tap-button">
-												<?php esc_html_e( 'Add to Guide', 'restwell-retreats' ); ?>
-											</a>
-										</td>
-									</tr>
-								<?php endforeach; ?>
-							</tbody>
-						</table>
-					<?php endif; ?>
-				</div>
-			</section>
-
-	<?php
-}

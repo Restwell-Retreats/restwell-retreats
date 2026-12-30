@@ -405,7 +405,7 @@ function restwell_seo_admin_run_checks( WP_Post $post, string $focus_kp, string 
 	}
 
 	// The H1 needs the keyphrase's topic words; brand words are left to the SEO title. Hidden pages are skipped.
-	$hidden = (bool) get_post_meta( $post->ID, 'meta_noindex', true ) || 'page-guest-guide.php' === get_page_template_slug( $post );
+	$hidden = (bool) get_post_meta( $post->ID, 'meta_noindex', true );
 	if ( $kp !== '' && ! $hidden && function_exists( 'restwell_seo_page_h1' ) ) {
 		$h1         = restwell_seo_page_h1( $post );
 		$h1_missing = restwell_seo_keyphrase_missing_words( $h1, $focus_kp, array( 'restwell', 'retreats' ) );

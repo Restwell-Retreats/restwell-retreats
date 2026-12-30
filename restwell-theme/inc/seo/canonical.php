@@ -171,8 +171,7 @@ function restwell_is_noindex_singular_request() {
 		return false;
 	}
 	$pid = get_queried_object_id();
-	// Guest guide is session-gated private content; always keep it out of index.
-	if ( is_page_template( 'page-guest-guide.php' ) || is_page( 'sample-page' ) ) {
+	if ( is_page( 'sample-page' ) ) {
 		return true;
 	}
 	if ( (bool) get_post_meta( $pid, 'meta_noindex', true ) ) {
